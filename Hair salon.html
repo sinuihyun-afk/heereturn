@@ -12,152 +12,144 @@
      색상: 아래 값만 바꾸면 전체 분위기가 바뀝니다.
      ========================================================================== */
   :root {
-    --white: #FFFFFF;
-    --blush: #F6EEEA;      /* 보조 면 (연한 살구빛) */
-    --sage: #3D5A49;       /* 주 색상 (세이지 그린) */
-    --sage-deep: #2C4336;
-    --sage-soft: #E5ECE7;
-    --clay: #B07F62;       /* 포인트 (웜 클레이) */
-    --ink: #1F2421;
-    --soft: #67706A;
-    --line: rgba(31, 36, 33, 0.1);
+    --bg: #F2F1EE;         /* 바탕 (웜 그레이) */
+    --panel: #FFFFFF;      /* 흰 면 */
+    --black: #000000;
+    --text: #1C1C1B;
+    --mid: #6F6E6A;
+    --light: #A3A19C;
+    --hair: rgba(0, 0, 0, 0.1);
+    --sage: #4E6352;       /* 단 하나의 포인트 색 */
 
     --font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
-    --max: 1120px;
+    --max: 1280px;
+    --gutter: clamp(20px, 4vw, 56px);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; background: var(--white); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
-  body { line-height: 1.7; word-break: keep-all; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; background: var(--bg); color: var(--text); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  body { line-height: 1.7; letter-spacing: -0.02em; word-break: keep-all; }
   a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; border-radius: 8px; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  button, input, select { font-family: var(--font); letter-spacing: -0.02em; }
+  :focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+  .u-link { display: inline-flex; align-items: center; gap: 8px; background: none; border: none; padding: 0 0 4px; border-bottom: 1px solid currentColor; font-size: 0.92rem; font-weight: 500; color: var(--text); text-decoration: none; cursor: pointer; }
+  .u-link:hover { color: var(--sage); }
+  .pill { display: inline-flex; align-items: center; justify-content: center; background: var(--black); color: #fff; border: none; border-radius: 999px; padding: 12px 22px; font-size: 0.9rem; font-weight: 500; text-decoration: none; cursor: pointer; transition: background .2s ease; }
+  .pill:hover { background: var(--sage); }
 
   /* ---------- 상단 ---------- */
-  .site-header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-  .header-inner { max-width: var(--max); margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .brand-lockup { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
-  .brand-ko { font-size: 1.12rem; font-weight: 750; letter-spacing: -0.03em; }
-  .brand-en { font-size: 0.84rem; font-weight: 500; color: var(--soft); }
-  .nav-links { display: flex; align-items: center; gap: 24px; }
-  .nav-links a { font-size: 0.93rem; font-weight: 500; color: var(--soft); text-decoration: none; }
-  .nav-links a:hover { color: var(--ink); }
-  .nav-links .header-cta { background: var(--sage); color: #fff; padding: 10px 20px; border-radius: 999px; font-weight: 600; }
-  .nav-links .header-cta:hover { background: var(--sage-deep); color: #fff; }
+  .site-header { position: sticky; top: 0; z-index: 40; background: rgba(242,241,238,0.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 72px; }
+  .brand-lockup { display: flex; align-items: baseline; gap: 12px; text-decoration: none; }
+  .brand-ko { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.04em; }
+  .brand-en { font-size: 0.86rem; font-weight: 300; color: var(--mid); letter-spacing: 0.04em; }
+  .nav-links { display: flex; align-items: center; gap: 30px; }
+  .nav-links a:not(.pill) { font-size: 0.88rem; color: var(--mid); text-decoration: none; }
+  .nav-links a:not(.pill):hover { color: var(--text); }
+  .nav-links .pill { padding: 10px 18px; font-size: 0.85rem; }
 
-  section { padding: 104px 0; }
+  /* ---------- 1. 히어로: 큰 얇은 제목 + 시네마 비율 사진 ---------- */
+  .hero { padding: clamp(36px, 5vw, 72px) 0 0; }
+  .studio-status { display: inline-flex; align-items: center; gap: 10px; font-size: 0.84rem; color: var(--mid); margin-bottom: clamp(24px, 3vw, 40px); }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sage); flex-shrink: 0; }
+  .status-dot.closed { background: #B14A3A; }
+  .hero-top { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
+  .hero-title { font-size: clamp(2.5rem, 6.2vw, 5.6rem); font-weight: 250; line-height: 1.12; letter-spacing: -0.065em; }
+  .hero-side { padding-bottom: 10px; }
+  .hero-desc { font-size: 1rem; color: var(--mid); line-height: 1.85; margin-bottom: 28px; max-width: 30em; }
+  .hero-actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
 
-  /* ---------- 1. 히어로: 아치형 사진 ---------- */
-  .hero { padding: 56px 0 88px; background: linear-gradient(180deg, var(--white) 0%, var(--blush) 100%); }
-  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
-  .studio-status { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); font-size: 0.88rem; font-weight: 500; color: var(--soft); margin-bottom: 28px; }
-  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sage); flex-shrink: 0; box-shadow: 0 0 0 4px var(--sage-soft); }
-  .status-dot.closed { background: var(--clay); box-shadow: 0 0 0 4px #F3E4DA; }
-  .hero-title { font-size: clamp(2.2rem, 4.6vw, 3.6rem); font-weight: 650; line-height: 1.22; letter-spacing: -0.05em; margin-bottom: 22px; }
-  .hero-desc { font-size: 1.04rem; color: var(--soft); max-width: 44ch; margin-bottom: 36px; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .hero-photo { position: relative; aspect-ratio: 21 / 9; overflow: hidden; background: #DCDAD5; }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-caption { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0 0; font-size: 0.82rem; color: var(--mid); }
+  #heroCaptionRight { color: var(--text); font-weight: 600; }
 
-  .btn-sage, .btn-outline {
-    display: inline-flex; align-items: center; justify-content: center;
-    padding: 16px 26px; border-radius: 999px; font-family: var(--font); font-size: 0.96rem; font-weight: 600;
-    text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: background .15s ease;
+  /* ---------- 공통 섹션 ---------- */
+  section.block { padding: clamp(80px, 10vw, 140px) 0; }
+  .section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: clamp(36px, 5vw, 60px); }
+  .section-title { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.15; letter-spacing: -0.06em; }
+  .section-note { font-size: 0.94rem; color: var(--mid); justify-self: end; max-width: 30em; }
+
+  /* ---------- 2. 시술 가격표 ---------- */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 28px; }
+  .filter-btn { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--hair); background: transparent; color: var(--mid); font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: background .2s ease, color .2s ease; }
+  .filter-btn:hover { color: var(--text); border-color: rgba(0,0,0,0.25); }
+  .filter-btn.active { background: var(--black); border-color: var(--black); color: #fff; }
+
+  .program-list { border-top: 1px solid var(--black); }
+  .program-row {
+    display: grid; grid-template-columns: 150px minmax(0, 1.2fr) minmax(0, 1fr) 150px 110px;
+    gap: 24px; align-items: baseline; padding: 30px 0; border-bottom: 1px solid var(--hair);
   }
-  .btn-sage { background: var(--sage); color: #fff; }
-  .btn-sage:hover { background: var(--sage-deep); }
-  .btn-outline { background: var(--white); color: var(--ink); border-color: var(--line); }
-  .btn-outline:hover { border-color: var(--sage); }
-
-  .hero-media { position: relative; justify-self: center; width: 100%; max-width: 420px; }
-  .arch { aspect-ratio: 4 / 5.2; border-radius: 999px 999px 24px 24px; overflow: hidden; background: var(--sage-soft); }
-  .arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .hero-caption { margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
-  #heroCaptionLeft { font-size: 0.9rem; color: var(--soft); }
-  #heroCaptionRight { position: absolute; top: 18%; right: -18px; background: var(--clay); color: #fff; font-size: 0.86rem; font-weight: 700; padding: 10px 16px; border-radius: 999px; box-shadow: 0 12px 24px -12px rgba(176,127,98,0.7); transform: rotate(6deg); }
-
-  /* ---------- 공통 제목 ---------- */
-  .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; margin-bottom: 36px; }
-  .section-title { font-size: clamp(1.9rem, 3.8vw, 2.8rem); font-weight: 650; line-height: 1.2; letter-spacing: -0.05em; }
-  .section-note { font-size: 1rem; color: var(--soft); justify-self: end; max-width: 44ch; }
-
-  /* ---------- 2. 시술 메뉴 ---------- */
-  .filter-bar { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 5px; border-radius: 999px; background: var(--blush); margin-bottom: 28px; }
-  .filter-btn { padding: 10px 18px; border-radius: 999px; border: none; background: transparent; color: var(--soft); font-family: var(--font); font-size: 0.93rem; font-weight: 600; cursor: pointer; }
-  .filter-btn:hover { color: var(--ink); }
-  .filter-btn.active { background: var(--white); color: var(--sage); box-shadow: 0 2px 10px -4px rgba(31,36,33,0.25); }
-
-  .program-list { display: grid; gap: 12px; }
-  .program-row { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: 26px 28px; border-radius: 22px; background: var(--white); border: 1px solid var(--line); transition: border-color .15s ease; }
-  .program-row:hover { border-color: var(--sage); }
-  .program-header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
-  .program-name { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.035em; }
-  .program-duration { font-size: 0.8rem; font-weight: 600; color: var(--sage); background: var(--sage-soft); padding: 3px 10px; border-radius: 999px; }
-  .program-desc { font-size: 0.95rem; color: var(--soft); max-width: 60ch; }
-  .program-action { display: flex; align-items: center; gap: 16px; }
-  .program-price { font-size: 1.24rem; font-weight: 750; letter-spacing: -0.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .book-item-btn { padding: 12px 18px; border-radius: 999px; border: none; background: var(--sage); color: #fff; font-family: var(--font); font-size: 0.9rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
-  .book-item-btn:hover { background: var(--clay); }
+  .p-cat { font-size: 0.82rem; color: var(--light); }
+  .program-name { font-size: 1.28rem; font-weight: 500; line-height: 1.4; letter-spacing: -0.045em; }
+  .program-duration { display: block; font-size: 0.84rem; color: var(--mid); margin-top: 6px; font-weight: 400; }
+  .program-desc { font-size: 0.92rem; color: var(--mid); line-height: 1.8; }
+  .program-price { font-size: 1.12rem; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: -0.02em; }
+  .book-item-btn { justify-self: end; background: none; border: none; border-bottom: 1px solid var(--text); padding: 0 0 3px; font-size: 0.86rem; font-weight: 500; color: var(--text); cursor: pointer; white-space: nowrap; }
+  .book-item-btn:hover { color: var(--sage); border-color: var(--sage); }
 
   /* ---------- 3. 살롱 안내 + 예약 ---------- */
-  #visit { background: var(--blush); }
-  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
-  .info-card { background: var(--white); border-radius: 24px; padding: 8px 26px; }
-  .info-table { width: 100%; border-collapse: collapse; }
-  .info-table th, .info-table td { padding: 16px 0; text-align: left; vertical-align: top; font-size: 0.96rem; border-bottom: 1px solid var(--line); }
-  .info-table tr:last-child th, .info-table tr:last-child td { border-bottom: none; }
-  .info-table th { width: 110px; font-weight: 600; color: var(--soft); white-space: nowrap; padding-right: 12px; }
-  .map-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
-  .map-actions .btn-outline { padding: 13px 20px; font-size: 0.92rem; }
+  #visit { background: var(--panel); }
+  .visit-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .info-table { width: 100%; border-collapse: collapse; border-top: 1px solid var(--black); }
+  .info-table th, .info-table td { padding: 18px 0; text-align: left; vertical-align: top; font-size: 0.95rem; border-bottom: 1px solid var(--hair); }
+  .info-table th { width: 120px; font-weight: 400; color: var(--light); padding-right: 12px; }
+  .info-table td a { text-decoration: none; font-weight: 600; }
+  .map-actions { display: flex; gap: 28px; margin-top: 28px; flex-wrap: wrap; }
 
-  .booking-panel { background: var(--white); border-radius: 24px; padding: 36px 32px; }
-  .booking-panel h3 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.045em; margin-bottom: 8px; }
-  .booking-panel > p { font-size: 0.95rem; color: var(--soft); margin-bottom: 26px; }
-  .form-group { margin-bottom: 14px; }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .booking-panel label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+  .booking-panel { background: var(--bg); padding: clamp(28px, 4vw, 48px); }
+  .booking-panel h3 { font-size: 1.5rem; font-weight: 300; letter-spacing: -0.05em; margin-bottom: 8px; }
+  .booking-panel > p { font-size: 0.9rem; color: var(--mid); margin-bottom: 32px; }
+  .form-group { margin-bottom: 24px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .booking-panel label { display: block; font-size: 0.78rem; color: var(--mid); margin-bottom: 4px; }
   .booking-panel input, .booking-panel select {
-    width: 100%; padding: 14px 16px; border-radius: 14px; border: 1.5px solid transparent;
-    background: var(--blush); font-family: var(--font); font-size: 0.97rem; color: var(--ink);
+    width: 100%; padding: 8px 0 10px; border: none; border-bottom: 1px solid rgba(0,0,0,0.25); border-radius: 0;
+    background: transparent; font-size: 1rem; color: var(--text); -webkit-appearance: none; appearance: none;
   }
-  .booking-panel input:focus, .booking-panel select:focus { outline: none; border-color: var(--sage); background: var(--white); }
-  .booking-panel .btn-sage { margin-top: 8px; }
-  .booking-feedback { display: none; margin-top: 16px; padding: 16px 18px; border-radius: 14px; background: var(--sage-soft); border-left: 4px solid var(--sage); font-size: 0.93rem; line-height: 1.65; }
-  .flash { animation: flash 1.2s ease; }
-  @keyframes flash { 0%, 40% { border-color: var(--clay); background: #F3E4DA; } }
+  .booking-panel select { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") no-repeat right 2px center; padding-right: 18px; }
+  .booking-panel input::placeholder { color: var(--light); }
+  .booking-panel input:focus, .booking-panel select:focus { outline: none; border-bottom-color: var(--black); }
+  .booking-panel .pill { width: 100%; padding: 17px; margin-top: 8px; font-size: 0.94rem; }
+  .booking-feedback { display: none; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--sage); font-size: 0.9rem; color: var(--mid); line-height: 1.75; }
+  .booking-feedback strong { color: var(--text); font-weight: 600; }
+  .flash { animation: flash 1.4s ease; }
+  @keyframes flash { 0%, 35% { border-bottom-color: var(--sage); background: rgba(78,99,82,0.07); } }
 
-  footer { background: var(--sage-deep); color: rgba(255,255,255,0.6); }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 30px; padding-bottom: 96px; font-size: 0.86rem; }
+  footer { background: var(--black); color: rgba(255,255,255,0.55); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 32px; padding-bottom: 36px; font-size: 0.8rem; }
 
   .mobile-dock { display: none; }
 
-  @media (max-width: 920px) {
-    .nav-links a:not(.header-cta) { display: none; }
-    .hero-grid, .visit-grid, .section-head { grid-template-columns: 1fr; }
+  @media (max-width: 1000px) {
+    .nav-links a:not(.pill) { display: none; }
+    .hero-top, .section-head, .visit-grid { grid-template-columns: 1fr; }
     .section-note { justify-self: start; }
-    .hero-media { max-width: 360px; }
+    .hero-photo { aspect-ratio: 16 / 10; }
+    .program-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; }
+    .p-cat { grid-column: 1 / -1; }
+    .program-desc { grid-column: 1 / -1; grid-row: 3; }
+    .program-price { grid-column: 2; grid-row: 2; }
+    .book-item-btn { grid-column: 2; grid-row: 4; }
   }
   @media (max-width: 640px) {
-    section { padding: 72px 0; }
-    .wrap, .header-inner { padding-left: 16px; padding-right: 16px; }
     .brand-en { display: none; }
-    .hero { padding: 40px 0 64px; }
-    .hero-media { max-width: 300px; }
-    #heroCaptionRight { right: -8px; }
-    .program-row { grid-template-columns: 1fr; gap: 14px; padding: 22px 20px; }
-    .program-action { justify-content: space-between; }
-    .form-row { grid-template-columns: 1fr; }
-    .filter-bar { border-radius: 20px; }
-    .booking-panel { padding: 28px 20px; }
-    .info-card { padding: 4px 18px; }
-    .info-table th { width: 90px; white-space: normal; }
+    .hero-photo { aspect-ratio: 4 / 5; }
+    .hero-caption { flex-direction: column; gap: 4px; }
+    .program-row { padding: 24px 0; }
+    .program-name { font-size: 1.14rem; }
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+    .info-table th { width: 92px; }
+    footer .wrap { padding-bottom: 88px; }
     .mobile-dock {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-      background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: 1fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: var(--black); padding-bottom: env(safe-area-inset-bottom);
     }
-    .mobile-dock a { padding: 14px 10px; border-radius: 999px; text-align: center; font-weight: 600; text-decoration: none; font-size: 0.96rem; }
-    .mobile-dock a:first-child { background: var(--white); color: var(--sage); border: 1.5px solid var(--sage); }
-    .mobile-dock a:last-child { background: var(--sage); color: #fff; }
+    .mobile-dock a { padding: 17px 10px; text-align: center; color: #fff; font-size: 0.9rem; font-weight: 500; text-decoration: none; }
+    .mobile-dock a + a { background: var(--sage); }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .flash { animation: none; } }
 </style>
@@ -165,7 +157,7 @@
 <body>
 
   <header class="site-header">
-    <div class="header-inner">
+    <div class="wrap header-inner">
       <a href="#" class="brand-lockup">
         <span class="brand-ko" id="navBrandKo">아틀리에 결</span>
         <span class="brand-en" id="navBrandEn">Atelier Gyeol</span>
@@ -173,7 +165,7 @@
       <nav class="nav-links" aria-label="주요 메뉴">
         <a href="#programs">시술 프로그램</a>
         <a href="#visit">살롱 안내 및 예약</a>
-        <a href="#visit" class="header-cta">1:1 상담 예약</a>
+        <a href="#booking" class="pill">1:1 상담 예약</a>
       </nav>
     </div>
   </header>
@@ -181,34 +173,33 @@
   <main>
     <!-- 1. 히어로 -->
     <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="studio-status">
-            <span class="status-dot" id="statusDot"></span>
-            <span id="statusText">100% 우선 예약제 운영 · 오늘 10:30 - 20:00</span>
-          </div>
+      <div class="wrap">
+        <div class="studio-status">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">100% 우선 예약제 운영 · 오늘 10:30 - 20:00</span>
+        </div>
+        <div class="hero-top">
           <h1 class="hero-title" id="heroTitle">본연의 모발결과 두피 균형을 되찾는 프라이빗 시술</h1>
-          <p class="hero-desc" id="heroDesc">불필요한 시술 권유 없이 얼굴형과 평소 손질 습관까지 함께 진단합니다. 저자극 식물성 약제와 단독 룸 케어로 온전한 휴식을 경험하세요.</p>
-          <div class="hero-actions">
-            <a href="#visit" class="btn-sage">1:1 시술 상담 예약</a>
-            <a href="#programs" class="btn-outline">프로그램 · 가격표 보기</a>
+          <div class="hero-side">
+            <p class="hero-desc" id="heroDesc">불필요한 시술 권유 없이 얼굴형과 평소 손질 습관까지 함께 진단합니다. 저자극 식물성 약제와 단독 룸 케어로 온전한 휴식을 경험하세요.</p>
+            <div class="hero-actions">
+              <a href="#booking" class="pill">1:1 시술 상담 예약</a>
+              <a href="#programs" class="u-link">프로그램 · 가격표 보기</a>
+            </div>
           </div>
         </div>
-
-        <div class="hero-media">
-          <div class="arch">
-            <img id="heroImg" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80" alt="프라이빗 뷰티 스튜디오 공간" />
-          </div>
-          <div class="hero-caption">
-            <span id="heroCaptionLeft">1인 단독 시술룸 · 프리미엄 오가닉 케어</span>
-            <span id="heroCaptionRight">첫 방문 15% 우대</span>
-          </div>
+        <div class="hero-photo">
+          <img id="heroImg" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1800&q=80" alt="프라이빗 뷰티 스튜디오 공간" />
+        </div>
+        <div class="hero-caption">
+          <span id="heroCaptionLeft">1인 단독 시술룸 · 프리미엄 오가닉 케어</span>
+          <span id="heroCaptionRight">첫 방문 15% 우대</span>
         </div>
       </div>
     </section>
 
     <!-- 2. 시술 프로그램 및 가격 -->
-    <section id="programs">
+    <section id="programs" class="block">
       <div class="wrap">
         <div class="section-head">
           <h2 class="section-title">시술 프로그램 및 가격</h2>
@@ -227,7 +218,7 @@
     </section>
 
     <!-- 3. 살롱 안내 및 예약 문의 -->
-    <section id="visit">
+    <section id="visit" class="block">
       <div class="wrap">
         <div class="section-head">
           <h2 class="section-title">살롱 안내 및 예약 문의</h2>
@@ -236,25 +227,23 @@
 
         <div class="visit-grid">
           <div>
-            <div class="info-card">
-              <table class="info-table">
-                <tbody>
-                  <tr><th>운영시간</th><td id="infoHours">화–일 10:30 - 20:00 (마지막 시술 접수 18:30)</td></tr>
-                  <tr><th>정기휴무</th><td id="infoClosed">매주 월요일 휴무</td></tr>
-                  <tr><th>첫 방문 혜택</th><td id="infoBenefit">신규 고객 전 시술 15% 할인 (컷·부분 시술 제외)</td></tr>
-                  <tr><th>살롱 전화</th><td><a id="infoPhoneLink" href="tel:02-555-8282" style="color:inherit; font-weight:700;">02-555-8282</a></td></tr>
-                  <tr><th>오시는 길</th><td id="infoAddress">서울특별시 강남구 압구정로 42길 18, 2층 (압구정역 3번 출구 도보 5분)</td></tr>
-                  <tr><th>주차 안내</th><td id="infoParking">건물 내 발렛 파킹 지원 (시술 시간 동안 무료)</td></tr>
-                </tbody>
-              </table>
-            </div>
+            <table class="info-table">
+              <tbody>
+                <tr><th>운영시간</th><td id="infoHours">화–일 10:30 - 20:00 (마지막 시술 접수 18:30)</td></tr>
+                <tr><th>정기휴무</th><td id="infoClosed">매주 월요일 휴무</td></tr>
+                <tr><th>첫 방문 혜택</th><td id="infoBenefit">신규 고객 전 시술 15% 할인 (컷·부분 시술 제외)</td></tr>
+                <tr><th>살롱 전화</th><td><a id="infoPhoneLink" href="tel:02-555-8282">02-555-8282</a></td></tr>
+                <tr><th>오시는 길</th><td id="infoAddress">서울특별시 강남구 압구정로 42길 18, 2층 (압구정역 3번 출구 도보 5분)</td></tr>
+                <tr><th>주차 안내</th><td id="infoParking">건물 내 발렛 파킹 지원 (시술 시간 동안 무료)</td></tr>
+              </tbody>
+            </table>
             <div class="map-actions">
-              <a id="naverPlaceBtn" href="https://map.naver.com" target="_blank" rel="noopener noreferrer" class="btn-outline">네이버 예약 · 플레이스</a>
-              <a id="kakaoMapBtn" href="https://map.kakao.com" target="_blank" rel="noopener noreferrer" class="btn-outline">카카오맵 길찾기</a>
+              <a id="naverPlaceBtn" href="https://map.naver.com" target="_blank" rel="noopener noreferrer" class="u-link">네이버 예약 · 플레이스</a>
+              <a id="kakaoMapBtn" href="https://map.kakao.com" target="_blank" rel="noopener noreferrer" class="u-link">카카오맵 길찾기</a>
             </div>
           </div>
 
-          <div class="booking-panel">
+          <div class="booking-panel" id="booking">
             <h3>1:1 시술 예약 및 사전 상담</h3>
             <p>희망 날짜와 시술 내용을 남겨주시면 확인 후 예약 확정 안내를 드립니다.</p>
 
@@ -287,7 +276,7 @@
                 <label for="hairHistory">최근 1년 내 시술 이력 / 고민 (선택)</label>
                 <input type="text" id="hairHistory" placeholder="예: 6개월 전 전체 염색, 모발 끝 건조함" />
               </div>
-              <button type="submit" class="btn-sage" style="width:100%;">예약 상담 내용 정리하기</button>
+              <button type="submit" class="pill">예약 상담 내용 정리하기</button>
             </form>
 
             <div class="booking-feedback" id="bookingFeedback" role="status"></div>
@@ -300,13 +289,13 @@
   <footer>
     <div class="wrap">
       <span id="footerBizInfo">아틀리에 결 · 대표 원장 이지은 · 사업자등록번호 345-67-89012</span>
-      <span>© 2026 Atelier Gyeol. All rights reserved.</span>
+      <span id="copyText">© 2026 Atelier Gyeol</span>
     </div>
   </footer>
 
   <div class="mobile-dock">
     <a id="mobileCallBtn" href="tel:02-555-8282">살롱 전화 문의</a>
-    <a href="#visit">1:1 시술 예약</a>
+    <a href="#booking">1:1 시술 예약</a>
   </div>
 
 <script>
@@ -323,7 +312,7 @@
 
     heroTitle: "본연의 모발결과 두피 균형을 되찾는 프라이빗 시술",
     heroDesc: "불필요한 시술 권유 없이 얼굴형과 평소 손질 습관까지 함께 진단합니다. 저자극 식물성 약제와 단독 룸 케어로 온전한 휴식을 경험하세요.",
-    heroImageUrl: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80",
+    heroImageUrl: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1800&q=80",
     heroCaptionLeft: "1인 단독 시술룸 · 프리미엄 오가닉 케어",
     heroCaptionRight: "첫 방문 15% 우대",
 
@@ -390,13 +379,15 @@
      ========================================================================== */
   const B = BEAUTY_CONFIG;
   const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const hideIf = (el, cond) => { if (el) el.style.display = cond ? "none" : ""; };
+  const CAT_LABEL = { cut: "컷 · 스타일링", perm: "펌 · 컬러", spa: "헤드스파 · 클리닉" };
 
   document.title = `${B.brandKo} — 프라이빗 뷰티 스튜디오`;
   $("navBrandKo").textContent = B.brandKo;
   $("navBrandEn").textContent = B.brandEn;
   hideIf($("navBrandEn"), !B.brandEn);
+  $("copyText").textContent = `© ${new Date().getFullYear()} ${B.brandEn || B.brandKo}`;
 
   if (!B.isOpenToday) $("statusDot").classList.add("closed");
   $("statusText").textContent = B.statusMessage;
@@ -405,28 +396,25 @@
   $("heroTitle").textContent = B.heroTitle;
   $("heroDesc").textContent = B.heroDesc;
   $("heroImg").src = B.heroImageUrl;
+  $("heroImg").addEventListener("error", () => { $("heroImg").style.visibility = "hidden"; }, { once: true });
   $("heroCaptionLeft").textContent = B.heroCaptionLeft;
   $("heroCaptionRight").textContent = B.heroCaptionRight;
   hideIf($("heroCaptionLeft"), !B.heroCaptionLeft);
   hideIf($("heroCaptionRight"), !B.heroCaptionRight);
+  hideIf(document.querySelector(".hero-caption"), !B.heroCaptionLeft && !B.heroCaptionRight);
 
   $("programNote").textContent = B.programNote;
   hideIf($("programNote"), !B.programNote);
   if (B.visitNote !== undefined) { $("visitNote").textContent = B.visitNote; hideIf($("visitNote"), !B.visitNote); }
 
-  $("infoHours").textContent = B.hours;
-  $("infoClosed").textContent = B.closedDay;
-  $("infoBenefit").textContent = B.benefitInfo;
-  [["infoHours", "hours"], ["infoClosed", "closedDay"], ["infoBenefit", "benefitInfo"]].forEach(([id, k]) => hideIf($(id).parentElement, !B[k]));
+  [["infoHours", "hours"], ["infoClosed", "closedDay"], ["infoBenefit", "benefitInfo"], ["infoAddress", "address"], ["infoParking", "parking"]].forEach(([id, k]) => {
+    $(id).textContent = B[k] || ""; hideIf($(id).parentElement, !B[k]);
+  });
 
   const phoneLink = $("infoPhoneLink");
   phoneLink.textContent = B.phone;
   phoneLink.href = `tel:${B.phone}`;
   $("mobileCallBtn").href = `tel:${B.phone}`;
-
-  $("infoAddress").textContent = B.address;
-  $("infoParking").textContent = B.parking;
-  hideIf($("infoParking").parentElement, !B.parking);
   $("naverPlaceBtn").href = B.naverPlaceUrl;
   $("kakaoMapBtn").href = B.kakaoMapUrl;
   $("footerBizInfo").textContent = B.footerText;
@@ -435,28 +423,20 @@
   const types = (B.customerTypes && B.customerTypes.length) ? B.customerTypes : ["첫 방문", "재방문"];
   $("visitCustomerType").innerHTML = types.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
 
-  // 시술 리스트 렌더링
+  // 시술 가격표 렌더링
   const programListEl = $("programList");
   const filterBtns = document.querySelectorAll(".filter-btn");
 
   function renderPrograms(filter = "all") {
     const filtered = filter === "all" ? B.programs : B.programs.filter(p => p.category === filter);
-
     programListEl.innerHTML = filtered.map(item => `
       <article class="program-row">
-        <div>
-          <div class="program-header">
-            <h3 class="program-name">${esc(item.name)}</h3>
-            ${item.duration ? `<span class="program-duration">${esc(item.duration)}</span>` : ""}
-          </div>
-          ${item.desc ? `<p class="program-desc">${esc(item.desc)}</p>` : ""}
-        </div>
-        <div class="program-action">
-          <span class="program-price">${esc(item.price)}</span>
-          <button type="button" class="book-item-btn" data-name="${esc(item.name)}">이 시술로 예약</button>
-        </div>
-      </article>
-    `).join("");
+        <span class="p-cat">${esc(CAT_LABEL[item.category] || "")}</span>
+        <h3 class="program-name">${esc(item.name)}${item.duration ? `<span class="program-duration">${esc(item.duration)}</span>` : ""}</h3>
+        <p class="program-desc">${esc(item.desc || "")}</p>
+        <span class="program-price">${esc(item.price)}</span>
+        <button type="button" class="book-item-btn" data-name="${esc(item.name)}">이 시술로 예약</button>
+      </article>`).join("");
   }
 
   programListEl.addEventListener("click", (e) => {
@@ -483,15 +463,12 @@
     const input = $("selectedProgram");
     input.value = programName;
     input.classList.remove("flash"); void input.offsetWidth; input.classList.add("flash");
-    $("visit").scrollIntoView({ behavior: "smooth" });
-    setTimeout(() => $("desiredDate").focus(), 450);
+    $("booking").scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => $("desiredDate").focus({ preventScroll: true }), 600);
   }
 
   // 예약 상담 폼 처리
-  const bookingForm = $("bookingForm");
-  const bookingFeedback = $("bookingFeedback");
-
-  bookingForm.addEventListener("submit", (e) => {
+  $("bookingForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const type = $("visitCustomerType").value;
     const date = $("desiredDate").value;
@@ -501,16 +478,11 @@
     const history = $("hairHistory").value || "없음";
 
     const msg = `[${B.brandKo} 시술 예약 문의]\n- 구분: ${type}\n- 희망일시: ${date}\n- 희망시술: ${program}\n- 성함/연락처: ${name} (${phone})\n- 최근이력/고민: ${history}`;
+    if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
 
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(msg).catch(() => {});
-    }
-
-    bookingFeedback.style.display = "block";
-    bookingFeedback.innerHTML = `
-      <strong>예약 상담 양식이 클립보드에 복사되었습니다.</strong><br/>
-      살롱 직통 번호(<strong>${esc(B.phone)}</strong>)로 문자 붙여넣기 또는 전화 주시면 확인 후 확정 안내를 드립니다.
-    `;
+    const fb = $("bookingFeedback");
+    fb.style.display = "block";
+    fb.innerHTML = `<strong>예약 상담 양식이 클립보드에 복사되었습니다.</strong><br/>살롱 직통 번호(${esc(B.phone)})로 문자 붙여넣기 또는 전화 주시면 확인 후 확정 안내를 드립니다.`;
   });
 </script>
 </body>
