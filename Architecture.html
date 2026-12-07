@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>아틀리에 선 건축사사무소 — 설계 · 감리 · 공간 구축</title>
+
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+<style>
+  /* ==========================================================================
+     색상: 아래 값만 바꾸면 전체 분위기가 바뀝니다.
+     ========================================================================== */
+  :root {
+    --white: #FFFFFF;
+    --stone: #EEEDEA;      /* 보조 면 (밝은 석재) */
+    --ink: #1C1D1F;        /* 주 글자 */
+    --soft: #6A6C70;
+    --line: rgba(28, 29, 31, 0.12);
+    --cedar: #A6633A;      /* 포인트 (적삼목) */
+    --slate: #2B4257;      /* 보조 (창호 슬레이트) */
+
+    --font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --max: 1200px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; background: var(--white); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  body { line-height: 1.66; word-break: keep-all; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--cedar); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- 상단 ---------- */
+  .site-header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .header-inner { max-width: var(--max); margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand-lockup { display: flex; align-items: baseline; gap: 12px; text-decoration: none; }
+  .brand-ko { font-size: 1.08rem; font-weight: 800; letter-spacing: -0.03em; }
+  .brand-reg { font-size: 0.74rem; font-weight: 600; color: var(--soft); white-space: nowrap; }
+  .nav-links { display: flex; align-items: center; gap: 26px; }
+  .nav-links a { font-size: 0.93rem; font-weight: 600; color: var(--soft); text-decoration: none; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links .header-cta { color: var(--ink); padding-bottom: 2px; border-bottom: 2px solid var(--cedar); }
+
+  section { padding: 104px 0; }
+
+  /* ---------- 1. 히어로 ---------- */
+  .hero { padding: 40px 0 0; }
+  .hero-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 56px; align-items: stretch; }
+  .hero-copy { display: flex; flex-direction: column; justify-content: center; padding: 24px 0 40px; }
+  .studio-status { display: inline-flex; align-items: center; gap: 10px; font-size: 0.88rem; font-weight: 600; color: var(--soft); margin-bottom: 30px; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cedar); flex-shrink: 0; }
+  .status-dot.closed { background: #B0B2B6; }
+  .hero-title { font-size: clamp(2.3rem, 4.6vw, 3.9rem); font-weight: 750; line-height: 1.18; letter-spacing: -0.055em; margin-bottom: 24px; }
+  .hero-desc { font-size: 1.07rem; color: var(--soft); max-width: 44ch; margin-bottom: 40px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .btn-charcoal, .btn-outline, .btn-cedar {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 16px 26px; border-radius: 999px; font-family: var(--font); font-size: 0.98rem; font-weight: 700;
+    text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: background .15s ease, color .15s ease;
+  }
+  .btn-charcoal { background: var(--ink); color: #fff; }
+  .btn-charcoal:hover { background: var(--cedar); }
+  .btn-outline { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn-outline:hover { border-color: var(--ink); }
+  .btn-cedar { background: var(--cedar); color: #fff; }
+  .btn-cedar:hover { background: #8F542F; }
+
+  .hero-media { position: relative; min-height: 620px; border-radius: 4px; overflow: hidden; background: var(--stone); }
+  .hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; color: #fff; background: linear-gradient(0deg, rgba(0,0,0,0.62), rgba(0,0,0,0)); }
+  #heroCaptionLeft { font-size: 0.92rem; font-weight: 600; }
+  #heroCaptionRight { font-size: 0.82rem; font-weight: 700; background: #fff; color: var(--ink); padding: 5px 12px; border-radius: 999px; }
+
+  .arch-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 56px; background: var(--stone); border-radius: 4px; }
+  .arch-cell { padding: 26px 28px; }
+  .arch-cell + .arch-cell { border-left: 1px solid rgba(28,29,31,0.08); }
+  .arch-label { font-size: 0.84rem; font-weight: 600; color: var(--cedar); margin-bottom: 4px; }
+  .arch-value { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1.4; }
+
+  /* ---------- 공통 제목 ---------- */
+  .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; margin-bottom: 40px; }
+  .section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 750; line-height: 1.16; letter-spacing: -0.055em; }
+  .section-note { font-size: 1rem; color: var(--soft); justify-self: end; max-width: 44ch; }
+
+  /* ---------- 2. 포트폴리오 ---------- */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 22px; margin-bottom: 36px; border-bottom: 1px solid var(--line); }
+  .filter-btn { padding: 0 0 14px; border: none; background: none; color: var(--soft); font-family: var(--font); font-size: 1rem; font-weight: 700; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .filter-btn:hover { color: var(--ink); }
+  .filter-btn.active { color: var(--ink); border-color: var(--ink); }
+
+  .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 32px; }
+  .project-card { display: flex; flex-direction: column; }
+  .project-thumb { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; background: var(--stone); margin-bottom: 22px; }
+  .project-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+  .project-card:hover .project-thumb img { transform: scale(1.03); }
+  .project-code { position: absolute; top: 14px; left: 14px; background: rgba(255,255,255,0.92); padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+  .project-body { display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 20px; }
+  .project-header { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin-bottom: 8px; }
+  .project-title { font-size: 1.32rem; font-weight: 750; letter-spacing: -0.04em; line-height: 1.36; }
+  .project-year { font-size: 0.86rem; font-weight: 700; color: var(--cedar); white-space: nowrap; }
+  .project-desc { font-size: 0.97rem; color: var(--soft); margin-bottom: 16px; }
+  .project-specs { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .project-specs th, .project-specs td { padding: 9px 0; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+  .project-specs th { width: 96px; color: var(--soft); font-weight: 600; white-space: nowrap; padding-right: 12px; }
+  .project-specs td { font-weight: 600; }
+  .project-consult-btn { align-self: flex-start; padding: 12px 20px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--white); color: var(--ink); font-family: var(--font); font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .project-consult-btn:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
+
+  /* ---------- 3. 절차 + 상담 ---------- */
+  #consult { background: var(--stone); }
+  .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 48px; }
+  .process li { list-style: none; background: var(--white); border-radius: 4px; padding: 24px 22px 26px; }
+  .process b { display: block; font-size: 2rem; font-weight: 300; color: var(--cedar); line-height: 1; margin-bottom: 18px; letter-spacing: -0.04em; }
+  .process span { display: block; font-size: 1.02rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.45; }
+
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+  .info-table { width: 100%; border-collapse: collapse; }
+  .info-table th, .info-table td { padding: 16px 0; text-align: left; vertical-align: top; font-size: 0.97rem; border-bottom: 1px solid var(--line); }
+  .info-table th { width: 120px; font-weight: 600; color: var(--soft); white-space: nowrap; padding-right: 12px; }
+  .info-table tr.hidden { display: none; }
+  .map-actions { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+  .map-actions .btn-outline { padding: 12px 20px; font-size: 0.92rem; background: var(--white); }
+
+  .consult-panel { background: var(--white); border-radius: 4px; padding: 36px 34px; }
+  .consult-panel h3 { font-size: 1.5rem; font-weight: 750; letter-spacing: -0.045em; margin-bottom: 8px; }
+  .consult-panel > p { font-size: 0.96rem; color: var(--soft); margin-bottom: 26px; }
+  .form-group { margin-bottom: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .consult-panel label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
+  .consult-panel input, .consult-panel select {
+    width: 100%; padding: 12px 0; border: none; border-bottom: 1.5px solid var(--line); border-radius: 0;
+    background: transparent; font-family: var(--font); font-size: 1rem; color: var(--ink);
+  }
+  .consult-panel input::placeholder { color: #A5A7AB; }
+  .consult-panel input:focus, .consult-panel select:focus { outline: none; border-bottom-color: var(--cedar); }
+  .consult-panel .btn-charcoal { margin-top: 10px; }
+  .consult-feedback { display: none; margin-top: 18px; padding: 16px 18px; border-radius: 4px; background: var(--stone); border-left: 4px solid var(--cedar); font-size: 0.93rem; line-height: 1.65; }
+  .flash { animation: flash 1.2s ease; }
+  @keyframes flash { 0%, 40% { border-bottom-color: var(--cedar); background: rgba(166,99,58,0.1); } }
+
+  footer { border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 30px; padding-bottom: 96px; font-size: 0.86rem; color: var(--soft); }
+
+  .mobile-dock { display: none; }
+
+  @media (max-width: 920px) {
+    .nav-links a:not(.header-cta) { display: none; }
+    .hero-grid, .project-grid, .visit-grid, .section-head { grid-template-columns: 1fr; }
+    .hero-copy { padding: 8px 0 0; }
+    .hero-media { min-height: 420px; }
+    .section-note { justify-self: start; }
+    .process { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 72px 0; }
+    .wrap, .header-inner { padding-left: 18px; padding-right: 18px; }
+    .brand-reg { display: none; }
+    .arch-strip, .form-row, .process { grid-template-columns: 1fr; }
+    .arch-cell + .arch-cell { border-left: none; border-top: 1px solid rgba(28,29,31,0.08); }
+    .hero-media { min-height: 340px; }
+    .filter-bar { gap: 16px; overflow-x: auto; flex-wrap: nowrap; }
+    .filter-btn { white-space: nowrap; }
+    .consult-panel { padding: 28px 20px; }
+    .info-table th { width: 96px; white-space: normal; }
+    .mobile-dock {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+    }
+    .mobile-dock a { padding: 14px 10px; border-radius: 999px; text-align: center; font-weight: 700; text-decoration: none; font-size: 0.96rem; }
+    .mobile-dock a:first-child { background: var(--white); color: var(--ink); border: 1.5px solid var(--line); }
+    .mobile-dock a:last-child { background: var(--ink); color: #fff; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .flash, .project-thumb img { animation: none; transition: none; } }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="brand-lockup">
+        <span class="brand-ko" id="navBrandKo">아틀리에 선 건축사사무소</span>
+        <span class="brand-reg" id="navBrandReg">REGISTERED ARCHITECTS</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#projects">준공 작업 아카이브</a>
+        <a href="#consult">설계 절차 및 상담</a>
+        <a href="#consult" class="header-cta">건축 · 대지 상담</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 히어로 -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="studio-status">
+              <span class="status-dot" id="statusDot"></span>
+              <span id="statusText">사전 예약제 건축 상담 · 대지 지번 지참 시 가배치·법규 1차 검토 진행</span>
+            </div>
+            <h1 class="hero-title" id="heroTitle">땅의 맥락과 빛의 깊이를 읽어 오래 머무는 건축을 짓습니다</h1>
+            <p class="hero-desc" id="heroDesc">단독주택과 협소주택, 근린생활시설 신축부터 노후 건축물 리모델링까지, 기획 설계와 인허가, 공사 감리, 준공 후 유지관리까지 대표 건축사가 직접 책임집니다.</p>
+            <div class="hero-actions">
+              <a href="#consult" class="btn-charcoal">대지 검토 · 건축 상담 예약</a>
+              <a href="#projects" class="btn-outline">준공 포트폴리오 보기</a>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <img id="heroImg" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="노출 콘크리트와 목재가 조화된 단독주택 외관" />
+            <div class="hero-caption">
+              <span id="heroCaptionLeft">판교 운중동 단독주택 · 노출 콘크리트 & 적삼목</span>
+              <span id="heroCaptionRight">2025 경기도 건축문화상 본상</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-strip">
+          <div class="arch-cell"><div class="arch-label">업무 범위</div><div class="arch-value" id="specScope">기획 · 설계 · 인허가 · 감리</div></div>
+          <div class="arch-cell"><div class="arch-label">초기 대지 검토</div><div class="arch-value" id="specReview">지번 기준 법규 · 규모 산출</div></div>
+          <div class="arch-cell"><div class="arch-label">시공 연계</div><div class="arch-value" id="specBuild">투명한 내역 공개 · 책임 감리</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 준공 작업 아카이브 -->
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">준공 작업 아카이브</h2>
+          <p class="section-note" id="projectNote">각 프로젝트의 대지 조건과 구조, 연면적 개요를 함께 확인하실 수 있습니다.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="건축 유형 분류">
+          <button class="filter-btn active" role="tab" aria-selected="true" data-category="all">전체 작업</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="house">단독 · 협소주택</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="commercial">근린생활 · 사옥</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="remodel">리모델링 · 용도변경</button>
+        </div>
+
+        <div class="project-grid" id="projectGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. 설계 절차 및 건축 상담 -->
+    <section id="consult">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">설계 절차 및 건축 상담 신청</h2>
+          <p class="section-note" id="consultNote">원활한 1:1 대면 상담을 위해 방문 전 대지 주소(지번)를 남겨주시면 미리 검토해 둡니다.</p>
+        </div>
+
+        <ol class="process" id="processSteps" aria-label="진행 절차"></ol>
+
+        <div class="visit-grid">
+          <div>
+            <table class="info-table">
+              <tbody>
+                <tr><th>전문 분야</th><td id="infoField">단독·다가구주택 신축, 상가·사옥 설계, 노후 건물 대수선·리모델링, 건축 인허가</td></tr>
+                <tr class="hidden" id="processRow"><th>진행 절차</th><td id="infoProcess">① 대지·법규 검토 → ② 기획·평면 설계 → ③ 실시설계·인허가 → ④ 시공사 선정 및 감리</td></tr>
+                <tr><th>상담 준비물</th><td id="infoPrep">검토 희망 대지 지번(주소), 대략적인 건축 예산 및 희망 공간 구성 메모</td></tr>
+                <tr><th>사무소 전화</th><td><a id="infoPhoneLink" href="tel:031-708-3100" style="color:inherit; font-weight:800;">031-708-3100</a></td></tr>
+                <tr><th>이메일 문의</th><td id="infoEmail" style="font-weight:700;">studio@atelier-seon.kr</td></tr>
+                <tr><th>아틀리에 위치</th><td id="infoAddress">경기도 성남시 분당구 판교역로 192번길 14, 4층 (판교역 1번 출구 도보 6분)</td></tr>
+              </tbody>
+            </table>
+            <div class="map-actions">
+              <a id="naverMapBtn" href="https://map.naver.com" target="_blank" rel="noopener noreferrer" class="btn-outline">네이버 지도로 위치 보기</a>
+              <a id="kakaoMapBtn" href="https://map.kakao.com" target="_blank" rel="noopener noreferrer" class="btn-outline">카카오맵 길찾기</a>
+            </div>
+          </div>
+
+          <div class="consult-panel">
+            <h3>건축 설계 · 대지 법규 검토 신청</h3>
+            <p>프로젝트 유형과 대지 위치를 남겨주시면 대표 건축사가 1차 검토 후 연락드립니다.</p>
+
+            <form id="archForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="projectType">건축 유형</label>
+                  <select id="projectType" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="landAddress">대지 위치 (시·구·동 또는 지번)</label>
+                  <input type="text" id="landAddress" placeholder="예: 성남시 분당구 운중동 일대" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="targetScale">대지 면적 / 희망 규모</label>
+                  <input type="text" id="targetScale" placeholder="예: 대지 80평 / 지상 2층 규모" required />
+                </div>
+                <div class="form-group">
+                  <label for="consultTiming">희망 착공 시기 / 상담 일정</label>
+                  <input type="text" id="consultTiming" placeholder="예: 내년 봄 착공 목표 / 토요일 오전" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="clientName">성함</label>
+                  <input type="text" id="clientName" placeholder="예: 서준호" required />
+                </div>
+                <div class="form-group">
+                  <label for="clientPhone">연락처</label>
+                  <input type="tel" id="clientPhone" placeholder="010-0000-0000" required />
+                </div>
+              </div>
+              <button type="submit" class="btn-charcoal" style="width:100%;">건축 상담 신청 내용 정리하기</button>
+            </form>
+
+            <div class="consult-feedback" id="archFeedback" role="status"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span id="footerBizInfo">아틀리에 선 건축사사무소 · 대표 건축사 김도현 (건축사면허 제18492호) · 사업자등록번호 901-23-45678</span>
+      <span>© 2026 Atelier Seon Architects. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <div class="mobile-dock">
+    <a id="mobileCallBtn" href="tel:031-708-3100">건축사 직통 전화</a>
+    <a href="#consult">대지 · 건축 상담</a>
+  </div>
+
+<script>
+  /* ==========================================================================
+     [건축사사무소 · 종합건설 대표님 전용 커스터마이징 구역]
+     아래 따옴표("") 안의 텍스트, 준공 포트폴리오, 연락처만 바꾸면 전체가 자동 반영됩니다.
+     ========================================================================== */
+  const ARCH_CONFIG = {
+    brandKo: "아틀리에 선 건축사사무소",
+    brandReg: "REGISTERED ARCHITECTS",
+    isOpenForConsult: true,
+    statusMessage: "사전 예약제 건축 상담 · 대지 지번 지참 시 가배치·법규 1차 검토 진행",
+
+    heroTitle: "땅의 맥락과 빛의 깊이를 읽어 오래 머무는 건축을 짓습니다",
+    heroDesc: "단독주택과 협소주택, 근린생활시설 신축부터 노후 건축물 리모델링까지, 기획 설계와 인허가, 공사 감리, 준공 후 유지관리까지 대표 건축사가 직접 책임집니다.",
+    specScope: "기획 · 설계 · 인허가 · 감리",
+    specReview: "지번 기준 법규 · 규모 산출",
+    specBuild: "투명한 내역 공개 · 책임 감리",
+
+    heroImageUrl: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
+    heroCaptionLeft: "판교 운중동 단독주택 · 노출 콘크리트 & 적삼목",
+    heroCaptionRight: "2025 경기도 건축문화상 본상",
+
+    projectNote: "각 프로젝트의 대지 조건과 구조, 연면적 개요를 함께 확인하실 수 있습니다.",
+    consultNote: "원활한 1:1 대면 상담을 위해 방문 전 대지 주소(지번)를 남겨주시면 미리 검토해 둡니다.",
+    field: "단독·다가구주택 신축, 상가·사옥 설계, 노후 건물 대수선·리모델링, 건축 인허가",
+    process: "① 대지·법규 검토 → ② 기획·평면 설계 → ③ 실시설계·인허가 → ④ 시공사 선정 및 감리",
+    prep: "검토 희망 대지 지번(주소), 대략적인 건축 예산 및 희망 공간 구성 메모",
+    phone: "031-708-3100",
+    email: "studio@atelier-seon.kr",
+    address: "경기도 성남시 분당구 판교역로 192번길 14, 4층 (판교역 1번 출구 도보 6분)",
+    naverMapUrl: "https://map.naver.com",
+    kakaoMapUrl: "https://map.kakao.com",
+    footerText: "아틀리에 선 건축사사무소 · 대표 건축사 김도현 (건축사면허 제18492호) · 사업자등록번호 901-23-45678",
+
+    // 상담 신청서 "건축 유형" 선택 목록
+    projectTypes: [
+      "단독주택 · 전원주택 신축",
+      "상가주택 · 근린생활시설 신축",
+      "기존 건물 리모델링 · 증축 · 용도변경",
+      "상업 공간 · 쇼룸 인테리어 설계"
+    ],
+
+    // 준공 작업 포트폴리오 (category: "house" | "commercial" | "remodel")
+    projects: [
+      {
+        category: "house",
+        code: "PRJ-01 · RESIDENCE",
+        year: "2025 준공",
+        title: "운중동 중정형 단독주택 〈빛의 뜰〉",
+        desc: "도로변 프라이버시를 확보하기 위해 외벽은 절제된 노출 콘크리트로 닫고, 내부 중정을 향해 남향 채광을 깊게 끌어들인 2세대 거주 주택입니다.",
+        location: "경기도 성남시 분당구 운중동",
+        area: "대지 264㎡ / 연면적 198㎡ (지상 2층)",
+        structure: "철근콘크리트조 · 외장 송판무늬 노출콘크리트",
+        imageUrl: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        category: "commercial",
+        code: "PRJ-02 · COMMERCIAL",
+        year: "2025 준공",
+        title: "성수동 브릭 근린생활시설 〈결 스퀘어〉",
+        desc: "1층 로스터리 카페와 상부층 쇼룸·오피스를 수직 보이드 계단으로 연결하고, 전벽돌과 무광 스틸 창호로 시간이 지날수록 깊이를 더하는 외관을 구현했습니다.",
+        location: "서울특별시 성동구 성수동2가",
+        area: "대지 215㎡ / 연면적 482㎡ (지하 1층, 지상 4층)",
+        structure: "철근콘크리트조 · 외장 전벽돌 치장쌓기",
+        imageUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        category: "house",
+        code: "PRJ-03 · TIMBER HOUSE",
+        year: "2024 준공",
+        title: "양평 서종면 중목구조 주말주택",
+        desc: "남한강 조망을 따라 처마 깊이를 정밀하게 계산해 여름철 직사광선은 차단하고 겨울철 온기는 머금도록 설계한 고단열 패시브 목구조 주택입니다.",
+        location: "경기도 양평군 서종면 문호리",
+        area: "대지 430㎡ / 연면적 142㎡ (지상 2층)",
+        structure: "중목구조(프리컷) · 외장 탄화 적삼목 사이딩",
+        imageUrl: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        category: "remodel",
+        code: "PRJ-04 · RENOVATION",
+        year: "2024 준공",
+        title: "연희동 1980년대 적벽돌 주택 대수선 리모델링",
+        desc: "노후화된 35년 된 2층 조적조 주택의 내진 보강 및 외단열 공사를 통해 냉난방 에너지 효율을 높이고, 1층을 갤러리형 스튜디오로 용도 변경했습니다.",
+        location: "서울특별시 서대문구 연희동",
+        area: "대지 195㎡ / 연면적 238㎡ (지하 1층, 지상 2층)",
+        structure: "기존 조적조 보강 + 철골 증축",
+        imageUrl: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"
+      }
+    ]
+  };
+
+  /* ==========================================================================
+     화면 자동 반영 스크립트 (수정 불필요)
+     ========================================================================== */
+  const A = ARCH_CONFIG;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const hideIf = (el, cond) => { if (el) el.style.display = cond ? "none" : ""; };
+
+  document.title = `${A.brandKo} — 설계 · 감리 · 공간 구축`;
+  $("navBrandKo").textContent = A.brandKo;
+  $("navBrandReg").textContent = A.brandReg;
+  hideIf($("navBrandReg"), !A.brandReg);
+
+  if (!A.isOpenForConsult) $("statusDot").classList.add("closed");
+  $("statusText").textContent = A.statusMessage;
+  hideIf($("statusText").parentElement, !A.statusMessage);
+
+  $("heroTitle").textContent = A.heroTitle;
+  $("heroDesc").textContent = A.heroDesc;
+  $("specScope").textContent = A.specScope;
+  $("specReview").textContent = A.specReview;
+  $("specBuild").textContent = A.specBuild;
+  ["specScope", "specReview", "specBuild"].forEach(id => hideIf($(id).closest(".arch-cell"), !A[id]));
+  hideIf(document.querySelector(".arch-strip"), !A.specScope && !A.specReview && !A.specBuild);
+
+  $("heroImg").src = A.heroImageUrl;
+  $("heroCaptionLeft").textContent = A.heroCaptionLeft;
+  $("heroCaptionRight").textContent = A.heroCaptionRight;
+  hideIf($("heroCaptionLeft"), !A.heroCaptionLeft);
+  hideIf($("heroCaptionRight"), !A.heroCaptionRight);
+
+  $("projectNote").textContent = A.projectNote;
+  hideIf($("projectNote"), !A.projectNote);
+  if (A.consultNote !== undefined) { $("consultNote").textContent = A.consultNote; hideIf($("consultNote"), !A.consultNote); }
+
+  $("infoField").textContent = A.field;
+  $("infoProcess").textContent = A.process;
+  $("infoPrep").textContent = A.prep;
+  [["infoField", "field"], ["infoPrep", "prep"]].forEach(([id, k]) => hideIf($(id).parentElement, !A[k]));
+
+  /* 진행 절차: ①②③④ 로 적혀 있으면 단계로, 아니면 표 안에 그대로 */
+  (function () {
+    if (!A.process) { $("processSteps").style.display = "none"; return; }
+    const steps = A.process.split(/\s*(?:→|->)\s*/).map(s => s.replace(/^[①-⑳]\s*/, "").trim()).filter(Boolean);
+    if (steps.length >= 2) {
+      $("processSteps").innerHTML = steps.map((s, i) => `<li><b>${String(i + 1).padStart(2, "0")}</b><span>${esc(s)}</span></li>`).join("");
+    } else {
+      $("processSteps").style.display = "none";
+      $("processRow").classList.remove("hidden");
+    }
+  })();
+
+  const phoneLink = $("infoPhoneLink");
+  phoneLink.textContent = A.phone;
+  phoneLink.href = `tel:${A.phone}`;
+  $("mobileCallBtn").href = `tel:${A.phone}`;
+
+  $("infoEmail").textContent = A.email;
+  hideIf($("infoEmail").parentElement, !A.email);
+  $("infoAddress").textContent = A.address;
+  $("naverMapBtn").href = A.naverMapUrl;
+  $("kakaoMapBtn").href = A.kakaoMapUrl;
+  $("footerBizInfo").textContent = A.footerText;
+
+  /* 상담 신청서 건축 유형 목록 */
+  const types = (A.projectTypes && A.projectTypes.length) ? A.projectTypes : ["주택 신축", "근린생활시설 신축", "리모델링 · 증축"];
+  $("projectType").innerHTML = types.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+
+  // 준공 프로젝트 그리드 렌더링
+  const projectGrid = $("projectGrid");
+  const filterBtns = document.querySelectorAll(".filter-btn");
+
+  function renderProjects(filter = "all") {
+    const list = filter === "all" ? A.projects : A.projects.filter(p => p.category === filter);
+
+    projectGrid.innerHTML = list.map(prj => `
+      <article class="project-card">
+        <div class="project-thumb">
+          <img src="${esc(prj.imageUrl || A.heroImageUrl)}" alt="${esc(prj.title)}" loading="lazy" />
+          ${prj.code ? `<span class="project-code">${esc(prj.code)}</span>` : ""}
+        </div>
+        <div class="project-body">
+          <div>
+            <div class="project-header">
+              <h3 class="project-title">${esc(prj.title)}</h3>
+              ${prj.year ? `<span class="project-year">${esc(prj.year)}</span>` : ""}
+            </div>
+            ${prj.desc ? `<p class="project-desc">${esc(prj.desc)}</p>` : ""}
+            ${(prj.location || prj.area || prj.structure) ? `<table class="project-specs">
+              <tbody>
+                ${prj.location ? `<tr><th>대지 위치</th><td>${esc(prj.location)}</td></tr>` : ""}
+                ${prj.area ? `<tr><th>규모 · 면적</th><td>${esc(prj.area)}</td></tr>` : ""}
+                ${prj.structure ? `<tr><th>구조 · 외장</th><td>${esc(prj.structure)}</td></tr>` : ""}
+              </tbody>
+            </table>` : ""}
+          </div>
+          <button type="button" class="project-consult-btn" data-title="${esc(prj.title)}">유사 규모 건축 상담 신청</button>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  projectGrid.addEventListener("click", (e) => {
+    const btn = e.target.closest(".project-consult-btn");
+    if (btn) selectSimilarProject(btn.dataset.title);
+  });
+
+  filterBtns.forEach(btn => {
+    const c = btn.dataset.category;
+    if (c !== "all" && !A.projects.some(p => p.category === c)) btn.style.display = "none";
+    btn.addEventListener("click", () => {
+      filterBtns.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      renderProjects(c);
+    });
+  });
+  hideIf(document.querySelector(".filter-bar"), new Set(A.projects.map(p => p.category)).size < 2);
+
+  renderProjects("all");
+
+  // 유사 프로젝트 선택 시 하단 상담 폼에 자동 입력
+  function selectSimilarProject(projectTitle) {
+    const scaleInput = $("targetScale");
+    scaleInput.value = `참고 사례: ${projectTitle}`;
+    scaleInput.classList.remove("flash"); void scaleInput.offsetWidth; scaleInput.classList.add("flash");
+    $("consult").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => $("landAddress").focus(), 450);
+  }
+
+  // 건축 상담 폼 제출 처리
+  const archForm = $("archForm");
+  const archFeedback = $("archFeedback");
+
+  archForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const type = $("projectType").value;
+    const land = $("landAddress").value;
+    const scale = $("targetScale").value;
+    const timing = $("consultTiming").value;
+    const name = $("clientName").value;
+    const phone = $("clientPhone").value;
+
+    const summary = `[${A.brandKo} 건축 상담 신청]\n- 건축유형: ${type}\n- 대지위치: ${land}\n- 희망규모: ${scale}\n- 희망일정: ${timing}\n- 성함/연락처: ${name} (${phone})`;
+
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(summary).catch(() => {});
+    }
+
+    archFeedback.style.display = "block";
+    archFeedback.innerHTML = `
+      <strong>건축 상담 신청 내용이 클립보드에 복사되었습니다.</strong><br/>
+      아틀리에 직통 번호(<strong>${esc(A.phone)}</strong>)로 문자 붙여넣기 또는 전화 주시면 대지 법규 1차 검토 후 상담 일정을 확정해 드립니다.
+    `;
+  });
+</script>
+</body>
+</html>

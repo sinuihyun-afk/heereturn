@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>거성종합건설 — 책임 시공 · 투명 내역 · 정밀 공정 관리</title>
+
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+<style>
+  /* ==========================================================================
+     색상: 아래 값만 바꾸면 전체 분위기가 바뀝니다.
+     ========================================================================== */
+  :root {
+    --concrete: #E9E9E6;   /* 바탕 (양생 콘크리트) */
+    --white: #FFFFFF;
+    --steel: #1D3A56;      /* 주 색상 (구조 도면 네이비) */
+    --steel-deep: #132A40;
+    --yellow: #F2B705;     /* 포인트 (안전 표지 노랑) */
+    --ink: #1A1F26;
+    --soft: #5B626C;
+    --line: rgba(26, 31, 38, 0.12);
+
+    --font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --max: 1160px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; background: var(--concrete); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  body { line-height: 1.62; word-break: keep-all; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- 상단 ---------- */
+  .site-header { position: sticky; top: 0; z-index: 40; background: var(--white); border-bottom: 1px solid var(--line); }
+  .header-inner { max-width: var(--max); margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand-lockup { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-mark { width: 30px; height: 30px; background: var(--steel); position: relative; flex-shrink: 0; clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+  .brand-mark::after { content: ""; position: absolute; left: 9px; right: 9px; bottom: 0; height: 10px; background: var(--yellow); }
+  .brand-ko { font-size: 1.12rem; font-weight: 800; letter-spacing: -0.03em; }
+  .brand-license { font-size: 0.76rem; font-weight: 700; color: var(--steel); background: #E4EAF1; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-links a { font-size: 0.92rem; font-weight: 600; color: var(--soft); text-decoration: none; padding: 9px 12px; border-radius: 6px; }
+  .nav-links a:hover { color: var(--ink); background: var(--concrete); }
+  .nav-links .header-cta { background: var(--steel); color: #fff; padding: 10px 16px; }
+  .nav-links .header-cta:hover { background: var(--steel-deep); color: #fff; }
+
+  section { padding: 96px 0; }
+
+  /* ---------- 1. 히어로: 현장 사진 위 제목 ---------- */
+  .hero { padding: 16px 0 0; }
+  .hero-stage { position: relative; border-radius: 10px; overflow: hidden; min-height: 600px; display: flex; align-items: flex-end; background: var(--steel-deep); color: #fff; }
+  .hero-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(19,42,64,0.94) 0%, rgba(19,42,64,0.78) 45%, rgba(19,42,64,0.15) 100%); }
+  .hero-copy { position: relative; z-index: 1; padding: 64px 52px 56px; max-width: 700px; }
+  .site-status { display: inline-flex; align-items: center; gap: 10px; padding: 7px 12px; border-radius: 4px; background: rgba(255,255,255,0.1); font-size: 0.88rem; font-weight: 600; color: rgba(255,255,255,0.86); margin-bottom: 26px; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #6FD39A; flex-shrink: 0; }
+  .status-dot.busy { background: var(--yellow); }
+  .hero-title { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 850; line-height: 1.14; letter-spacing: -0.05em; margin-bottom: 20px; }
+  .hero-desc { font-size: 1.06rem; color: rgba(255,255,255,0.78); max-width: 48ch; margin-bottom: 34px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .hero-caption { position: absolute; z-index: 1; right: 20px; top: 20px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  #heroCaptionLeft { font-size: 0.85rem; font-weight: 600; background: rgba(0,0,0,0.5); padding: 4px 10px; border-radius: 4px; }
+  #heroCaptionRight { font-size: 0.8rem; font-weight: 800; background: var(--yellow); color: var(--ink); padding: 4px 10px; border-radius: 4px; }
+
+  .btn-navy, .btn-outline, .btn-yellow, .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 16px 24px; border-radius: 6px; font-family: var(--font); font-size: 0.98rem; font-weight: 700;
+    text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: background .15s ease;
+  }
+  .btn-yellow { background: var(--yellow); color: var(--ink); }
+  .btn-yellow:hover { background: #FFC81F; }
+  .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,0.4); }
+  .btn-ghost:hover { border-color: #fff; }
+  .btn-navy { background: var(--steel); color: #fff; }
+  .btn-navy:hover { background: var(--steel-deep); }
+  .btn-outline { background: var(--white); color: var(--ink); border-color: var(--line); }
+  .btn-outline:hover { border-color: var(--ink); }
+
+  .build-strip { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--white); border-radius: 0 0 10px 10px; margin-top: -10px; padding-top: 10px; }
+  .build-cell { padding: 22px 26px 24px; display: flex; gap: 14px; align-items: flex-start; }
+  .build-cell + .build-cell { border-left: 1px solid var(--line); }
+  .build-cell::before { content: ""; width: 4px; align-self: stretch; background: var(--yellow); border-radius: 2px; flex-shrink: 0; }
+  .build-label { font-size: 0.82rem; font-weight: 600; color: var(--soft); margin-bottom: 2px; }
+  .build-value { font-size: 1.06rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; }
+
+  /* ---------- 공통 제목 ---------- */
+  .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; margin-bottom: 34px; }
+  .section-title { font-size: clamp(1.9rem, 3.8vw, 2.8rem); font-weight: 850; line-height: 1.18; letter-spacing: -0.05em; }
+  .section-note { font-size: 1rem; color: var(--soft); justify-self: end; max-width: 46ch; }
+
+  /* ---------- 2. 시공 실적 ---------- */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 26px; }
+  .filter-btn { padding: 10px 16px; border-radius: 6px; border: none; background: var(--white); color: var(--soft); font-family: var(--font); font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .filter-btn:hover { color: var(--ink); }
+  .filter-btn.active { background: var(--ink); color: #fff; }
+
+  .record-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .record-card { background: var(--white); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+  .record-thumb { position: relative; background: var(--steel-deep); aspect-ratio: 16 / 10; }
+  .record-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .record-tag { position: absolute; top: 14px; left: 14px; background: var(--yellow); color: var(--ink); padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: 800; }
+  .record-period { position: absolute; bottom: 14px; left: 14px; background: rgba(19,42,64,0.86); color: #fff; padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: 700; }
+  .record-body { padding: 24px 26px 26px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 20px; }
+  .record-title { font-size: 1.22rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1.38; margin-bottom: 8px; }
+  .record-desc { font-size: 0.95rem; color: var(--soft); margin-bottom: 16px; }
+  .record-specs { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--concrete); border-radius: 6px; overflow: hidden; }
+  .record-specs th, .record-specs td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(255,255,255,0.7); }
+  .record-specs tr:last-child th, .record-specs tr:last-child td { border-bottom: none; }
+  .record-specs th { width: 96px; color: var(--soft); font-weight: 600; white-space: nowrap; }
+  .record-specs td { font-weight: 700; }
+  .record-quote-btn { width: 100%; padding: 14px; border-radius: 6px; border: 1.5px solid var(--ink); background: var(--white); color: var(--ink); font-family: var(--font); font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .record-quote-btn:hover { background: var(--ink); color: #fff; }
+
+  /* ---------- 3. 면허 · 견적 ---------- */
+  #estimate { background: var(--white); }
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .info-table { width: 100%; border-collapse: collapse; }
+  .info-table th, .info-table td { padding: 16px 0; text-align: left; vertical-align: top; font-size: 0.96rem; border-bottom: 1px solid var(--line); }
+  .info-table tr:first-child th, .info-table tr:first-child td { border-top: 3px solid var(--ink); }
+  .info-table th { width: 120px; font-weight: 600; color: var(--soft); white-space: nowrap; padding-right: 12px; }
+  .map-actions { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+  .map-actions .btn-outline { padding: 13px 18px; font-size: 0.92rem; }
+
+  .estimate-panel { background: var(--steel); color: #fff; border-radius: 10px; padding: 34px 32px; position: relative; overflow: hidden; }
+  .estimate-panel::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: repeating-linear-gradient(-45deg, var(--yellow) 0 14px, var(--ink) 14px 28px); }
+  .estimate-panel h3 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.04em; margin: 6px 0 8px; }
+  .estimate-panel > p { font-size: 0.95rem; color: rgba(255,255,255,0.72); margin-bottom: 24px; }
+  .form-group { margin-bottom: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .estimate-panel label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; color: rgba(255,255,255,0.9); }
+  .estimate-panel input, .estimate-panel select {
+    width: 100%; padding: 13px 14px; border-radius: 6px; border: 1.5px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.08); font-family: var(--font); font-size: 0.96rem; color: #fff;
+  }
+  .estimate-panel select option { color: var(--ink); }
+  .estimate-panel input::placeholder { color: rgba(255,255,255,0.42); }
+  .estimate-panel input:focus, .estimate-panel select:focus { outline: none; border-color: var(--yellow); }
+  .estimate-panel .btn-yellow { margin-top: 6px; }
+  .estimate-feedback { display: none; margin-top: 16px; padding: 16px 18px; border-radius: 6px; background: rgba(255,255,255,0.08); border-left: 4px solid var(--yellow); font-size: 0.92rem; line-height: 1.65; }
+  .flash { animation: flash 1.2s ease; }
+  @keyframes flash { 0%, 40% { border-color: var(--yellow); background: rgba(242,183,5,0.2); } }
+
+  footer { background: var(--ink); color: rgba(255,255,255,0.6); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 28px; padding-bottom: 96px; font-size: 0.86rem; }
+
+  .mobile-dock { display: none; }
+
+  @media (max-width: 900px) {
+    .nav-links a:not(.header-cta) { display: none; }
+    .record-grid, .visit-grid, .section-head { grid-template-columns: 1fr; }
+    .section-note { justify-self: start; }
+    .hero-stage { min-height: 560px; }
+    .hero-stage::after { background: linear-gradient(0deg, rgba(19,42,64,0.96) 0%, rgba(19,42,64,0.8) 55%, rgba(19,42,64,0.3) 100%); }
+    .hero-copy { padding: 120px 28px 36px; }
+    .build-strip { grid-template-columns: 1fr; }
+    .build-cell + .build-cell { border-left: none; border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 600px) {
+    section { padding: 68px 0; }
+    .brand-license { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero { padding-top: 10px; }
+    .hero-copy { padding: 110px 20px 30px; }
+    .hero-caption { left: 14px; right: auto; top: 14px; align-items: flex-start; }
+    .record-body { padding: 20px 18px 22px; }
+    .estimate-panel { padding: 30px 20px; }
+    .info-table th { width: 96px; white-space: normal; }
+    .mobile-dock {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+    }
+    .mobile-dock a { padding: 14px 10px; border-radius: 6px; text-align: center; font-weight: 700; text-decoration: none; font-size: 0.96rem; }
+    .mobile-dock a:first-child { background: var(--white); color: var(--ink); border: 1.5px solid var(--ink); }
+    .mobile-dock a:last-child { background: var(--steel); color: #fff; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .flash { animation: none; } }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-ko" id="navBrandKo">거성종합건설</span>
+        <span class="brand-license" id="navBrandLicense">건축공사업 면허 보유</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#records">주요 시공 실적</a>
+        <a href="#estimate">면허 및 견적 의뢰</a>
+        <a href="#estimate" class="header-cta">도급 견적 · 현장 상담</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 히어로 -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-stage">
+          <img id="heroImg" src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80" alt="철골 및 철근콘크리트 건축 시공 현장" />
+          <div class="hero-caption">
+            <span id="heroCaptionLeft">분당 정자동 근린생활시설 신축 현장</span>
+            <span id="heroCaptionRight">무재해 정밀 공정 준공</span>
+          </div>
+          <div class="hero-copy">
+            <div class="site-status">
+              <span class="status-dot" id="statusDot"></span>
+              <span id="statusText">직영 현장소장 전담 배치 · 표준 도급계약 및 투명한 실행내역서 공개</span>
+            </div>
+            <h1 class="hero-title" id="heroTitle">정직한 자재 산출과 흔들림 없는 공정 관리로 짓는 책임 시공</h1>
+            <p class="hero-desc" id="heroDesc">근린생활시설·사옥·공장 신축부터 노후 건축물 대수선·내진 보강까지, 무리한 저가 수주 후 추가 공사비를 요구하지 않는 투명한 견적과 직영 현장 관리로 준공까지 책임집니다.</p>
+            <div class="hero-actions">
+              <a href="#estimate" class="btn-yellow">공사 견적 산출 · 현장 상담</a>
+              <a href="#records" class="btn-ghost">준공 실적 · 공법 확인</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="build-strip">
+          <div class="build-cell"><div><div class="build-label">계약 · 보증</div><div class="build-value" id="specBond">계약·하자이행보증증권</div></div></div>
+          <div class="build-cell"><div><div class="build-label">현장 관리</div><div class="build-value" id="specManager">정규직 현장소장 상주</div></div></div>
+          <div class="build-cell"><div><div class="build-label">견적 방식</div><div class="build-value" id="specBoq">공종별 상세 내역서 제공</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 주요 시공 실적 및 공종 -->
+    <section id="records">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">주요 시공 실적 및 공종</h2>
+          <p class="section-note" id="recordNote">설계 도면이 완성된 경우 영업일 기준 3일 내 공종별 상세 물량산출내역서를 제공합니다.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="시공 분야 분류">
+          <button class="filter-btn active" role="tab" aria-selected="true" data-category="all">전체 시공 실적</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="commercial">상가 · 사옥 · 근린생활</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="industrial">공장 · 창고 · 철골조</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="housing">단독 · 다가구 · 대수선</button>
+        </div>
+
+        <div class="record-grid" id="recordGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. 면허 · 보증 안내 및 시공 견적 의뢰 -->
+    <section id="estimate">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">면허 · 보증 안내 및 시공 견적 의뢰</h2>
+          <p class="section-note" id="estimateNote">공정표 주간 보고, 자재 시험성적서 첨부, 기성금 단계별 정산 원칙을 준수합니다.</p>
+        </div>
+
+        <div class="visit-grid">
+          <div>
+            <table class="info-table">
+              <tbody>
+                <tr><th>건설업 면허</th><td id="infoLicense">종합건설업(건축공사업) · 실내건축공사업 · 철근콘크리트공사업 등록</td></tr>
+                <tr><th>보유 기술인력</th><td id="infoStaff">건축기사, 건설안전기사, 건축설비기사 등 특급·고급 기술인력 상주</td></tr>
+                <tr><th>보증 · 보험</th><td id="infoGuarantee">건설공제조합 계약이행보증, 하자보수보증증권 발행, 근로자재해·영업배상보험 가입</td></tr>
+                <tr><th>견적 접수</th><td id="infoRfqRule">설계도면(CAD/PDF) 보유 시 정밀 내역 견적 / 기획 단계 시 평당 개산 견적 안내</td></tr>
+                <tr><th>공무팀 직통</th><td><a id="infoPhoneLink" href="tel:031-755-9000" style="color:inherit; font-weight:800;">031-755-9000</a></td></tr>
+                <tr><th>견적 이메일</th><td id="infoEmail" style="font-weight:700;">bid@geosung-const.co.kr</td></tr>
+                <tr><th>본사 위치</th><td id="infoAddress">경기도 성남시 수정구 위례서일로 22, 5층 (위례역 도보 5분)</td></tr>
+              </tbody>
+            </table>
+            <div class="map-actions">
+              <a id="naverMapBtn" href="https://map.naver.com" target="_blank" rel="noopener noreferrer" class="btn-outline">네이버 지도로 위치 보기</a>
+              <a id="kakaoMapBtn" href="https://map.kakao.com" target="_blank" rel="noopener noreferrer" class="btn-outline">카카오맵 길찾기</a>
+            </div>
+          </div>
+
+          <div class="estimate-panel">
+            <h3>신축 · 증축 · 리모델링 시공 견적 의뢰</h3>
+            <p>현장 위치와 건축 규모, 도면 보유 여부를 남겨주시면 공무팀 검토 후 연락드립니다.</p>
+
+            <form id="constForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="workCategory">공사 구분</label>
+                  <select id="workCategory" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="drawingStatus">설계도면 보유 여부</label>
+                  <select id="drawingStatus" required>
+                    <option value="건축허가 도면 완료 (정밀 견적 희망)">건축허가 도면 완료 (정밀 견적 희망)</option>
+                    <option value="계획설계 진행 중 (개산 견적 희망)">계획설계 진행 중 (개산 견적 희망)</option>
+                    <option value="대지 매입 · 설계 전 초기 상담">대지 매입 · 설계 전 초기 상담</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="projectOutline">현장 지역 · 연면적(평수) · 구조</label>
+                <input type="text" id="projectOutline" placeholder="예: 성남시 수정구 / 연면적 180평 / 철근콘크리트 지상 4층" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="targetStart">희망 착공 시기</label>
+                  <input type="text" id="targetStart" placeholder="예: 2027년 3월 착공 예정" required />
+                </div>
+                <div class="form-group">
+                  <label for="clientContact">발주처(성함) / 연락처</label>
+                  <input type="text" id="clientContact" placeholder="예: 한진우 / 010-0000-0000" required />
+                </div>
+              </div>
+              <button type="submit" class="btn-yellow" style="width:100%;">시공 견적 의뢰서 정리하기</button>
+            </form>
+
+            <div class="estimate-feedback" id="constFeedback" role="status"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span id="footerBizInfo">(주)거성종합건설 · 대표이사 박진수 · 건축공사업 제12-0482호 · 사업자등록번호 112-81-45678</span>
+      <span>© 2026 Geosung General Construction Co., Ltd.</span>
+    </div>
+  </footer>
+
+  <div class="mobile-dock">
+    <a id="mobileCallBtn" href="tel:031-755-9000">공무팀 직통 전화</a>
+    <a href="#estimate">시공 견적 의뢰</a>
+  </div>
+
+<script>
+  /* ==========================================================================
+     [건설 시공사 대표님 전용 커스터마이징 구역]
+     아래 따옴표("") 안의 회사 정보, 면허 번호, 시공 실적만 바꾸면 전체가 자동 반영됩니다.
+     ========================================================================== */
+  const CONSTRUCTION_CONFIG = {
+    brandKo: "거성종합건설",
+    brandLicense: "건축공사업 면허 보유",
+    isAcceptingBids: true,
+    statusMessage: "직영 현장소장 전담 배치 · 표준 도급계약 및 투명한 실행내역서 공개",
+
+    heroTitle: "정직한 자재 산출과 흔들림 없는 공정 관리로 짓는 책임 시공",
+    heroDesc: "근린생활시설·사옥·공장 신축부터 노후 건축물 대수선·내진 보강까지, 무리한 저가 수주 후 추가 공사비를 요구하지 않는 투명한 견적과 직영 현장 관리로 준공까지 책임집니다.",
+    specBond: "계약·하자이행보증증권",
+    specManager: "정규직 현장소장 상주",
+    specBoq: "공종별 상세 내역서 제공",
+
+    heroImageUrl: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80",
+    heroCaptionLeft: "분당 정자동 근린생활시설 신축 현장",
+    heroCaptionRight: "무재해 정밀 공정 준공",
+
+    recordNote: "설계 도면이 완성된 경우 영업일 기준 3일 내 공종별 상세 물량산출내역서를 제공합니다.",
+    estimateNote: "공정표 주간 보고, 자재 시험성적서 첨부, 기성금 단계별 정산 원칙을 준수합니다.",
+    license: "종합건설업(건축공사업) · 실내건축공사업 · 철근콘크리트공사업 등록",
+    staff: "건축기사, 건설안전기사, 건축설비기사 등 특급·고급 기술인력 상주",
+    guarantee: "건설공제조합 계약이행보증, 하자보수보증증권 발행, 근로자재해·영업배상보험 가입",
+    rfqRule: "설계도면(CAD/PDF) 보유 시 정밀 내역 견적 / 기획 단계 시 평당 개산 견적 안내",
+    phone: "031-755-9000",
+    email: "bid@geosung-const.co.kr",
+    address: "경기도 성남시 수정구 위례서일로 22, 5층 (위례역 도보 5분)",
+    naverMapUrl: "https://map.naver.com",
+    kakaoMapUrl: "https://map.kakao.com",
+    footerText: "(주)거성종합건설 · 대표이사 박진수 · 건축공사업 제12-0482호 · 사업자등록번호 112-81-45678",
+
+    // 견적 신청서 "공사 구분" 선택 목록
+    workTypes: [
+      "근린생활시설 · 상가 · 사옥 신축",
+      "공장 · 물류창고 · 일반철골조 신축",
+      "단독주택 · 상가주택 신축",
+      "대수선 · 내진보강 · 외관 리모델링"
+    ],
+
+    // 주요 시공 실적 리스트 (category: "commercial" | "industrial" | "housing")
+    records: [
+      {
+        category: "commercial",
+        tag: "근린생활 · 신축",
+        period: "공기 7개월 · 2025 준공",
+        title: "판교 백현동 근린생활시설 및 사옥 신축공사",
+        desc: "지하 1층 흙막이 가시설(CIP) 공사부터 지상 4층 노출 콘크리트·커튼월 외장 시공까지 도심지 협소 대지 민원 제로로 완공한 현장입니다.",
+        scale: "지하 1층 / 지상 4층 (연면적 640㎡)",
+        structure: "철근콘크리트조 · 시스템 로이삼중유리",
+        location: "경기도 성남시 분당구 백현동",
+        imageUrl: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        category: "industrial",
+        tag: "공장 · 일반철골조",
+        period: "공기 5개월 · 2025 준공",
+        title: "화성 동탄 일반산업단지 정밀기계 제조공장 신축",
+        desc: "중량물 호이스트 크레인 하중을 견디는 H형강 철골 구조와 고강도 에폭시 무진동 바닥, 샌드위치 난연 패널 외벽을 일괄 시공했습니다.",
+        scale: "지상 2층 (연면적 1,320㎡ · 층고 9.5m)",
+        structure: "일반철골조(PEB) · 난연 그라스울 패널",
+        location: "경기도 화성시 동탄면",
+        imageUrl: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        category: "housing",
+        tag: "상가주택 · 신축",
+        period: "공기 6개월 · 2024 준공",
+        title: "수원 광교 1층 상가 + 상부 3세대 다가구주택 신축",
+        desc: "1층 근린생활시설과 2~4층 주거 공간의 층간 소음·단열 차단을 위해 바닥 완충재 강화 및 외단열 미장마감(스터코플렉스) 공법을 적용했습니다.",
+        scale: "지상 4층 (연면적 495㎡)",
+        structure: "철근콘크리트조 · 고기밀 외단열 시스템",
+        location: "경기도 수원시 영통구 이의동",
+        imageUrl: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        category: "housing",
+        tag: "대수선 · 내진보강",
+        period: "공기 3.5개월 · 2024 준공",
+        title: "서울 역삼동 노후 오피스 빌딩 대수선 및 엘리베이터 증축",
+        desc: "기존 5층 업무시설의 탄소섬유 구조 보강과 승강기 코어 증축, 외벽 화강석 건식 재시공을 통해 건물 자산 가치를 높인 리모델링 현장입니다.",
+        scale: "지하 1층 / 지상 5층 (연면적 890㎡)",
+        structure: "기존 RC조 구조보강 + 철골 코어 증축",
+        location: "서울특별시 강남구 역삼동",
+        imageUrl: "https://images.unsplash.com/photo-1590247813693-5541d1c609fd?auto=format&fit=crop&w=900&q=80"
+      }
+    ]
+  };
+
+  /* ==========================================================================
+     화면 자동 반영 스크립트 (수정 불필요)
+     ========================================================================== */
+  const K = CONSTRUCTION_CONFIG;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const hideIf = (el, cond) => { if (el) el.style.display = cond ? "none" : ""; };
+
+  document.title = `${K.brandKo} — 책임 시공 · 투명 내역`;
+  $("navBrandKo").textContent = K.brandKo;
+  $("navBrandLicense").textContent = K.brandLicense;
+  hideIf($("navBrandLicense"), !K.brandLicense);
+
+  if (!K.isAcceptingBids) $("statusDot").classList.add("busy");
+  $("statusText").textContent = K.statusMessage;
+  hideIf($("statusText").parentElement, !K.statusMessage);
+
+  $("heroTitle").textContent = K.heroTitle;
+  $("heroDesc").textContent = K.heroDesc;
+  $("specBond").textContent = K.specBond;
+  $("specManager").textContent = K.specManager;
+  $("specBoq").textContent = K.specBoq;
+  ["specBond", "specManager", "specBoq"].forEach(id => hideIf($(id).closest(".build-cell"), !K[id]));
+  hideIf(document.querySelector(".build-strip"), !K.specBond && !K.specManager && !K.specBoq);
+
+  $("heroImg").src = K.heroImageUrl;
+  $("heroCaptionLeft").textContent = K.heroCaptionLeft;
+  $("heroCaptionRight").textContent = K.heroCaptionRight;
+  hideIf($("heroCaptionLeft"), !K.heroCaptionLeft);
+  hideIf($("heroCaptionRight"), !K.heroCaptionRight);
+
+  $("recordNote").textContent = K.recordNote;
+  hideIf($("recordNote"), !K.recordNote);
+  if (K.estimateNote !== undefined) { $("estimateNote").textContent = K.estimateNote; hideIf($("estimateNote"), !K.estimateNote); }
+
+  $("infoLicense").textContent = K.license;
+  $("infoStaff").textContent = K.staff;
+  $("infoGuarantee").textContent = K.guarantee;
+  $("infoRfqRule").textContent = K.rfqRule;
+  [["infoLicense", "license"], ["infoStaff", "staff"], ["infoGuarantee", "guarantee"], ["infoRfqRule", "rfqRule"]].forEach(([id, k]) => hideIf($(id).parentElement, !K[k]));
+
+  const phoneLink = $("infoPhoneLink");
+  phoneLink.textContent = K.phone;
+  phoneLink.href = `tel:${K.phone}`;
+  $("mobileCallBtn").href = `tel:${K.phone}`;
+
+  $("infoEmail").textContent = K.email;
+  hideIf($("infoEmail").parentElement, !K.email);
+  $("infoAddress").textContent = K.address;
+  $("naverMapBtn").href = K.naverMapUrl;
+  $("kakaoMapBtn").href = K.kakaoMapUrl;
+  $("footerBizInfo").textContent = K.footerText;
+
+  /* 견적 신청서 공사 구분 목록 */
+  const workTypes = (K.workTypes && K.workTypes.length) ? K.workTypes : ["신축 공사", "증축 · 대수선", "리모델링"];
+  $("workCategory").innerHTML = workTypes.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+
+  // 시공 실적 그리드 렌더링
+  const recordGrid = $("recordGrid");
+  const filterBtns = document.querySelectorAll(".filter-btn");
+
+  function renderRecords(filter = "all") {
+    const list = filter === "all" ? K.records : K.records.filter(r => r.category === filter);
+
+    recordGrid.innerHTML = list.map(rec => `
+      <article class="record-card">
+        <div class="record-thumb">
+          <img src="${esc(rec.imageUrl || K.heroImageUrl)}" alt="${esc(rec.title)}" loading="lazy" />
+          ${rec.tag ? `<span class="record-tag">${esc(rec.tag)}</span>` : ""}
+          ${rec.period ? `<span class="record-period">${esc(rec.period)}</span>` : ""}
+        </div>
+        <div class="record-body">
+          <div>
+            <h3 class="record-title">${esc(rec.title)}</h3>
+            ${rec.desc ? `<p class="record-desc">${esc(rec.desc)}</p>` : ""}
+            ${(rec.scale || rec.structure || rec.location) ? `<table class="record-specs">
+              <tbody>
+                ${rec.scale ? `<tr><th>공사 규모</th><td>${esc(rec.scale)}</td></tr>` : ""}
+                ${rec.structure ? `<tr><th>구조 · 공법</th><td>${esc(rec.structure)}</td></tr>` : ""}
+                ${rec.location ? `<tr><th>현장 위치</th><td>${esc(rec.location)}</td></tr>` : ""}
+              </tbody>
+            </table>` : ""}
+          </div>
+          <button type="button" class="record-quote-btn" data-title="${esc(rec.title)}">유사 현장 시공 견적 문의</button>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  recordGrid.addEventListener("click", (e) => {
+    const btn = e.target.closest(".record-quote-btn");
+    if (btn) selectSimilarRecord(btn.dataset.title);
+  });
+
+  filterBtns.forEach(btn => {
+    const c = btn.dataset.category;
+    if (c !== "all" && !K.records.some(r => r.category === c)) btn.style.display = "none";
+    btn.addEventListener("click", () => {
+      filterBtns.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      renderRecords(c);
+    });
+  });
+  hideIf(document.querySelector(".filter-bar"), new Set(K.records.map(r => r.category)).size < 2);
+
+  renderRecords("all");
+
+  // 유사 실적 선택 시 하단 견적 폼에 자동 입력
+  function selectSimilarRecord(recordTitle) {
+    const input = $("projectOutline");
+    input.value = `참고 현장: ${recordTitle} — 희망 지역/평수 입력`;
+    input.classList.remove("flash"); void input.offsetWidth; input.classList.add("flash");
+    $("estimate").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => $("targetStart").focus(), 450);
+  }
+
+  // 시공 견적 의뢰 폼 제출 처리
+  const constForm = $("constForm");
+  const constFeedback = $("constFeedback");
+
+  constForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const category = $("workCategory").value;
+    const drawing = $("drawingStatus").value;
+    const outline = $("projectOutline").value;
+    const start = $("targetStart").value;
+    const contact = $("clientContact").value;
+
+    const summary = `[${K.brandKo} 시공 견적 의뢰]\n- 공사구분: ${category}\n- 도면상태: ${drawing}\n- 현장/규모: ${outline}\n- 희망착공: ${start}\n- 발주처/연락처: ${contact}`;
+
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(summary).catch(() => {});
+    }
+
+    constFeedback.style.display = "block";
+    constFeedback.innerHTML = `
+      <strong>시공 견적 의뢰 내용이 클립보드에 복사되었습니다.</strong><br/>
+      ${K.email ? `도면 파일과 함께 공무팀 이메일(<strong>${esc(K.email)}</strong>) 또는 직통 번호` : "직통 번호"}(<strong>${esc(K.phone)}</strong>)로 보내주시면 검토 후 연락드립니다.
+    `;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>스테이 여백 — 프라이빗 독채 & 노천탕 스테이</title>
+
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+<style>
+  /* ==========================================================================
+     색상: 아래 값만 바꾸면 전체 분위기가 바뀝니다.
+     ========================================================================== */
+  :root {
+    --mist: #EEF0EC;       /* 바탕 (아침 안개) */
+    --white: #FFFFFF;
+    --pine: #2F4A3B;       /* 주 색상 (소나무 숲) */
+    --pine-deep: #213529;
+    --wood: #B07A4F;       /* 포인트 (삼나무 목재) */
+    --ink: #1F2420;
+    --soft: #646B66;
+    --line: rgba(31, 36, 32, 0.1);
+
+    --font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --max: 1180px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; background: var(--mist); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  body { line-height: 1.7; word-break: keep-all; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--wood); outline-offset: 3px; border-radius: 8px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- 상단 ---------- */
+  .site-header { position: sticky; top: 0; z-index: 40; background: rgba(238,240,236,0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .header-inner { max-width: var(--max); margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand-lockup { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
+  .brand-ko { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.03em; }
+  .brand-en { font-size: 0.86rem; font-weight: 400; color: var(--soft); letter-spacing: 0.01em; }
+  .nav-links { display: flex; align-items: center; gap: 24px; }
+  .nav-links a { font-size: 0.93rem; font-weight: 500; color: var(--soft); text-decoration: none; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links .header-cta { background: var(--pine); color: #fff; padding: 10px 20px; border-radius: 999px; font-weight: 600; }
+  .nav-links .header-cta:hover { background: var(--pine-deep); color: #fff; }
+
+  section { padding: 110px 0; }
+
+  /* ---------- 1. 히어로 ---------- */
+  .hero { padding: 20px 0 0; }
+  .hero-photo { position: relative; border-radius: 28px; overflow: hidden; height: min(78vh, 720px); min-height: 480px; background: #CCD3CC; }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20,30,24,0.65) 0%, rgba(20,30,24,0.1) 45%, rgba(20,30,24,0) 70%); }
+  .hero-copy { position: absolute; z-index: 1; left: 48px; right: 48px; bottom: 44px; color: #fff; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 32px; align-items: end; }
+  .stay-status { display: inline-flex; align-items: center; gap: 10px; font-size: 0.88rem; font-weight: 500; margin-bottom: 18px; padding: 8px 14px 8px 12px; border-radius: 999px; background: rgba(255,255,255,0.16); backdrop-filter: blur(8px); }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #9DE0B5; flex-shrink: 0; }
+  .status-dot.full { background: #E7B48A; }
+  .hero-title { font-size: clamp(2.2rem, 4.8vw, 3.8rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.05em; }
+  .hero-side { justify-self: end; max-width: 340px; }
+  .hero-desc { font-size: 1rem; color: rgba(255,255,255,0.86); margin-bottom: 22px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero-caption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px 8px 0; font-size: 0.88rem; color: var(--soft); }
+  .hero-caption span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--wood); margin-right: 8px; vertical-align: 2px; }
+
+  .btn-forest, .btn-outline, .btn-light, .btn-glass {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 15px 24px; border-radius: 999px; font-family: var(--font); font-size: 0.96rem; font-weight: 600;
+    text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: background .15s ease;
+  }
+  .btn-light { background: #fff; color: var(--pine); }
+  .btn-light:hover { background: #F1EEE8; }
+  .btn-glass { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.45); }
+  .btn-glass:hover { background: rgba(255,255,255,0.22); }
+  .btn-forest { background: var(--pine); color: #fff; }
+  .btn-forest:hover { background: var(--pine-deep); }
+  .btn-outline { background: var(--white); color: var(--ink); border-color: var(--line); }
+  .btn-outline:hover { border-color: var(--pine); }
+
+  /* ---------- 공통 제목 ---------- */
+  .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; margin-bottom: 40px; }
+  .section-title { font-size: clamp(2rem, 3.8vw, 2.9rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.05em; }
+  .section-note { font-size: 1rem; color: var(--soft); justify-self: end; max-width: 44ch; }
+
+  /* ---------- 2. 객실 ---------- */
+  .filter-bar { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 5px; border-radius: 999px; background: var(--white); margin-bottom: 32px; }
+  .filter-btn { padding: 10px 18px; border-radius: 999px; border: none; background: transparent; color: var(--soft); font-family: var(--font); font-size: 0.93rem; font-weight: 600; cursor: pointer; }
+  .filter-btn:hover { color: var(--ink); }
+  .filter-btn.active { background: var(--pine); color: #fff; }
+
+  .room-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .room-card { background: var(--white); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; padding: 10px; }
+  .room-thumb { position: relative; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; background: #DDE2DC; }
+  .room-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .room-tag { position: absolute; top: 14px; left: 14px; background: rgba(255,255,255,0.92); color: var(--pine); padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+  .room-body { padding: 22px 18px 16px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 22px; }
+  .room-header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+  .room-name { font-size: 1.32rem; font-weight: 650; letter-spacing: -0.04em; }
+  .room-area { font-size: 0.85rem; font-weight: 500; color: var(--soft); }
+  .room-desc { font-size: 0.96rem; color: var(--soft); margin-bottom: 16px; }
+  .room-specs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .room-specs span { font-size: 0.85rem; font-weight: 600; background: var(--mist); padding: 6px 12px; border-radius: 999px; }
+  .room-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .room-rate { font-size: 1.36rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1.25; }
+  .room-rate small { display: block; font-size: 0.8rem; font-weight: 500; color: var(--soft); letter-spacing: 0; margin-top: 2px; }
+  .room-book-btn { padding: 13px 20px; border-radius: 999px; border: none; background: var(--pine); color: #fff; font-family: var(--font); font-size: 0.93rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .room-book-btn:hover { background: var(--wood); }
+
+  /* ---------- 3. 이용 안내 + 예약 ---------- */
+  #visit { background: var(--white); }
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+  .info-list { display: grid; gap: 10px; }
+  .info-item { display: grid; grid-template-columns: 112px 1fr; gap: 14px; padding: 18px 20px; background: var(--mist); border-radius: 18px; font-size: 0.96rem; }
+  .info-item dt { color: var(--soft); font-weight: 600; }
+  .info-item.hidden { display: none; }
+  .map-actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .map-actions .btn-outline { padding: 13px 20px; font-size: 0.92rem; }
+
+  .booking-panel { background: var(--pine); color: #fff; border-radius: 28px; padding: 36px 32px; }
+  .booking-panel h3 { font-size: 1.5rem; font-weight: 650; letter-spacing: -0.04em; margin-bottom: 8px; }
+  .booking-panel > p { font-size: 0.96rem; color: rgba(255,255,255,0.72); margin-bottom: 26px; }
+  .form-group { margin-bottom: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .booking-panel label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: rgba(255,255,255,0.9); }
+  .booking-panel input, .booking-panel select {
+    width: 100%; padding: 14px 16px; border-radius: 14px; border: 1.5px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.08); font-family: var(--font); font-size: 0.97rem; color: #fff;
+  }
+  .booking-panel select option { color: var(--ink); }
+  .booking-panel input::placeholder { color: rgba(255,255,255,0.45); }
+  .booking-panel input:focus, .booking-panel select:focus { outline: none; border-color: #E2C29E; }
+  .booking-panel .btn-light { margin-top: 8px; }
+  .booking-feedback { display: none; margin-top: 16px; padding: 16px 18px; border-radius: 14px; background: rgba(255,255,255,0.1); border-left: 4px solid var(--wood); font-size: 0.93rem; line-height: 1.65; }
+  .flash { animation: flash 1.2s ease; }
+  @keyframes flash { 0%, 40% { border-color: #E2C29E; background: rgba(226,194,158,0.22); } }
+
+  footer { background: var(--pine-deep); color: rgba(255,255,255,0.6); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 30px; padding-bottom: 96px; font-size: 0.86rem; }
+
+  .mobile-dock { display: none; }
+
+  @media (max-width: 920px) {
+    .nav-links a:not(.header-cta) { display: none; }
+    .room-grid, .visit-grid, .section-head { grid-template-columns: 1fr; }
+    .section-note { justify-self: start; }
+    .hero-copy { grid-template-columns: 1fr; left: 28px; right: 28px; bottom: 30px; gap: 18px; }
+    .hero-side { justify-self: start; max-width: none; }
+    .hero-photo { height: 640px; }
+    .hero-photo::after { background: linear-gradient(0deg, rgba(20,30,24,0.82) 0%, rgba(20,30,24,0.3) 60%, rgba(20,30,24,0) 85%); }
+  }
+  @media (max-width: 600px) {
+    section { padding: 72px 0; }
+    .wrap, .header-inner { padding-left: 16px; padding-right: 16px; }
+    .brand-en { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-photo { border-radius: 22px; height: 600px; }
+    .hero-copy { left: 20px; right: 20px; bottom: 24px; }
+    .filter-bar { border-radius: 20px; }
+    .room-card { border-radius: 24px; }
+    .room-footer { flex-wrap: wrap; }
+    .info-item { grid-template-columns: 1fr; gap: 2px; }
+    .booking-panel { padding: 28px 20px; border-radius: 24px; }
+    .mobile-dock {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+    }
+    .mobile-dock a { padding: 14px 10px; border-radius: 999px; text-align: center; font-weight: 600; text-decoration: none; font-size: 0.96rem; }
+    .mobile-dock a:first-child { background: var(--white); color: var(--pine); border: 1.5px solid var(--pine); }
+    .mobile-dock a:last-child { background: var(--pine); color: #fff; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .flash { animation: none; } }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="brand-lockup">
+        <span class="brand-ko" id="navBrandKo">스테이 여백</span>
+        <span class="brand-en" id="navBrandEn">Stay Yeobaek</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#rooms">객실 안내</a>
+        <a href="#visit">이용 수칙 및 위치</a>
+        <a href="#visit" class="header-cta">직통 숙박 예약</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 히어로 -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-photo">
+          <img id="heroImg" src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=80" alt="스테이 대표 객실 및 정원 전경" />
+          <div class="hero-copy">
+            <div>
+              <div class="stay-status">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">공식 홈페이지 직통 예약 · 연박(2박 이상) 시 10% 우대 및 조식 무료</span>
+              </div>
+              <h1 class="hero-title" id="heroTitle">소나무 숲과 돌담 사이, 온전한 쉼을 위한 독채 스테이</h1>
+            </div>
+            <div class="hero-side">
+              <p class="hero-desc" id="heroDesc">삼나무 향이 머무는 프라이빗 노천탕과 정갈한 제철 아침 다과상을 준비했습니다. 하루 단 네 팀만을 위한 고요한 공간에서 계절의 속도를 느껴보세요.</p>
+              <div class="hero-actions">
+                <a href="#visit" class="btn-light">일정 확인 및 직통 예약</a>
+                <a href="#rooms" class="btn-glass">객실 구조 · 요금 보기</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-caption">
+          <span id="heroCaptionLeft">전 객실 독립 정원 · 히노끼 노천탕</span>
+          <span id="heroCaptionRight">체크인 15:00 · 체크아웃 11:00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 객실 안내 및 요금 -->
+    <section id="rooms">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">객실 안내 및 요금</h2>
+          <p class="section-note" id="roomNote">모든 객실 요금에는 2인 수제 아침 다과상과 웰컴 티 서비스가 포함됩니다.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="객실 유형 분류">
+          <button class="filter-btn active" role="tab" aria-selected="true" data-category="all" id="filterAll">전체 객실 (4동)</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="private">독채 · 노천탕</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="hanok">한옥 · 중정 마당</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="suite">숲 전망 스위트</button>
+        </div>
+
+        <div class="room-grid" id="roomGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. 이용 안내 및 직통 예약 -->
+    <section id="visit">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">이용 안내 및 직통 예약 문의</h2>
+          <p class="section-note" id="visitNote">공식 직통 예약 시 중개 수수료 없는 최저가 혜택과 얼리 체크인(30분)을 지원합니다.</p>
+        </div>
+
+        <div class="visit-grid">
+          <div>
+            <dl class="info-list">
+              <div class="info-item"><dt>입 · 퇴실 시간</dt><dd id="infoCheckTime">체크인 15:00 / 체크아웃 11:00 (레이트 체크아웃 사전 문의)</dd></div>
+              <div class="info-item"><dt>조식 · 다과</dt><dd id="infoBreakfast">오전 08:30 – 09:30 객실 문 앞 개별 바구니로 정갈한 제철 조식 제공</dd></div>
+              <div class="info-item"><dt>부대 · 바비큐</dt><dd id="infoAmenity">전 객실 발뮤다 주방가전, 이솝 어메니티, 개별 웨버 가스 그릴 이용 가능</dd></div>
+              <div class="info-item"><dt>안내 수칙</dt><dd id="infoPolicy">고요한 휴식을 위해 밤 10시 이후 야외 소음 제한 · 전 구역 금연</dd></div>
+              <div class="info-item"><dt>스테이 직통</dt><dd><a id="infoPhoneLink" href="tel:033-644-2026" style="color:inherit; font-weight:700;">033-644-2026</a></dd></div>
+              <div class="info-item"><dt>오시는 길</dt><dd id="infoAddress">강원특별자치도 강릉시 사천면 해안로 812-14 (강릉역 차량 15분 · 객실별 전용 주차)</dd></div>
+            </dl>
+            <div class="map-actions">
+              <a id="naverBookingBtn" href="https://map.naver.com" target="_blank" rel="noopener noreferrer" class="btn-outline">네이버 실시간 예약 · 지도</a>
+              <a id="kakaoMapBtn" href="https://map.kakao.com" target="_blank" rel="noopener noreferrer" class="btn-outline">카카오맵 길찾기</a>
+            </div>
+          </div>
+
+          <div class="booking-panel">
+            <h3>희망 일정 · 직통 예약 신청</h3>
+            <p>투숙 날짜와 객실을 남겨주시면 공실 확인 후 예약 확정 안내 문자를 보내드립니다.</p>
+
+            <form id="stayForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="stayDates">체크인 – 체크아웃 날짜</label>
+                  <input type="text" id="stayDates" placeholder="예: 12월 19일(토) 1박 2일" required />
+                </div>
+                <div class="form-group">
+                  <label for="guestCount">투숙 인원</label>
+                  <input type="text" id="guestCount" placeholder="예: 성인 2명 (기준 2인)" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="selectedRoom">희망 객실명</label>
+                <input type="text" id="selectedRoom" placeholder="예: 별채 1동 · 솔향 히노끼 독채" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="guestName">예약자 성함</label>
+                  <input type="text" id="guestName" placeholder="예: 정하은" required />
+                </div>
+                <div class="form-group">
+                  <label for="guestPhone">연락처</label>
+                  <input type="tel" id="guestPhone" placeholder="010-0000-0000" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="extraOption">추가 옵션 · 요청사항 (선택)</label>
+                <select id="extraOption"></select>
+              </div>
+              <button type="submit" class="btn-light" style="width:100%;">예약 문의 내용 정리하기</button>
+            </form>
+
+            <div class="booking-feedback" id="stayFeedback" role="status"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span id="footerBizInfo">스테이 여백 · 대표 윤서진 · 농어촌민박 신고필증 제2026-강릉-014호 · 사업자등록번호 789-01-23456</span>
+      <span>© 2026 Stay Yeobaek. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <div class="mobile-dock">
+    <a id="mobileCallBtn" href="tel:033-644-2026">스테이 전화 문의</a>
+    <a href="#visit">직통 숙박 예약</a>
+  </div>
+
+<script>
+  /* ==========================================================================
+     [숙박업 · 스테이 대표님 전용 커스터마이징 구역]
+     아래 따옴표("") 안의 텍스트, 객실 요금, 사진 주소만 바꾸면 전체가 자동 반영됩니다.
+     ========================================================================== */
+  const STAY_CONFIG = {
+    brandKo: "스테이 여백",
+    brandEn: "Stay Yeobaek",
+    isAvailableNow: true,
+    statusMessage: "공식 홈페이지 직통 예약 · 연박(2박 이상) 시 10% 우대 및 조식 무료",
+
+    heroTitle: "소나무 숲과 돌담 사이, 온전한 쉼을 위한 독채 스테이",
+    heroDesc: "삼나무 향이 머무는 프라이빗 노천탕과 정갈한 제철 아침 다과상을 준비했습니다. 하루 단 네 팀만을 위한 고요한 공간에서 계절의 속도를 느껴보세요.",
+    heroImageUrl: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=80",
+    heroCaptionLeft: "전 객실 독립 정원 · 히노끼 노천탕",
+    heroCaptionRight: "체크인 15:00 · 체크아웃 11:00",
+
+    roomNote: "모든 객실 요금에는 2인 수제 아침 다과상과 웰컴 티 서비스가 포함됩니다.",
+    visitNote: "공식 직통 예약 시 중개 수수료 없는 최저가 혜택과 얼리 체크인(30분)을 지원합니다.",
+    checkTime: "체크인 15:00 / 체크아웃 11:00 (레이트 체크아웃 사전 문의)",
+    breakfast: "오전 08:30 – 09:30 객실 문 앞 개별 바구니로 정갈한 제철 조식 제공",
+    amenity: "전 객실 발뮤다 주방가전, 이솝 어메니티, 개별 웨버 가스 그릴 이용 가능",
+    policy: "고요한 휴식을 위해 밤 10시 이후 야외 소음 제한 · 전 구역 금연",
+    phone: "033-644-2026",
+    address: "강원특별자치도 강릉시 사천면 해안로 812-14 (강릉역 차량 15분 · 객실별 전용 주차)",
+    naverBookingUrl: "https://map.naver.com",
+    kakaoMapUrl: "https://map.kakao.com",
+    footerText: "스테이 여백 · 대표 윤서진 · 농어촌민박 신고필증 제2026-강릉-014호 · 사업자등록번호 789-01-23456",
+
+    // 예약 신청서 "추가 옵션" 선택 목록
+    extraOptions: [
+      "기본 숙박 (2인 조식 포함)",
+      "개별 바비큐 그릴 세팅 추가 (+30,000원)",
+      "불멍 화로대 및 장작 세트 추가 (+25,000원)"
+    ],
+
+    // 객실 목록 (category: "private" | "hanok" | "suite")
+    rooms: [
+      {
+        category: "private",
+        tag: "독채 · 히노끼 노천탕",
+        name: "별채 1동 · 솔향 독채",
+        area: "82㎡ (25평형) · 단독 마당",
+        desc: "소나무 숲을 마주한 반노천 히노끼탕과 다실, 독립 바비큐 데크를 갖춘 가장 프라이빗한 독채 객실입니다.",
+        capacity: "기준 2인 / 최대 4인 (인원 추가 3만원)",
+        bedding: "킹 베드 1개 + 추가 요이불 세트 제공",
+        rateMain: "360,000원 ~",
+        rateSub: "비수기 주중 기준 · 주말 440,000원",
+        imageUrl: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        category: "hanok",
+        tag: "한옥 · 중정 마당",
+        name: "본채 · 월하 한옥 스테이",
+        area: "69㎡ (21평형) · 툇마루",
+        desc: "서까래와 한지 창호의 따스한 채광이 돋보이는 전통 한옥 객실로, 고즈넉한 중정 정원을 온전히 누릴 수 있습니다.",
+        capacity: "기준 2인 / 최대 3인",
+        bedding: "저상형 퀸 베드 1개 + 순면 구스 침구",
+        rateMain: "310,000원 ~",
+        rateSub: "비수기 주중 기준 · 주말 380,000원",
+        imageUrl: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        category: "suite",
+        tag: "커플 추천 · 자쿠지",
+        name: "서재동 · 윤슬 스위트",
+        area: "53㎡ (16평형) · 통창 뷰",
+        desc: "LP 턴테이블과 큐레이션 서재, 실내 석재 자쿠지가 마련되어 두 사람의 기념일과 조용한 휴식에 알맞은 공간입니다.",
+        capacity: "기준 2인 / 최대 2인 (성인 전용)",
+        bedding: "슈퍼킹 베드 1개",
+        rateMain: "270,000원 ~",
+        rateSub: "비수기 주중 기준 · 주말 330,000원",
+        imageUrl: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        category: "private",
+        tag: "가족 · 단체 독채",
+        name: "사랑채 · 청풍 패밀리 하우스",
+        area: "115㎡ (35평형) · 침실 2개",
+        desc: "두 개의 독립 침실과 6인용 원목 다이닝 테이블, 넓은 잔디 마당을 갖추어 부모님 동반 가족 여행에 최적화되어 있습니다.",
+        capacity: "기준 4인 / 최대 6인",
+        bedding: "킹 베드 1개 + 퀸 베드 1개 + 추가 침구",
+        rateMain: "480,000원 ~",
+        rateSub: "비수기 주중 기준 · 주말 560,000원",
+        imageUrl: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+      }
+    ]
+  };
+
+  /* ==========================================================================
+     화면 자동 반영 스크립트 (수정 불필요)
+     ========================================================================== */
+  const S = STAY_CONFIG;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const hideIf = (el, cond) => { if (el) el.style.display = cond ? "none" : ""; };
+
+  document.title = `${S.brandKo} — 프라이빗 독채 스테이`;
+  $("navBrandKo").textContent = S.brandKo;
+  $("navBrandEn").textContent = S.brandEn;
+  hideIf($("navBrandEn"), !S.brandEn);
+
+  if (!S.isAvailableNow) $("statusDot").classList.add("full");
+  $("statusText").textContent = S.statusMessage;
+  hideIf($("statusText").parentElement, !S.statusMessage);
+
+  $("heroTitle").textContent = S.heroTitle;
+  $("heroDesc").textContent = S.heroDesc;
+  $("heroImg").src = S.heroImageUrl;
+  $("heroCaptionLeft").textContent = S.heroCaptionLeft;
+  $("heroCaptionRight").textContent = S.heroCaptionRight;
+  hideIf($("heroCaptionLeft"), !S.heroCaptionLeft);
+  hideIf($("heroCaptionRight"), !S.heroCaptionRight);
+
+  $("roomNote").textContent = S.roomNote;
+  hideIf($("roomNote"), !S.roomNote);
+  if (S.visitNote !== undefined) { $("visitNote").textContent = S.visitNote; hideIf($("visitNote"), !S.visitNote); }
+  $("filterAll").textContent = `전체 객실 (${S.rooms.length}동)`;
+
+  $("infoCheckTime").textContent = S.checkTime;
+  $("infoBreakfast").textContent = S.breakfast;
+  $("infoAmenity").textContent = S.amenity;
+  $("infoPolicy").textContent = S.policy;
+  [["infoCheckTime", "checkTime"], ["infoBreakfast", "breakfast"], ["infoAmenity", "amenity"], ["infoPolicy", "policy"]].forEach(([id, k]) => hideIf($(id).parentElement, !S[k]));
+
+  const phoneLink = $("infoPhoneLink");
+  phoneLink.textContent = S.phone;
+  phoneLink.href = `tel:${S.phone}`;
+  $("mobileCallBtn").href = `tel:${S.phone}`;
+
+  $("infoAddress").textContent = S.address;
+  $("naverBookingBtn").href = S.naverBookingUrl;
+  $("kakaoMapBtn").href = S.kakaoMapUrl;
+  $("footerBizInfo").textContent = S.footerText;
+
+  /* 예약 신청서 추가 옵션 목록 */
+  const extras = (S.extraOptions && S.extraOptions.length) ? S.extraOptions : ["기본 숙박"];
+  $("extraOption").innerHTML = extras.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+
+  // 객실 그리드 렌더링
+  const roomGrid = $("roomGrid");
+  const filterBtns = document.querySelectorAll(".filter-btn");
+
+  function renderRooms(filter = "all") {
+    const list = filter === "all" ? S.rooms : S.rooms.filter(r => r.category === filter);
+
+    roomGrid.innerHTML = list.map(room => `
+      <article class="room-card">
+        <div class="room-thumb">
+          <img src="${esc(room.imageUrl || S.heroImageUrl)}" alt="${esc(room.name)}" loading="lazy" />
+          ${room.tag ? `<span class="room-tag">${esc(room.tag)}</span>` : ""}
+        </div>
+        <div class="room-body">
+          <div>
+            <div class="room-header">
+              <h3 class="room-name">${esc(room.name)}</h3>
+              ${room.area ? `<span class="room-area">${esc(room.area)}</span>` : ""}
+            </div>
+            ${room.desc ? `<p class="room-desc">${esc(room.desc)}</p>` : ""}
+            ${(room.capacity || room.bedding) ? `<div class="room-specs">
+              ${room.capacity ? `<span>${esc(room.capacity)}</span>` : ""}
+              ${room.bedding ? `<span>${esc(room.bedding)}</span>` : ""}
+            </div>` : ""}
+          </div>
+          <div class="room-footer">
+            <div class="room-rate">
+              ${esc(room.rateMain)}
+              ${room.rateSub ? `<small>${esc(room.rateSub)}</small>` : ""}
+            </div>
+            <button type="button" class="room-book-btn" data-name="${esc(room.name)}">이 객실 예약 문의</button>
+          </div>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  roomGrid.addEventListener("click", (e) => {
+    const btn = e.target.closest(".room-book-btn");
+    if (btn) selectRoomForBooking(btn.dataset.name);
+  });
+
+  filterBtns.forEach(btn => {
+    const c = btn.dataset.category;
+    if (c !== "all" && !S.rooms.some(r => r.category === c)) btn.style.display = "none";
+    btn.addEventListener("click", () => {
+      filterBtns.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      renderRooms(c);
+    });
+  });
+  hideIf(document.querySelector(".filter-bar"), new Set(S.rooms.map(r => r.category)).size < 2);
+
+  renderRooms("all");
+
+  // 객실 선택 시 하단 예약 폼에 자동 입력
+  function selectRoomForBooking(roomName) {
+    const input = $("selectedRoom");
+    input.value = roomName;
+    input.classList.remove("flash"); void input.offsetWidth; input.classList.add("flash");
+    $("visit").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => $("stayDates").focus(), 450);
+  }
+
+  // 직통 숙박 예약 폼 처리
+  const stayForm = $("stayForm");
+  const stayFeedback = $("stayFeedback");
+
+  stayForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const dates = $("stayDates").value;
+    const guests = $("guestCount").value;
+    const room = $("selectedRoom").value;
+    const name = $("guestName").value;
+    const phone = $("guestPhone").value;
+    const option = $("extraOption").value;
+
+    const msg = `[${S.brandKo} 직통 숙박 예약 문의]\n- 희망일정: ${dates}\n- 희망객실: ${room}\n- 투숙인원: ${guests}\n- 추가옵션: ${option}\n- 예약자/연락처: ${name} (${phone})`;
+
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(msg).catch(() => {});
+    }
+
+    stayFeedback.style.display = "block";
+    stayFeedback.innerHTML = `
+      <strong>숙박 예약 문의 내용이 클립보드에 복사되었습니다.</strong><br/>
+      스테이 직통 번호(<strong>${esc(S.phone)}</strong>)로 문자 붙여넣기 또는 전화 주시면 공실 확인 후 바로 확정 안내해 드립니다.
+    `;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>솔뫼농장 — 산지직송 농수산물 직거래</title>
+
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+<style>
+  /* ==========================================================================
+     색상: 아래 값만 바꾸면 전체 분위기가 바뀝니다.
+     ========================================================================== */
+  :root {
+    --white: #FFFFFF;
+    --mint: #EEF5F3;        /* 보조 면 */
+    --teal: #0D7470;        /* 주 색상 */
+    --teal-deep: #08504D;
+    --teal-soft: #D6EAE6;
+    --tomato: #D8392B;      /* 가격 · 할인 */
+    --ink: #1C2321;
+    --soft: #66706D;
+    --line: rgba(28, 35, 33, 0.1);
+
+    --font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --max: 1180px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 120px; background: var(--white); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  body { line-height: 1.65; word-break: keep-all; }
+  a { color: inherit; }
+  button { font-family: var(--font); }
+  :focus-visible { outline: 3px solid var(--tomato); outline-offset: 2px; border-radius: 6px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- 맨 위 안내 띠 ---------- */
+  .util-bar { background: var(--teal-deep); color: rgba(255,255,255,0.86); font-size: 0.84rem; }
+  .util-bar .wrap { display: flex; justify-content: space-between; gap: 12px; padding-top: 8px; padding-bottom: 8px; }
+  .util-bar a { text-decoration: none; font-weight: 600; color: #fff; white-space: nowrap; }
+
+  /* ---------- 상단 ---------- */
+  .site-header { position: sticky; top: 0; z-index: 40; background: var(--white); border-bottom: 1px solid var(--line); }
+  .header-main { display: grid; grid-template-columns: auto 1fr auto; gap: 32px; align-items: center; padding-top: 18px; padding-bottom: 14px; }
+  .brand-lockup { text-decoration: none; display: flex; flex-direction: column; line-height: 1.2; }
+  .brand-ko { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.05em; color: var(--teal-deep); }
+  .brand-en { font-size: 0.8rem; color: var(--soft); font-weight: 500; }
+
+  .search-box { max-width: 520px; width: 100%; justify-self: center; }
+  .search-field { display: flex; align-items: center; border: 2px solid var(--teal); border-radius: 999px; padding: 4px 4px 4px 20px; background: var(--white); }
+  .search-field input { flex: 1; border: none; outline: none; font-family: var(--font); font-size: 0.97rem; padding: 8px 0; background: transparent; min-width: 0; }
+  .search-field button { width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--teal); color: #fff; cursor: pointer; display: grid; place-items: center; flex-shrink: 0; }
+  .search-tags { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; padding-left: 20px; }
+  .search-tags button { border: none; background: none; color: var(--soft); font-size: 0.84rem; cursor: pointer; padding: 0; }
+  .search-tags button:hover { color: var(--teal); text-decoration: underline; }
+
+  .basket-link { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; font-size: 0.82rem; font-weight: 600; color: var(--ink); }
+  .basket-link svg { width: 28px; height: 28px; }
+  .basket-count { position: absolute; top: -6px; right: -8px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--tomato); color: #fff; font-size: 0.74rem; font-weight: 700; display: grid; place-items: center; }
+
+  .cat-nav { border-top: 1px solid var(--line); }
+  .cat-nav .wrap { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .cat-nav .wrap::-webkit-scrollbar { display: none; }
+  .cat-nav a, .cat-nav button { flex-shrink: 0; padding: 14px 18px; font-size: 0.97rem; font-weight: 700; text-decoration: none; background: none; border: none; color: var(--ink); cursor: pointer; border-bottom: 3px solid transparent; }
+  .cat-nav button.active { color: var(--teal); border-bottom-color: var(--teal); }
+  .cat-nav a { color: var(--soft); font-weight: 600; }
+  .cat-nav a:hover, .cat-nav button:hover { color: var(--teal); }
+  .cat-nav .sep { width: 1px; background: var(--line); margin: 12px 8px; flex-shrink: 0; }
+
+  section { padding: 88px 0; }
+
+  /* ---------- 1. 히어로: 분류 패널 + 배너 ---------- */
+  .hero { padding: 0; }
+  .hero-grid { display: grid; grid-template-columns: 250px 1fr; min-height: 460px; }
+  .hero-cats { background: var(--ink); color: #fff; list-style: none; display: flex; flex-direction: column; }
+  .hero-cats button { width: 100%; text-align: left; padding: 22px 26px; border: none; border-bottom: 1px solid rgba(255,255,255,0.08); background: none; color: #fff; font-size: 1.04rem; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+  .hero-cats button span { font-size: 0.84rem; font-weight: 500; color: rgba(255,255,255,0.5); }
+  .hero-cats button:hover { background: var(--teal); }
+  .hero-banner { position: relative; overflow: hidden; background: var(--teal-soft); }
+  .hero-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,40,38,0.72) 0%, rgba(8,40,38,0.35) 55%, rgba(8,40,38,0) 100%); }
+  .hero-copy { position: relative; z-index: 1; padding: 64px 56px; max-width: 600px; color: #fff; }
+  .harvest-tag { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: var(--teal-deep); font-size: 0.88rem; font-weight: 700; padding: 8px 16px 8px 12px; border-radius: 6px; margin-bottom: 26px; }
+  .harvest-tag::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--teal); }
+  .hero-title { font-size: clamp(2rem, 4.2vw, 3.2rem); font-weight: 750; line-height: 1.24; letter-spacing: -0.05em; margin-bottom: 18px; }
+  .hero-desc { font-size: 1.02rem; color: rgba(255,255,255,0.86); max-width: 42ch; margin-bottom: 32px; }
+  .btn-teal, .btn-white, .btn-line {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 15px 24px; border-radius: 10px; font-size: 0.96rem; font-weight: 700; text-decoration: none; cursor: pointer; border: 1.5px solid transparent;
+  }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-teal:hover { background: var(--teal-deep); }
+  .btn-white { background: #fff; color: var(--teal-deep); }
+  .btn-line { background: var(--white); color: var(--ink); border-color: var(--line); }
+  .btn-line:hover { border-color: var(--teal); }
+
+  /* ---------- 공통 제목 ---------- */
+  .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 36px; flex-wrap: wrap; }
+  .section-title { font-size: clamp(1.7rem, 3.2vw, 2.3rem); font-weight: 750; letter-spacing: -0.05em; line-height: 1.25; }
+  .section-note { font-size: 0.97rem; color: var(--soft); max-width: 46ch; }
+
+  /* ---------- 2. 상품 ---------- */
+  .result-line { font-size: 0.93rem; color: var(--soft); margin-bottom: 24px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .result-line strong { color: var(--ink); }
+  .clear-btn { border: 1px solid var(--line); background: var(--white); border-radius: 999px; padding: 4px 12px; font-size: 0.84rem; cursor: pointer; color: var(--soft); }
+  .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px 28px; }
+  .product-card { display: flex; flex-direction: column; }
+  .product-photo { position: relative; aspect-ratio: 1; margin-bottom: 18px; }
+  .product-photo .circle { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: var(--mint); display: grid; place-items: center; }
+  .product-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .product-photo .fallback { font-size: 2.6rem; font-weight: 800; color: var(--teal); letter-spacing: -0.05em; }
+  .sale-stamp { position: absolute; top: 2%; left: 0; background: var(--tomato); color: #fff; font-size: 0.88rem; font-weight: 800; line-height: 1.15; text-align: center; padding: 8px 9px; border-radius: 4px; }
+  .sale-stamp small { display: block; font-size: 0.74rem; font-weight: 600; }
+  .product-origin { font-size: 0.8rem; color: var(--teal); font-weight: 700; margin-bottom: 4px; }
+  .product-name { font-size: 1.04rem; font-weight: 600; line-height: 1.45; letter-spacing: -0.03em; margin-bottom: 6px; }
+  .product-desc { font-size: 0.88rem; color: var(--soft); margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .price-block { margin-top: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+  .price-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+  .chip { font-size: 0.76rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--soft); white-space: nowrap; }
+  .chip.member { background: var(--teal); color: #fff; border-color: var(--teal); border-radius: 4px; padding: 2px 7px; }
+  .price-old { font-size: 0.88rem; color: var(--soft); text-decoration: line-through; }
+  .price-now { font-size: 1.24rem; font-weight: 800; color: var(--tomato); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .member-row { display: flex; align-items: center; gap: 8px; }
+  .member-row strong { font-size: 1.08rem; color: var(--tomato); font-weight: 800; }
+  .add-btn { margin-top: 14px; width: 100%; padding: 12px; border-radius: 10px; border: 1.5px solid var(--teal); background: var(--white); color: var(--teal); font-size: 0.93rem; font-weight: 700; cursor: pointer; }
+  .add-btn:hover { background: var(--teal); color: #fff; }
+  .add-btn.added { background: var(--teal); color: #fff; }
+  .empty-result { display: none; padding: 48px 24px; text-align: center; background: var(--mint); border-radius: 16px; color: var(--soft); }
+
+  /* ---------- 3. 생산자 이야기 ---------- */
+  #story { background: var(--mint); }
+  .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .story-photo { aspect-ratio: 5 / 4; border-radius: 20px; overflow: hidden; background: var(--teal-soft); }
+  .story-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .story-text { font-size: 1.02rem; color: var(--soft); margin: 18px 0 28px; white-space: pre-line; }
+  .fact-list { display: grid; gap: 0; border-top: 2px solid var(--ink); }
+  .fact-list div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+  .fact-list dt { font-weight: 700; }
+  .fact-list dd { color: var(--soft); }
+
+  /* ---------- 4. 주문서 + 배송 안내 ---------- */
+  .order-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: start; }
+  .order-panel { border: 2px solid var(--teal); border-radius: 20px; padding: 32px; }
+  .order-panel h3 { font-size: 1.35rem; font-weight: 750; letter-spacing: -0.045em; margin-bottom: 6px; }
+  .order-panel > p { font-size: 0.93rem; color: var(--soft); margin-bottom: 20px; }
+  .basket-list { list-style: none; border-top: 1px solid var(--line); margin-bottom: 8px; }
+  .basket-list li { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 0.94rem; }
+  .basket-list .b-name { font-weight: 600; }
+  .basket-list .b-price { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .qty { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; }
+  .qty button { width: 32px; height: 32px; border: none; background: none; font-size: 1.05rem; cursor: pointer; color: var(--ink); }
+  .qty span { min-width: 24px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .basket-empty { padding: 22px 0; color: var(--soft); font-size: 0.93rem; border-bottom: 1px solid var(--line); }
+  .basket-total { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0 22px; font-weight: 700; }
+  .basket-total strong { font-size: 1.4rem; color: var(--tomato); font-variant-numeric: tabular-nums; }
+  .form-group { margin-bottom: 12px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .order-panel label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+  .order-panel input, .order-panel select { width: 100%; padding: 13px 15px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--white); font-family: var(--font); font-size: 0.96rem; color: var(--ink); }
+  .order-panel input:focus, .order-panel select:focus { outline: none; border-color: var(--teal); }
+  .order-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .order-feedback { display: none; margin-top: 16px; padding: 16px 18px; border-radius: 12px; background: var(--mint); border-left: 4px solid var(--teal); font-size: 0.93rem; line-height: 1.65; }
+  .order-feedback.error { background: #FCEDEB; border-left-color: var(--tomato); }
+
+  .info-card { background: var(--mint); border-radius: 20px; padding: 10px 26px; }
+  .info-table { width: 100%; border-collapse: collapse; }
+  .info-table th, .info-table td { padding: 15px 0; text-align: left; vertical-align: top; font-size: 0.94rem; border-bottom: 1px solid var(--line); }
+  .info-table tr:last-child th, .info-table tr:last-child td { border-bottom: none; }
+  .info-table th { width: 96px; font-weight: 700; padding-right: 12px; white-space: nowrap; }
+  .info-table td { color: var(--soft); }
+  .store-links { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .store-links .btn-line { padding: 13px 18px; font-size: 0.92rem; }
+
+  footer { background: var(--ink); color: rgba(255,255,255,0.6); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 30px; padding-bottom: 96px; font-size: 0.86rem; }
+
+  .mobile-dock { display: none; }
+
+  @media (max-width: 980px) {
+    .product-grid { grid-template-columns: repeat(3, 1fr); }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-cats { flex-direction: row; overflow-x: auto; }
+    .hero-cats button { width: auto; flex-shrink: 0; border-bottom: none; border-right: 1px solid rgba(255,255,255,0.08); padding: 16px 20px; gap: 10px; }
+    .story-grid, .order-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    section { padding: 64px 0; }
+    .wrap { padding-left: 16px; padding-right: 16px; }
+    .util-bar .wrap { font-size: 0.8rem; }
+    .util-bar a { display: none; }
+    .header-main { grid-template-columns: 1fr auto; gap: 12px 16px; padding-top: 12px; }
+    .search-box { grid-column: 1 / -1; grid-row: 2; max-width: none; }
+    .search-tags { padding-left: 12px; }
+    .brand-ko { font-size: 1.3rem; }
+    .hero-grid { min-height: 0; }
+    .hero-cats { display: none !important; }
+    .hero-copy { padding: 44px 22px 48px; }
+    .hero-banner::after { background: rgba(8,40,38,0.55); }
+    .product-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 14px; }
+    .price-row { flex-direction: column; align-items: flex-end; }
+    .order-panel { padding: 24px 18px; }
+    .form-row, .order-actions { grid-template-columns: 1fr; }
+    .info-card { padding: 6px 18px; }
+    .mobile-dock {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(255,255,255,0.97); border-top: 1px solid var(--line);
+    }
+    .mobile-dock a { padding: 14px 10px; border-radius: 10px; text-align: center; font-weight: 700; text-decoration: none; font-size: 0.96rem; }
+    .mobile-dock a:first-child { background: var(--white); color: var(--teal); border: 1.5px solid var(--teal); }
+    .mobile-dock a:last-child { background: var(--teal); color: #fff; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+  <div class="util-bar">
+    <div class="wrap">
+      <span id="statusText">평일 오후 2시 주문까지 당일 발송 · 아이스박스 포장</span>
+      <a id="utilPhone" href="tel:054-777-1234">주문 상담 054-777-1234</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-main">
+      <a href="#" class="brand-lockup">
+        <span class="brand-ko" id="navBrandKo">솔뫼농장</span>
+        <span class="brand-en" id="navBrandEn">산지에서 식탁까지 하루</span>
+      </a>
+
+      <form class="search-box" id="searchForm" role="search">
+        <div class="search-field">
+          <input type="search" id="searchInput" placeholder="상품명을 입력하세요" aria-label="상품 검색" />
+          <button type="submit" aria-label="검색">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+        </div>
+        <div class="search-tags" id="searchTags"></div>
+      </form>
+
+      <a href="#order" class="basket-link" aria-label="주문 바구니">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9h18l-2 11H5L3 9Z"/><path d="M8 9l4-6 4 6"/></svg>
+        주문 바구니
+        <span class="basket-count" id="basketCount">0</span>
+      </a>
+    </div>
+
+    <nav class="cat-nav" aria-label="상품 분류">
+      <div class="wrap" id="catNav">
+        <button type="button" class="active" data-category="all">전체 상품</button>
+        <button type="button" data-category="produce">농산물</button>
+        <button type="button" data-category="seafood">수산물</button>
+        <button type="button" data-category="processed">가공식품</button>
+        <button type="button" data-category="gift">선물세트</button>
+        <span class="sep" aria-hidden="true"></span>
+        <a href="#story">생산자 이야기</a>
+        <a href="#order">주문 · 배송 안내</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. 히어로 -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-cats" id="heroCats"></div>
+        <div class="hero-banner">
+          <img id="heroImg" src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1600&q=80" alt="수확을 앞둔 농장 밭" />
+          <div class="hero-copy">
+            <span class="harvest-tag" id="heroBadge">이번 주 수확 · 대추방울토마토</span>
+            <h1 class="hero-title" id="heroTitle">올해 거둔 그대로, 산지에서 바로 보냅니다</h1>
+            <p class="hero-desc" id="heroDesc">중간 유통 없이 농가가 직접 고르고 포장합니다. 주문이 들어온 날 수확하고, 다음 날 식탁에 닿도록 보냅니다.</p>
+            <a href="#products" class="btn-white">제철 상품 보기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 상품 -->
+    <section id="products">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">지금 주문할 수 있는 상품</h2>
+          <p class="section-note" id="productNote">모든 상품은 수확 당일 선별해 보내며, 받으신 상품에 문제가 있으면 사진 한 장으로 교환해 드립니다.</p>
+        </div>
+        <div class="result-line" id="resultLine"></div>
+        <div class="product-grid" id="productGrid"></div>
+        <div class="empty-result" id="emptyResult">찾으시는 상품이 없습니다. 다른 이름으로 검색하거나 전체 상품을 확인해 주세요.</div>
+      </div>
+    </section>
+
+    <!-- 3. 생산자 이야기 -->
+    <section id="story">
+      <div class="wrap story-grid">
+        <div class="story-photo">
+          <img id="storyImg" src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80" alt="농장 전경" />
+        </div>
+        <div>
+          <h2 class="section-title" id="storyTitle">3대째 같은 땅을 일구는 솔뫼농장입니다</h2>
+          <p class="story-text" id="storyText">할아버지 때부터 지켜온 밭에서 토마토와 쌀, 표고버섯을 기릅니다. 땅심을 살리려고 화학비료 대신 직접 만든 퇴비를 쓰고, 잘 익은 것만 골라 그날 바로 포장합니다.</p>
+          <dl class="fact-list" id="factList"></dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 주문서 + 배송 안내 -->
+    <section id="order">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">주문 · 배송 안내</h2>
+          <p class="section-note" id="orderNote">담으신 상품과 받는 분 정보를 적으면 주문서가 정리됩니다. 문자로 보내 주시면 입금 계좌와 발송일을 안내해 드립니다.</p>
+        </div>
+
+        <div class="order-grid">
+          <div class="order-panel">
+            <h3>주문서 작성</h3>
+            <p>상품 목록에서 「바구니에 담기」를 누르면 여기에 담깁니다.</p>
+
+            <ul class="basket-list" id="basketList"></ul>
+            <div class="basket-total"><span>예상 상품 금액</span><strong id="basketTotal">0원</strong></div>
+
+            <form id="orderForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="buyerName">받는 분 성함</label>
+                  <input type="text" id="buyerName" placeholder="예: 김민지" />
+                </div>
+                <div class="form-group">
+                  <label for="buyerPhone">연락처</label>
+                  <input type="tel" id="buyerPhone" placeholder="010-0000-0000" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="buyerAddress">받는 주소</label>
+                <input type="text" id="buyerAddress" placeholder="도로명 주소와 상세 주소" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="orderType">주문 구분</label>
+                  <select id="orderType"></select>
+                </div>
+                <div class="form-group">
+                  <label for="orderMemo">요청 사항 (선택)</label>
+                  <input type="text" id="orderMemo" placeholder="예: 경비실에 맡겨 주세요" />
+                </div>
+              </div>
+              <div class="order-actions">
+                <button type="submit" class="btn-teal">주문서 복사하기</button>
+                <a href="sms:054-777-1234" class="btn-line" id="smsBtn">문자로 주문 보내기</a>
+              </div>
+            </form>
+            <div class="order-feedback" id="orderFeedback" role="status"></div>
+          </div>
+
+          <div>
+            <div class="info-card">
+              <table class="info-table">
+                <tbody>
+                  <tr><th>발송 안내</th><td id="infoShipping">평일 오후 2시 주문까지 당일 발송 (주말·공휴일 주문은 다음 영업일 발송)</td></tr>
+                  <tr><th>배송비</th><td id="infoFee">3,500원 · 5만원 이상 무료배송 (제주·도서산간 추가)</td></tr>
+                  <tr><th>교환 · 환불</th><td id="infoReturn">신선식품 특성상 단순 변심 반품은 어렵습니다. 상하거나 파손된 상품은 받은 날 사진을 보내 주시면 바로 교환해 드립니다.</td></tr>
+                  <tr><th>상담 시간</th><td id="infoHours">평일 09:00 - 18:00 (점심 12:00 - 13:00)</td></tr>
+                  <tr><th>주문 전화</th><td><a id="infoPhoneLink" href="tel:054-777-1234" style="color:var(--ink); font-weight:700;">054-777-1234</a></td></tr>
+                  <tr><th>농장 주소</th><td id="infoAddress">경상북도 경주시 내남면 솔뫼길 27</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="store-links">
+              <a id="naverStoreBtn" href="https://smartstore.naver.com" target="_blank" rel="noopener noreferrer" class="btn-line">네이버 스마트스토어</a>
+              <a id="kakaoBtn" href="https://pf.kakao.com" target="_blank" rel="noopener noreferrer" class="btn-line">카카오톡 채널 상담</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span id="footerBizInfo">솔뫼농장 · 대표 박정호 · 사업자등록번호 512-34-56789 · 통신판매업 2026-경북경주-0123</span>
+      <span>© 2026 Solmoe Farm. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <div class="mobile-dock">
+    <a id="mobileCallBtn" href="tel:054-777-1234">전화 주문</a>
+    <a href="#order">주문서 작성</a>
+  </div>
+
+<script>
+  /* ==========================================================================
+     [농가 · 수산 대표님 전용 커스터마이징 구역]
+     아래 따옴표("") 안의 텍스트와 가격, 링크만 바꾸면 전체 페이지가 자동 변경됩니다.
+     (과수원, 쌀·잡곡 농가, 수산물·건어물, 장류·가공식품, 지역 특산물 매장 모두 활용 가능)
+     ========================================================================== */
+  const AGRI_CONFIG = {
+    brandKo: "솔뫼농장",
+    brandEn: "산지에서 식탁까지 하루",
+    statusMessage: "평일 오후 2시 주문까지 당일 발송 · 아이스박스 포장",
+
+    heroTitle: "올해 거둔 그대로, 산지에서 바로 보냅니다",
+    heroDesc: "중간 유통 없이 농가가 직접 고르고 포장합니다. 주문이 들어온 날 수확하고, 다음 날 식탁에 닿도록 보냅니다.",
+    heroImageUrl: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1600&q=80",
+    heroBadge: "이번 주 수확 · 대추방울토마토",
+
+    // 검색창 아래 추천 검색어
+    searchTags: ["토마토", "햅쌀", "표고버섯", "미역", "된장", "선물세트"],
+
+    productNote: "모든 상품은 수확 당일 선별해 보내며, 받으신 상품에 문제가 있으면 사진 한 장으로 교환해 드립니다.",
+
+    storyTitle: "3대째 같은 땅을 일구는 솔뫼농장입니다",
+    storyText: "할아버지 때부터 지켜온 밭에서 토마토와 쌀, 표고버섯을 기릅니다. 땅심을 살리려고 화학비료 대신 직접 만든 퇴비를 쓰고, 잘 익은 것만 골라 그날 바로 포장합니다.",
+    storyImageUrl: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80",
+    farmFacts: [
+      { label: "산지", value: "경상북도 경주시 내남면" },
+      { label: "재배 방식", value: "자가 퇴비 · 저농약 재배" },
+      { label: "인증", value: "GAP 우수농산물 인증 (예시)" }
+    ],
+
+    orderNote: "담으신 상품과 받는 분 정보를 적으면 주문서가 정리됩니다. 문자로 보내 주시면 입금 계좌와 발송일을 안내해 드립니다.",
+    shippingInfo: "평일 오후 2시 주문까지 당일 발송 (주말·공휴일 주문은 다음 영업일 발송)",
+    feeInfo: "3,500원 · 5만원 이상 무료배송 (제주·도서산간 추가)",
+    returnInfo: "신선식품 특성상 단순 변심 반품은 어렵습니다. 상하거나 파손된 상품은 받은 날 사진을 보내 주시면 바로 교환해 드립니다.",
+    hours: "평일 09:00 - 18:00 (점심 12:00 - 13:00)",
+    phone: "054-777-1234",
+    address: "경상북도 경주시 내남면 솔뫼길 27",
+    naverStoreUrl: "https://smartstore.naver.com",
+    kakaoUrl: "https://pf.kakao.com",
+    footerText: "솔뫼농장 · 대표 박정호 · 사업자등록번호 512-34-56789 · 통신판매업 2026-경북경주-0123",
+
+    // 주문서 "주문 구분" 선택 목록
+    orderTypes: ["집에서 먹을 상품", "선물 보내기 (보내는 분 이름 표시)", "단체 · 대량 주문 상담"],
+
+    // 상품 목록 (category: "produce" 농산물 | "seafood" 수산물 | "processed" 가공식품 | "gift" 선물세트)
+    // salePrice(할인가)·memberPrice(회원가)는 없으면 "" 로 두세요. freeShip: true 면 무료배송 표시
+    products: [
+      { category: "produce", name: "대추방울토마토 3kg", origin: "경주 내남", desc: "완숙 직전에 따서 당도가 높고 껍질이 얇습니다. 아이 간식으로 인기가 많아요.", price: "28,000원", salePrice: "20,000원", memberPrice: "", freeShip: false, image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80" },
+      { category: "produce", name: "올해 햅쌀 10kg (상등급)", origin: "경주 안강", desc: "수확 후 주문받은 만큼만 도정해 보내 밥맛이 살아 있습니다.", price: "39,000원", salePrice: "", memberPrice: "36,000원", freeShip: true, image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80" },
+      { category: "produce", name: "참나무 원목 표고버섯 1kg", origin: "경주 산내", desc: "참나무에서 2년을 기다려 키운 두툼한 표고입니다. 구이, 전골 어디에나 좋아요.", price: "32,000원", salePrice: "", memberPrice: "", freeShip: false, image: "https://images.unsplash.com/photo-1607532941433-304659e8198a?auto=format&fit=crop&w=600&q=80" },
+      { category: "seafood", name: "감포 자연산 돌미역 500g", origin: "경주 감포", desc: "동해 바위에서 직접 채취해 햇볕에 말렸습니다. 오래 끓여도 퍼지지 않아요.", price: "25,000원", salePrice: "22,000원", memberPrice: "", freeShip: false, image: "https://images.unsplash.com/photo-1534766555764-ce878a5e3a2b?auto=format&fit=crop&w=600&q=80" },
+      { category: "processed", name: "재래식 전통 된장 1kg", origin: "경주 건천", desc: "국산 콩으로 메주를 띄워 항아리에서 2년 숙성했습니다.", price: "28,000원", salePrice: "", memberPrice: "", freeShip: false, image: "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=600&q=80" },
+      { category: "processed", name: "토종 아카시아 꿀 2.4kg", origin: "경주 남산", desc: "5월 한철 아카시아꽃에서만 받은 꿀로, 맑고 향이 은은합니다.", price: "65,000원", salePrice: "58,000원", memberPrice: "", freeShip: true, image: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=600&q=80" },
+      { category: "gift", name: "명절 과일 선물세트 (사과 · 배)", origin: "경주 일대", desc: "크기를 고르게 맞춘 사과 6과, 배 4과를 보자기에 싸서 보냅니다.", price: "72,000원", salePrice: "", memberPrice: "66,000원", freeShip: true, image: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80" },
+      { category: "gift", name: "농장 꾸러미 (쌀 · 표고 · 된장)", origin: "솔뫼농장", desc: "농장에서 가장 많이 찾는 세 가지를 한 상자에 담았습니다.", price: "85,000원", salePrice: "79,000원", memberPrice: "", freeShip: true, image: "https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=600&q=80" }
+    ]
+  };
+
+  /* ==========================================================================
+     설정값 자동 렌더링 로직 (수정 불필요)
+     ========================================================================== */
+  const A = AGRI_CONFIG;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const hideIf = (el, cond) => { if (el) el.style.display = cond ? "none" : ""; };
+  const won = (s) => { const d = String(s || "").replace(/[^0-9]/g, ""); return d ? Number(d) : null; };
+  const fmt = (n) => n.toLocaleString("ko-KR") + "원";
+  const CAT_LABEL = { produce: "농산물", seafood: "수산물", processed: "가공식품", gift: "선물세트" };
+
+  document.title = `${A.brandKo} — 산지직송 직거래`;
+  $("navBrandKo").textContent = A.brandKo;
+  $("navBrandEn").textContent = A.brandEn;
+  hideIf($("navBrandEn"), !A.brandEn);
+  $("statusText").textContent = A.statusMessage;
+
+  ["utilPhone", "infoPhoneLink"].forEach(id => $(id).href = `tel:${A.phone}`);
+  $("utilPhone").textContent = `주문 상담 ${A.phone}`;
+  $("infoPhoneLink").textContent = A.phone;
+  $("mobileCallBtn").href = `tel:${A.phone}`;
+  hideIf($("statusText").parentElement.parentElement, !A.statusMessage && !A.phone);
+
+  $("heroImg").src = A.heroImageUrl;
+  $("heroBadge").textContent = A.heroBadge;
+  hideIf($("heroBadge"), !A.heroBadge);
+  $("heroTitle").textContent = A.heroTitle;
+  $("heroDesc").textContent = A.heroDesc;
+
+  $("productNote").textContent = A.productNote;
+  hideIf($("productNote"), !A.productNote);
+
+  $("storyTitle").textContent = A.storyTitle;
+  $("storyText").textContent = A.storyText;
+  $("storyImg").src = A.storyImageUrl;
+  const facts = (A.farmFacts || []).filter(f => f.value);
+  $("factList").innerHTML = facts.map(f => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join("");
+  hideIf($("factList"), !facts.length);
+  hideIf($("story"), !A.storyText);
+  document.querySelectorAll('a[href="#story"]').forEach(a => hideIf(a, !A.storyText));
+
+  $("orderNote").textContent = A.orderNote;
+  hideIf($("orderNote"), !A.orderNote);
+  [["infoShipping", "shippingInfo"], ["infoFee", "feeInfo"], ["infoReturn", "returnInfo"], ["infoHours", "hours"], ["infoAddress", "address"]].forEach(([id, k]) => {
+    $(id).textContent = A[k] || "";
+    hideIf($(id).parentElement, !A[k]);
+  });
+  $("naverStoreBtn").href = A.naverStoreUrl;
+  $("kakaoBtn").href = A.kakaoUrl;
+  hideIf($("naverStoreBtn"), !A.naverStoreUrl);
+  hideIf($("kakaoBtn"), !A.kakaoUrl);
+  $("footerBizInfo").textContent = A.footerText;
+
+  const types = (A.orderTypes && A.orderTypes.length) ? A.orderTypes : ["일반 주문"];
+  $("orderType").innerHTML = types.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+
+  /* ---------- 상품 목록 · 분류 · 검색 ---------- */
+  const usedCats = Object.keys(CAT_LABEL).filter(c => A.products.some(p => p.category === c));
+  let currentCat = "all";
+  let currentQuery = "";
+
+  $("heroCats").innerHTML = usedCats.map(c =>
+    `<button type="button" data-category="${c}">${CAT_LABEL[c]}<span>${A.products.filter(p => p.category === c).length}개</span></button>`
+  ).join("");
+  hideIf($("heroCats"), usedCats.length < 2);
+
+  document.querySelectorAll("#catNav button[data-category]").forEach(btn => {
+    const c = btn.dataset.category;
+    if (c !== "all" && !usedCats.includes(c)) btn.style.display = "none";
+  });
+  if (usedCats.length < 2) document.querySelectorAll("#catNav button[data-category]").forEach(b => b.style.display = "none");
+
+  const tags = A.searchTags || [];
+  $("searchTags").innerHTML = tags.map(t => `<button type="button" data-tag="${esc(t)}">#${esc(t)}</button>`).join("");
+  hideIf($("searchTags"), !tags.length);
+
+  function priceHtml(p) {
+    const base = won(p.price), sale = won(p.salePrice);
+    const ship = p.freeShip ? `<span class="chip">무료배송</span>` : `<span></span>`;
+    let html = "";
+    if (p.salePrice && base && sale && sale < base) {
+      html += `<span class="price-old">${esc(p.price)}</span><div class="price-row">${ship}<span class="price-now">${esc(p.salePrice)}</span></div>`;
+    } else {
+      html += `<div class="price-row">${ship}<span class="price-now">${esc(p.price)}</span></div>`;
+    }
+    if (p.memberPrice) html += `<div class="member-row"><span class="chip member">회원가</span><strong>${esc(p.memberPrice)}</strong></div>`;
+    return html;
+  }
+
+  function stampHtml(p) {
+    const base = won(p.price), sale = won(p.salePrice);
+    if (!p.salePrice || !base || !sale || sale >= base) return "";
+    return `<span class="sale-stamp">${Math.round((base - sale) / base * 100)}%<small>할인</small></span>`;
+  }
+
+  function renderProducts() {
+    const q = currentQuery.trim().toLowerCase();
+    const list = A.products.filter(p =>
+      (currentCat === "all" || p.category === currentCat) &&
+      (!q || (p.name + " " + (p.desc || "") + " " + (p.origin || "")).toLowerCase().includes(q))
+    );
+
+    $("productGrid").innerHTML = list.map(p => {
+      const i = A.products.indexOf(p);
+      return `
+      <article class="product-card">
+        <div class="product-photo">
+          <div class="circle">
+            ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" />` : `<span class="fallback">${esc(p.name.slice(0, 2))}</span>`}
+          </div>
+          ${stampHtml(p)}
+        </div>
+        ${p.origin ? `<span class="product-origin">${esc(p.origin)}</span>` : ""}
+        <h3 class="product-name">${esc(p.name)}</h3>
+        ${p.desc ? `<p class="product-desc">${esc(p.desc)}</p>` : ""}
+        <div class="price-block">${priceHtml(p)}</div>
+        <button type="button" class="add-btn${basket[i] ? " added" : ""}" data-index="${i}">${basket[i] ? `바구니에 ${basket[i]}개 담김` : "바구니에 담기"}</button>
+      </article>`;
+    }).join("");
+
+    $("productGrid").querySelectorAll("img").forEach(img => img.addEventListener("error", () => {
+      const span = document.createElement("span");
+      span.className = "fallback";
+      span.textContent = img.alt.slice(0, 2);
+      img.replaceWith(span);
+    }, { once: true }));
+
+    $("emptyResult").style.display = list.length ? "none" : "block";
+    const label = currentCat === "all" ? "전체 상품" : CAT_LABEL[currentCat];
+    $("resultLine").innerHTML = `<span>${q ? `「<strong>${esc(currentQuery.trim())}</strong>」 검색 결과` : `<strong>${label}</strong>`} ${list.length}개</span>` +
+      (q || currentCat !== "all" ? `<button type="button" class="clear-btn" id="clearFilter">전체 보기</button>` : "");
+  }
+
+  function setCategory(c) {
+    currentCat = c;
+    document.querySelectorAll("#catNav button[data-category]").forEach(b => b.classList.toggle("active", b.dataset.category === c));
+    renderProducts();
+  }
+
+  document.addEventListener("click", (e) => {
+    const catBtn = e.target.closest("[data-category]");
+    if (catBtn) {
+      setCategory(catBtn.dataset.category);
+      if (catBtn.closest("#heroCats") || catBtn.closest("#catNav")) $("products").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    const tag = e.target.closest("[data-tag]");
+    if (tag) {
+      $("searchInput").value = tag.dataset.tag;
+      currentQuery = tag.dataset.tag;
+      setCategory("all");
+      $("products").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    if (e.target.id === "clearFilter") {
+      $("searchInput").value = ""; currentQuery = "";
+      setCategory("all");
+      return;
+    }
+    const add = e.target.closest(".add-btn");
+    if (add) { changeQty(Number(add.dataset.index), 1); return; }
+    const q = e.target.closest("[data-qty]");
+    if (q) changeQty(Number(q.dataset.i), Number(q.dataset.qty));
+  });
+
+  $("searchForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    currentQuery = $("searchInput").value;
+    setCategory("all");
+    $("products").scrollIntoView({ behavior: "smooth" });
+  });
+  $("searchInput").addEventListener("input", () => { currentQuery = $("searchInput").value; renderProducts(); });
+
+  /* ---------- 주문 바구니 ---------- */
+  const basket = {};
+
+  function unitPrice(p) { return won(p.salePrice) || won(p.price); }
+
+  function changeQty(i, delta) {
+    basket[i] = Math.max(0, (basket[i] || 0) + delta);
+    if (!basket[i]) delete basket[i];
+    renderBasket();
+    renderProducts();
+  }
+
+  function orderLines() {
+    return Object.keys(basket).map(i => {
+      const p = A.products[i], n = basket[i], u = unitPrice(p);
+      return { p, n, i, sub: u ? u * n : null };
+    });
+  }
+
+  function renderBasket() {
+    const lines = orderLines();
+    const count = lines.reduce((s, l) => s + l.n, 0);
+    $("basketCount").textContent = count;
+
+    $("basketList").innerHTML = lines.length ? lines.map(l => `
+      <li>
+        <span class="b-name">${esc(l.p.name)}</span>
+        <span class="qty">
+          <button type="button" data-qty="-1" data-i="${l.i}" aria-label="${esc(l.p.name)} 하나 빼기">−</button>
+          <span>${l.n}</span>
+          <button type="button" data-qty="1" data-i="${l.i}" aria-label="${esc(l.p.name)} 하나 더 담기">+</button>
+        </span>
+        <span class="b-price">${l.sub ? fmt(l.sub) : "가격 문의"}</span>
+      </li>`).join("") : `<li class="basket-empty" style="display:block;">아직 담은 상품이 없습니다. 위 상품 목록에서 골라 주세요.</li>`;
+
+    const known = lines.filter(l => l.sub);
+    const total = known.reduce((s, l) => s + l.sub, 0);
+    $("basketTotal").textContent = lines.length ? (fmt(total) + (known.length < lines.length ? " + 문의" : "")) : "0원";
+  }
+
+  function buildOrderText() {
+    const lines = orderLines();
+    const items = lines.map(l => `  · ${l.p.name} × ${l.n}${l.sub ? ` (${fmt(l.sub)})` : ""}`).join("\n");
+    return `[${A.brandKo} 주문서]\n- 주문 상품:\n${items}\n- 예상 상품 금액: ${$("basketTotal").textContent} (배송비 별도)\n- 주문 구분: ${$("orderType").value}\n- 받는 분: ${$("buyerName").value} (${$("buyerPhone").value})\n- 주소: ${$("buyerAddress").value}\n- 요청 사항: ${$("orderMemo").value || "없음"}`;
+  }
+
+  function validateOrder() {
+    const fb = $("orderFeedback");
+    const need = [["buyerName", "받는 분 성함을"], ["buyerPhone", "연락처를"], ["buyerAddress", "받는 주소를"]];
+    let msg = "";
+    if (!orderLines().length) msg = "상품을 하나 이상 바구니에 담아 주세요.";
+    else { const miss = need.find(([id]) => !$(id).value.trim()); if (miss) { msg = `${miss[1]} 입력해 주세요.`; $(miss[0]).focus(); } }
+    if (msg) { fb.className = "order-feedback error"; fb.style.display = "block"; fb.textContent = msg; return false; }
+    return true;
+  }
+
+  $("orderForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!validateOrder()) return;
+    const text = buildOrderText();
+    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+    const fb = $("orderFeedback");
+    fb.className = "order-feedback";
+    fb.style.display = "block";
+    fb.innerHTML = `<strong>주문서가 복사되었습니다.</strong><br/>농장 번호(<strong>${esc(A.phone)}</strong>)로 문자에 붙여넣어 보내 주시면 입금 계좌와 발송일을 안내해 드립니다.`;
+  });
+
+  $("smsBtn").addEventListener("click", (e) => {
+    if (!validateOrder()) { e.preventDefault(); return; }
+    e.currentTarget.href = `sms:${A.phone}?body=${encodeURIComponent(buildOrderText())}`;
+  });
+
+  renderBasket();
+  renderProducts();
+</script>
+</body>
+</html>

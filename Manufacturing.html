@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>한결정밀공업 — 초정밀 CNC 가공 및 산업 부품 제조</title>
+
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+<style>
+  /* ==========================================================================
+     색상: 아래 값만 바꾸면 전체 분위기가 바뀝니다.
+     ========================================================================== */
+  :root {
+    --bg: #F3F5F8;         /* 바탕 (무광 알루미늄) */
+    --white: #FFFFFF;
+    --cobalt: #1D4E9E;     /* 주 색상 (블루프린트 코발트) */
+    --cobalt-deep: #13366F;
+    --cobalt-soft: #E2EAF7;
+    --amber: #E8A93A;      /* 포인트 (품질 인증 황동) */
+    --ink: #151B24;
+    --soft: #5A6474;
+    --line: rgba(21, 27, 36, 0.1);
+
+    --font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --max: 1160px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; background: var(--bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  body { line-height: 1.62; word-break: keep-all; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- 상단 ---------- */
+  .site-header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .header-inner { max-width: var(--max); margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand-lockup { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--cobalt); position: relative; flex-shrink: 0; }
+  .brand-mark::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--amber); }
+  .brand-ko { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; }
+  .brand-code { font-size: 0.74rem; font-weight: 700; color: var(--cobalt); background: var(--cobalt-soft); padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-links a { font-size: 0.92rem; font-weight: 600; color: var(--soft); text-decoration: none; padding: 9px 12px; border-radius: 8px; }
+  .nav-links a:hover { color: var(--ink); background: var(--bg); }
+  .nav-links .header-cta { background: var(--cobalt); color: #fff; padding: 10px 16px; }
+  .nav-links .header-cta:hover { background: var(--cobalt-deep); color: #fff; }
+
+  section { padding: 96px 0; }
+
+  /* ---------- 1. 히어로 ---------- */
+  .hero { padding: 56px 0 0; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+  .factory-status { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 12px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); font-size: 0.88rem; font-weight: 600; color: var(--soft); margin-bottom: 26px; }
+  .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--cobalt); flex-shrink: 0; box-shadow: 0 0 0 4px var(--cobalt-soft); }
+  .status-dot.busy { background: var(--amber); box-shadow: 0 0 0 4px #FBEFD6; }
+  .hero-title { font-size: clamp(2.2rem, 4.8vw, 3.7rem); font-weight: 850; line-height: 1.15; letter-spacing: -0.05em; margin-bottom: 22px; }
+  .hero-desc { font-size: 1.07rem; color: var(--soft); max-width: 48ch; margin-bottom: 34px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .btn-cobalt, .btn-outline, .btn-amber {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 16px 24px; border-radius: 10px; font-family: var(--font); font-size: 0.98rem; font-weight: 700;
+    text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: background .15s ease;
+  }
+  .btn-cobalt { background: var(--cobalt); color: #fff; }
+  .btn-cobalt:hover { background: var(--cobalt-deep); }
+  .btn-outline { background: var(--white); color: var(--ink); border-color: var(--line); }
+  .btn-outline:hover { border-color: var(--ink); }
+  .btn-amber { background: var(--amber); color: var(--ink); }
+  .btn-amber:hover { background: #F2B954; }
+
+  .hero-media { position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 1 / 1; background: var(--cobalt-deep); }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-media::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 32px 32px; }
+  .hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(19,54,111,0.9) 0%, rgba(19,54,111,0) 50%); }
+  .hero-caption { position: absolute; z-index: 2; left: 22px; right: 22px; bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; flex-wrap: wrap; color: #fff; }
+  #heroCaptionLeft { font-size: 0.94rem; font-weight: 700; }
+  #heroCaptionRight { font-size: 0.8rem; font-weight: 800; background: var(--amber); color: var(--ink); padding: 4px 10px; border-radius: 6px; }
+
+  /* 핵심 수치: 크게 */
+  .spec-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 56px; }
+  .spec-cell { background: var(--cobalt); color: #fff; border-radius: 18px; padding: 26px 26px 24px; }
+  .spec-cell:nth-child(2) { background: var(--cobalt-deep); }
+  .spec-cell:nth-child(3) { background: var(--white); color: var(--ink); }
+  .spec-label { font-size: 0.85rem; font-weight: 600; opacity: 0.75; margin-bottom: 8px; }
+  .spec-value { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 850; letter-spacing: -0.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+  /* ---------- 공통 제목 ---------- */
+  .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; margin-bottom: 34px; }
+  .section-title { font-size: clamp(1.9rem, 3.8vw, 2.8rem); font-weight: 850; line-height: 1.18; letter-spacing: -0.05em; }
+  .section-note { font-size: 1rem; color: var(--soft); justify-self: end; max-width: 46ch; }
+
+  /* ---------- 2. 제조 · 가공 분야 ---------- */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 26px; }
+  .filter-btn { padding: 10px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--white); color: var(--soft); font-family: var(--font); font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .filter-btn:hover { color: var(--ink); border-color: var(--cobalt); }
+  .filter-btn.active { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+
+  .capability-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .cap-card { background: var(--white); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; position: relative; overflow: hidden; }
+  .cap-card::before { content: ""; position: absolute; right: -40px; top: -40px; width: 120px; height: 120px; border-radius: 50%; border: 14px solid var(--cobalt-soft); }
+  .cap-header { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; position: relative; }
+  .cap-code { font-size: 0.78rem; font-weight: 700; color: var(--soft); }
+  .cap-badge { font-size: 0.78rem; font-weight: 700; color: var(--cobalt); background: var(--cobalt-soft); padding: 3px 9px; border-radius: 6px; }
+  .cap-title { font-size: 1.24rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1.38; margin: 14px 0 8px; position: relative; }
+  .cap-desc { font-size: 0.95rem; color: var(--soft); }
+  .cap-specs { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-bottom: 12px; }
+  .cap-specs th, .cap-specs td { padding: 11px 0; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+  .cap-specs th { width: 96px; color: var(--soft); font-weight: 600; white-space: nowrap; padding-right: 12px; }
+  .cap-specs td { font-weight: 700; }
+  .cap-specs tr.tol td { color: var(--cobalt); font-variant-numeric: tabular-nums; }
+  .cap-quote-btn { width: 100%; padding: 14px; border-radius: 10px; border: 1.5px solid var(--cobalt); background: var(--white); color: var(--cobalt); font-family: var(--font); font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .cap-quote-btn:hover { background: var(--cobalt); color: #fff; }
+
+  /* ---------- 3. 공장 안내 + 견적 ---------- */
+  #quote { background: var(--white); }
+  .quote-section-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .info-table { width: 100%; border-collapse: collapse; }
+  .info-table th, .info-table td { padding: 16px 0; text-align: left; vertical-align: top; font-size: 0.96rem; border-bottom: 1px solid var(--line); }
+  .info-table tr:first-child th, .info-table tr:first-child td { border-top: 3px solid var(--cobalt); }
+  .info-table th { width: 110px; font-weight: 600; color: var(--soft); white-space: nowrap; padding-right: 12px; }
+  .map-actions { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+  .map-actions .btn-outline { padding: 13px 18px; font-size: 0.92rem; }
+
+  .rfq-panel { background: var(--cobalt); color: #fff; border-radius: 22px; padding: 34px 32px; }
+  .rfq-panel h3 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 8px; }
+  .rfq-panel > p { font-size: 0.95rem; color: rgba(255,255,255,0.75); margin-bottom: 24px; }
+  .form-group { margin-bottom: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .rfq-panel label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; color: rgba(255,255,255,0.9); }
+  .rfq-panel input, .rfq-panel select {
+    width: 100%; padding: 13px 14px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.1); font-family: var(--font); font-size: 0.96rem; color: #fff;
+  }
+  .rfq-panel select option { color: var(--ink); }
+  .rfq-panel input::placeholder { color: rgba(255,255,255,0.48); }
+  .rfq-panel input:focus, .rfq-panel select:focus { outline: none; border-color: var(--amber); }
+  .rfq-panel .btn-amber { margin-top: 6px; }
+  .rfq-feedback { display: none; margin-top: 16px; padding: 16px 18px; border-radius: 10px; background: rgba(255,255,255,0.12); border-left: 4px solid var(--amber); font-size: 0.92rem; line-height: 1.65; }
+  .flash { animation: flash 1.2s ease; }
+  @keyframes flash { 0%, 40% { border-color: var(--amber); background: rgba(232,169,58,0.25); } }
+
+  footer { background: var(--ink); color: rgba(255,255,255,0.6); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 28px; padding-bottom: 96px; font-size: 0.86rem; }
+
+  .mobile-dock { display: none; }
+
+  @media (max-width: 920px) {
+    .nav-links a:not(.header-cta) { display: none; }
+    .hero-grid, .capability-grid, .quote-section-grid, .section-head { grid-template-columns: 1fr; }
+    .section-note { justify-self: start; }
+    .hero-media { aspect-ratio: 16 / 10; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 68px 0; }
+    .hero { padding-top: 36px; }
+    .brand-code { display: none; }
+    .form-row, .spec-strip { grid-template-columns: 1fr; }
+    .spec-strip { margin-top: 32px; }
+    .cap-card { padding: 22px 18px; }
+    .rfq-panel { padding: 28px 20px; }
+    .info-table th { width: 92px; white-space: normal; }
+    .mobile-dock {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+    }
+    .mobile-dock a { padding: 14px 10px; border-radius: 10px; text-align: center; font-weight: 700; text-decoration: none; font-size: 0.96rem; }
+    .mobile-dock a:first-child { background: var(--white); color: var(--cobalt); border: 1.5px solid var(--cobalt); }
+    .mobile-dock a:last-child { background: var(--cobalt); color: #fff; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .flash { animation: none; } }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-ko" id="navBrandKo">한결정밀공업</span>
+        <span class="brand-code" id="navBrandCode">ISO 9001 CERTIFIED</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#capabilities">제조 · 가공 분야</a>
+        <a href="#quote">보유 설비 및 견적</a>
+        <a href="#quote" class="header-cta">도면 · 견적 의뢰</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 히어로 -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <div class="factory-status">
+              <span class="status-dot" id="statusDot"></span>
+              <span id="statusText">시제품 1개부터 양산까지 · 도면 접수 후 24시간 내 견적 회신</span>
+            </div>
+            <h1 class="hero-title" id="heroTitle">도면 한 장으로 시작하는 오차 없는 정밀 부품 제조</h1>
+            <p class="hero-desc" id="heroDesc">반도체 장비 부품, 자동화 지그, 산업용 금속 하우징까지 소재 수급부터 CNC 가공, 표면처리, 3차원 정밀 측정 성적서 발행까지 원스톱으로 책임집니다.</p>
+            <div class="hero-actions">
+              <a href="#quote" class="btn-cobalt">도면 · 샘플 견적 의뢰</a>
+              <a href="#capabilities" class="btn-outline">가공 품목 · 스펙 확인</a>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <img id="heroImg" src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=900&q=80" alt="CNC 정밀 가공 현장" />
+            <div class="hero-caption">
+              <span id="heroCaptionLeft">5축 머시닝센터 · 정밀 절삭 라인</span>
+              <span id="heroCaptionRight">전수 검사 성적서 제공</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-strip">
+          <div class="spec-cell"><div class="spec-label">최소 가공 공차</div><div class="spec-value" id="specTolerance">±0.005 mm</div></div>
+          <div class="spec-cell"><div class="spec-label">시제품 표준 납기</div><div class="spec-value" id="specLeadTime">3 – 5 영업일</div></div>
+          <div class="spec-cell"><div class="spec-label">최소 발주 수량</div><div class="spec-value" id="specMoq">1 PCS (단품 가능)</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 주요 제조 · 가공 분야 -->
+    <section id="capabilities">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">주요 제조 · 가공 분야</h2>
+          <p class="section-note" id="capNote">CAD(DWG, DXF, STEP) 도면 없이 스케치나 실물 샘플만 있어도 역설계 제작이 가능합니다.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="제조 공정 분류">
+          <button class="filter-btn active" role="tab" aria-selected="true" data-category="all">전체 공정</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="cnc">CNC · MCT 정밀가공</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="sheet">판금 · 레이저 · 용접</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="mold">금형 · 사출 · 엔지니어링 플라스틱</button>
+        </div>
+
+        <div class="capability-grid" id="capabilityGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. 공장 안내 및 도면 견적 의뢰 -->
+    <section id="quote">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">공장 안내 및 도면 견적 의뢰</h2>
+          <p class="section-note" id="quoteNote">기업 비밀유지계약(NDA) 체결 및 세금계산서·성적서 발행을 지원합니다.</p>
+        </div>
+
+        <div class="quote-section-grid">
+          <div>
+            <table class="info-table">
+              <tbody>
+                <tr><th>주력 소재</th><td id="infoMaterials">알루미늄(AL6061/7075), 스테인리스(SUS304/316), 황동, 티타늄, PEEK·아세탈</td></tr>
+                <tr><th>보유 설비</th><td id="infoMachines">5축·3축 머시닝센터 8대, CNC 복합선반 4대, 파이버 레이저·절곡기, 3차원 측정기(CMM)</td></tr>
+                <tr><th>후처리 지원</th><td id="infoFinish">아노다이징(경질/연질), 전해연마, 열처리, 분체도장, 레이저 마킹 일괄 처리</td></tr>
+                <tr><th>인증 현황</th><td id="infoCert">ISO 9001 품질경영시스템 인증, 뿌리기술 전문기업, 벤처기업 확인</td></tr>
+                <tr><th>직통 전화</th><td><a id="infoPhoneLink" href="tel:031-499-7700" style="color:inherit; font-weight:800;">031-499-7700</a></td></tr>
+                <tr><th>견적 이메일</th><td id="infoEmail" style="font-weight:700;">rfq@hangyeol-precision.co.kr</td></tr>
+                <tr><th>공장 위치</th><td id="infoAddress">경기도 시흥시 공단1대로 204번길 35 (시화국가산업단지 내)</td></tr>
+              </tbody>
+            </table>
+            <div class="map-actions">
+              <a id="naverMapBtn" href="https://map.naver.com" target="_blank" rel="noopener noreferrer" class="btn-outline">네이버 지도로 위치 보기</a>
+              <a id="kakaoMapBtn" href="https://map.kakao.com" target="_blank" rel="noopener noreferrer" class="btn-outline">카카오맵 길찾기</a>
+            </div>
+          </div>
+
+          <div class="rfq-panel">
+            <h3>빠른 제작 · 단가 견적 의뢰</h3>
+            <p>가공 품목과 수량, 희망 납기를 남겨주시면 담당 엔지니어가 검토 후 연락드립니다.</p>
+
+            <form id="rfqForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="orderStage">제작 단계</label>
+                  <select id="orderStage" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="targetDate">희망 납기일</label>
+                  <input type="text" id="targetDate" placeholder="예: 발주 후 5일 이내" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="itemSpec">가공 품목명 · 소재 · 수량</label>
+                <input type="text" id="itemSpec" placeholder="예: AL6061 정밀 브라켓 가공 20개 (아노다이징 포함)" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="companyContact">업체명 / 담당자명</label>
+                  <input type="text" id="companyContact" placeholder="예: (주)미래로보틱스 김민수 팀장" required />
+                </div>
+                <div class="form-group">
+                  <label for="contactPhone">연락처 / 이메일</label>
+                  <input type="text" id="contactPhone" placeholder="010-0000-0000" required />
+                </div>
+              </div>
+              <button type="submit" class="btn-amber" style="width:100%;">견적 의뢰서 내용 정리하기</button>
+            </form>
+
+            <div class="rfq-feedback" id="rfqFeedback" role="status"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span id="footerBizInfo">한결정밀공업(주) · 대표이사 정태훈 · 사업자등록번호 567-89-01234</span>
+      <span>© 2026 Hangyeol Precision Co., Ltd.</span>
+    </div>
+  </footer>
+
+  <div class="mobile-dock">
+    <a id="mobileCallBtn" href="tel:031-499-7700">기술 상담 전화</a>
+    <a href="#quote">도면 · 견적 의뢰</a>
+  </div>
+
+<script>
+  /* ==========================================================================
+     [제조 기업 대표님 전용 커스터마이징 구역]
+     아래 따옴표("") 안의 회사 정보, 스펙, 가공 품목만 수정하면 전체가 자동 변경됩니다.
+     ========================================================================== */
+  const MANUFACTURING_CONFIG = {
+    brandKo: "한결정밀공업",
+    brandCode: "ISO 9001 CERTIFIED",
+    isAcceptingFastOrder: true,
+    statusMessage: "시제품 1개부터 양산까지 · 도면 접수 후 24시간 내 견적 회신",
+
+    heroTitle: "도면 한 장으로 시작하는 오차 없는 정밀 부품 제조",
+    heroDesc: "반도체 장비 부품, 자동화 지그, 산업용 금속 하우징까지 소재 수급부터 CNC 가공, 표면처리, 3차원 정밀 측정 성적서 발행까지 원스톱으로 책임집니다.",
+    specTolerance: "±0.005 mm",
+    specLeadTime: "3 – 5 영업일",
+    specMoq: "1 PCS (단품 가능)",
+
+    heroImageUrl: "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=900&q=80",
+    heroCaptionLeft: "5축 머시닝센터 · 정밀 절삭 라인",
+    heroCaptionRight: "전수 검사 성적서 제공",
+
+    capNote: "CAD(DWG, DXF, STEP) 도면 없이 스케치나 실물 샘플만 있어도 역설계 제작이 가능합니다.",
+    quoteNote: "기업 비밀유지계약(NDA) 체결 및 세금계산서·성적서 발행을 지원합니다.",
+    materials: "알루미늄(AL6061/7075), 스테인리스(SUS304/316), 황동, 티타늄, PEEK·아세탈",
+    machines: "5축·3축 머시닝센터 8대, CNC 복합선반 4대, 파이버 레이저·절곡기, 3차원 측정기(CMM)",
+    finish: "아노다이징(경질/연질), 전해연마, 열처리, 분체도장, 레이저 마킹 일괄 처리",
+    cert: "ISO 9001 품질경영시스템 인증, 뿌리기술 전문기업, 벤처기업 확인",
+    phone: "031-499-7700",
+    email: "rfq@hangyeol-precision.co.kr",
+    address: "경기도 시흥시 공단1대로 204번길 35 (시화국가산업단지 내)",
+    naverMapUrl: "https://map.naver.com",
+    kakaoMapUrl: "https://map.kakao.com",
+    footerText: "한결정밀공업(주) · 대표이사 정태훈 · 사업자등록번호 567-89-01234",
+
+    // 견적 신청서 "제작 단계" 선택 목록
+    orderStages: [
+      "시제품 / 샘플 제작 (1~10개)",
+      "소량 양산 (10~500개)",
+      "대량 양산 / 정기 납품"
+    ],
+
+    // 제조 품목 및 공정 리스트 (category: "cnc" | "sheet" | "mold")
+    capabilities: [
+      {
+        category: "cnc",
+        code: "PROC-01 · MCT / CNC",
+        badge: "고정밀 5축 가공",
+        title: "반도체 · 자동화 장비 정밀 부품 가공",
+        desc: "복잡한 입체 형상의 진공 챔버 부품, 정밀 스테이지, 검사 지그를 5축 머시닝센터로 한 번의 세팅에 정밀 가공합니다.",
+        materialSpec: "AL6061-T6, AL7075, SUS304/316L, 무산소동",
+        tolerance: "±0.005mm (진원도·평탄도 정밀 제어)",
+        leadTime: "도면 확정 후 3~5일 (긴급 대응 가능)"
+      },
+      {
+        category: "cnc",
+        code: "PROC-02 · TURNING",
+        badge: "복합 선반",
+        title: "정밀 샤프트 · 노즐 · 피팅류 대량 양산",
+        desc: "바피더가 장착된 CNC 복합선반으로 원통형 정밀 부품과 나사산 가공물을 무인 연속 생산하여 단가를 낮췄습니다.",
+        materialSpec: "황동(C3604), 쾌삭강(SUM24L), 스테인리스",
+        tolerance: "±0.01mm (표면 조도 Ra 0.8 이하)",
+        leadTime: "샘플 3일 / 양산 7~10일"
+      },
+      {
+        category: "sheet",
+        code: "PROC-03 · SHEET METAL",
+        badge: "레이저 · 절곡 · 용접",
+        title: "산업용 제어함 · 장비 외함 판금 제작",
+        desc: "고출력 파이버 레이저 절단과 CNC 절곡, 알곤(TIG) 정밀 용접 및 분체도장까지 외관 품질이 뛰어난 판금 하우징을 제작합니다.",
+        materialSpec: "냉연강판(SPCC), 스테인리스, 알루미늄 판재 (0.5T~12T)",
+        tolerance: "±0.1mm (절곡 각도 오차 최소화)",
+        leadTime: "4~7 영업일 (도장 포함)"
+      },
+      {
+        category: "mold",
+        code: "PROC-04 · ENG-PLASTIC",
+        badge: "엔지니어링 플라스틱",
+        title: "절연 · 내화학성 특수 수지 부품 가공",
+        desc: "금속을 대체하는 고기능성 엔지니어링 플라스틱의 열변형을 억제하는 전용 공구로 치수 안정성을 확보합니다.",
+        materialSpec: "PEEK, 아세탈(POM), MC나일론, 테프론(PTFE), 베이클라이트",
+        tolerance: "±0.02mm",
+        leadTime: "3~5 영업일"
+      }
+    ]
+  };
+
+  /* ==========================================================================
+     화면 자동 반영 스크립트 (수정 불필요)
+     ========================================================================== */
+  const M = MANUFACTURING_CONFIG;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const hideIf = (el, cond) => { if (el) el.style.display = cond ? "none" : ""; };
+
+  document.title = `${M.brandKo} — 정밀 부품 제조 및 가공`;
+  $("navBrandKo").textContent = M.brandKo;
+  $("navBrandCode").textContent = M.brandCode;
+  hideIf($("navBrandCode"), !M.brandCode);
+
+  if (!M.isAcceptingFastOrder) $("statusDot").classList.add("busy");
+  $("statusText").textContent = M.statusMessage;
+  hideIf($("statusText").parentElement, !M.statusMessage);
+
+  $("heroTitle").textContent = M.heroTitle;
+  $("heroDesc").textContent = M.heroDesc;
+  $("specTolerance").textContent = M.specTolerance;
+  $("specLeadTime").textContent = M.specLeadTime;
+  $("specMoq").textContent = M.specMoq;
+  ["specTolerance", "specLeadTime", "specMoq"].forEach(id => hideIf($(id).closest(".spec-cell"), !M[id]));
+  hideIf(document.querySelector(".spec-strip"), !M.specTolerance && !M.specLeadTime && !M.specMoq);
+
+  $("heroImg").src = M.heroImageUrl;
+  $("heroCaptionLeft").textContent = M.heroCaptionLeft;
+  $("heroCaptionRight").textContent = M.heroCaptionRight;
+  hideIf($("heroCaptionLeft"), !M.heroCaptionLeft);
+  hideIf($("heroCaptionRight"), !M.heroCaptionRight);
+
+  $("capNote").textContent = M.capNote;
+  hideIf($("capNote"), !M.capNote);
+  if (M.quoteNote !== undefined) { $("quoteNote").textContent = M.quoteNote; hideIf($("quoteNote"), !M.quoteNote); }
+
+  $("infoMaterials").textContent = M.materials;
+  $("infoMachines").textContent = M.machines;
+  $("infoFinish").textContent = M.finish;
+  $("infoCert").textContent = M.cert;
+  [["infoMaterials", "materials"], ["infoMachines", "machines"], ["infoFinish", "finish"], ["infoCert", "cert"]].forEach(([id, k]) => hideIf($(id).parentElement, !M[k]));
+
+  const phoneLink = $("infoPhoneLink");
+  phoneLink.textContent = M.phone;
+  phoneLink.href = `tel:${M.phone}`;
+  $("mobileCallBtn").href = `tel:${M.phone}`;
+
+  $("infoEmail").textContent = M.email;
+  hideIf($("infoEmail").parentElement, !M.email);
+  $("infoAddress").textContent = M.address;
+  $("naverMapBtn").href = M.naverMapUrl;
+  $("kakaoMapBtn").href = M.kakaoMapUrl;
+  $("footerBizInfo").textContent = M.footerText;
+
+  /* 견적 신청서 제작 단계 목록 */
+  const stages = (M.orderStages && M.orderStages.length) ? M.orderStages : ["시제품 제작", "소량 양산", "대량 양산"];
+  $("orderStage").innerHTML = stages.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+
+  // 제조 품목 그리드 렌더링
+  const capabilityGrid = $("capabilityGrid");
+  const filterBtns = document.querySelectorAll(".filter-btn");
+
+  function renderCapabilities(filter = "all") {
+    const list = filter === "all" ? M.capabilities : M.capabilities.filter(c => c.category === filter);
+
+    capabilityGrid.innerHTML = list.map(item => `
+      <article class="cap-card">
+        <div>
+          <div class="cap-header">
+            ${item.code ? `<span class="cap-code">${esc(item.code)}</span>` : ""}
+            ${item.badge ? `<span class="cap-badge">${esc(item.badge)}</span>` : ""}
+          </div>
+          <h3 class="cap-title">${esc(item.title)}</h3>
+          ${item.desc ? `<p class="cap-desc">${esc(item.desc)}</p>` : ""}
+        </div>
+        <div>
+          ${(item.materialSpec || item.tolerance || item.leadTime) ? `<table class="cap-specs">
+            <tbody>
+              ${item.materialSpec ? `<tr><th>대응 소재</th><td>${esc(item.materialSpec)}</td></tr>` : ""}
+              ${item.tolerance ? `<tr class="tol"><th>정밀 공차</th><td>${esc(item.tolerance)}</td></tr>` : ""}
+              ${item.leadTime ? `<tr><th>표준 납기</th><td>${esc(item.leadTime)}</td></tr>` : ""}
+            </tbody>
+          </table>` : ""}
+          <button type="button" class="cap-quote-btn" data-title="${esc(item.title)}">이 공정으로 견적 문의</button>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  capabilityGrid.addEventListener("click", (e) => {
+    const btn = e.target.closest(".cap-quote-btn");
+    if (btn) selectCapability(btn.dataset.title);
+  });
+
+  filterBtns.forEach(btn => {
+    const c = btn.dataset.category;
+    if (c !== "all" && !M.capabilities.some(x => x.category === c)) btn.style.display = "none";
+    btn.addEventListener("click", () => {
+      filterBtns.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      renderCapabilities(c);
+    });
+  });
+  hideIf(document.querySelector(".filter-bar"), new Set(M.capabilities.map(x => x.category)).size < 2);
+
+  renderCapabilities("all");
+
+  // 공정 선택 시 견적 폼 자동 입력
+  function selectCapability(title) {
+    const input = $("itemSpec");
+    input.value = `${title} — 소재 및 수량 입력`;
+    input.classList.remove("flash"); void input.offsetWidth; input.classList.add("flash");
+    $("quote").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => $("targetDate").focus(), 450);
+  }
+
+  // 견적 의뢰 폼 제출 처리
+  const rfqForm = $("rfqForm");
+  const rfqFeedback = $("rfqFeedback");
+
+  rfqForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const stage = $("orderStage").value;
+    const date = $("targetDate").value;
+    const spec = $("itemSpec").value;
+    const contact = $("companyContact").value;
+    const phone = $("contactPhone").value;
+
+    const summary = `[${M.brandKo} 제작 견적 의뢰]\n- 제작단계: ${stage}\n- 희망납기: ${date}\n- 품목/소재/수량: ${spec}\n- 업체/담당자: ${contact}\n- 연락처: ${phone}`;
+
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(summary).catch(() => {});
+    }
+
+    rfqFeedback.style.display = "block";
+    rfqFeedback.innerHTML = `
+      <strong>견적 의뢰 내용이 클립보드에 복사되었습니다.</strong><br/>
+      ${M.email ? `도면 파일(DWG/STEP/PDF)과 함께 <strong>${esc(M.email)}</strong> 또는 문자` : "문자"}(<strong>${esc(M.phone)}</strong>)로 보내주시면 24시간 내 회신드립니다.
+    `;
+  });
+</script>
+</body>
+</html>

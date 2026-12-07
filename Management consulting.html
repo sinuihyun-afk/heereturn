@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>브릿지앤파트너스 — 중소·중견기업 경영전략 및 조직·재무 자문</title>
+
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+<style>
+  /* ==========================================================================
+     색상: 아래 값만 바꾸면 전체 분위기가 바뀝니다.
+     ========================================================================== */
+  :root {
+    --navy: #14294B;       /* 주 색상 (옥스퍼드 네이비) */
+    --navy-deep: #0E1E38;
+    --amber: #C89545;      /* 포인트 (황동) */
+    --amber-soft: #F5EBDB;
+    --bg: #F4F5F7;
+    --white: #FFFFFF;
+    --ink: #172033;
+    --soft: #5A6274;
+    --line: rgba(23, 32, 51, 0.1);
+
+    --font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --max: 1140px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; background: var(--bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  body { line-height: 1.64; word-break: keep-all; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- 상단 ---------- */
+  .site-header { position: sticky; top: 0; z-index: 40; background: rgba(20, 41, 75, 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #fff; }
+  .header-inner { max-width: var(--max); margin: 0 auto; padding: 13px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand-lockup { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-mark { width: 28px; height: 28px; position: relative; flex-shrink: 0; }
+  .brand-mark::before, .brand-mark::after { content: ""; position: absolute; top: 4px; width: 14px; height: 20px; border: 3px solid var(--amber); border-radius: 3px; }
+  .brand-mark::before { left: 0; }
+  .brand-mark::after { right: 0; border-color: #fff; }
+  .brand-ko { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; }
+  .brand-sub { font-size: 0.74rem; font-weight: 600; color: rgba(255,255,255,0.6); letter-spacing: 0.02em; white-space: nowrap; }
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-links a { font-size: 0.92rem; font-weight: 600; color: rgba(255,255,255,0.72); text-decoration: none; padding: 9px 12px; border-radius: 8px; }
+  .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+  .nav-links .header-cta { background: var(--amber); color: var(--navy-deep); padding: 10px 16px; font-weight: 700; }
+  .nav-links .header-cta:hover { background: #D8A65A; color: var(--navy-deep); }
+
+  section { padding: 96px 0; }
+
+  /* ---------- 1. 히어로 (네이비 면) ---------- */
+  .hero { background: var(--navy); color: #fff; padding: 64px 0 0; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: end; }
+  .hero-copy { padding-bottom: 80px; }
+  .advisory-status { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 12px; border-radius: 8px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); font-size: 0.88rem; font-weight: 500; color: rgba(255,255,255,0.82); margin-bottom: 28px; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #6FD39A; flex-shrink: 0; }
+  .status-dot.limited { background: var(--amber); }
+  .hero-title { font-size: clamp(2.2rem, 4.8vw, 3.7rem); font-weight: 800; line-height: 1.16; letter-spacing: -0.05em; margin-bottom: 22px; }
+  .hero-desc { font-size: 1.07rem; color: rgba(255,255,255,0.72); max-width: 48ch; margin-bottom: 36px; }
+
+  .pillar-strip { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 36px; border-top: 1px solid rgba(255,255,255,0.16); }
+  .pillar-cell { padding: 18px 18px 0 0; }
+  .pillar-cell + .pillar-cell { padding-left: 18px; border-left: 1px solid rgba(255,255,255,0.12); }
+  .pillar-label { font-size: 0.82rem; font-weight: 600; color: var(--amber); margin-bottom: 4px; }
+  .pillar-value { font-size: 1.06rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; }
+
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn-oxford, .btn-outline, .btn-light {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 16px 24px; border-radius: 10px; font-family: var(--font); font-size: 0.98rem; font-weight: 700;
+    text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: background .15s ease;
+  }
+  .btn-oxford { background: var(--amber); color: var(--navy-deep); }
+  .btn-oxford:hover { background: #D8A65A; }
+  .btn-light { background: transparent; color: #fff; border-color: rgba(255,255,255,0.35); }
+  .btn-light:hover { border-color: #fff; }
+  .btn-outline { background: var(--white); color: var(--ink); border-color: var(--line); }
+  .btn-outline:hover { border-color: var(--ink); }
+
+  .hero-media { align-self: stretch; display: flex; flex-direction: column; justify-content: flex-end; }
+  .hero-media .frame { position: relative; border-radius: 18px 18px 0 0; overflow: hidden; background: var(--navy-deep); aspect-ratio: 4 / 4.6; }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 20px; background: linear-gradient(0deg, rgba(14,30,56,0.92), rgba(14,30,56,0)); display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+  #heroCaptionLeft { font-size: 0.95rem; font-weight: 700; }
+  #heroCaptionRight { font-size: 0.8rem; font-weight: 700; color: var(--navy-deep); background: var(--amber); padding: 4px 10px; border-radius: 6px; white-space: nowrap; }
+
+  /* ---------- 공통 제목 ---------- */
+  .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; margin-bottom: 36px; }
+  .section-title { font-size: clamp(1.9rem, 3.8vw, 2.8rem); font-weight: 800; line-height: 1.18; letter-spacing: -0.05em; }
+  .section-note { font-size: 1rem; color: var(--soft); justify-self: end; max-width: 46ch; }
+
+  /* ---------- 2. 자문 영역 ---------- */
+  .filter-bar { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-bottom: 26px; }
+  .filter-btn { padding: 10px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--white); color: var(--soft); font-family: var(--font); font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .filter-btn:hover { color: var(--ink); border-color: var(--ink); }
+  .filter-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+  .practice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .practice-card { background: var(--white); border-radius: 18px; padding: 30px 30px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; position: relative; overflow: hidden; }
+  .practice-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--cat, var(--navy)); }
+  .practice-card[data-cat="strategy"] { --cat: var(--navy); }
+  .practice-card[data-cat="hr"] { --cat: #3E7D6B; }
+  .practice-card[data-cat="finance"] { --cat: var(--amber); }
+  .practice-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .practice-code { font-size: 0.8rem; font-weight: 700; color: var(--soft); }
+  .practice-term { font-size: 0.82rem; font-weight: 700; color: var(--navy); background: var(--bg); padding: 4px 10px; border-radius: 6px; }
+  .practice-title { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1.38; margin: 14px 0 10px; }
+  .practice-desc { font-size: 0.96rem; color: var(--soft); }
+  .practice-specs { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin-bottom: 14px; }
+  .practice-specs th, .practice-specs td { padding: 12px 0; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+  .practice-specs th { width: 100px; color: var(--soft); font-weight: 600; white-space: nowrap; padding-right: 12px; }
+  .practice-specs td { font-weight: 700; }
+  .practice-btn { width: 100%; padding: 14px; border-radius: 10px; border: 1.5px solid var(--navy); background: var(--white); color: var(--navy); font-family: var(--font); font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .practice-btn:hover { background: var(--navy); color: #fff; }
+
+  /* ---------- 3. 절차 + 진단 ---------- */
+  #diagnosis { background: var(--white); }
+  .process { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 48px; position: relative; }
+  .process::before { content: ""; position: absolute; left: 0; right: 0; top: 19px; height: 2px; background: var(--line); }
+  .process li { list-style: none; padding-right: 20px; position: relative; }
+  .process b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--white); border: 2px solid var(--navy); color: var(--navy); font-weight: 800; margin-bottom: 14px; position: relative; }
+  .process li:last-child b { background: var(--navy); color: #fff; }
+  .process span { display: block; font-size: 1.02rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.45; }
+
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .info-table { width: 100%; border-collapse: collapse; }
+  .info-table th, .info-table td { padding: 16px 0; text-align: left; vertical-align: top; font-size: 0.96rem; border-bottom: 1px solid var(--line); }
+  .info-table tr:first-child th, .info-table tr:first-child td { border-top: 2px solid var(--navy); }
+  .info-table th { width: 128px; font-weight: 600; color: var(--soft); white-space: nowrap; padding-right: 12px; }
+  .info-table tr.hidden { display: none; }
+  .map-actions { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+  .map-actions .btn-outline { padding: 13px 18px; font-size: 0.92rem; }
+
+  .diagnosis-panel { background: var(--navy); color: #fff; border-radius: 22px; padding: 34px 32px; }
+  .diagnosis-panel h3 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 8px; }
+  .diagnosis-panel > p { font-size: 0.95rem; color: rgba(255,255,255,0.7); margin-bottom: 24px; }
+  .form-group { margin-bottom: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .diagnosis-panel label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; color: rgba(255,255,255,0.88); }
+  .diagnosis-panel input, .diagnosis-panel select {
+    width: 100%; padding: 13px 14px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.08); font-family: var(--font); font-size: 0.96rem; color: #fff;
+  }
+  .diagnosis-panel select option { color: var(--ink); }
+  .diagnosis-panel input::placeholder { color: rgba(255,255,255,0.42); }
+  .diagnosis-panel input:focus, .diagnosis-panel select:focus { outline: none; border-color: var(--amber); }
+  .diagnosis-panel .btn-oxford { margin-top: 6px; }
+  .diagnosis-feedback { display: none; margin-top: 16px; padding: 16px 18px; border-radius: 12px; background: rgba(255,255,255,0.08); border-left: 4px solid var(--amber); font-size: 0.92rem; line-height: 1.65; }
+  .flash { animation: flash 1.2s ease; }
+  @keyframes flash { 0%, 40% { border-color: var(--amber); background: rgba(200,149,69,0.22); } }
+
+  footer { background: var(--navy-deep); color: rgba(255,255,255,0.6); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 28px; padding-bottom: 96px; font-size: 0.86rem; }
+
+  .mobile-dock { display: none; }
+
+  @media (max-width: 900px) {
+    .nav-links a:not(.header-cta) { display: none; }
+    .hero-grid, .practice-grid, .visit-grid, .section-head { grid-template-columns: 1fr; }
+    .hero-copy { padding-bottom: 0; }
+    .hero-grid { gap: 40px; }
+    .hero-media .frame { aspect-ratio: 16 / 10; }
+    .section-note { justify-self: start; }
+    .process { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+    .process::before { display: none; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 68px 0; }
+    .brand-sub { display: none; }
+    .pillar-strip, .form-row, .process { grid-template-columns: 1fr; }
+    .pillar-cell, .pillar-cell + .pillar-cell { padding: 14px 0; border-left: none; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .practice-card { padding: 24px 20px 22px; }
+    .diagnosis-panel { padding: 28px 20px; }
+    .info-table th { width: 96px; white-space: normal; }
+    .mobile-dock {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+    }
+    .mobile-dock a { padding: 14px 10px; border-radius: 10px; text-align: center; font-weight: 700; text-decoration: none; font-size: 0.96rem; }
+    .mobile-dock a:first-child { background: var(--white); color: var(--navy); border: 1.5px solid var(--navy); }
+    .mobile-dock a:last-child { background: var(--navy); color: #fff; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .flash { animation: none; } }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-ko" id="navBrandKo">브릿지앤파트너스</span>
+        <span class="brand-sub" id="navBrandSub">MANAGEMENT ADVISORY</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#practices">자문 영역 · 산출물</a>
+        <a href="#diagnosis">수행 방식 및 진단 신청</a>
+        <a href="#diagnosis" class="header-cta">사전 경영진단 신청</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 히어로 -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="advisory-status">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">시니어 파트너 직접 수행 · 기업 비밀유지(NDA) 체결 후 1:1 경영진단 진행</span>
+          </div>
+          <h1 class="hero-title" id="heroTitle">보고서로 끝나지 않고 현장의 숫자와 조직을 바꾸는 실행 자문</h1>
+          <p class="hero-desc" id="heroDesc">매출 정체 원인 진단부터 수익성 개선, 성과 중심 인사·보상 체계 구축, 투자 유치 및 가업승계 로드맵까지 회계사·노무사·전략 컨설턴트 출신 파트너가 대표님과 함께 실행합니다.</p>
+
+          <div class="pillar-strip">
+            <div class="pillar-cell"><div class="pillar-label">수행 주체</div><div class="pillar-value" id="specPartner">파트너 컨설턴트 전담</div></div>
+            <div class="pillar-cell"><div class="pillar-label">표준 프로젝트</div><div class="pillar-value" id="specDuration">4주 진단 / 12주 실행</div></div>
+            <div class="pillar-cell"><div class="pillar-label">사후 코칭</div><div class="pillar-value" id="specFollowup">종료 후 3개월 정착 점검</div></div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#diagnosis" class="btn-oxford">1:1 사전 경영진단 신청</a>
+            <a href="#practices" class="btn-light">자문 모듈 · 산출물 보기</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="frame">
+            <img id="heroImg" src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80" alt="경영 자문 회의실 및 전략 브리핑" />
+            <div class="hero-caption">
+              <span id="heroCaptionLeft">중소·중견기업 맞춤형 턴어라운드 & 스케일업</span>
+              <span id="heroCaptionRight">정부지원 바우처 수행기관</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 핵심 자문 영역 & 산출물 -->
+    <section id="practices">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">핵심 자문 영역 및 산출물</h2>
+          <p class="section-note" id="practiceNote">기업의 현재 성장 단계와 시급한 경영 현안에 맞춰 단일 모듈 또는 통합 자문으로 구성합니다.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="경영컨설팅 영역 분류">
+          <button class="filter-btn active" role="tab" aria-selected="true" data-category="all">전체 자문 영역</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="strategy">성장전략 · 신사업 · 영업</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="hr">인사 · 조직 · 성과보상(HR)</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="finance">재무 · 원가 · 투자 · 승계</button>
+        </div>
+
+        <div class="practice-grid" id="practiceGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. 수행 절차 + 사전 진단 신청 -->
+    <section id="diagnosis">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">자문 수행 절차 및 사전 진단 신청</h2>
+          <p class="section-note" id="diagnosisNote">첫 미팅(60분)에서는 최근 3개년 재무제표와 조직도를 바탕으로 핵심 병목 지점을 1차 진단합니다.</p>
+        </div>
+
+        <ol class="process" id="processSteps" aria-label="진행 프로세스"></ol>
+
+        <div class="visit-grid">
+          <div>
+            <table class="info-table">
+              <tbody>
+                <tr><th>주요 고객군</th><td id="infoClients">연매출 20억~500억 규모 제조·유통·IT·프랜차이즈 중소·중견기업</td></tr>
+                <tr class="hidden" id="processRow"><th>진행 프로세스</th><td id="infoProcess">① 비밀유지(NDA) 및 예비 진단 → ② 현장 인터뷰·데이터 분석 → ③ 실행안 도출 → ④ 임직원 내재화 코칭</td></tr>
+                <tr><th>파트너 구성</th><td id="infoPartners">글로벌 전략펌 출신 대표 파트너, 공인회계사(CPA), 공인노무사, 기업가치평가사 협업</td></tr>
+                <tr><th>바우처 연계</th><td id="infoVoucher">중소벤처기업부 혁신바우처 · 수출바우처 컨설팅 수행기관 등록</td></tr>
+                <tr><th>파트너 직통</th><td><a id="infoPhoneLink" href="tel:02-567-4200" style="color:inherit; font-weight:800;">02-567-4200</a></td></tr>
+                <tr><th>자문 의뢰 메일</th><td id="infoEmail" style="font-weight:700;">advisory@bridge-partners.kr</td></tr>
+                <tr><th>오피스 위치</th><td id="infoAddress">서울특별시 강남구 테헤란로 318, 11층 (선릉역 4번 출구 도보 3분)</td></tr>
+              </tbody>
+            </table>
+            <div class="map-actions">
+              <a id="naverMapBtn" href="https://map.naver.com" target="_blank" rel="noopener noreferrer" class="btn-outline">네이버 지도로 위치 보기</a>
+              <a id="kakaoMapBtn" href="https://map.kakao.com" target="_blank" rel="noopener noreferrer" class="btn-outline">카카오맵 길찾기</a>
+            </div>
+          </div>
+
+          <div class="diagnosis-panel">
+            <h3>대표이사 1:1 사전 경영진단 신청</h3>
+            <p>현재 가장 시급한 경영 과제와 기업 현황을 남겨주시면 담당 파트너가 직접 연락드립니다.</p>
+
+            <form id="consultingForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="advisoryTopic">희망 자문 영역</label>
+                  <select id="advisoryTopic" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="companyScale">업종 / 대략적 매출·인원 규모</label>
+                  <input type="text" id="companyScale" placeholder="예: 제조업 / 매출 85억 / 임직원 32명" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="keyIssue">핵심 고민 과제 (한 줄 요약)</label>
+                <input type="text" id="keyIssue" placeholder="예: 매출은 늘어나는데 영업이익률이 줄어드는 원가·조직 구조 개선" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="execName">기업명 / 직함 · 성함</label>
+                  <input type="text" id="execName" placeholder="예: (주)대성테크 이정훈 대표" required />
+                </div>
+                <div class="form-group">
+                  <label for="execPhone">직통 연락처</label>
+                  <input type="tel" id="execPhone" placeholder="010-0000-0000" required />
+                </div>
+              </div>
+              <button type="submit" class="btn-oxford" style="width:100%;">사전 경영진단 신청 내용 정리하기</button>
+            </form>
+
+            <div class="diagnosis-feedback" id="consultingFeedback" role="status"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span id="footerBizInfo">브릿지앤파트너스 경영자문(주) · 대표 파트너 최민규 · 사업자등록번호 214-88-56789</span>
+      <span>© 2026 Bridge & Partners Advisory. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <div class="mobile-dock">
+    <a id="mobileCallBtn" href="tel:02-567-4200">파트너 직통 문의</a>
+    <a href="#diagnosis">사전 경영진단 신청</a>
+  </div>
+
+<script>
+  /* ==========================================================================
+     [경영컨설팅 · 세무·노무·전략 자문펌 대표님 전용 커스터마이징 구역]
+     아래 따옴표("") 안의 텍스트, 자문 모듈, 파트너 정보만 바꾸면 전체가 자동 반영됩니다.
+     ========================================================================== */
+  const CONSULTING_CONFIG = {
+    brandKo: "브릿지앤파트너스",
+    brandSub: "MANAGEMENT ADVISORY",
+    isAcceptingClients: true,
+    statusMessage: "시니어 파트너 직접 수행 · 기업 비밀유지(NDA) 체결 후 1:1 경영진단 진행",
+
+    heroTitle: "보고서로 끝나지 않고 현장의 숫자와 조직을 바꾸는 실행 자문",
+    heroDesc: "매출 정체 원인 진단부터 수익성 개선, 성과 중심 인사·보상 체계 구축, 투자 유치 및 가업승계 로드맵까지 회계사·노무사·전략 컨설턴트 출신 파트너가 대표님과 함께 실행합니다.",
+    specPartner: "파트너 컨설턴트 전담",
+    specDuration: "4주 진단 / 12주 실행",
+    specFollowup: "종료 후 3개월 정착 점검",
+
+    heroImageUrl: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80",
+    heroCaptionLeft: "중소·중견기업 맞춤형 턴어라운드 & 스케일업",
+    heroCaptionRight: "정부지원 바우처 수행기관",
+
+    practiceNote: "기업의 현재 성장 단계와 시급한 경영 현안에 맞춰 단일 모듈 또는 통합 자문으로 구성합니다.",
+    diagnosisNote: "첫 미팅(60분)에서는 최근 3개년 재무제표와 조직도를 바탕으로 핵심 병목 지점을 1차 진단합니다.",
+    clients: "연매출 20억~500억 규모 제조·유통·IT·프랜차이즈 중소·중견기업",
+    process: "① 비밀유지(NDA) 및 예비 진단 → ② 현장 인터뷰·데이터 분석 → ③ 실행안 도출 → ④ 임직원 내재화 코칭",
+    partners: "글로벌 전략펌 출신 대표 파트너, 공인회계사(CPA), 공인노무사, 기업가치평가사 협업",
+    voucher: "중소벤처기업부 혁신바우처 · 수출바우처 컨설팅 수행기관 등록",
+    phone: "02-567-4200",
+    email: "advisory@bridge-partners.kr",
+    address: "서울특별시 강남구 테헤란로 318, 11층 (선릉역 4번 출구 도보 3분)",
+    naverMapUrl: "https://map.naver.com",
+    kakaoMapUrl: "https://map.kakao.com",
+    footerText: "브릿지앤파트너스 경영자문(주) · 대표 파트너 최민규 · 사업자등록번호 214-88-56789",
+
+    // 신청서 "희망 자문 영역" 선택 목록 (비워 두면 아래 자문 모듈 이름으로 채워집니다)
+    topics: [
+      "중장기 성장전략 · 신사업 · 수익성 개선",
+      "인사평가 · 연봉제 · 직무급 · 조직문화 개편",
+      "원가절감 · 관리회계 · 투자유치(IR) · M&A",
+      "가업승계 · 지배구조 · 법인세무 리스크 진단"
+    ],
+
+    // 자문 영역 모듈 리스트 (category: "strategy" | "hr" | "finance")
+    practices: [
+      {
+        category: "strategy",
+        code: "MOD-01 · GROWTH & PROFIT",
+        term: "표준 8–12주",
+        title: "수익성 턴어라운드 및 중장기 사업전략 수립",
+        desc: "제품·거래처별 공헌이익을 정밀 분해하여 적자 사업 구조를 정리하고, 핵심 역량 기반의 B2B 신규 판로 및 가격 전략을 재설계합니다.",
+        target: "매출 대비 영업이익률이 하락 중인 제조·유통 기업",
+        deliverables: "사업부별 손익 분석 모델, 3개년 실행 로드맵, 월간 KPI 대시보드"
+      },
+      {
+        category: "hr",
+        code: "MOD-02 · HR & REWARD",
+        term: "표준 6–10주",
+        title: "공정한 성과평가 · KPI 및 성과급 보상체계 구축",
+        desc: "연공서열식 임금 구조에서 벗어나 부서·개인별 핵심성과지표(KPI)를 정렬하고, 노무 리스크 없는 합리적 인센티브 제도를 정착시킵니다.",
+        target: "임직원 15인~150인 규모로 중간관리자 육성이 필요한 기업",
+        deliverables: "직무기술서, 부서별 KPI 평가표, 성과연봉·인센티브 규정집"
+      },
+      {
+        category: "finance",
+        code: "MOD-03 · COST & FINANCE",
+        term: "표준 6–8주",
+        title: "관리회계 · 원가계산 시스템 및 투자유치(IR) 자문",
+        desc: "세무 기장용 결산이 아닌 대표이사의 의사결정을 돕는 실시간 원가·현금흐름 관리 체계를 구축하고, 기관 투자 유치용 사업계획서를 고도화합니다.",
+        target: "원가 파악이 어려운 제조·건설사 및 시리즈 A/B 투자 준비 기업",
+        deliverables: "표준원가 산출 시트, 월간 자금수지 예측표, IR 피치덱 및 재무추정 모델"
+      },
+      {
+        category: "finance",
+        code: "MOD-04 · SUCCESSION & GOVERNANCE",
+        term: "상시 · 프로젝트형",
+        title: "가업승계 로드맵 · 지배구조 및 명의신탁·가지급금 정리",
+        desc: "기업가치 평가를 선행하여 가업상속공제 요건 충족, 지주회사 전환, 가지급금·차명주식 정리를 세무·법무 전문가와 함께 안전하게 실행합니다.",
+        target: "창업 15년 이상으로 지분 이전 및 승계를 준비 중인 법인 대표",
+        deliverables: "기업가치 평가 리포트, 단계별 지분·세무 시뮬레이션 실행안"
+      }
+    ]
+  };
+
+  /* ==========================================================================
+     화면 자동 반영 스크립트 (수정 불필요)
+     ========================================================================== */
+  const C = CONSULTING_CONFIG;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const hideIf = (el, cond) => { if (el) el.style.display = cond ? "none" : ""; };
+
+  document.title = `${C.brandKo} — 경영전략 및 조직·재무 자문`;
+  $("navBrandKo").textContent = C.brandKo;
+  $("navBrandSub").textContent = C.brandSub;
+  hideIf($("navBrandSub"), !C.brandSub);
+
+  if (!C.isAcceptingClients) $("statusDot").classList.add("limited");
+  $("statusText").textContent = C.statusMessage;
+  hideIf($("statusText").parentElement, !C.statusMessage);
+
+  $("heroTitle").textContent = C.heroTitle;
+  $("heroDesc").textContent = C.heroDesc;
+  $("specPartner").textContent = C.specPartner;
+  $("specDuration").textContent = C.specDuration;
+  $("specFollowup").textContent = C.specFollowup;
+  ["specPartner", "specDuration", "specFollowup"].forEach(id => hideIf($(id).closest(".pillar-cell"), !C[id]));
+  hideIf(document.querySelector(".pillar-strip"), !C.specPartner && !C.specDuration && !C.specFollowup);
+
+  $("heroImg").src = C.heroImageUrl;
+  $("heroCaptionLeft").textContent = C.heroCaptionLeft;
+  $("heroCaptionRight").textContent = C.heroCaptionRight;
+  hideIf($("heroCaptionLeft"), !C.heroCaptionLeft);
+  hideIf($("heroCaptionRight"), !C.heroCaptionRight);
+
+  $("practiceNote").textContent = C.practiceNote;
+  hideIf($("practiceNote"), !C.practiceNote);
+  if (C.diagnosisNote !== undefined) { $("diagnosisNote").textContent = C.diagnosisNote; hideIf($("diagnosisNote"), !C.diagnosisNote); }
+
+  $("infoClients").textContent = C.clients;
+  $("infoProcess").textContent = C.process;
+  $("infoPartners").textContent = C.partners;
+  $("infoVoucher").textContent = C.voucher;
+  [["infoClients", "clients"], ["infoPartners", "partners"], ["infoVoucher", "voucher"]].forEach(([id, k]) => hideIf($(id).parentElement, !C[k]));
+
+  /* 진행 프로세스: ①②③④ 로 적혀 있으면 단계로, 아니면 표 안에 그대로 */
+  (function () {
+    if (!C.process) { $("processSteps").style.display = "none"; return; }
+    const steps = C.process.split(/\s*(?:→|->)\s*/).map(s => s.replace(/^[①-⑳]\s*/, "").trim()).filter(Boolean);
+    if (steps.length >= 2) {
+      $("processSteps").innerHTML = steps.map((s, i) => `<li><b>${i + 1}</b><span>${esc(s)}</span></li>`).join("");
+    } else {
+      $("processSteps").style.display = "none";
+      $("processRow").classList.remove("hidden");
+    }
+  })();
+
+  const phoneLink = $("infoPhoneLink");
+  phoneLink.textContent = C.phone;
+  phoneLink.href = `tel:${C.phone}`;
+  $("mobileCallBtn").href = `tel:${C.phone}`;
+
+  $("infoEmail").textContent = C.email;
+  hideIf($("infoEmail").parentElement, !C.email);
+  $("infoAddress").textContent = C.address;
+  $("naverMapBtn").href = C.naverMapUrl;
+  $("kakaoMapBtn").href = C.kakaoMapUrl;
+  $("footerBizInfo").textContent = C.footerText;
+
+  /* 신청서 희망 자문 영역 목록 */
+  const topics = (C.topics && C.topics.length) ? C.topics : C.practices.map(p => p.title);
+  $("advisoryTopic").innerHTML = topics.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+
+  // 자문 영역 그리드 렌더링
+  const practiceGrid = $("practiceGrid");
+  const filterBtns = document.querySelectorAll(".filter-btn");
+
+  function renderPractices(filter = "all") {
+    const list = filter === "all" ? C.practices : C.practices.filter(p => p.category === filter);
+
+    practiceGrid.innerHTML = list.map(item => `
+      <article class="practice-card" data-cat="${esc(item.category)}">
+        <div>
+          <div class="practice-header">
+            <span class="practice-code">${esc(item.code || "")}</span>
+            ${item.term ? `<span class="practice-term">${esc(item.term)}</span>` : ""}
+          </div>
+          <h3 class="practice-title">${esc(item.title)}</h3>
+          <p class="practice-desc">${esc(item.desc)}</p>
+        </div>
+        <div>
+          ${(item.target || item.deliverables) ? `<table class="practice-specs">
+            <tbody>
+              ${item.target ? `<tr><th>권장 대상</th><td>${esc(item.target)}</td></tr>` : ""}
+              ${item.deliverables ? `<tr><th>핵심 산출물</th><td>${esc(item.deliverables)}</td></tr>` : ""}
+            </tbody>
+          </table>` : ""}
+          <button type="button" class="practice-btn" data-title="${esc(item.title)}">이 주제로 사전 진단 신청</button>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  practiceGrid.addEventListener("click", (e) => {
+    const btn = e.target.closest(".practice-btn");
+    if (btn) selectPractice(btn.dataset.title);
+  });
+
+  filterBtns.forEach(btn => {
+    const c = btn.dataset.category;
+    if (c !== "all" && !C.practices.some(p => p.category === c)) btn.style.display = "none";
+    btn.addEventListener("click", () => {
+      filterBtns.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      renderPractices(c);
+    });
+  });
+  hideIf(document.querySelector(".filter-bar"), new Set(C.practices.map(p => p.category)).size < 2);
+
+  renderPractices("all");
+
+  // 자문 주제 선택 시 하단 사전 진단 폼에 자동 반영
+  function selectPractice(practiceTitle) {
+    const issueInput = $("keyIssue");
+    issueInput.value = `[관심 모듈: ${practiceTitle}] `;
+    issueInput.classList.remove("flash"); void issueInput.offsetWidth; issueInput.classList.add("flash");
+    const sel = $("advisoryTopic");
+    const match = [...sel.options].find(o => o.value === practiceTitle);
+    if (match) sel.value = practiceTitle;
+    $("diagnosis").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => $("companyScale").focus(), 450);
+  }
+
+  // 사전 경영진단 폼 제출 처리
+  const consultingForm = $("consultingForm");
+  const consultingFeedback = $("consultingFeedback");
+
+  consultingForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const topic = $("advisoryTopic").value;
+    const scale = $("companyScale").value;
+    const issue = $("keyIssue").value;
+    const exec = $("execName").value;
+    const phone = $("execPhone").value;
+
+    const summary = `[${C.brandKo} 사전 경영진단 신청]\n- 희망영역: ${topic}\n- 업종/규모: ${scale}\n- 핵심과제: ${issue}\n- 기업/대표자: ${exec}\n- 연락처: ${phone}`;
+
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(summary).catch(() => {});
+    }
+
+    consultingFeedback.style.display = "block";
+    consultingFeedback.innerHTML = `
+      <strong>사전 경영진단 신청 내용이 클립보드에 복사되었습니다.</strong><br/>
+      파트너 직통 번호(<strong>${esc(C.phone)}</strong>)로 문자 붙여넣기${C.email ? ` 또는 이메일(<strong>${esc(C.email)}</strong>)로` : "로"} 보내주시면 비밀유지서약(NDA) 안내와 함께 미팅 일정을 잡아드립니다.
+    `;
+  });
+</script>
+</body>
+</html>

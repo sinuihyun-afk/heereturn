@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>그린라인 아웃도어 클럽 — 수상레저 · 트레킹 · 강습 센터</title>
+
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+<style>
+  /* ==========================================================================
+     색상: 아래 값만 바꾸면 전체 분위기가 바뀝니다.
+     ========================================================================== */
+  :root {
+    --forest: #17402F;     /* 주 색상 (침엽수림) */
+    --forest-deep: #0F2C20;
+    --sunset: #E8692E;     /* 포인트 (노을 · 이정표 오렌지) */
+    --sky: #DDEBE6;        /* 보조 면 (맑은 물빛) */
+    --sand: #F5F3EC;       /* 바탕 */
+    --white: #FFFFFF;
+    --ink: #172019;
+    --soft: #56625A;
+    --line: rgba(23, 32, 25, 0.1);
+
+    --font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --max: 1160px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; background: var(--sand); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  body { line-height: 1.62; word-break: keep-all; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--sunset); outline-offset: 3px; border-radius: 8px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- 상단 ---------- */
+  .site-header { position: absolute; top: 0; left: 0; right: 0; z-index: 40; }
+  .site-header.stuck { position: fixed; background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); }
+  .header-inner { max-width: var(--max); margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: #fff; }
+  .site-header.stuck .header-inner { color: var(--ink); }
+  .brand-lockup { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand-mark { width: 32px; height: 32px; border-radius: 50%; background: var(--sunset); position: relative; overflow: hidden; flex-shrink: 0; }
+  .brand-mark::after { content: ""; position: absolute; left: -4px; right: -4px; bottom: 0; height: 14px; background: var(--forest); clip-path: polygon(0 100%, 0 40%, 30% 0, 55% 55%, 75% 20%, 100% 60%, 100% 100%); }
+  .brand-ko { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; }
+  .brand-coord { font-size: 0.74rem; font-weight: 600; opacity: 0.7; white-space: nowrap; }
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-links a { font-size: 0.92rem; font-weight: 600; text-decoration: none; padding: 9px 13px; border-radius: 999px; opacity: 0.86; }
+  .nav-links a:hover { opacity: 1; background: rgba(255,255,255,0.14); }
+  .site-header.stuck .nav-links a:hover { background: var(--sky); }
+  .nav-links .header-cta { background: var(--sunset); color: #fff; opacity: 1; padding: 10px 18px; }
+  .nav-links .header-cta:hover { background: #D45A22; }
+  .site-header.stuck .nav-links .header-cta:hover { background: #D45A22; }
+
+  section { padding: 96px 0; }
+
+  /* ---------- 1. 히어로 (사진 전면) ---------- */
+  .hero { position: relative; padding: 0; min-height: 720px; display: flex; align-items: flex-end; color: #fff; background: var(--forest-deep); overflow: hidden; }
+  .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,44,32,0.55) 0%, rgba(15,44,32,0.1) 30%, rgba(15,44,32,0.35) 55%, rgba(15,44,32,0.92) 100%); }
+  .hero-inner { position: relative; z-index: 1; width: 100%; padding-top: 140px; padding-bottom: 84px; }
+  .field-status { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 12px; border-radius: 999px; background: rgba(255,255,255,0.16); backdrop-filter: blur(8px); font-size: 0.9rem; font-weight: 600; margin-bottom: 24px; }
+  .status-dot { width: 10px; height: 10px; border-radius: 50%; background: #7BE0A6; box-shadow: 0 0 0 4px rgba(123,224,166,0.25); flex-shrink: 0; }
+  .status-dot.weather { background: var(--sunset); box-shadow: 0 0 0 4px rgba(232,105,46,0.3); }
+  .hero-title { font-size: clamp(2.4rem, 5.6vw, 4.4rem); font-weight: 850; line-height: 1.1; letter-spacing: -0.055em; max-width: 15em; margin-bottom: 20px; }
+  .hero-desc { font-size: 1.08rem; color: rgba(255,255,255,0.84); max-width: 50ch; margin-bottom: 32px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+  .hero-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+  .hero-caption { display: flex; gap: 8px; flex-wrap: wrap; }
+  .hero-caption span { font-size: 0.84rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,0.35); }
+  #heroCaptionRight { background: rgba(255,255,255,0.92); color: var(--forest); font-weight: 700; }
+
+  .btn-spruce, .btn-outline, .btn-sunset, .btn-glass {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 16px 26px; border-radius: 999px; font-family: var(--font); font-size: 0.98rem; font-weight: 700;
+    text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: background .15s ease, transform .1s ease;
+  }
+  .btn-sunset:active, .btn-spruce:active { transform: scale(0.98); }
+  .btn-sunset { background: var(--sunset); color: #fff; }
+  .btn-sunset:hover { background: #D45A22; }
+  .btn-glass { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.4); backdrop-filter: blur(6px); }
+  .btn-glass:hover { background: rgba(255,255,255,0.24); }
+  .btn-spruce { background: var(--forest); color: #fff; }
+  .btn-spruce:hover { background: var(--forest-deep); }
+  .btn-outline { background: var(--white); color: var(--ink); border-color: var(--line); }
+  .btn-outline:hover { border-color: var(--forest); }
+
+  .field-strip { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: -44px; }
+  .field-cell { background: var(--white); border-radius: 20px; padding: 22px 24px; display: flex; gap: 14px; align-items: center; box-shadow: 0 16px 34px -24px rgba(15,44,32,0.45); }
+  .field-icon { width: 44px; height: 44px; border-radius: 14px; background: var(--sky); display: grid; place-items: center; flex-shrink: 0; }
+  .field-icon svg { width: 22px; height: 22px; }
+  .field-label { font-size: 0.82rem; font-weight: 600; color: var(--soft); }
+  .field-value { font-size: 1.04rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+
+  /* ---------- 공통 제목 ---------- */
+  .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; margin-bottom: 34px; }
+  .section-title { font-size: clamp(1.9rem, 3.8vw, 2.9rem); font-weight: 850; line-height: 1.16; letter-spacing: -0.05em; }
+  .section-note { font-size: 1rem; color: var(--soft); justify-self: end; max-width: 46ch; }
+
+  /* ---------- 2. 프로그램 ---------- */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .filter-btn { padding: 11px 18px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--white); color: var(--soft); font-family: var(--font); font-size: 0.93rem; font-weight: 700; cursor: pointer; }
+  .filter-btn:hover { color: var(--ink); border-color: var(--forest); }
+  .filter-btn.active { background: var(--forest); border-color: var(--forest); color: #fff; }
+
+  .course-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .course-card { background: var(--white); border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; }
+  .course-thumb { position: relative; aspect-ratio: 16 / 10; background: var(--sky); }
+  .course-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .course-badge { position: absolute; top: 16px; left: 16px; background: var(--sunset); color: #fff; padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; }
+  .course-time { position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.92); color: var(--forest); padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; }
+  .course-body { padding: 24px 26px 26px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 20px; }
+  .course-title { font-size: 1.26rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1.36; margin-bottom: 8px; }
+  .course-desc { font-size: 0.95rem; color: var(--soft); margin-bottom: 16px; }
+  .course-specs { display: grid; gap: 8px; }
+  .course-specs div { display: flex; gap: 10px; font-size: 0.9rem; align-items: baseline; }
+  .course-specs dt { flex-shrink: 0; width: 70px; color: var(--soft); font-weight: 600; }
+  .course-specs dd { font-weight: 700; }
+  .course-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px dashed var(--line); }
+  .course-price { font-size: 1.4rem; font-weight: 850; letter-spacing: -0.04em; line-height: 1.2; }
+  .course-price small { display: block; font-size: 0.8rem; font-weight: 500; color: var(--soft); letter-spacing: 0; margin-top: 2px; }
+  .course-book-btn { padding: 13px 20px; border-radius: 999px; border: none; background: var(--forest); color: #fff; font-family: var(--font); font-size: 0.94rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .course-book-btn:hover { background: var(--sunset); }
+
+  /* ---------- 3. 집결지 + 예약 ---------- */
+  #visit { background: var(--sky); }
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .info-card { background: var(--white); border-radius: 26px; padding: 10px 26px 4px; }
+  .info-table { width: 100%; border-collapse: collapse; }
+  .info-table th, .info-table td { padding: 16px 0; text-align: left; vertical-align: top; font-size: 0.96rem; border-bottom: 1px solid var(--line); }
+  .info-table tr:last-child th, .info-table tr:last-child td { border-bottom: none; }
+  .info-table th { width: 124px; font-weight: 600; color: var(--soft); white-space: nowrap; padding-right: 12px; }
+  .map-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .map-actions .btn-outline { padding: 13px 20px; font-size: 0.92rem; }
+
+  .reserve-panel { background: var(--forest); color: #fff; border-radius: 26px; padding: 34px 32px; }
+  .reserve-panel h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 8px; }
+  .reserve-panel > p { font-size: 0.95rem; color: rgba(255,255,255,0.72); margin-bottom: 24px; }
+  .form-group { margin-bottom: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .reserve-panel label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; color: rgba(255,255,255,0.9); }
+  .reserve-panel input, .reserve-panel select {
+    width: 100%; padding: 13px 16px; border-radius: 14px; border: 1.5px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.08); font-family: var(--font); font-size: 0.96rem; color: #fff;
+  }
+  .reserve-panel select option { color: var(--ink); }
+  .reserve-panel input::placeholder { color: rgba(255,255,255,0.42); }
+  .reserve-panel input:focus, .reserve-panel select:focus { outline: none; border-color: var(--sunset); }
+  .reserve-panel .btn-sunset { margin-top: 6px; }
+  .reserve-feedback { display: none; margin-top: 16px; padding: 16px 18px; border-radius: 14px; background: rgba(255,255,255,0.1); border-left: 4px solid var(--sunset); font-size: 0.92rem; line-height: 1.65; }
+  .flash { animation: flash 1.2s ease; }
+  @keyframes flash { 0%, 40% { border-color: var(--sunset); background: rgba(232,105,46,0.22); } }
+
+  footer { background: var(--forest-deep); color: rgba(255,255,255,0.6); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 28px; padding-bottom: 96px; font-size: 0.86rem; }
+
+  .mobile-dock { display: none; }
+
+  @media (max-width: 920px) {
+    .nav-links a:not(.header-cta) { display: none; }
+    .course-grid, .visit-grid, .section-head { grid-template-columns: 1fr; }
+    .section-note { justify-self: start; }
+    .field-strip { grid-template-columns: 1fr; margin-top: -30px; }
+    .hero { min-height: 640px; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 68px 0; }
+    .brand-coord { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero { min-height: 600px; }
+    .hero-inner { padding-top: 110px; padding-bottom: 56px; }
+    .course-body { padding: 20px 18px 22px; }
+    .course-footer { flex-wrap: wrap; }
+    .reserve-panel { padding: 28px 20px; }
+    .info-card { padding: 4px 18px; }
+    .info-table th { width: 96px; white-space: normal; }
+    .mobile-dock {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+    }
+    .mobile-dock a { padding: 14px 10px; border-radius: 999px; text-align: center; font-weight: 700; text-decoration: none; font-size: 0.96rem; }
+    .mobile-dock a:first-child { background: var(--white); color: var(--forest); border: 1.5px solid var(--forest); }
+    .mobile-dock a:last-child { background: var(--sunset); color: #fff; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .flash { animation: none; } }
+</style>
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#" class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-ko" id="navBrandKo">그린라인 아웃도어 클럽</span>
+        <span class="brand-coord" id="navBrandCoord">BASECAMP · 37.82°N</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#courses">체험 · 강습 코스</a>
+        <a href="#visit">안전 수칙 및 집결지</a>
+        <a href="#visit" class="header-cta">체험 · 강습 예약</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 히어로 -->
+    <section class="hero">
+      <img id="heroImg" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80" alt="수상 레저 및 아웃도어 카약 체험" />
+      <div class="wrap hero-inner">
+        <div class="field-status">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">오늘 현장 정상 운영 · 수위·풍속 양호 · 전문 강사 상시 동행</span>
+        </div>
+        <h1 class="hero-title" id="heroTitle">장비 없이 몸만 오셔도 시작할 수 있는 계절 아웃도어 베이스캠프</h1>
+        <p class="hero-desc" id="heroDesc">국가 공인 수상·산악 안전요원 자격을 갖춘 전문 인스트럭터가 입문 강습부터 장비 세팅까지 함께합니다. 개인 체험부터 가족 나들이, 기업 워크숍까지 안전하게 즐기세요.</p>
+        <div class="hero-actions">
+          <a href="#visit" class="btn-sunset">일정 확인 및 체험 예약</a>
+          <a href="#courses" class="btn-glass">프로그램 · 요금 보기</a>
+        </div>
+        <div class="hero-bottom">
+          <div class="hero-caption">
+            <span id="heroCaptionLeft">북한강 청정 수역 · 투어링 카약 & SUP</span>
+            <span id="heroCaptionRight">온수 샤워실 · 락커 완비</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="field-strip">
+        <div class="field-cell">
+          <span class="field-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#17402F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 2 5 5 5 9a5 5 0 0 1-10 0c0-4 2-7 5-9z"/><path d="M12 12v9"/></svg></span>
+          <div><div class="field-label">장비 대여</div><div class="field-value" id="specGear">전 코스 기본 포함</div></div>
+        </div>
+        <div class="field-cell">
+          <span class="field-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#17402F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div><div class="field-label">입문자 강습</div><div class="field-value" id="specBeginner">출발 전 20분 안전 교육</div></div>
+        </div>
+        <div class="field-cell">
+          <span class="field-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#17402F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <div><div class="field-label">안전 보험</div><div class="field-value" id="specInsurance">배상책임보험 전원 가입</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 체험 프로그램 및 강습 코스 -->
+    <section id="courses">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">체험 프로그램 및 강습 코스</h2>
+          <p class="section-note" id="courseNote">모든 프로그램에는 안전 장비 대여, 기초 강습, 온수 샤워실 이용이 포함됩니다.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="레저 프로그램 분류">
+          <button class="filter-btn active" role="tab" aria-selected="true" data-category="all">전체 프로그램</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="water">카약 · 패들보드(SUP)</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="camp">캠프닉 · 글램핑 데이</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="lesson">입문 자격 · 집중 강습</button>
+        </div>
+
+        <div class="course-grid" id="courseGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. 집결지 안내 및 체험 예약 -->
+    <section id="visit">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">집결지 안내 및 체험 예약 문의</h2>
+          <p class="section-note" id="visitNote">우천·강풍 등 기상 특보 발효 시 100% 전액 환불 또는 일정 변경을 지원합니다.</p>
+        </div>
+
+        <div class="visit-grid">
+          <div>
+            <div class="info-card">
+              <table class="info-table">
+                <tbody>
+                  <tr><th>운영시간</th><td id="infoHours">매일 09:00 - 18:30 (1부 10:00 / 2부 13:30 / 3부 선셋 16:00)</td></tr>
+                  <tr><th>개인 준비물</th><td id="infoGear">여벌 옷, 수건, 젖어도 되는 아쿠아슈즈 또는 샌들 (탈수기·드라이어 구비)</td></tr>
+                  <tr><th>부대시설</th><td id="infoFacility">남녀 분리 온수 샤워실, 개인 사물함, 강변 휴식 데크, 전용 주차 30대</td></tr>
+                  <tr><th>기상 규정</th><td id="infoWeather">일반 비에는 정상 운영하며, 풍랑·호우주의보 시 전액 환불 처리</td></tr>
+                  <tr><th>베이스캠프 전화</th><td><a id="infoPhoneLink" href="tel:031-582-7979" style="color:inherit; font-weight:800;">031-582-7979</a></td></tr>
+                  <tr><th>집결지 주소</th><td id="infoAddress">경기도 가평군 청평면 북한강로 1642 (청평역 차량 10분 · 픽업 사전 문의)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="map-actions">
+              <a id="naverPlaceBtn" href="https://map.naver.com" target="_blank" rel="noopener noreferrer" class="btn-outline">네이버 예약 · 지도 보기</a>
+              <a id="kakaoMapBtn" href="https://map.kakao.com" target="_blank" rel="noopener noreferrer" class="btn-outline">카카오맵 길찾기</a>
+            </div>
+          </div>
+
+          <div class="reserve-panel">
+            <h3>체험 일정 · 강습 예약 신청</h3>
+            <p>희망 날짜와 인원, 코스를 남겨주시면 담당 강사가 확인 후 안내 문자를 드립니다.</p>
+
+            <form id="leisureForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="visitDate">희망 날짜 및 타임</label>
+                  <input type="text" id="visitDate" placeholder="예: 이번 주 일요일 오후 1시 30분" required />
+                </div>
+                <div class="form-group">
+                  <label for="partySize">참여 인원</label>
+                  <input type="text" id="partySize" placeholder="예: 성인 2명, 초등학생 1명" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="selectedCourse">희망 프로그램명</label>
+                <input type="text" id="selectedCourse" placeholder="예: 선셋 투어링 카약 90분 체험" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="bookerName">예약자 성함</label>
+                  <input type="text" id="bookerName" placeholder="예: 최현우" required />
+                </div>
+                <div class="form-group">
+                  <label for="bookerPhone">연락처</label>
+                  <input type="tel" id="bookerPhone" placeholder="010-0000-0000" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="groupOption">방문 형태 · 추가 문의 (선택)</label>
+                <select id="groupOption"></select>
+              </div>
+              <button type="submit" class="btn-sunset" style="width:100%;">체험 예약 내용 정리하기</button>
+            </form>
+
+            <div class="reserve-feedback" id="leisureFeedback" role="status"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span id="footerBizInfo">그린라인 아웃도어 클럽 · 대표 오승민 · 수상레저사업 등록 제2026-가평-08호 · 사업자등록번호 890-12-34567</span>
+      <span>© 2026 Greenline Outdoor Club. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <div class="mobile-dock">
+    <a id="mobileCallBtn" href="tel:031-582-7979">현장 직통 전화</a>
+    <a href="#visit">체험 · 강습 예약</a>
+  </div>
+
+<script>
+  /* ==========================================================================
+     [레저 · 아웃도어 센터 대표님 전용 커스터마이징 구역]
+     아래 따옴표("") 안의 텍스트, 프로그램, 요금만 바꾸면 전체 페이지가 자동 반영됩니다.
+     (서핑·카약, 실내 클라이밍, 글램핑·캠프닉, 승마·ATV 등 모든 레저 업종에 활용 가능)
+     ========================================================================== */
+  const LEISURE_CONFIG = {
+    brandKo: "그린라인 아웃도어 클럽",
+    brandCoord: "BASECAMP · 37.82°N",
+    isWeatherGood: true,
+    statusMessage: "오늘 현장 정상 운영 · 수위·풍속 양호 · 전문 강사 상시 동행",
+
+    heroTitle: "장비 없이 몸만 오셔도 시작할 수 있는 계절 아웃도어 베이스캠프",
+    heroDesc: "국가 공인 수상·산악 안전요원 자격을 갖춘 전문 인스트럭터가 입문 강습부터 장비 세팅까지 함께합니다. 개인 체험부터 가족 나들이, 기업 워크숍까지 안전하게 즐기세요.",
+    specGear: "전 코스 기본 포함",
+    specBeginner: "출발 전 20분 안전 교육",
+    specInsurance: "배상책임보험 전원 가입",
+
+    heroImageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80",
+    heroCaptionLeft: "북한강 청정 수역 · 투어링 카약 & SUP",
+    heroCaptionRight: "온수 샤워실 · 락커 완비",
+
+    courseNote: "모든 프로그램에는 안전 장비 대여, 기초 강습, 온수 샤워실 이용이 포함됩니다.",
+    visitNote: "우천·강풍 등 기상 특보 발효 시 100% 전액 환불 또는 일정 변경을 지원합니다.",
+    hours: "매일 09:00 - 18:30 (1부 10:00 / 2부 13:30 / 3부 선셋 16:00)",
+    gear: "여벌 옷, 수건, 젖어도 되는 아쿠아슈즈 또는 샌들 (탈수기·드라이어 구비)",
+    facility: "남녀 분리 온수 샤워실, 개인 사물함, 강변 휴식 데크, 전용 주차 30대",
+    weather: "일반 비에는 정상 운영하며, 풍랑·호우주의보 시 전액 환불 처리",
+    phone: "031-582-7979",
+    address: "경기도 가평군 청평면 북한강로 1642 (청평역 차량 10분 · 픽업 사전 문의)",
+    naverPlaceUrl: "https://map.naver.com",
+    kakaoMapUrl: "https://map.kakao.com",
+    footerText: "그린라인 아웃도어 클럽 · 대표 오승민 · 수상레저사업 등록 제2026-가평-08호 · 사업자등록번호 890-12-34567",
+
+    // 예약 신청서 "방문 형태" 선택 목록
+    groupOptions: [
+      "개인 · 커플 · 가족 체험",
+      "단체 · 기업 워크숍 · 동호회 (10인 이상)",
+      "청평역 무료 픽업 요청 (사전 조율)"
+    ],
+
+    // 체험 프로그램 목록 (category: "water" | "camp" | "lesson")
+    courses: [
+      {
+        category: "water",
+        badge: "입문자 추천",
+        title: "북한강 선셋 투어링 카약 90분",
+        duration: "90 MIN",
+        desc: "잔잔한 물길 위에서 노을을 감상하며 패들링을 배우는 대표 코스로, 수영을 못하셔도 안정감 있는 2인승 카약으로 안전하게 즐기실 수 있습니다.",
+        level: "입문 · 초급 (만 7세 이상 보호자 동반)",
+        included: "카약·패들·구명조끼·방수팩·강사 동행",
+        price: "38,000원",
+        priceSub: "1인 기준 · 2인 이상 출발",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        category: "water",
+        badge: "인기 액티비티",
+        title: "스탠드업 패들보드(SUP) 입문 & 자유 라이딩",
+        duration: "120 MIN",
+        desc: "지상 밸런스 교육 20분 후 물 위에서 일어서서 노를 젓는 패들보드 체험입니다. 전문 강사가 수면 위 기념사진을 촬영해 드립니다.",
+        level: "초급 · 중급",
+        included: "프리미엄 SUP 보드·리쉬·구명조끼·촬영 서비스",
+        price: "45,000원",
+        priceSub: "1인 기준 · 계절 슈트 무료 대여",
+        imageUrl: "https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        category: "camp",
+        badge: "당일 피크닉",
+        title: "리버사이드 캔버스 캠프닉 & 바비큐 데이",
+        duration: "4 HOURS",
+        desc: "텐트 설치와 철수 번거로움 없이 강변 잔디 데크에 세팅된 면 타프와 캠핑 체어, 화로대를 반나절 동안 프라이빗하게 이용하는 패키지입니다.",
+        level: "전 연령 (가족 · 반려견 동반 구역 별도)",
+        included: "타프·테이블·체어 4인 세트·숯불 그릴 제공",
+        price: "89,000원",
+        priceSub: "1사이트(최대 4인) 기준 · 음식 반입 가능",
+        imageUrl: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        category: "lesson",
+        badge: "1:2 소수정예",
+        title: "아웃도어 패들링 원데이 마스터 클래스",
+        duration: "180 MIN",
+        desc: "장거리 투어링을 목표로 하는 분들을 위한 심화 강습으로, 직진 주행·급회전·수상 복귀(셀프 레스큐) 기술까지 체계적으로 익힙니다.",
+        level: "초·중급 (수료증 발급 가능)",
+        included: "전용 투어링 장비 일체 · 이론 및 실기 집중 코칭",
+        price: "95,000원",
+        priceSub: "1인 기준 · 최대 정원 4명",
+        imageUrl: "https://images.unsplash.com/photo-1530870110042-98b2cb110834?auto=format&fit=crop&w=900&q=80"
+      }
+    ]
+  };
+
+  /* ==========================================================================
+     화면 자동 반영 스크립트 (수정 불필요)
+     ========================================================================== */
+  const L = LEISURE_CONFIG;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const hideIf = (el, cond) => { if (el) el.style.display = cond ? "none" : ""; };
+
+  /* 스크롤하면 상단 메뉴를 흰 바탕으로 */
+  const header = $("siteHeader");
+  const onScroll = () => header.classList.toggle("stuck", window.scrollY > 60);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  document.title = `${L.brandKo} — 체험 · 강습 예약 안내`;
+  $("navBrandKo").textContent = L.brandKo;
+  $("navBrandCoord").textContent = L.brandCoord;
+  hideIf($("navBrandCoord"), !L.brandCoord);
+
+  if (!L.isWeatherGood) $("statusDot").classList.add("weather");
+  $("statusText").textContent = L.statusMessage;
+  hideIf($("statusText").parentElement, !L.statusMessage);
+
+  $("heroTitle").textContent = L.heroTitle;
+  $("heroDesc").textContent = L.heroDesc;
+  $("specGear").textContent = L.specGear;
+  $("specBeginner").textContent = L.specBeginner;
+  $("specInsurance").textContent = L.specInsurance;
+  ["specGear", "specBeginner", "specInsurance"].forEach(id => hideIf($(id).closest(".field-cell"), !L[id]));
+  hideIf(document.querySelector(".field-strip"), !L.specGear && !L.specBeginner && !L.specInsurance);
+
+  $("heroImg").src = L.heroImageUrl;
+  $("heroCaptionLeft").textContent = L.heroCaptionLeft;
+  $("heroCaptionRight").textContent = L.heroCaptionRight;
+  hideIf($("heroCaptionLeft"), !L.heroCaptionLeft);
+  hideIf($("heroCaptionRight"), !L.heroCaptionRight);
+
+  $("courseNote").textContent = L.courseNote;
+  hideIf($("courseNote"), !L.courseNote);
+  if (L.visitNote !== undefined) { $("visitNote").textContent = L.visitNote; hideIf($("visitNote"), !L.visitNote); }
+
+  $("infoHours").textContent = L.hours;
+  $("infoGear").textContent = L.gear;
+  $("infoFacility").textContent = L.facility;
+  $("infoWeather").textContent = L.weather;
+  [["infoHours", "hours"], ["infoGear", "gear"], ["infoFacility", "facility"], ["infoWeather", "weather"]].forEach(([id, k]) => hideIf($(id).parentElement, !L[k]));
+
+  const phoneLink = $("infoPhoneLink");
+  phoneLink.textContent = L.phone;
+  phoneLink.href = `tel:${L.phone}`;
+  $("mobileCallBtn").href = `tel:${L.phone}`;
+
+  $("infoAddress").textContent = L.address;
+  $("naverPlaceBtn").href = L.naverPlaceUrl;
+  $("kakaoMapBtn").href = L.kakaoMapUrl;
+  $("footerBizInfo").textContent = L.footerText;
+
+  /* 예약 신청서 방문 형태 목록 */
+  const groups = (L.groupOptions && L.groupOptions.length) ? L.groupOptions : ["개인 · 가족 체험", "단체 (10인 이상)"];
+  $("groupOption").innerHTML = groups.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+
+  // 체험 코스 그리드 렌더링
+  const courseGrid = $("courseGrid");
+  const filterBtns = document.querySelectorAll(".filter-btn");
+
+  function renderCourses(filter = "all") {
+    const list = filter === "all" ? L.courses : L.courses.filter(c => c.category === filter);
+
+    courseGrid.innerHTML = list.map(course => `
+      <article class="course-card">
+        <div class="course-thumb">
+          <img src="${esc(course.imageUrl || L.heroImageUrl)}" alt="${esc(course.title)}" loading="lazy" />
+          ${course.badge ? `<span class="course-badge">${esc(course.badge)}</span>` : ""}
+          ${course.duration ? `<span class="course-time">${esc(course.duration)}</span>` : ""}
+        </div>
+        <div class="course-body">
+          <div>
+            <h3 class="course-title">${esc(course.title)}</h3>
+            ${course.desc ? `<p class="course-desc">${esc(course.desc)}</p>` : ""}
+            ${(course.level || course.included) ? `<dl class="course-specs">
+              ${course.level ? `<div><dt>권장 대상</dt><dd>${esc(course.level)}</dd></div>` : ""}
+              ${course.included ? `<div><dt>포함 내역</dt><dd>${esc(course.included)}</dd></div>` : ""}
+            </dl>` : ""}
+          </div>
+          <div class="course-footer">
+            <div class="course-price">
+              ${esc(course.price)}
+              ${course.priceSub ? `<small>${esc(course.priceSub)}</small>` : ""}
+            </div>
+            <button type="button" class="course-book-btn" data-title="${esc(course.title)}">이 코스로 예약</button>
+          </div>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  courseGrid.addEventListener("click", (e) => {
+    const btn = e.target.closest(".course-book-btn");
+    if (btn) selectCourse(btn.dataset.title);
+  });
+
+  filterBtns.forEach(btn => {
+    const c = btn.dataset.category;
+    if (c !== "all" && !L.courses.some(x => x.category === c)) btn.style.display = "none";
+    btn.addEventListener("click", () => {
+      filterBtns.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      renderCourses(c);
+    });
+  });
+  hideIf(document.querySelector(".filter-bar"), new Set(L.courses.map(x => x.category)).size < 2);
+
+  renderCourses("all");
+
+  // 코스 선택 시 하단 예약 폼에 자동 입력
+  function selectCourse(courseTitle) {
+    const input = $("selectedCourse");
+    input.value = courseTitle;
+    input.classList.remove("flash"); void input.offsetWidth; input.classList.add("flash");
+    $("visit").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => $("visitDate").focus(), 450);
+  }
+
+  // 체험 예약 폼 제출 처리
+  const leisureForm = $("leisureForm");
+  const leisureFeedback = $("leisureFeedback");
+
+  leisureForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const date = $("visitDate").value;
+    const party = $("partySize").value;
+    const course = $("selectedCourse").value;
+    const name = $("bookerName").value;
+    const phone = $("bookerPhone").value;
+    const option = $("groupOption").value;
+
+    const msg = `[${L.brandKo} 체험 예약 문의]\n- 희망일시: ${date}\n- 프로그램: ${course}\n- 참여인원: ${party}\n- 방문형태: ${option}\n- 예약자/연락처: ${name} (${phone})`;
+
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(msg).catch(() => {});
+    }
+
+    leisureFeedback.style.display = "block";
+    leisureFeedback.innerHTML = `
+      <strong>체험 예약 문의 내용이 클립보드에 복사되었습니다.</strong><br/>
+      베이스캠프 직통 번호(<strong>${esc(L.phone)}</strong>)로 문자 붙여넣기 또는 전화 주시면 기상 확인 후 예약 확정 안내를 드립니다.
+    `;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>시그널랩 스튜디오 — AI 콘텐츠 자동화 및 퍼포먼스 마케팅</title>
+
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+<style>
+  /* ==========================================================================
+     색상: 아래 값만 바꾸면 전체 분위기가 바뀝니다.
+     ========================================================================== */
+  :root {
+    --bg: #F2F3F5;
+    --white: #FFFFFF;
+    --ink: #1A1D26;
+    --soft: #5B6070;
+    --line: rgba(26, 29, 38, 0.1);
+    --red: #D8432B;        /* 주 포인트 (주홍) */
+    --red-dark: #B83B24;
+    --cobalt: #2449A8;     /* 보조 포인트 (코발트) */
+    --cobalt-soft: #E3E9F7;
+    --red-soft: #FBE7E3;
+
+    --font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --max: 1140px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; background: var(--bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  body { line-height: 1.62; word-break: keep-all; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- 상단 ---------- */
+  .site-header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(242, 243, 245, 0.86);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner { max-width: var(--max); margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand-lockup { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 9px; background: var(--ink); position: relative; flex-shrink: 0; }
+  .brand-mark::before { content: ""; position: absolute; left: 11px; top: 9px; border-left: 11px solid var(--red); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+  .brand-ko { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; }
+  .brand-tag { font-size: 0.74rem; font-weight: 700; color: var(--cobalt); background: var(--cobalt-soft); padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+  .nav-links { display: flex; align-items: center; gap: 6px; }
+  .nav-links a { font-size: 0.92rem; font-weight: 600; color: var(--soft); text-decoration: none; padding: 9px 12px; border-radius: 10px; }
+  .nav-links a:hover { color: var(--ink); background: var(--white); }
+  .nav-links .header-cta { background: var(--red); color: var(--white); padding: 10px 16px; }
+  .nav-links .header-cta:hover { background: var(--red-dark); color: var(--white); }
+
+  main { padding-bottom: 40px; }
+  section { padding: 96px 0; }
+
+  /* ---------- 1. 히어로 ---------- */
+  .hero { padding: 56px 0 72px; }
+  .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 64px; align-items: center; }
+  .studio-status {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 14px 8px 12px; border-radius: 999px; background: var(--white);
+    font-size: 0.88rem; font-weight: 600; color: var(--soft); margin-bottom: 26px;
+    border: 1px solid var(--line);
+  }
+  .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); flex-shrink: 0; box-shadow: 0 0 0 4px var(--red-soft); }
+  .status-dot.standby { background: var(--cobalt); box-shadow: 0 0 0 4px var(--cobalt-soft); }
+  .hero-title { font-size: clamp(2.3rem, 5.2vw, 4rem); font-weight: 850; line-height: 1.12; letter-spacing: -0.055em; margin-bottom: 22px; }
+  .hero-desc { font-size: 1.08rem; color: var(--soft); max-width: 46ch; margin-bottom: 34px; }
+
+  .metric-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 32px; }
+  .metric-cell { background: var(--white); border-radius: 16px; padding: 18px 18px 20px; }
+  .metric-label { font-size: 0.82rem; font-weight: 600; color: var(--soft); margin-bottom: 6px; }
+  .metric-value { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; }
+  .metric-cell:first-child .metric-value { color: var(--red); }
+
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn-vermilion, .btn-outline {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 16px 24px; border-radius: 12px; font-family: var(--font); font-size: 0.98rem; font-weight: 700;
+    text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: background .15s ease, transform .1s ease;
+  }
+  .btn-vermilion:active, .btn-outline:active { transform: scale(0.98); }
+  .btn-vermilion { background: var(--red); color: var(--white); }
+  .btn-vermilion:hover { background: var(--red-dark); }
+  .btn-outline { background: var(--white); color: var(--ink); border-color: var(--line); }
+  .btn-outline:hover { border-color: var(--ink); }
+
+  /* 우측: 숏폼 화면처럼 보이는 세로 프레임 */
+  .hero-media { justify-self: center; width: 100%; max-width: 340px; position: relative; }
+  .reel {
+    position: relative; aspect-ratio: 9 / 16; border-radius: 30px; overflow: hidden;
+    background: var(--ink); border: 8px solid var(--ink);
+    box-shadow: 0 40px 70px -35px rgba(26, 29, 38, 0.6);
+  }
+  .reel img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 22px; }
+  .reel::after { content: ""; position: absolute; inset: 0; border-radius: 22px; background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, transparent 22%, transparent 58%, rgba(0,0,0,0.75) 100%); pointer-events: none; }
+  .reel-bars { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; gap: 4px; z-index: 2; }
+  .reel-bars i { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,0.4); overflow: hidden; position: relative; }
+  .reel-bars i:first-child { background: #fff; }
+  .reel-bars i:nth-child(2)::after { content: ""; position: absolute; inset: 0; background: #fff; transform-origin: left; animation: progress 6s linear infinite; }
+  @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .hero-caption { position: absolute; left: 18px; right: 18px; bottom: 22px; z-index: 2; color: #fff; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  #heroCaptionLeft { font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+  #heroCaptionRight { font-size: 0.8rem; font-weight: 700; background: var(--red); padding: 4px 10px; border-radius: 6px; }
+  .reel-side { position: absolute; right: -54px; top: 46%; display: flex; flex-direction: column; gap: 12px; }
+  .reel-side span { width: 44px; height: 44px; border-radius: 50%; background: var(--white); display: grid; place-items: center; box-shadow: 0 10px 24px -12px rgba(0,0,0,0.35); }
+  .reel-side svg { width: 20px; height: 20px; }
+
+  /* ---------- 2. 패키지 ---------- */
+  .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; margin-bottom: 36px; }
+  .section-title { font-size: clamp(1.9rem, 3.8vw, 2.9rem); font-weight: 850; line-height: 1.15; letter-spacing: -0.05em; }
+  .section-note { font-size: 1rem; color: var(--soft); justify-self: end; max-width: 44ch; }
+
+  #solutions { background: var(--white); border-radius: 36px; margin: 0 12px; }
+  .filter-bar { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 5px; border-radius: 14px; background: var(--bg); margin-bottom: 28px; }
+  .filter-btn { padding: 10px 16px; border: none; border-radius: 10px; background: transparent; color: var(--soft); font-family: var(--font); font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .filter-btn:hover { color: var(--ink); }
+  .filter-btn.active { background: var(--white); color: var(--ink); box-shadow: 0 2px 8px -4px rgba(26,29,38,0.3); }
+
+  .solution-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .solution-card { background: var(--bg); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+  .solution-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .solution-code { font-size: 0.8rem; font-weight: 700; color: var(--soft); }
+  .solution-code::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 8px; vertical-align: 1px; background: var(--cat, var(--ink)); }
+  .solution-card[data-cat="shortform"] { --cat: var(--red); }
+  .solution-card[data-cat="performance"] { --cat: var(--cobalt); }
+  .solution-card[data-cat="local"] { --cat: #2F7D5B; }
+  .solution-price-tag { font-size: 1.15rem; font-weight: 850; letter-spacing: -0.03em; margin-top: 16px; display: block; }
+  .solution-title { font-size: 1.28rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1.35; margin: 6px 0 10px; }
+  .solution-desc { font-size: 0.95rem; color: var(--soft); }
+  .solution-specs { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--white); border-radius: 14px; overflow: hidden; margin-bottom: 12px; }
+  .solution-specs th, .solution-specs td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--bg); }
+  .solution-specs tr:last-child th, .solution-specs tr:last-child td { border-bottom: none; }
+  .solution-specs th { width: 104px; color: var(--soft); font-weight: 600; white-space: nowrap; }
+  .solution-specs td { font-weight: 700; }
+  .solution-btn { width: 100%; padding: 14px; border-radius: 12px; border: none; background: var(--ink); color: var(--white); font-family: var(--font); font-size: 0.94rem; font-weight: 700; cursor: pointer; }
+  .solution-btn:hover { background: var(--cat, var(--ink)); }
+
+  /* ---------- 3. 진행 방식 + 진단 ---------- */
+  .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 40px; counter-reset: p; }
+  .process li { list-style: none; background: var(--white); border-radius: 18px; padding: 22px 20px 24px; position: relative; }
+  .process b { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--bg); font-size: 0.92rem; font-weight: 800; margin-bottom: 14px; }
+  .process li:last-child b { background: var(--red); color: #fff; }
+  .process span { display: block; font-size: 1rem; font-weight: 700; line-height: 1.45; letter-spacing: -0.02em; }
+  .process-plain { background: var(--white); border-radius: 18px; padding: 20px; font-weight: 600; margin-bottom: 40px; }
+
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .info-table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 22px; overflow: hidden; }
+  .info-table th, .info-table td { padding: 16px 20px; text-align: left; vertical-align: top; font-size: 0.95rem; border-bottom: 1px solid var(--bg); }
+  .info-table tr:last-child th, .info-table tr:last-child td { border-bottom: none; }
+  .info-table th { width: 128px; font-weight: 600; color: var(--soft); white-space: nowrap; }
+  .info-table tr.hidden { display: none; }
+  .map-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .map-actions .btn-outline { padding: 13px 18px; font-size: 0.92rem; }
+
+  .audit-panel { background: var(--ink); color: var(--white); border-radius: 26px; padding: 34px 32px 34px; }
+  .audit-panel h3 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1.3; margin-bottom: 8px; }
+  .audit-panel > p { font-size: 0.95rem; color: rgba(255,255,255,0.68); margin-bottom: 24px; }
+  .form-group { margin-bottom: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .audit-panel label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; color: rgba(255,255,255,0.86); }
+  .audit-panel input {
+    width: 100%; padding: 13px 14px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.07); font-family: var(--font); font-size: 0.96rem; color: var(--white);
+  }
+  .audit-panel input::placeholder { color: rgba(255,255,255,0.4); }
+  .audit-panel input:focus { outline: none; border-color: var(--red); background: rgba(255,255,255,0.1); }
+  .audit-panel .btn-vermilion { margin-top: 6px; padding: 16px; }
+  .audit-feedback { display: none; margin-top: 16px; padding: 16px 18px; border-radius: 14px; background: rgba(255,255,255,0.08); border-left: 4px solid var(--red); font-size: 0.92rem; line-height: 1.65; }
+  .audit-feedback strong { color: #fff; }
+  .flash { animation: flash 1.2s ease; }
+  @keyframes flash { 0%, 40% { border-color: var(--red); background: rgba(216,67,43,0.18); } }
+
+  footer { max-width: var(--max); margin: 0 auto; padding: 28px 20px 96px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.86rem; color: var(--soft); border-top: 1px solid var(--line); }
+
+  .mobile-dock { display: none; }
+
+  @media (max-width: 900px) {
+    .nav-links a:not(.header-cta) { display: none; }
+    .hero-grid, .solution-grid, .visit-grid, .section-head { grid-template-columns: 1fr; }
+    .hero-grid { gap: 48px; }
+    .section-note { justify-self: start; }
+    .hero-media { max-width: 300px; }
+    .reel-side { right: -50px; }
+    .process { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 68px 0; }
+    .brand-tag { display: none; }
+    .metric-strip, .form-row, .process { grid-template-columns: 1fr; }
+    #solutions { margin: 0 6px; border-radius: 26px; }
+    .solution-card { padding: 22px 18px; }
+    .audit-panel { padding: 28px 20px; }
+    .info-table th { width: 92px; padding-right: 8px; white-space: normal; }
+    .info-table th, .info-table td { padding: 14px 14px; }
+    .hero-media { max-width: 250px; margin-left: -40px; }
+    .mobile-dock {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(242,243,245,0.94); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+    }
+    .mobile-dock a { padding: 14px 10px; border-radius: 12px; text-align: center; font-weight: 700; text-decoration: none; font-size: 0.96rem; }
+    .mobile-dock a:first-child { background: var(--white); color: var(--ink); border: 1.5px solid var(--line); }
+    .mobile-dock a:last-child { background: var(--red); color: var(--white); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reel-bars i:nth-child(2)::after { animation: none; transform: scaleX(0.6); }
+    .flash { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-ko" id="navBrandKo">시그널랩 스튜디오</span>
+        <span class="brand-tag" id="navBrandTag">AI CONTENT & GROWTH</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#solutions">AI 마케팅 패키지</a>
+        <a href="#audit">진행 방식 및 채널 진단</a>
+        <a href="#audit" class="header-cta">무료 채널 진단 신청</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 히어로 -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="studio-status">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">생성형 AI 파이프라인 + 전문 디렉터 검수 · 월 단위 투명 정산제 운영</span>
+          </div>
+          <h1 class="hero-title" id="heroTitle">기획부터 숏폼·광고 소재 제작까지, AI로 마케팅 속도와 효율을 바꿉니다</h1>
+          <p class="hero-desc" id="heroDesc">매장 사진 몇 장과 핵심 강점만 전달해 주세요. 생성형 AI 영상·카피 엔진과 퍼포먼스 마케터의 데이터 분석을 결합해 인스타그램 릴스, 유튜브 쇼츠, 네이버 플레이스 유입을 체계적으로 설계합니다.</p>
+
+          <div class="metric-strip">
+            <div class="metric-cell"><div class="metric-label">초안 제작 리드타임</div><div class="metric-value" id="specSpeed">브리핑 후 48시간 내</div></div>
+            <div class="metric-cell"><div class="metric-label">평균 소재 생산량</div><div class="metric-value" id="specVolume">기존 대비 3.5배 확대</div></div>
+            <div class="metric-cell"><div class="metric-label">성과 리포팅</div><div class="metric-value" id="specReport">주간 전환 데이터 투명 공개</div></div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#audit" class="btn-vermilion">내 채널 · 매장 무료 진단 신청</a>
+            <a href="#solutions" class="btn-outline">AI 마케팅 패키지 · 단가 보기</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="reel">
+            <div class="reel-bars" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img id="heroImg" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" alt="데이터 기반 AI 마케팅 분석 및 콘텐츠 기획" />
+            <div class="hero-caption">
+              <span id="heroCaptionRight">불법 트래픽 · 어뷰징 0%</span>
+              <span id="heroCaptionLeft">AI 숏폼 스튜디오 · 멀티채널 퍼포먼스</span>
+            </div>
+          </div>
+          <div class="reel-side" aria-hidden="true">
+            <span><svg viewBox="0 0 24 24" fill="#D8432B"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.3 1.1 4.1 2.3h3C14.3 6.1 15.6 5 17.6 5 21 5 23.1 8.4 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="#1A1D26" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="#1A1D26" stroke-width="2" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 패키지 -->
+    <section id="solutions">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">AI 마케팅 솔루션 및 패키지</h2>
+          <p class="section-note" id="solutionNote">장기 약정 위약금 없이 1개월 단위 테스트 운영 후 성과에 따라 연장하실 수 있습니다.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="AI 마케팅 분야 분류">
+          <button class="filter-btn active" role="tab" aria-selected="true" data-category="all">전체 패키지</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="shortform">AI 숏폼 · 릴스 · 쇼츠</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="performance">메타 · 검색 퍼포먼스 광고</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="local">네이버 플레이스 · 브랜드 콘텐츠</button>
+        </div>
+
+        <div class="solution-grid" id="solutionGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. 운영 프로세스 + 무료 채널 진단 -->
+    <section id="audit">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">운영 프로세스 및 무료 채널 진단</h2>
+          <p class="section-note">현재 운영 중인 인스타그램·스마트플레이스·자사몰 주소를 남겨주시면 개선 포인트를 정리해 드립니다.</p>
+        </div>
+
+        <ol class="process" id="processSteps" aria-label="진행 절차"></ol>
+
+        <div class="visit-grid">
+          <div>
+            <table class="info-table">
+              <tbody>
+                <tr class="hidden" id="processRow"><th>진행 절차</th><td id="infoProcess">① 채널·경쟁사 AI 진단 → ② 타깃 카피·콘티 설계 → ③ AI 생성 및 디자이너 후반 보정 → ④ 발행 및 광고 효율 최적화</td></tr>
+                <tr><th>활용 AI 엔진</th><td id="infoStack">Claude·GPT 카피라이팅, Runway·Kling AI 영상 생성, Adobe Premiere·After Effects 후반 편집</td></tr>
+                <tr><th>원본 소유권</th><td id="infoOwnership">제작 완료된 모든 영상·이미지·랜딩페이지 원본 파일은 100% 고객사 귀속</td></tr>
+                <tr><th>적합 업종</th><td id="infoTargets">요식업·카페, 뷰티·패션, 병의원·학원, B2B 제조·건축·전문직 로컬 및 온라인 브랜드</td></tr>
+                <tr><th>스튜디오 직통</th><td><a id="infoPhoneLink" href="tel:02-6952-8840" style="color:inherit; font-weight:800;">02-6952-8840</a></td></tr>
+                <tr><th>제안서 메일</th><td id="infoEmail" style="font-weight:700;">hello@signallab-studio.kr</td></tr>
+                <tr><th>오피스 위치</th><td id="infoAddress">서울특별시 마포구 양화로 161, 6층 (홍대입구역 2번 출구 도보 3분)</td></tr>
+              </tbody>
+            </table>
+            <div class="map-actions">
+              <a id="naverMapBtn" href="https://map.naver.com" target="_blank" rel="noopener noreferrer" class="btn-outline">네이버 지도로 위치 보기</a>
+              <a id="kakaoMapBtn" href="https://map.kakao.com" target="_blank" rel="noopener noreferrer" class="btn-outline">카카오맵 길찾기</a>
+            </div>
+          </div>
+
+          <div class="audit-panel">
+            <h3>무료 마케팅 채널 진단 · 맞춤 견적 신청</h3>
+            <p>업종과 현재 운영 중인 채널 링크를 남겨주시면 AI 진단 리포트와 제안서를 보내드립니다.</p>
+
+            <form id="mktForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="selectedSolution">관심 AI 마케팅 패키지</label>
+                  <input type="text" id="selectedSolution" placeholder="예: AI 숏폼 월 12편 정기 패키지" required />
+                </div>
+                <div class="form-group">
+                  <label for="businessType">업종 / 지역</label>
+                  <input type="text" id="businessType" placeholder="예: 분당 정자동 프리미엄 헤어살롱" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="channelUrl">현재 운영 중인 SNS · 플레이스 · 홈페이지 주소</label>
+                <input type="text" id="channelUrl" placeholder="예: instagram.com/brand 또는 네이버 플레이스 상호명" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="clientName">담당자 성함 / 직함</label>
+                  <input type="text" id="clientName" placeholder="예: 강지현 대표" required />
+                </div>
+                <div class="form-group">
+                  <label for="clientPhone">연락처</label>
+                  <input type="tel" id="clientPhone" placeholder="010-0000-0000" required />
+                </div>
+              </div>
+              <button type="submit" class="btn-vermilion" style="width:100%;">무료 채널 진단 신청 내용 정리하기</button>
+            </form>
+
+            <div class="audit-feedback" id="mktFeedback" role="status"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="footerBizInfo">시그널랩 스튜디오(주) · 대표 디렉터 신의현 · 사업자등록번호 312-86-90123</span>
+    <span>© 2026 SignalLab AI Marketing Studio. All rights reserved.</span>
+  </footer>
+
+  <div class="mobile-dock">
+    <a id="mobileCallBtn" href="tel:02-6952-8840">디렉터 직통 전화</a>
+    <a href="#audit">무료 채널 진단</a>
+  </div>
+
+<script>
+  /* ==========================================================================
+     [AI 마케팅 에이전시 · 크리에이터 대표님 전용 커스터마이징 구역]
+     아래 따옴표("") 안의 텍스트, 패키지 단가, 연락처만 수정하면 전체가 자동 반영됩니다.
+     ========================================================================== */
+  const AI_MKT_CONFIG = {
+    brandKo: "시그널랩 스튜디오",
+    brandTag: "AI CONTENT & GROWTH",
+    isAcceptingProjects: true,
+    statusMessage: "생성형 AI 파이프라인 + 전문 디렉터 검수 · 월 단위 투명 정산제 운영",
+
+    heroTitle: "기획부터 숏폼·광고 소재 제작까지, AI로 마케팅 속도와 효율을 바꿉니다",
+    heroDesc: "매장 사진 몇 장과 핵심 강점만 전달해 주세요. 생성형 AI 영상·카피 엔진과 퍼포먼스 마케터의 데이터 분석을 결합해 인스타그램 릴스, 유튜브 쇼츠, 네이버 플레이스 유입을 체계적으로 설계합니다.",
+    specSpeed: "브리핑 후 48시간 내",
+    specVolume: "기존 대비 3.5배 확대",
+    specReport: "주간 전환 데이터 투명 공개",
+
+    heroImageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
+    heroCaptionLeft: "AI 숏폼 스튜디오 · 멀티채널 퍼포먼스",
+    heroCaptionRight: "불법 트래픽 · 어뷰징 0%",
+
+    solutionNote: "장기 약정 위약금 없이 1개월 단위 테스트 운영 후 성과에 따라 연장하실 수 있습니다.",
+    process: "① 채널·경쟁사 AI 진단 → ② 타깃 카피·콘티 설계 → ③ AI 생성 및 디자이너 후반 보정 → ④ 발행 및 광고 효율 최적화",
+    stack: "Claude·GPT 카피라이팅, Runway·Kling AI 영상 생성, Adobe Premiere·After Effects 후반 편집",
+    ownership: "제작 완료된 모든 영상·이미지·랜딩페이지 원본 파일은 100% 고객사 귀속",
+    targets: "요식업·카페, 뷰티·패션, 병의원·학원, B2B 제조·건축·전문직 로컬 및 온라인 브랜드",
+    phone: "02-6952-8840",
+    email: "hello@signallab-studio.kr",
+    address: "서울특별시 마포구 양화로 161, 6층 (홍대입구역 2번 출구 도보 3분)",
+    naverMapUrl: "https://map.naver.com",
+    kakaoMapUrl: "https://map.kakao.com",
+    footerText: "시그널랩 스튜디오(주) · 대표 디렉터 신의현 · 사업자등록번호 312-86-90123",
+
+    // AI 마케팅 패키지 리스트 (category: "shortform" | "performance" | "local")
+    solutions: [
+      {
+        category: "shortform",
+        code: "PKG-01 · AI SHORT-FORM",
+        priceTag: "월 99만원 (VAT 별도)",
+        title: "인스타 릴스 · 유튜브 쇼츠 AI 정기 제작 패키지",
+        desc: "매장·제품 원본 사진과 짧은 스마트폰 영상만 보내주시면 AI 모션 연출, 성우 내레이션, 자막 디자인을 결합한 고전환 숏폼을 매주 정기 납품합니다.",
+        output: "월 12편 제작 (주 3회 업로드 규격 · 썸네일 포함)",
+        cycle: "자료 전달 후 48시간 내 1차 시안 공유",
+        bestFor: "음식점, 카페, 뷰티 살롱, 패션 브랜드, 숙박·레저"
+      },
+      {
+        category: "performance",
+        code: "PKG-02 · AD CREATIVE & ROAS",
+        priceTag: "월 130만원 + 광고비 실비",
+        title: "AI 다변량 광고 소재 테스트 & 메타·구글 퍼포먼스",
+        desc: "하나의 상품으로 10가지 이상의 AI 후킹 카피와 이미지·영상 베리에이션을 빠르게 생성하여 클릭률(CTR)과 전환 단가(CPA)가 가장 좋은 소재에 예산을 집중합니다.",
+        output: "월 20종 광고 소재 제작 + 매체 세팅 및 주간 성과 리포트",
+        cycle: "주 1회 소재 교체 및 타깃 모수 최적화",
+        bestFor: "자사몰 커머스, 온라인 강의, B2B 상담 신청형 서비스"
+      },
+      {
+        category: "local",
+        code: "PKG-03 · LOCAL & CONTENT",
+        priceTag: "월 75만원 (VAT 별도)",
+        title: "네이버 플레이스 · 브랜드 블로그 AI 콘텐츠 세팅",
+        desc: "지역 핵심 검색 키워드 분석을 바탕으로 고객이 신뢰할 수 있는 정보형 브랜드 블로그 원고, AI 고화질 이미지 보정, 플레이스 소식·쿠폰 자동화 세팅을 지원합니다.",
+        output: "월 8건 브랜드 원고 + 플레이스 대표 이미지·메뉴판 리뉴얼",
+        cycle: "주 2회 정기 발행 및 월간 유입 키워드 분석",
+        bestFor: "병의원, 학원, 인테리어·건축, 지역 기반 전문 서비스"
+      },
+      {
+        category: "local",
+        code: "PKG-04 · AI WORKFLOW SETUP",
+        priceTag: "1회 구축 150만원",
+        title: "사내 마케팅팀 · 1인 대표 맞춤형 AI 자동화 구축",
+        desc: "외주 대행에 의존하지 않고 대표님과 직원이 직접 홍보 영상·카드뉴스·리뷰 답글·모바일 초대장을 10분 만에 만들 수 있도록 전용 AI 프롬프트와 템플릿을 세팅해 드립니다.",
+        output: "업종 맞춤형 AI 프롬프트 키트 + 1:1 실무 워크숍 2회",
+        cycle: "계약 후 2주 내 구축 및 실무 교육 완료",
+        bestFor: "자체 마케팅 역량을 내재화하려는 중소기업 · 소상공인"
+      }
+    ]
+  };
+
+  /* ==========================================================================
+     화면 자동 반영 스크립트 (수정 불필요)
+     ========================================================================== */
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  document.title = `${AI_MKT_CONFIG.brandKo} — AI 콘텐츠 자동화 및 퍼포먼스 마케팅`;
+  $("navBrandKo").textContent = AI_MKT_CONFIG.brandKo;
+  $("navBrandTag").textContent = AI_MKT_CONFIG.brandTag;
+  const hideIf = (el, cond) => { if (el) el.style.display = cond ? "none" : ""; };
+  hideIf($("navBrandTag"), !AI_MKT_CONFIG.brandTag);
+
+  if (!AI_MKT_CONFIG.isAcceptingProjects) $("statusDot").classList.add("standby");
+  $("statusText").textContent = AI_MKT_CONFIG.statusMessage;
+
+  $("heroTitle").textContent = AI_MKT_CONFIG.heroTitle;
+  $("heroDesc").textContent = AI_MKT_CONFIG.heroDesc;
+  $("specSpeed").textContent = AI_MKT_CONFIG.specSpeed;
+  $("specVolume").textContent = AI_MKT_CONFIG.specVolume;
+  $("specReport").textContent = AI_MKT_CONFIG.specReport;
+  ["specSpeed", "specVolume", "specReport"].forEach(id => hideIf($(id).closest(".metric-cell"), !AI_MKT_CONFIG[id]));
+  hideIf(document.querySelector(".metric-strip"), !AI_MKT_CONFIG.specSpeed && !AI_MKT_CONFIG.specVolume && !AI_MKT_CONFIG.specReport);
+  hideIf($("statusText").parentElement, !AI_MKT_CONFIG.statusMessage);
+
+  $("heroImg").src = AI_MKT_CONFIG.heroImageUrl;
+  $("heroCaptionLeft").textContent = AI_MKT_CONFIG.heroCaptionLeft;
+  $("heroCaptionRight").textContent = AI_MKT_CONFIG.heroCaptionRight;
+  hideIf($("heroCaptionLeft"), !AI_MKT_CONFIG.heroCaptionLeft);
+  hideIf($("heroCaptionRight"), !AI_MKT_CONFIG.heroCaptionRight);
+
+  $("solutionNote").textContent = AI_MKT_CONFIG.solutionNote;
+  $("infoProcess").textContent = AI_MKT_CONFIG.process;
+  $("infoStack").textContent = AI_MKT_CONFIG.stack;
+  $("infoOwnership").textContent = AI_MKT_CONFIG.ownership;
+  $("infoTargets").textContent = AI_MKT_CONFIG.targets;
+  [["infoStack", "stack"], ["infoOwnership", "ownership"], ["infoTargets", "targets"]].forEach(([id, k]) => hideIf($(id).parentElement, !AI_MKT_CONFIG[k]));
+  hideIf($("solutionNote"), !AI_MKT_CONFIG.solutionNote);
+
+  /* 진행 절차: ①②③④ 로 적혀 있으면 단계 카드로, 아니면 표 안에 그대로 보여 줍니다 */
+  (function () {
+    const steps = AI_MKT_CONFIG.process.split(/\s*(?:→|->)\s*/).map(s => s.replace(/^[①-⑳]\s*/, "").trim()).filter(Boolean);
+    if (!AI_MKT_CONFIG.process) { $("processSteps").style.display = "none"; return; }
+    if (steps.length >= 2) {
+      $("processSteps").innerHTML = steps.map((s, i) => `<li><b>${i + 1}</b><span>${esc(s)}</span></li>`).join("");
+    } else {
+      $("processSteps").style.display = "none";
+      $("processRow").classList.remove("hidden");
+    }
+  })();
+
+  const phoneLink = $("infoPhoneLink");
+  phoneLink.textContent = AI_MKT_CONFIG.phone;
+  phoneLink.href = `tel:${AI_MKT_CONFIG.phone}`;
+  $("mobileCallBtn").href = `tel:${AI_MKT_CONFIG.phone}`;
+
+  $("infoEmail").textContent = AI_MKT_CONFIG.email;
+  hideIf($("infoEmail").parentElement, !AI_MKT_CONFIG.email);
+  $("infoAddress").textContent = AI_MKT_CONFIG.address;
+  $("naverMapBtn").href = AI_MKT_CONFIG.naverMapUrl;
+  $("kakaoMapBtn").href = AI_MKT_CONFIG.kakaoMapUrl;
+  $("footerBizInfo").textContent = AI_MKT_CONFIG.footerText;
+
+  // AI 마케팅 솔루션 그리드 렌더링
+  const solutionGrid = $("solutionGrid");
+  const filterBtns = document.querySelectorAll(".filter-btn");
+
+  function renderSolutions(filter = "all") {
+    const list = filter === "all"
+      ? AI_MKT_CONFIG.solutions
+      : AI_MKT_CONFIG.solutions.filter(s => s.category === filter);
+
+    solutionGrid.innerHTML = list.map(item => `
+      <article class="solution-card" data-cat="${esc(item.category)}">
+        <div>
+          <div class="solution-header">
+            <span class="solution-code">${esc(item.code || "")}</span>
+          </div>
+          <span class="solution-price-tag">${esc(item.priceTag)}</span>
+          <h3 class="solution-title">${esc(item.title)}</h3>
+          <p class="solution-desc">${esc(item.desc)}</p>
+        </div>
+        <div>
+          ${(item.output || item.cycle || item.bestFor) ? `<table class="solution-specs">
+            <tbody>
+              ${item.output ? `<tr><th>제공 산출물</th><td>${esc(item.output)}</td></tr>` : ""}
+              ${item.cycle ? `<tr><th>제작 주기</th><td>${esc(item.cycle)}</td></tr>` : ""}
+              ${item.bestFor ? `<tr><th>추천 업종</th><td>${esc(item.bestFor)}</td></tr>` : ""}
+            </tbody>
+          </table>` : ""}
+          <button type="button" class="solution-btn" data-title="${esc(item.title)}">이 패키지로 무료 채널 진단 신청</button>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  solutionGrid.addEventListener("click", (e) => {
+    const btn = e.target.closest(".solution-btn");
+    if (btn) selectSolution(btn.dataset.title);
+  });
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      renderSolutions(btn.dataset.category);
+    });
+  });
+
+  filterBtns.forEach(btn => {
+    const c = btn.dataset.category;
+    if (c !== "all" && !AI_MKT_CONFIG.solutions.some(s => s.category === c)) btn.style.display = "none";
+  });
+  hideIf(document.querySelector(".filter-bar"), new Set(AI_MKT_CONFIG.solutions.map(s => s.category)).size < 2);
+  renderSolutions("all");
+
+  // 솔루션 선택 시 하단 무료 진단 폼에 자동 입력
+  function selectSolution(solutionTitle) {
+    const input = $("selectedSolution");
+    input.value = solutionTitle;
+    input.classList.remove("flash"); void input.offsetWidth; input.classList.add("flash");
+    $("audit").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => $("businessType").focus(), 450);
+  }
+
+  // 무료 채널 진단 폼 제출 처리
+  const mktForm = $("mktForm");
+  const mktFeedback = $("mktFeedback");
+
+  mktForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const solution = $("selectedSolution").value;
+    const biz = $("businessType").value;
+    const url = $("channelUrl").value;
+    const name = $("clientName").value;
+    const phone = $("clientPhone").value;
+
+    const summary = `[${AI_MKT_CONFIG.brandKo} 무료 채널 진단 신청]\n- 관심패키지: ${solution}\n- 업종/지역: ${biz}\n- 채널주소: ${url}\n- 담당자/연락처: ${name} (${phone})`;
+
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(summary).catch(() => {});
+    }
+
+    mktFeedback.style.display = "block";
+    mktFeedback.innerHTML = `
+      <strong>무료 채널 진단 신청 내용이 클립보드에 복사되었습니다.</strong><br/>
+      디렉터 직통 번호(<strong>${esc(AI_MKT_CONFIG.phone)}</strong>)로 문자 붙여넣기 또는 이메일(<strong>${esc(AI_MKT_CONFIG.email)}</strong>)로 보내주시면 AI 채널 진단서를 정리해 연락드립니다.
+    `;
+  });
+</script>
+</body>
+</html>

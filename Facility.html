@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>태산설비엔지니어링 — 공조·냉난방·배관 시공 및 긴급 유지보수</title>
+
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+<style>
+  /* ==========================================================================
+     색상: 아래 값만 바꾸면 전체 분위기가 바뀝니다.
+     ========================================================================== */
+  :root {
+    --bg: #EFF1F3;         /* 바탕 (밝은 스틸) */
+    --white: #FFFFFF;
+    --steel: #1F2A36;      /* 주 색상 (분전함 짙은 철색) */
+    --steel-2: #2C3A49;
+    --copper: #D2602B;     /* 포인트 (동파이프 · 긴급) */
+    --ok: #2E8B62;         /* 정상 가동 초록 */
+    --ink: #18202A;
+    --soft: #5B6572;
+    --line: rgba(24, 32, 42, 0.1);
+
+    --font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --max: 1160px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; background: var(--bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  body { line-height: 1.62; word-break: keep-all; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--copper); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- 상단 ---------- */
+  .site-header { position: sticky; top: 0; z-index: 40; background: var(--white); border-bottom: 1px solid var(--line); }
+  .header-inner { max-width: var(--max); margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand-lockup { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--steel); position: relative; flex-shrink: 0; }
+  .brand-mark::before { content: ""; position: absolute; left: 7px; right: 7px; top: 13px; height: 4px; border-radius: 2px; background: var(--copper); }
+  .brand-mark::after { content: ""; position: absolute; top: 7px; bottom: 7px; left: 13px; width: 4px; border-radius: 2px; background: var(--copper); }
+  .brand-ko { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; }
+  .brand-license { font-size: 0.76rem; font-weight: 700; color: var(--soft); background: var(--bg); padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-links a { font-size: 0.92rem; font-weight: 600; color: var(--soft); text-decoration: none; padding: 9px 12px; border-radius: 8px; }
+  .nav-links a:hover { color: var(--ink); background: var(--bg); }
+  .nav-links .header-cta { background: var(--copper); color: #fff; padding: 10px 16px; }
+  .nav-links .header-cta:hover { background: #B9501F; color: #fff; }
+
+  section { padding: 96px 0; }
+
+  /* ---------- 1. 히어로 ---------- */
+  .hero { padding: 56px 0 80px; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+  .dispatch-status { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 12px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); font-size: 0.88rem; font-weight: 600; color: var(--soft); margin-bottom: 26px; }
+  .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); flex-shrink: 0; position: relative; }
+  .status-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--ok); opacity: 0.4; animation: ping 2s ease-out infinite; }
+  .status-dot.emergency { background: var(--copper); }
+  .status-dot.emergency::after { border-color: var(--copper); }
+  @keyframes ping { from { transform: scale(0.6); opacity: 0.6; } to { transform: scale(1.6); opacity: 0; } }
+  .hero-title { font-size: clamp(2.2rem, 4.8vw, 3.7rem); font-weight: 850; line-height: 1.15; letter-spacing: -0.05em; margin-bottom: 22px; }
+  .hero-desc { font-size: 1.07rem; color: var(--soft); max-width: 48ch; margin-bottom: 34px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .btn-copper, .btn-outline, .btn-steel {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 16px 24px; border-radius: 10px; font-family: var(--font); font-size: 0.98rem; font-weight: 700;
+    text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: background .15s ease;
+  }
+  .btn-copper { background: var(--copper); color: #fff; }
+  .btn-copper:hover { background: #B9501F; }
+  .btn-outline { background: var(--white); color: var(--ink); border-color: var(--line); }
+  .btn-outline:hover { border-color: var(--ink); }
+  .btn-steel { background: var(--steel); color: #fff; }
+  .btn-steel:hover { background: var(--steel-2); }
+
+  /* 우측: 출동 카드 */
+  .dispatch-card { background: var(--steel); color: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px -36px rgba(31,42,54,0.7); }
+  .dispatch-photo { position: relative; aspect-ratio: 16 / 10; background: var(--steel-2); }
+  .dispatch-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dispatch-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(31,42,54,1) 0%, rgba(31,42,54,0) 55%); }
+  .hero-caption { position: absolute; z-index: 1; left: 22px; right: 22px; bottom: 14px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+  #heroCaptionLeft { font-size: 0.92rem; font-weight: 700; }
+  #heroCaptionRight { font-size: 0.78rem; font-weight: 700; background: rgba(255,255,255,0.14); padding: 4px 10px; border-radius: 6px; }
+  .dispatch-call { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 22px; text-decoration: none; background: var(--copper); }
+  .dispatch-call small { display: block; font-size: 0.8rem; font-weight: 600; opacity: 0.9; }
+  .dispatch-call strong { font-size: 1.7rem; font-weight: 850; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .dispatch-call svg { width: 40px; height: 40px; flex-shrink: 0; }
+  .assurance-strip { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .assurance-cell { padding: 18px 20px 20px; }
+  .assurance-cell + .assurance-cell { border-left: 1px solid rgba(255,255,255,0.1); }
+  .assurance-label { font-size: 0.78rem; font-weight: 600; color: rgba(255,255,255,0.6); margin-bottom: 3px; }
+  .assurance-value { font-size: 0.98rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+
+  /* ---------- 공통 제목 ---------- */
+  .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; margin-bottom: 34px; }
+  .section-title { font-size: clamp(1.9rem, 3.8vw, 2.8rem); font-weight: 850; line-height: 1.18; letter-spacing: -0.05em; }
+  .section-note { font-size: 1rem; color: var(--soft); justify-self: end; max-width: 46ch; }
+
+  /* ---------- 2. 설비 분야 ---------- */
+  #services { background: var(--white); }
+  .filter-bar { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 5px; border-radius: 12px; background: var(--bg); margin-bottom: 28px; }
+  .filter-btn { padding: 10px 16px; border-radius: 8px; border: none; background: transparent; color: var(--soft); font-family: var(--font); font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .filter-btn:hover { color: var(--ink); }
+  .filter-btn.active { background: var(--steel); color: #fff; }
+
+  .service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .service-card { background: var(--bg); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+  .service-top { display: flex; gap: 16px; align-items: flex-start; }
+  .service-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--steel); display: grid; place-items: center; flex-shrink: 0; }
+  .service-icon svg { width: 26px; height: 26px; }
+  .service-header { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+  .service-code { font-size: 0.78rem; font-weight: 700; color: var(--soft); }
+  .service-badge { font-size: 0.78rem; font-weight: 700; color: var(--copper); background: #FBE9E0; padding: 2px 8px; border-radius: 6px; }
+  .service-title { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1.38; }
+  .service-desc { font-size: 0.95rem; color: var(--soft); margin-top: 14px; }
+  .service-specs { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--white); border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
+  .service-specs th, .service-specs td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--bg); }
+  .service-specs tr:last-child th, .service-specs tr:last-child td { border-bottom: none; }
+  .service-specs th { width: 96px; color: var(--soft); font-weight: 600; white-space: nowrap; }
+  .service-specs td { font-weight: 700; }
+  .service-select-btn { width: 100%; padding: 14px; border-radius: 10px; border: none; background: var(--steel); color: #fff; font-family: var(--font); font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .service-select-btn:hover { background: var(--copper); }
+
+  /* ---------- 3. 면허 + 현장 점검 ---------- */
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .info-card { background: var(--white); border-radius: 20px; padding: 6px 24px; }
+  .info-table { width: 100%; border-collapse: collapse; }
+  .info-table th, .info-table td { padding: 16px 0; text-align: left; vertical-align: top; font-size: 0.96rem; border-bottom: 1px solid var(--line); }
+  .info-table tr:last-child th, .info-table tr:last-child td { border-bottom: none; }
+  .info-table th { width: 124px; font-weight: 600; color: var(--soft); white-space: nowrap; padding-right: 12px; }
+  .map-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .map-actions .btn-outline { padding: 13px 18px; font-size: 0.92rem; }
+
+  .dispatch-panel { background: var(--white); border-radius: 20px; padding: 34px 32px; border-top: 6px solid var(--copper); }
+  .dispatch-panel h3 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 8px; }
+  .dispatch-panel > p { font-size: 0.95rem; color: var(--soft); margin-bottom: 24px; }
+  .form-group { margin-bottom: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dispatch-panel label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
+  .dispatch-panel input, .dispatch-panel select {
+    width: 100%; padding: 13px 14px; border-radius: 10px; border: 1.5px solid var(--line);
+    background: var(--bg); font-family: var(--font); font-size: 0.96rem; color: var(--ink);
+  }
+  .dispatch-panel input:focus, .dispatch-panel select:focus { outline: none; border-color: var(--copper); background: var(--white); }
+  .dispatch-panel .btn-copper { margin-top: 6px; }
+  .dispatch-feedback { display: none; margin-top: 16px; padding: 16px 18px; border-radius: 10px; background: #E7F4EE; border-left: 4px solid var(--ok); font-size: 0.92rem; line-height: 1.65; }
+  .flash { animation: flash 1.2s ease; }
+  @keyframes flash { 0%, 40% { border-color: var(--copper); background: #FBE9E0; } }
+
+  footer { background: var(--steel); color: rgba(255,255,255,0.6); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 28px; padding-bottom: 96px; font-size: 0.86rem; }
+
+  .mobile-dock { display: none; }
+
+  @media (max-width: 920px) {
+    .nav-links a:not(.header-cta) { display: none; }
+    .hero-grid, .service-grid, .visit-grid, .section-head { grid-template-columns: 1fr; }
+    .section-note { justify-self: start; }
+    .dispatch-card { max-width: 520px; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 68px 0; }
+    .hero { padding: 36px 0 60px; }
+    .brand-license { display: none; }
+    .form-row, .assurance-strip { grid-template-columns: 1fr; }
+    .assurance-cell + .assurance-cell { border-left: none; border-top: 1px solid rgba(255,255,255,0.1); }
+    .dispatch-call strong { font-size: 1.45rem; }
+    .service-card { padding: 22px 18px; }
+    .dispatch-panel { padding: 28px 20px; }
+    .info-card { padding: 4px 18px; }
+    .info-table th { width: 96px; white-space: normal; }
+    .mobile-dock {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+    }
+    .mobile-dock a { padding: 14px 10px; border-radius: 10px; text-align: center; font-weight: 700; text-decoration: none; font-size: 0.96rem; }
+    .mobile-dock a:first-child { background: var(--copper); color: #fff; }
+    .mobile-dock a:last-child { background: var(--steel); color: #fff; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .flash, .status-dot::after { animation: none; } }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-ko" id="navBrandKo">태산설비엔지니어링</span>
+        <span class="brand-license" id="navBrandLicense">기계설비공사업 등록업체</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#services">설비 · 시공 분야</a>
+        <a href="#dispatch">면허 및 현장 점검</a>
+        <a href="#dispatch" class="header-cta">현장 실사 · 견적 신청</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 히어로 -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="dispatch-status">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">수도권 전 지역 무료 방문 실사 · 긴급 누수·설비 고장 당일 출동</span>
+          </div>
+          <h1 class="hero-title" id="heroTitle">설계 도면 검토부터 책임 시공·정기 점검까지 한 번에 해결합니다</h1>
+          <p class="hero-desc" id="heroDesc">공장·물류창고·상업시설의 냉난방 공조(HVAC), 급배수·소방 배관, 산업용 동력 전기 설비까지 국가기술자격 보유 엔지니어가 직접 진단하고 투명한 산출내역서로 시공합니다.</p>
+          <div class="hero-actions">
+            <a href="#dispatch" class="btn-copper">무료 현장 실사 · 견적 신청</a>
+            <a href="#services" class="btn-outline">설비 시공 분야 확인</a>
+          </div>
+        </div>
+
+        <aside class="dispatch-card" aria-label="긴급 출동 안내">
+          <div class="dispatch-photo">
+            <img id="heroImg" src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=80" alt="산업 설비 배관 및 공조 점검 현장" />
+            <div class="hero-caption">
+              <span id="heroCaptionLeft">산업용 기계실 배관 · 공조 시스템</span>
+              <span id="heroCaptionRight">영업배상책임보험 가입</span>
+            </div>
+          </div>
+          <a class="dispatch-call" id="heroCallBtn" href="tel:031-800-5400">
+            <span><small>긴급 고장 · 누수 직통</small><strong id="heroPhone">031-800-5400</strong></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          </a>
+          <div class="assurance-strip">
+            <div class="assurance-cell"><div class="assurance-label">하자 이행 보증</div><div class="assurance-value" id="specWarranty">시공 후 최대 2년</div></div>
+            <div class="assurance-cell"><div class="assurance-label">긴급 고장 출동</div><div class="assurance-value" id="specResponse">접수 후 2시간 내</div></div>
+            <div class="assurance-cell"><div class="assurance-label">현장 방문 견적</div><div class="assurance-value" id="specEstimate">전 지역 무상 실사</div></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. 설비 시공 및 유지보수 분야 -->
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">전문 설비 시공 및 유지보수 분야</h2>
+          <p class="section-note" id="serviceNote">모든 공사는 자재 규격과 인건비가 명시된 표준 견적서 승인 후 착수합니다.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="설비 분야 분류">
+          <button class="filter-btn active" role="tab" aria-selected="true" data-category="all">전체 설비 분야</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="hvac">공조 · 냉난방 · 닥트</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="piping">급배수 · 위생 · 소방배관</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="electric">전기 · 자동제어 · 유지보수</button>
+        </div>
+
+        <div class="service-grid" id="serviceGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. 보유 면허 안내 및 현장 점검 신청 -->
+    <section id="dispatch">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">보유 면허 안내 및 현장 점검 신청</h2>
+          <p class="section-note" id="dispatchNote">관공서·기업 시설팀 행정 서류(준공도서, 시험성적서, 안전관리계획서) 일체를 지원합니다.</p>
+        </div>
+
+        <div class="visit-grid">
+          <div>
+            <div class="info-card">
+              <table class="info-table">
+                <tbody>
+                  <tr><th>등록 면허</th><td id="infoLicense">기계설비공사업, 가스시설시공업, 전문소방시설공사업 등록</td></tr>
+                  <tr><th>보유 기술인력</th><td id="infoEngineers">공조냉동기계기사, 배관기능장, 전기공사기사, 에너지관리기사 상주</td></tr>
+                  <tr><th>시공 가능 지역</th><td id="infoArea">서울 · 경기 · 인천 전 지역 (대규모 플랜트·공장 전국 출장 가능)</td></tr>
+                  <tr><th>안전 · 보험</th><td id="infoInsurance">영업배상책임보험(대인·대물 10억 한도) 및 산재보험 완비</td></tr>
+                  <tr><th>긴급 직통번호</th><td><a id="infoPhoneLink" href="tel:031-800-5400" style="color:inherit; font-weight:800;">031-800-5400</a></td></tr>
+                  <tr><th>사무소 · 창고</th><td id="infoAddress">경기도 성남시 중원구 둔촌대로 457번길 22, 1층 (성남하이테크밸리)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="map-actions">
+              <a id="naverMapBtn" href="https://map.naver.com" target="_blank" rel="noopener noreferrer" class="btn-outline">네이버 지도로 위치 보기</a>
+              <a id="kakaoMapBtn" href="https://map.kakao.com" target="_blank" rel="noopener noreferrer" class="btn-outline">카카오맵 길찾기</a>
+            </div>
+          </div>
+
+          <div class="dispatch-panel">
+            <h3>현장 방문 실사 · 긴급 수리 접수</h3>
+            <p>건물 형태와 필요한 작업 내용을 남겨주시면 담당 팀장이 확인 후 즉시 연락드립니다.</p>
+
+            <form id="dispatchForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="urgencyType">요청 구분</label>
+                  <select id="urgencyType" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="buildingType">현장 건물 유형</label>
+                  <select id="buildingType" required></select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="workDetail">희망 시공 분야 또는 고장 증상</label>
+                <input type="text" id="workDetail" placeholder="예: 공장 작업장 냉난방 공조기 증설 및 급배수 배관 공사" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="siteLocation">현장 지역 / 희망 방문일</label>
+                  <input type="text" id="siteLocation" placeholder="예: 성남 상대원동 / 내일 오전" required />
+                </div>
+                <div class="form-group">
+                  <label for="clientPhone">담당자 연락처</label>
+                  <input type="tel" id="clientPhone" placeholder="010-0000-0000" required />
+                </div>
+              </div>
+              <button type="submit" class="btn-copper" style="width:100%;">현장 점검 · 견적 요청 정리하기</button>
+            </form>
+
+            <div class="dispatch-feedback" id="dispatchFeedback" role="status"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span id="footerBizInfo">(주)태산설비엔지니어링 · 대표이사 강성호 · 사업자등록번호 678-90-12345</span>
+      <span>© 2026 Taesan Facility Engineering. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <div class="mobile-dock">
+    <a id="mobileCallBtn" href="tel:031-800-5400">24시 긴급 전화</a>
+    <a href="#dispatch">현장 실사 신청</a>
+  </div>
+
+<script>
+  /* ==========================================================================
+     [설비 전문 기업 대표님 전용 커스터마이징 구역]
+     아래 따옴표("") 안의 회사 정보, 면허, 시공 분야만 수정하면 전체가 자동 반영됩니다.
+     ========================================================================== */
+  const FACILITY_CONFIG = {
+    brandKo: "태산설비엔지니어링",
+    brandLicense: "기계설비공사업 등록업체",
+    isEmergencyAvailable: true,
+    statusMessage: "수도권 전 지역 무료 방문 실사 · 긴급 누수·설비 고장 당일 출동",
+
+    heroTitle: "설계 도면 검토부터 책임 시공·정기 점검까지 한 번에 해결합니다",
+    heroDesc: "공장·물류창고·상업시설의 냉난방 공조(HVAC), 급배수·소방 배관, 산업용 동력 전기 설비까지 국가기술자격 보유 엔지니어가 직접 진단하고 투명한 산출내역서로 시공합니다.",
+    specWarranty: "시공 후 최대 2년",
+    specResponse: "접수 후 2시간 내",
+    specEstimate: "전 지역 무상 실사",
+
+    heroImageUrl: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=80",
+    heroCaptionLeft: "산업용 기계실 배관 · 공조 시스템",
+    heroCaptionRight: "영업배상책임보험 가입",
+
+    serviceNote: "모든 공사는 자재 규격과 인건비가 명시된 표준 견적서 승인 후 착수합니다.",
+    dispatchNote: "관공서·기업 시설팀 행정 서류(준공도서, 시험성적서, 안전관리계획서) 일체를 지원합니다.",
+    license: "기계설비공사업, 가스시설시공업, 전문소방시설공사업 등록",
+    engineers: "공조냉동기계기사, 배관기능장, 전기공사기사, 에너지관리기사 상주",
+    area: "서울 · 경기 · 인천 전 지역 (대규모 플랜트·공장 전국 출장 가능)",
+    insurance: "영업배상책임보험(대인·대물 10억 한도) 및 산재보험 완비",
+    phone: "031-800-5400",
+    address: "경기도 성남시 중원구 둔촌대로 457번길 22, 1층 (성남하이테크밸리)",
+    naverMapUrl: "https://map.naver.com",
+    kakaoMapUrl: "https://map.kakao.com",
+    footerText: "(주)태산설비엔지니어링 · 대표이사 강성호 · 사업자등록번호 678-90-12345",
+
+    // 신청서 선택 목록
+    urgencyTypes: [
+      "신규 설비 시공 · 교체 견적",
+      "긴급 누수 · 고장 당일 출동",
+      "연간 정기 유지보수(FM) 문의"
+    ],
+    buildingTypes: [
+      "공장 · 제조시설 · 물류창고",
+      "상가 · 음식점 · 카페",
+      "오피스 빌딩 · 지식산업센터"
+    ],
+
+    // 설비 시공 분야 리스트 (category: "hvac" | "piping" | "electric")
+    services: [
+      {
+        category: "hvac",
+        code: "SYS-01 · HVAC & DUCT",
+        badge: "공조 · 냉난방",
+        title: "산업용 항온항습기 · 시스템 냉난방 · 급배기 닥트",
+        desc: "클린룸, 제조 작업장, 대형 상업시설의 열부하를 정밀 계산하여 고효율 공조기 설치와 소음·결로 없는 스파이럴·사각 닥트를 시공합니다.",
+        scope: "칠러·항온항습기·EHP/GHP 설치, 산업용 집진·환기 닥트",
+        standard: "KS 규격 아연도금강판 · 내화 보온재 적용",
+        warranty: "무상 A/S 2년 및 계절별 필터·냉매 점검 지원"
+      },
+      {
+        category: "piping",
+        code: "SYS-02 · PIPING & FIRE",
+        badge: "기계 · 위생 배관",
+        title: "급배수 · 스팀 · 에어 배관 및 소방 스프링클러",
+        desc: "공장 생산 라인의 압축공기(에어)·냉각수 배관부터 상가 주방 입상관, 보일러·펌프실 배관 교체 및 누수 탐지 보수까지 정밀 용접 시공합니다.",
+        scope: "스테인리스(SUS)·동관·강관 용접, 가압펌프·물탱크 교체",
+        standard: "수압 기밀 테스트 및 용접부 비파괴 검사 준수",
+        warranty: "배관 누수·접합부 2년 책임 보증"
+      },
+      {
+        category: "electric",
+        code: "SYS-03 · POWER & CONTROL",
+        badge: "동력 · 자동제어",
+        title: "산업용 동력 분전반 · 인버터 제어 · 승압 공사",
+        desc: "기계 설비 증설에 따른 메인 분전반 제작, 모터 제어반(MCC), 온도·압력 자동제어 판넬 구성 및 누전 정밀 진단을 수행합니다.",
+        scope: "동력 간선 포설, 인버터·PLC 자동제어, LED 고천장등 교체",
+        standard: "한국전기설비규정(KEC) 기준 절연·접지 측정",
+        warranty: "전기 안전점검 성적서 발행 및 1년 무상 보수"
+      },
+      {
+        category: "electric",
+        code: "SYS-04 · MAINTENANCE",
+        badge: "정기 유지보수",
+        title: "빌딩 · 공장 설비 연간 정기점검 및 긴급 출동 계약",
+        desc: "전담 시설팀을 두기 어려운 중소 공장·지식산업센터·상가 건물을 대상으로 월 1~2회 예방 점검과 24시간 긴급 복구 서비스를 제공합니다.",
+        scope: "펌프·팬 벨트·밸브·분전반 열화상 정기 진단 및 소모품 교체",
+        standard: "월간 시설 점검 리포트 및 이력 관리 대장 제공",
+        warranty: "계약 사업장 긴급 고장 시 최우선 출동"
+      }
+    ]
+  };
+
+  /* ==========================================================================
+     화면 자동 반영 스크립트 (수정 불필요)
+     ========================================================================== */
+  const F = FACILITY_CONFIG;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const hideIf = (el, cond) => { if (el) el.style.display = cond ? "none" : ""; };
+  const ICONS = {
+    hvac: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/></svg>',
+    piping: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h8a3 3 0 0 1 3 3v10M3 12h6a1 1 0 0 1 1 1v8"/><path d="M17 5c1.5 2 2.5 3.2 2.5 4.5a2.5 2.5 0 0 1-5 0C14.5 8.2 15.5 7 17 5z"/></svg>',
+    electric: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>'
+  };
+
+  document.title = `${F.brandKo} — 설비 시공 및 유지보수`;
+  $("navBrandKo").textContent = F.brandKo;
+  $("navBrandLicense").textContent = F.brandLicense;
+  hideIf($("navBrandLicense"), !F.brandLicense);
+
+  if (!F.isEmergencyAvailable) $("statusDot").classList.add("emergency");
+  $("statusText").textContent = F.statusMessage;
+  hideIf($("statusText").parentElement, !F.statusMessage);
+
+  $("heroTitle").textContent = F.heroTitle;
+  $("heroDesc").textContent = F.heroDesc;
+  $("specWarranty").textContent = F.specWarranty;
+  $("specResponse").textContent = F.specResponse;
+  $("specEstimate").textContent = F.specEstimate;
+  ["specWarranty", "specResponse", "specEstimate"].forEach(id => hideIf($(id).closest(".assurance-cell"), !F[id]));
+  hideIf(document.querySelector(".assurance-strip"), !F.specWarranty && !F.specResponse && !F.specEstimate);
+
+  $("heroImg").src = F.heroImageUrl;
+  $("heroCaptionLeft").textContent = F.heroCaptionLeft;
+  $("heroCaptionRight").textContent = F.heroCaptionRight;
+  hideIf($("heroCaptionLeft"), !F.heroCaptionLeft);
+  hideIf($("heroCaptionRight"), !F.heroCaptionRight);
+
+  $("serviceNote").textContent = F.serviceNote;
+  hideIf($("serviceNote"), !F.serviceNote);
+  if (F.dispatchNote !== undefined) { $("dispatchNote").textContent = F.dispatchNote; hideIf($("dispatchNote"), !F.dispatchNote); }
+
+  $("infoLicense").textContent = F.license;
+  $("infoEngineers").textContent = F.engineers;
+  $("infoArea").textContent = F.area;
+  $("infoInsurance").textContent = F.insurance;
+  [["infoLicense", "license"], ["infoEngineers", "engineers"], ["infoArea", "area"], ["infoInsurance", "insurance"]].forEach(([id, k]) => hideIf($(id).parentElement, !F[k]));
+
+  const phoneLink = $("infoPhoneLink");
+  phoneLink.textContent = F.phone;
+  phoneLink.href = `tel:${F.phone}`;
+  $("mobileCallBtn").href = `tel:${F.phone}`;
+  $("heroCallBtn").href = `tel:${F.phone}`;
+  $("heroPhone").textContent = F.phone;
+
+  $("infoAddress").textContent = F.address;
+  $("naverMapBtn").href = F.naverMapUrl;
+  $("kakaoMapBtn").href = F.kakaoMapUrl;
+  $("footerBizInfo").textContent = F.footerText;
+
+  /* 신청서 선택 목록 */
+  const fillSelect = (id, list, fallback) => {
+    const items = (list && list.length) ? list : fallback;
+    $(id).innerHTML = items.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+  };
+  fillSelect("urgencyType", F.urgencyTypes, ["시공 · 교체 견적", "긴급 고장 출동", "정기 점검 문의"]);
+  fillSelect("buildingType", F.buildingTypes, ["공장 · 창고", "상가 · 음식점", "사무실 · 빌딩", "주택"]);
+
+  // 설비 분야 그리드 렌더링
+  const serviceGrid = $("serviceGrid");
+  const filterBtns = document.querySelectorAll(".filter-btn");
+
+  function renderServices(filter = "all") {
+    const list = filter === "all" ? F.services : F.services.filter(s => s.category === filter);
+
+    serviceGrid.innerHTML = list.map(item => `
+      <article class="service-card">
+        <div>
+          <div class="service-top">
+            <span class="service-icon" aria-hidden="true">${ICONS[item.category] || ICONS.hvac}</span>
+            <div>
+              <div class="service-header">
+                ${item.code ? `<span class="service-code">${esc(item.code)}</span>` : ""}
+                ${item.badge ? `<span class="service-badge">${esc(item.badge)}</span>` : ""}
+              </div>
+              <h3 class="service-title">${esc(item.title)}</h3>
+            </div>
+          </div>
+          ${item.desc ? `<p class="service-desc">${esc(item.desc)}</p>` : ""}
+        </div>
+        <div>
+          ${(item.scope || item.standard || item.warranty) ? `<table class="service-specs">
+            <tbody>
+              ${item.scope ? `<tr><th>시공 범위</th><td>${esc(item.scope)}</td></tr>` : ""}
+              ${item.standard ? `<tr><th>시공 기준</th><td>${esc(item.standard)}</td></tr>` : ""}
+              ${item.warranty ? `<tr><th>보증 · 점검</th><td>${esc(item.warranty)}</td></tr>` : ""}
+            </tbody>
+          </table>` : ""}
+          <button type="button" class="service-select-btn" data-title="${esc(item.title)}">이 분야 실사 · 견적 신청</button>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  serviceGrid.addEventListener("click", (e) => {
+    const btn = e.target.closest(".service-select-btn");
+    if (btn) selectService(btn.dataset.title);
+  });
+
+  filterBtns.forEach(btn => {
+    const c = btn.dataset.category;
+    if (c !== "all" && !F.services.some(s => s.category === c)) btn.style.display = "none";
+    btn.addEventListener("click", () => {
+      filterBtns.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      renderServices(c);
+    });
+  });
+  hideIf(document.querySelector(".filter-bar"), new Set(F.services.map(s => s.category)).size < 2);
+
+  renderServices("all");
+
+  // 시공 분야 선택 시 현장 실사 폼에 자동 반영
+  function selectService(title) {
+    const input = $("workDetail");
+    input.value = `${title} — 현장 규모 및 증상 입력`;
+    input.classList.remove("flash"); void input.offsetWidth; input.classList.add("flash");
+    $("dispatch").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => $("siteLocation").focus(), 450);
+  }
+
+  // 현장 실사 · 긴급 출동 폼 처리
+  const dispatchForm = $("dispatchForm");
+  const dispatchFeedback = $("dispatchFeedback");
+
+  dispatchForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const urgency = $("urgencyType").value;
+    const building = $("buildingType").value;
+    const work = $("workDetail").value;
+    const location = $("siteLocation").value;
+    const phone = $("clientPhone").value;
+
+    const summary = `[${F.brandKo} ${urgency}]\n- 건물유형: ${building}\n- 작업/증상: ${work}\n- 현장지역/일정: ${location}\n- 담당자연락처: ${phone}`;
+
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(summary).catch(() => {});
+    }
+
+    dispatchFeedback.style.display = "block";
+    dispatchFeedback.innerHTML = `
+      <strong>현장 점검·견적 요청 내용이 클립보드에 복사되었습니다.</strong><br/>
+      직통 번호(<strong>${esc(F.phone)}</strong>)로 문자 붙여넣기 또는 전화 주시면 담당 엔지니어가 배정되어 연락드립니다.
+    `;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>새싹공부방 — 초등 국어 · 수학 · 영어 소수정예</title>
+
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+<style>
+  /* ==========================================================================
+     색상: 아래 값만 바꾸면 전체 분위기가 바뀝니다.
+     ========================================================================== */
+  :root {
+    --white: #FFFFFF;
+    --cream: #FFF5E8;       /* 히어로 바탕 */
+    --sun: #FFB21E;         /* 노란 면 */
+    --tangerine: #F2661B;   /* 주 버튼 */
+    --plum: #7A3CE6;        /* 레벨테스트 · 기둥 카드 */
+    --berry: #E5306C;       /* 무료 체험 띠 */
+    --sky: #4CC3DD;
+    --ink: #211B17;
+    --soft: #6E655E;
+    --line: rgba(33, 27, 23, 0.1);
+
+    --font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --max: 1160px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; background: var(--white); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  body { line-height: 1.7; word-break: keep-all; }
+  a { color: inherit; }
+  button, select, input { font-family: var(--font); }
+  :focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; border-radius: 10px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- 상단 ---------- */
+  .site-header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .header-inner { max-width: var(--max); margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand-lockup { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand-mark { width: 38px; height: 38px; border-radius: 12px 12px 12px 4px; background: var(--sun); display: grid; place-items: center; font-weight: 900; color: var(--ink); font-size: 1.05rem; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand-ko { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.04em; }
+  .brand-en { font-size: 0.76rem; color: var(--soft); font-weight: 500; }
+  .nav-links { display: flex; align-items: center; gap: 26px; }
+  .nav-links a { font-size: 0.97rem; font-weight: 700; text-decoration: none; color: var(--ink); }
+  .nav-links a:hover { color: var(--tangerine); }
+  .nav-links .header-cta { background: var(--tangerine); color: #fff; padding: 11px 20px; border-radius: 999px; }
+  .nav-links .header-cta:hover { background: #D9550F; color: #fff; }
+
+  section { padding: 96px 0; }
+
+  /* ---------- 1. 히어로 ---------- */
+  .hero { position: relative; overflow: hidden; background: var(--cream); padding: 64px 0 80px; }
+  .hero .blob { position: absolute; border-radius: 48% 52% 44% 56% / 55% 45% 55% 45%; pointer-events: none; }
+  .hero .b1 { width: 110px; height: 110px; background: #F7C6D3; left: 3%; top: 12%; }
+  .hero .b2 { width: 74px; height: 74px; background: var(--sky); opacity: 0.55; left: 44%; bottom: 12%; }
+  .hero .b3 { width: 130px; height: 150px; background: #FFD95C; right: 6%; top: 10%; border-radius: 50% 50% 18px 18px; }
+  .hero-grid { position: relative; display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 48px; align-items: center; }
+  .hero-photo { position: relative; aspect-ratio: 1; max-width: 480px; width: 100%; justify-self: center; }
+  .hero-photo .frame { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50% 50% 46% 54% / 52% 48% 52% 48%; overflow: hidden; background: #FFE2B8; border: 8px solid var(--white); box-shadow: 0 30px 60px -30px rgba(242,102,27,0.45); }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .season-chip { display: inline-flex; align-items: center; gap: 8px; background: var(--white); border: 2px solid var(--ink); border-radius: 999px; padding: 6px 16px; font-size: 0.9rem; font-weight: 700; margin-bottom: 24px; }
+  .season-chip::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--tangerine); }
+  .hero-title { font-size: clamp(2.2rem, 4.8vw, 3.7rem); font-weight: 900; line-height: 1.18; letter-spacing: -0.055em; color: var(--tangerine); margin-bottom: 20px; }
+  .hero-desc { font-size: 1.06rem; color: var(--soft); max-width: 42ch; margin-bottom: 34px; }
+  .squiggle { display: block; width: 180px; height: 34px; margin: -6px 0 26px; color: var(--sun); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .btn-orange, .btn-ink-line, .btn-sun {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 16px 26px; border-radius: 999px; font-size: 0.98rem; font-weight: 800; text-decoration: none; cursor: pointer; border: 2px solid transparent;
+  }
+  .btn-orange { background: var(--tangerine); color: #fff; }
+  .btn-orange:hover { background: #D9550F; }
+  .btn-ink-line { background: var(--white); color: var(--ink); border-color: var(--ink); }
+  .btn-ink-line:hover { background: var(--ink); color: #fff; }
+  .btn-sun { background: var(--sun); color: var(--ink); }
+  .btn-sun:hover { background: #FFC54A; }
+
+  /* 떠 있는 레벨테스트 버튼 */
+  .level-float { position: fixed; right: 22px; bottom: 28px; z-index: 45; width: 128px; height: 128px; border-radius: 50%; background: var(--plum); color: #fff; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14px; box-shadow: 0 16px 30px -12px rgba(122,60,230,0.6); line-height: 1.25; }
+  .level-float small { font-size: 0.72rem; font-weight: 600; opacity: 0.9; margin-bottom: 4px; }
+  .level-float strong { font-size: 1.02rem; font-weight: 900; letter-spacing: -0.03em; }
+  .level-float:hover { background: #6427D0; }
+
+  /* ---------- 2. 수업 찾기 ---------- */
+  .finder { padding: 72px 0 40px; }
+  .finder-row { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; }
+  .finder-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 900; line-height: 1.3; letter-spacing: -0.05em; }
+  .finder-form { display: flex; gap: 10px; flex-wrap: wrap; }
+  .finder-form select { flex: 1; min-width: 150px; appearance: none; -webkit-appearance: none; padding: 16px 44px 16px 22px; border-radius: 999px; border: 2px solid var(--sun); background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23F2661B' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 20px center; font-size: 0.98rem; font-weight: 700; color: var(--ink); cursor: pointer; }
+  .finder-form select:focus { outline: none; border-color: var(--tangerine); }
+  .finder-form button { width: 58px; height: 58px; border-radius: 50%; border: none; background: var(--tangerine); color: #fff; cursor: pointer; display: grid; place-items: center; flex-shrink: 0; }
+  .finder-form button:hover { background: #D9550F; }
+
+  /* ---------- 3. 수업 목록 ---------- */
+  #programs { padding-top: 40px; }
+  .result-line { font-size: 0.95rem; color: var(--soft); margin-bottom: 22px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .result-line strong { color: var(--ink); }
+  .reset-btn { border: 1.5px solid var(--line); background: var(--white); border-radius: 999px; padding: 4px 14px; font-size: 0.86rem; font-weight: 600; cursor: pointer; color: var(--soft); }
+  .program-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .program-card { display: flex; flex-direction: column; background: var(--white); border: 2px solid var(--ink); border-radius: 26px; padding: 26px 24px 22px; position: relative; }
+  .program-card[data-cat="korean"] .subj { background: #FFE7D8; color: #B4470E; }
+  .program-card[data-cat="math"] .subj { background: #DDF3F8; color: #157389; }
+  .program-card[data-cat="english"] .subj { background: #EEE4FD; color: #5A23BD; }
+  .program-card[data-cat="etc"] .subj { background: #FFF1C9; color: #8A5B00; }
+  .subj { align-self: flex-start; font-size: 0.82rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 14px; }
+  .program-name { font-size: 1.24rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1.35; margin-bottom: 8px; }
+  .program-meta { font-size: 0.88rem; font-weight: 700; color: var(--tangerine); margin-bottom: 10px; }
+  .program-desc { font-size: 0.94rem; color: var(--soft); margin-bottom: 16px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .tag-row span { font-size: 0.78rem; font-weight: 600; color: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+  .program-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 16px; border-top: 1.5px dashed var(--line); }
+  .program-fee { font-size: 1.12rem; font-weight: 900; letter-spacing: -0.03em; white-space: nowrap; }
+  .apply-btn { padding: 10px 16px; border-radius: 999px; border: none; background: var(--ink); color: #fff; font-size: 0.88rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .apply-btn:hover { background: var(--tangerine); }
+  .empty-result { display: none; padding: 44px 24px; text-align: center; background: var(--cream); border-radius: 24px; color: var(--soft); }
+
+  /* ---------- 4. 학습 방식 (노란 면) ---------- */
+  #method { background: var(--sun); position: relative; overflow: hidden; }
+  #method::before { content: ""; position: absolute; width: 520px; height: 520px; border: 34px solid rgba(255,255,255,0.22); border-radius: 50%; left: -200px; top: -180px; pointer-events: none; }
+  .center-head { text-align: center; max-width: 720px; margin: 0 auto 48px; position: relative; }
+  .center-title { font-size: clamp(1.9rem, 4vw, 2.9rem); font-weight: 900; letter-spacing: -0.055em; line-height: 1.22; margin-bottom: 12px; }
+  .center-desc { font-size: 1.04rem; color: var(--soft); }
+  #method .center-title { color: #fff; }
+  #method .center-desc { color: rgba(33,27,23,0.75); }
+  .method-grid { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .method-card { text-align: center; }
+  .method-photo { aspect-ratio: 4 / 3; border-radius: 26px; overflow: hidden; background: rgba(255,255,255,0.4); border: 6px solid var(--ink); margin-bottom: 18px; display: grid; place-items: center; }
+  .method-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-photo .ph, .pillar-photo .ph { font-size: 2rem; font-weight: 900; color: rgba(33,27,23,0.3); }
+  .method-photo .ph { font-size: 2.6rem; font-weight: 900; color: rgba(33,27,23,0.35); }
+  .method-label { font-size: 0.92rem; font-weight: 700; color: rgba(33,27,23,0.7); margin-bottom: 2px; }
+  .method-title { font-size: 1.28rem; font-weight: 900; letter-spacing: -0.04em; }
+
+  /* ---------- 5. 두 기둥 ---------- */
+  .pill-head { display: inline-block; background: var(--plum); color: #fff; font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 900; padding: 10px 28px; border-radius: 999px; margin-bottom: 18px; }
+  .pill-head em { font-style: normal; color: var(--sun); }
+  .pillar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pillar { border: 1.5px solid var(--line); border-radius: 26px; overflow: hidden; text-align: center; background: var(--white); }
+  .pillar-top { background: var(--plum); color: #fff; font-size: 1.24rem; font-weight: 900; padding: 16px; letter-spacing: -0.03em; }
+  .pillar-body { padding: 30px 30px 32px; }
+  .pillar-body h3 { font-size: 1.28rem; font-weight: 900; letter-spacing: -0.04em; margin-bottom: 6px; }
+  .pillar-body p { font-size: 0.97rem; color: var(--soft); margin-bottom: 22px; }
+  .pillar-photo { aspect-ratio: 2 / 1; border-radius: 16px; overflow: hidden; background: #F1EAFE; display: grid; place-items: center; }
+  .pillar-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ---------- 6. 무료 체험 띠 ---------- */
+  .trial-band { padding: 0 0 96px; }
+  .trial-inner { background: var(--berry); color: #fff; border-radius: 40px; padding: 34px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .trial-inner small { display: block; font-size: 0.96rem; opacity: 0.9; margin-bottom: 2px; }
+  .trial-inner strong { font-size: clamp(1.3rem, 2.6vw, 1.8rem); font-weight: 900; letter-spacing: -0.04em; }
+
+  /* ---------- 7. 상담 신청 + 안내 ---------- */
+  #consult { background: var(--cream); }
+  .consult-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: start; }
+  .consult-panel { background: var(--white); border-radius: 30px; padding: 36px 34px; border: 2px solid var(--ink); }
+  .consult-panel h3 { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.045em; margin-bottom: 6px; }
+  .consult-panel > p { font-size: 0.95rem; color: var(--soft); margin-bottom: 24px; }
+  .form-group { margin-bottom: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .consult-panel label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 6px; }
+  .consult-panel input[type=text], .consult-panel input[type=tel], .consult-panel select {
+    width: 100%; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--line); background: var(--white); font-size: 0.97rem; color: var(--ink);
+  }
+  .consult-panel input:focus, .consult-panel select:focus { outline: none; border-color: var(--tangerine); }
+  .check-line { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 14px; background: #F3ECFE; font-size: 0.94rem; font-weight: 700; color: #4C1FA1; cursor: pointer; margin-bottom: 16px; }
+  .check-line input { width: 20px; height: 20px; accent-color: var(--plum); }
+  .consult-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .consult-feedback { display: none; margin-top: 16px; padding: 16px 18px; border-radius: 14px; background: var(--cream); border-left: 5px solid var(--tangerine); font-size: 0.93rem; line-height: 1.65; }
+  .consult-feedback.error { background: #FDECF1; border-left-color: var(--berry); }
+  .flash { animation: flash 1.2s ease; }
+  @keyframes flash { 0%, 40% { border-color: var(--tangerine); background: #FFF0E4; } }
+
+  .info-card { background: var(--white); border-radius: 26px; padding: 10px 26px; }
+  .info-table { width: 100%; border-collapse: collapse; }
+  .info-table th, .info-table td { padding: 15px 0; text-align: left; vertical-align: top; font-size: 0.95rem; border-bottom: 1px solid var(--line); }
+  .info-table tr:last-child th, .info-table tr:last-child td { border-bottom: none; }
+  .info-table th { width: 96px; font-weight: 800; padding-right: 12px; white-space: nowrap; }
+  .info-table td { color: var(--soft); }
+  .map-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .map-actions .btn-ink-line { padding: 13px 20px; font-size: 0.92rem; }
+
+  footer { background: var(--ink); color: rgba(255,255,255,0.6); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 30px; padding-bottom: 100px; font-size: 0.86rem; }
+
+  .mobile-dock { display: none; }
+
+  @media (max-width: 960px) {
+    .nav-links a:not(.header-cta) { display: none; }
+    .hero-grid, .consult-grid, .finder-row { grid-template-columns: 1fr; }
+    .hero-photo { max-width: 360px; order: -1; }
+    .program-grid { grid-template-columns: 1fr 1fr; }
+    .method-grid { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; }
+    .finder-row { gap: 20px; }
+  }
+  @media (max-width: 640px) {
+    section { padding: 68px 0; }
+    .wrap, .header-inner { padding-left: 16px; padding-right: 16px; }
+    .brand-en { display: none; }
+    .hero { padding: 40px 0 56px; }
+    .hero .b3 { width: 80px; height: 90px; }
+    .hero-photo { max-width: 280px; }
+    .program-grid, .pillar-grid { grid-template-columns: 1fr; }
+    .finder-form select { min-width: 0; flex: 1 1 100%; }
+    .finder-form button { width: 100%; height: 54px; border-radius: 999px; }
+    .trial-inner { border-radius: 28px; padding: 28px 24px; }
+    .consult-panel { padding: 28px 20px; }
+    .form-row, .consult-actions { grid-template-columns: 1fr; }
+    .info-card { padding: 6px 18px; }
+    .level-float, .hero .b2 { display: none !important; }
+    .mobile-dock {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(255,255,255,0.97); border-top: 1px solid var(--line);
+    }
+    .mobile-dock a { padding: 14px 10px; border-radius: 999px; text-align: center; font-weight: 800; text-decoration: none; font-size: 0.96rem; }
+    .mobile-dock a:first-child { background: var(--white); color: var(--ink); border: 2px solid var(--ink); }
+    .mobile-dock a:last-child { background: var(--tangerine); color: #fff; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .flash { animation: none; } }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="brand-lockup">
+        <span class="brand-mark" id="brandMark" aria-hidden="true">새</span>
+        <span class="brand-text">
+          <span class="brand-ko" id="navBrandKo">새싹공부방</span>
+          <span class="brand-en" id="navBrandEn">초등 소수정예 학습관</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#programs">수업 안내</a>
+        <a href="#method" id="navMethod">학습 방식</a>
+        <a href="#consult">상담 · 오시는 길</a>
+        <a href="#consult" class="header-cta">상담 신청</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 히어로 -->
+    <section class="hero">
+      <span class="blob b1" aria-hidden="true"></span>
+      <span class="blob b2" aria-hidden="true"></span>
+      <span class="blob b3" aria-hidden="true"></span>
+      <div class="wrap hero-grid">
+        <div class="hero-photo">
+          <div class="frame">
+            <img id="heroImg" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80" alt="책을 읽으며 공부하는 아이들" />
+          </div>
+        </div>
+        <div>
+          <span class="season-chip" id="statusText">2027 신학기 상담 접수 중</span>
+          <h1 class="hero-title" id="heroTitle">공부의 시작, 제대로 이해하는 힘에서부터</h1>
+          <svg class="squiggle" viewBox="0 -6 180 34" fill="none" aria-hidden="true"><path d="M4 18c14-22 28-22 42 0s28 22 42 0 28-22 42 0 28 22 42 0" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
+          <p class="hero-desc" id="heroDesc">한 반 6명까지만 받습니다. 아이가 어디서 막히는지 선생님이 직접 보고, 이해할 때까지 함께 풀어 갑니다.</p>
+          <div class="hero-actions">
+            <a href="#consult" class="btn-orange">무료 상담 신청</a>
+            <a href="#programs" class="btn-ink-line">수업 · 수강료 보기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 수업 찾기 -->
+    <section class="finder" id="finder">
+      <div class="wrap finder-row">
+        <h2 class="finder-title">우리 아이에게 맞는<br />수업을 찾아보세요</h2>
+        <form class="finder-form" id="finderForm">
+          <select id="fAge" aria-label="학년 선택"></select>
+          <select id="fSubject" aria-label="과목 선택"></select>
+          <select id="fLevel" aria-label="아이 현재 수준"></select>
+          <button type="submit" aria-label="수업 찾기">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. 수업 목록 -->
+    <section id="programs">
+      <div class="wrap">
+        <div class="result-line" id="resultLine"></div>
+        <div class="program-grid" id="programGrid"></div>
+        <div class="empty-result" id="emptyResult">고른 조건에 맞는 수업이 아직 없습니다. 상담을 남겨 주시면 아이에게 맞는 반을 따로 안내해 드립니다.</div>
+      </div>
+    </section>
+
+    <!-- 4. 학습 방식 -->
+    <section id="method">
+      <div class="wrap">
+        <div class="center-head">
+          <h2 class="center-title" id="methodTitle">아이마다 다른 속도를 위해</h2>
+          <p class="center-desc" id="methodDesc">교재, 교구, 태블릿 학습을 아이의 수준에 맞춰 섞어서 씁니다.</p>
+        </div>
+        <div class="method-grid" id="methodGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. 두 기둥 -->
+    <section id="pillars">
+      <div class="wrap">
+        <div class="center-head">
+          <span class="pill-head" id="pillarBadge">문해력과 사고력</span>
+          <h2 class="center-title" id="pillarTitle">모든 과목의 기초 체력을 만듭니다</h2>
+          <p class="center-desc" id="pillarDesc">글의 뜻을 정확히 읽는 힘과, '왜 그럴까?' 묻고 스스로 답을 찾는 힘을 모든 수업의 중심에 둡니다.</p>
+        </div>
+        <div class="pillar-grid" id="pillarGrid"></div>
+      </div>
+    </section>
+
+    <!-- 6. 무료 체험 띠 -->
+    <div class="trial-band" id="trialBand">
+      <div class="wrap">
+        <div class="trial-inner">
+          <div>
+            <small id="trialSmall">처음이라면 먼저 경험해 보세요</small>
+            <strong id="trialTitle">1회 무료 체험 수업 + 레벨 진단</strong>
+          </div>
+          <a href="#consult" class="btn-sun" id="trialBtn">무료 체험 신청</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. 상담 + 안내 -->
+    <section id="consult">
+      <div class="wrap consult-grid">
+        <div class="consult-panel">
+          <h3>입학 · 체험 상담 신청</h3>
+          <p>남겨 주신 내용을 보고 수업이 끝난 뒤 원장이 직접 연락드립니다.</p>
+          <form id="consultForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cGrade">아이 학년</label>
+                <select id="cGrade"></select>
+              </div>
+              <div class="form-group">
+                <label for="cProgram">관심 수업</label>
+                <input type="text" id="cProgram" placeholder="예: 초등 수학 개념반" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cName">보호자 성함</label>
+                <input type="text" id="cName" placeholder="예: 이수진" />
+              </div>
+              <div class="form-group">
+                <label for="cPhone">연락처</label>
+                <input type="tel" id="cPhone" placeholder="010-0000-0000" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cTime">통화 편한 시간 · 궁금한 점 (선택)</label>
+              <input type="text" id="cTime" placeholder="예: 평일 저녁 7시 이후, 분수를 어려워해요" />
+            </div>
+            <label class="check-line" id="levelCheckLine"><input type="checkbox" id="cLevel" checked /> <span id="levelCheckText">레벨 진단도 함께 받을게요 (무료)</span></label>
+            <div class="consult-actions">
+              <button type="submit" class="btn-orange">상담 내용 복사하기</button>
+              <a href="sms:031-555-0707" class="btn-ink-line" id="smsBtn">문자로 보내기</a>
+            </div>
+          </form>
+          <div class="consult-feedback" id="consultFeedback" role="status"></div>
+        </div>
+
+        <div>
+          <div class="info-card">
+            <table class="info-table">
+              <tbody>
+                <tr><th>수업 시간</th><td id="infoHours">평일 14:00 - 20:00 · 토요일 10:00 - 13:00</td></tr>
+                <tr><th>반 인원</th><td id="infoClass">한 반 최대 6명 (학년·수준별 편성)</td></tr>
+                <tr><th>차량 안내</th><td id="infoShuttle">인근 3개 초등학교 하원 차량 운행</td></tr>
+                <tr><th>상담 전화</th><td><a id="infoPhoneLink" href="tel:031-555-0707" style="color:var(--ink); font-weight:800;">031-555-0707</a></td></tr>
+                <tr><th>오시는 길</th><td id="infoAddress">경기도 수원시 영통구 매탄로 112, 3층</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="map-actions">
+            <a id="naverBtn" href="https://map.naver.com" target="_blank" rel="noopener noreferrer" class="btn-ink-line">네이버 지도</a>
+            <a id="kakaoBtn" href="https://map.kakao.com" target="_blank" rel="noopener noreferrer" class="btn-ink-line">카카오맵</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span id="footerBizInfo">새싹공부방 · 원장 김하늘 · 교습소 등록번호 제2026-12호 · 사업자등록번호 135-24-68013</span>
+      <span>© 2026 Saessak Study. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <a href="#consult" class="level-float" id="levelFloat">
+    <small>수준 확인하고 상담까지</small>
+    <strong id="levelFloatText">무료 레벨<br />진단 받기</strong>
+  </a>
+
+  <div class="mobile-dock">
+    <a id="mobileCallBtn" href="tel:031-555-0707">전화 상담</a>
+    <a href="#consult">상담 신청</a>
+  </div>
+
+<script>
+  /* ==========================================================================
+     [공부방 · 학원 원장님 전용 커스터마이징 구역]
+     아래 따옴표("") 안의 텍스트와 수강료, 링크만 바꾸면 전체 페이지가 자동 변경됩니다.
+     (공부방, 보습·입시학원, 영어·독서 교습소, 피아노·미술 학원 모두 항목명만 고쳐 활용 가능)
+     ========================================================================== */
+  const EDU_CONFIG = {
+    brandKo: "새싹공부방",
+    brandEn: "초등 소수정예 학습관",
+    statusMessage: "2027 신학기 상담 접수 중",
+
+    heroTitle: "공부의 시작, 제대로 이해하는 힘에서부터",
+    heroDesc: "한 반 6명까지만 받습니다. 아이가 어디서 막히는지 선생님이 직접 보고, 이해할 때까지 함께 풀어 갑니다.",
+    heroImageUrl: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80",
+
+    // 떠 있는 동그란 버튼 문구 (비우면 버튼이 사라집니다)
+    levelTestText: "무료 레벨 진단 받기",
+
+    // 수업 찾기 선택 목록 — key는 영어, label은 화면에 보이는 이름
+    grades: [
+      { key: "pre", label: "7세 (예비 초등)" },
+      { key: "low", label: "초등 1–3학년" },
+      { key: "high", label: "초등 4–6학년" }
+    ],
+    levels: [
+      { key: "basic", label: "기초부터 차근차근" },
+      { key: "normal", label: "교과 진도 맞춤" },
+      { key: "advanced", label: "심화 · 경시 도전" }
+    ],
+
+    // 수업 목록 (category: "korean" 국어·독서 | "math" 수학 | "english" 영어 | "etc" 기타)
+    // grades·levels에 위 key를 넣으면 수업 찾기에서 걸러집니다. 비우면 모든 조건에 보여요.
+    programs: [
+      { category: "korean", name: "그림책 문해력 첫걸음", schedule: "주 2회 · 회당 50분", desc: "그림책을 함께 읽고 말로 설명하며 낱말과 문장 감각을 키웁니다.", fee: "월 140,000원", grades: ["pre", "low"], levels: ["basic"] },
+      { category: "korean", name: "교과 독서 · 논술반", schedule: "주 2회 · 회당 70분", desc: "학년 교과서와 연계된 책을 읽고 한 편의 글로 생각을 정리합니다.", fee: "월 180,000원", grades: ["high"], levels: ["normal", "advanced"] },
+      { category: "math", name: "개념이 보이는 연산반", schedule: "주 3회 · 회당 50분", desc: "교구로 수의 원리를 먼저 보고 연산으로 넘어가 실수를 줄입니다.", fee: "월 160,000원", grades: ["pre", "low"], levels: ["basic", "normal"] },
+      { category: "math", name: "초등 수학 교과 · 서술형반", schedule: "주 3회 · 회당 80분", desc: "학교 진도에 맞춰 개념을 정리하고 풀이 과정을 말과 글로 설명하게 합니다.", fee: "월 220,000원", grades: ["high"], levels: ["normal"] },
+      { category: "math", name: "사고력 · 경시 심화반", schedule: "주 2회 · 회당 90분", desc: "한 문제를 여러 방법으로 풀어 보며 끝까지 생각하는 힘을 기릅니다.", fee: "월 240,000원", grades: ["high"], levels: ["advanced"] },
+      { category: "english", name: "파닉스 · 스토리 영어", schedule: "주 3회 · 회당 50분", desc: "소리와 글자를 연결해 읽고, 짧은 이야기를 직접 소리 내어 읽습니다.", fee: "월 170,000원", grades: ["pre", "low"], levels: ["basic", "normal"] }
+    ],
+
+    methodTitle: "아이마다 다른 속도를 위해",
+    methodDesc: "교재, 교구, 태블릿 학습을 아이의 수준에 맞춰 섞어서 씁니다.",
+    methods: [
+      { label: "손으로 만지는 교구 학습", title: "원리를 눈으로 보기", image: "https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=800&q=80" },
+      { label: "태블릿 참여형 학습", title: "틀린 곳을 바로 확인하기", image: "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=800&q=80" },
+      { label: "1:1 첨삭 · 말하기", title: "설명하며 내 것으로 만들기", image: "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=800&q=80" }
+    ],
+
+    pillarBadge: "문해력과 사고력",
+    pillarTitle: "모든 과목의 기초 체력을 만듭니다",
+    pillarDesc: "글의 뜻을 정확히 읽는 힘과, '왜 그럴까?' 묻고 스스로 답을 찾는 힘을 모든 수업의 중심에 둡니다.",
+    pillars: [
+      { head: "문해력", title: "행간의 의미를 읽는 힘", desc: "이야기 중심 교재로 문제의 뜻부터 정확히 읽는 습관을 들입니다.", image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=80" },
+      { head: "사고력", title: "스스로 정답을 찾는 힘", desc: "'왜?'를 묻는 탐구형 수업으로 논리적으로 생각하는 힘을 기릅니다.", image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80" }
+    ],
+
+    trialSmall: "처음이라면 먼저 경험해 보세요",
+    trialTitle: "1회 무료 체험 수업 + 레벨 진단",
+
+    hours: "평일 14:00 - 20:00 · 토요일 10:00 - 13:00",
+    classSize: "한 반 최대 6명 (학년·수준별 편성)",
+    shuttle: "인근 3개 초등학교 하원 차량 운행",
+    phone: "031-555-0707",
+    address: "경기도 수원시 영통구 매탄로 112, 3층",
+    naverMapUrl: "https://map.naver.com",
+    kakaoMapUrl: "https://map.kakao.com",
+    footerText: "새싹공부방 · 원장 김하늘 · 교습소 등록번호 제2026-12호 · 사업자등록번호 135-24-68013"
+  };
+
+  /* ==========================================================================
+     설정값 자동 렌더링 로직 (수정 불필요)
+     ========================================================================== */
+  const E = EDU_CONFIG;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const hideIf = (el, cond) => { if (el) el.style.display = cond ? "none" : ""; };
+  const SUBJECT = { korean: "국어 · 독서", math: "수학", english: "영어", etc: "기타 · 예체능" };
+  const imgFallback = (root) => root.querySelectorAll("img").forEach(img => img.addEventListener("error", () => {
+    const s = document.createElement("span"); s.className = "ph"; s.textContent = (img.alt || "").slice(0, 2); img.replaceWith(s);
+  }, { once: true }));
+
+  document.title = `${E.brandKo} — 상담 · 수업 안내`;
+  $("navBrandKo").textContent = E.brandKo;
+  $("brandMark").textContent = E.brandKo.slice(0, 1);
+  $("navBrandEn").textContent = E.brandEn;
+  hideIf($("navBrandEn"), !E.brandEn);
+  $("statusText").textContent = E.statusMessage;
+  hideIf($("statusText"), !E.statusMessage);
+
+  $("heroTitle").textContent = E.heroTitle;
+  $("heroDesc").textContent = E.heroDesc;
+  $("heroImg").src = E.heroImageUrl;
+  imgFallback(document.querySelector(".hero-photo"));
+
+  if (E.levelTestText) $("levelFloatText").textContent = E.levelTestText;
+  hideIf($("levelFloat"), !E.levelTestText);
+  hideIf($("levelCheckLine"), !E.levelTestText);
+  if (!E.levelTestText) $("cLevel").checked = false;
+
+  /* ---------- 수업 찾기 ---------- */
+  const grades = E.grades || [], levels = E.levels || [];
+  const usedSubjects = Object.keys(SUBJECT).filter(k => E.programs.some(p => p.category === k));
+  const useGrades = grades.length && E.programs.some(p => (p.grades || []).length);
+  const useLevels = levels.length && E.programs.some(p => (p.levels || []).length);
+  const labelOf = (list, key) => (list.find(x => x.key === key) || {}).label || key;
+
+  $("fAge").innerHTML = `<option value="">학년 선택</option>` + grades.map(g => `<option value="${esc(g.key)}">${esc(g.label)}</option>`).join("");
+  $("fSubject").innerHTML = `<option value="">과목 선택</option>` + usedSubjects.map(k => `<option value="${k}">${SUBJECT[k]}</option>`).join("");
+  $("fLevel").innerHTML = `<option value="">아이 현재 수준</option>` + levels.map(l => `<option value="${esc(l.key)}">${esc(l.label)}</option>`).join("");
+  hideIf($("fAge"), !useGrades);
+  hideIf($("fLevel"), !useLevels);
+  hideIf($("fSubject"), usedSubjects.length < 2);
+  hideIf($("finder"), !useGrades && !useLevels && usedSubjects.length < 2);
+
+  $("cGrade").innerHTML = (grades.length ? grades.map(g => `<option>${esc(g.label)}</option>`).join("") : "") + `<option>기타 (상담 시 말씀드릴게요)</option>`;
+
+  function renderPrograms() {
+    const g = $("fAge").value, s = $("fSubject").value, l = $("fLevel").value;
+    const list = E.programs.filter(p =>
+      (!s || p.category === s) &&
+      (!g || !(p.grades || []).length || p.grades.includes(g)) &&
+      (!l || !(p.levels || []).length || p.levels.includes(l))
+    );
+    $("programGrid").innerHTML = list.map(p => `
+      <article class="program-card" data-cat="${esc(p.category)}">
+        <span class="subj">${SUBJECT[p.category] || "수업"}</span>
+        <h3 class="program-name">${esc(p.name)}</h3>
+        ${p.schedule ? `<p class="program-meta">${esc(p.schedule)}</p>` : ""}
+        ${p.desc ? `<p class="program-desc">${esc(p.desc)}</p>` : ""}
+        ${(useGrades || useLevels) && ((p.grades || []).length || (p.levels || []).length) ? `<div class="tag-row">${(p.grades || []).map(k => `<span>${esc(labelOf(grades, k))}</span>`).join("")}${(p.levels || []).map(k => `<span>${esc(labelOf(levels, k))}</span>`).join("")}</div>` : ""}
+        <div class="program-foot">
+          <span class="program-fee">${esc(p.fee)}</span>
+          <button type="button" class="apply-btn" data-name="${esc(p.name)}">이 수업 상담</button>
+        </div>
+      </article>`).join("");
+    $("emptyResult").style.display = list.length ? "none" : "block";
+    const picked = [g && labelOf(grades, g), s && SUBJECT[s], l && labelOf(levels, l)].filter(Boolean);
+    $("resultLine").innerHTML = (picked.length ? `<span><strong>${esc(picked.join(" · "))}</strong>에 맞는 수업 ${list.length}개</span><button type="button" class="reset-btn" id="resetFinder">전체 수업 보기</button>` : `<span><strong>전체 수업</strong> ${list.length}개</span>`);
+  }
+
+  $("finderForm").addEventListener("submit", (e) => { e.preventDefault(); renderPrograms(); $("programs").scrollIntoView({ behavior: "smooth" }); });
+  ["fAge", "fSubject", "fLevel"].forEach(id => $(id).addEventListener("change", renderPrograms));
+
+  document.addEventListener("click", (e) => {
+    if (e.target.id === "resetFinder") { ["fAge", "fSubject", "fLevel"].forEach(id => $(id).value = ""); renderPrograms(); return; }
+    const btn = e.target.closest(".apply-btn");
+    if (btn) {
+      const input = $("cProgram");
+      input.value = btn.dataset.name;
+      input.classList.remove("flash"); void input.offsetWidth; input.classList.add("flash");
+      $("consult").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => $("cName").focus(), 450);
+    }
+  });
+
+  /* ---------- 학습 방식 · 두 기둥 ---------- */
+  const methods = (E.methods || []).filter(m => m.title);
+  $("methodTitle").textContent = E.methodTitle;
+  $("methodDesc").textContent = E.methodDesc;
+  $("methodGrid").innerHTML = methods.map(m => `
+    <div class="method-card">
+      <div class="method-photo">${m.image ? `<img src="${esc(m.image)}" alt="${esc(m.label || m.title)}" loading="lazy" />` : `<span class="ph">${esc(m.title.slice(0, 2))}</span>`}</div>
+      ${m.label ? `<p class="method-label">${esc(m.label)}</p>` : ""}
+      <h3 class="method-title">${esc(m.title)}</h3>
+    </div>`).join("");
+  imgFallback($("methodGrid"));
+  hideIf($("method"), !methods.length);
+  hideIf($("navMethod"), !methods.length);
+
+  const pillars = (E.pillars || []).filter(p => p.title);
+  $("pillarBadge").textContent = E.pillarBadge || "";
+  hideIf($("pillarBadge"), !E.pillarBadge);
+  $("pillarTitle").textContent = E.pillarTitle;
+  $("pillarDesc").textContent = E.pillarDesc;
+  $("pillarGrid").innerHTML = pillars.map(p => `
+    <article class="pillar">
+      <div class="pillar-top">${esc(p.head || "")}</div>
+      <div class="pillar-body">
+        <h3>${esc(p.title)}</h3>
+        ${p.desc ? `<p>${esc(p.desc)}</p>` : ""}
+        ${p.image ? `<div class="pillar-photo"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" /></div>` : ""}
+      </div>
+    </article>`).join("");
+  imgFallback($("pillarGrid"));
+  hideIf($("pillars"), !pillars.length);
+
+  $("trialSmall").textContent = E.trialSmall;
+  $("trialTitle").textContent = E.trialTitle;
+  hideIf($("trialBand"), !E.trialTitle);
+  hideIf($("trialSmall"), !E.trialSmall);
+
+  /* ---------- 안내 ---------- */
+  [["infoHours", "hours"], ["infoClass", "classSize"], ["infoShuttle", "shuttle"], ["infoAddress", "address"]].forEach(([id, k]) => {
+    $(id).textContent = E[k] || ""; hideIf($(id).parentElement, !E[k]);
+  });
+  $("infoPhoneLink").textContent = E.phone;
+  $("infoPhoneLink").href = `tel:${E.phone}`;
+  $("mobileCallBtn").href = `tel:${E.phone}`;
+  $("naverBtn").href = E.naverMapUrl;
+  $("kakaoBtn").href = E.kakaoMapUrl;
+  $("footerBizInfo").textContent = E.footerText;
+
+  /* ---------- 상담 신청 ---------- */
+  function consultText() {
+    return `[${E.brandKo} 상담 신청]\n- 아이 학년: ${$("cGrade").value}\n- 관심 수업: ${$("cProgram").value || "상담 후 결정"}\n- 보호자: ${$("cName").value} (${$("cPhone").value})\n- 레벨 진단: ${$("cLevel").checked ? "함께 신청" : "신청 안 함"}\n- 통화 시간 · 문의: ${$("cTime").value || "없음"}`;
+  }
+  function validate() {
+    const fb = $("consultFeedback");
+    const miss = [["cName", "보호자 성함을"], ["cPhone", "연락처를"]].find(([id]) => !$(id).value.trim());
+    if (miss) { fb.className = "consult-feedback error"; fb.style.display = "block"; fb.textContent = `${miss[1]} 입력해 주세요.`; $(miss[0]).focus(); return false; }
+    return true;
+  }
+  $("consultForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+    if (navigator.clipboard) navigator.clipboard.writeText(consultText()).catch(() => {});
+    const fb = $("consultFeedback");
+    fb.className = "consult-feedback"; fb.style.display = "block";
+    fb.innerHTML = `<strong>상담 내용이 복사되었습니다.</strong><br/>상담 전화(<strong>${esc(E.phone)}</strong>)로 문자에 붙여넣어 보내 주시면 수업이 끝난 뒤 연락드립니다.`;
+  });
+  $("smsBtn").addEventListener("click", (e) => {
+    if (!validate()) { e.preventDefault(); return; }
+    e.currentTarget.href = `sms:${E.phone}?body=${encodeURIComponent(consultText())}`;
+  });
+
+  renderPrograms();
+</script>
+</body>
+</html>
