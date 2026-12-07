@@ -2,587 +2,207 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>카브 드 분당 — 와인 보틀숍 & 테이스팅 셀러</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
 <style>
   /* ==========================================================================
-     [디자인 토큰] 지하 와인 셀러의 석회암과 면지 라벨에서 추출한 팔레트
+     색상: 아래 값만 바꾸면 전체 분위기가 바뀝니다.
      ========================================================================== */
   :root {
-    --bg-cellar: #EAE6DF;       /* 바탕: 서늘한 석회암 셀러 톤 */
-    --surface-label: #F7F5F0;   /* 카드·라벨 면: 면지(Cotton paper) 질감 */
-    --ink-charcoal: #171615;    /* 주 텍스트: 활판 인쇄 먹색 */
-    --ink-slate: #5D5953;       /* 보조 텍스트: 슬레이트 토양색 */
-    --rule-line: #CEC8BD;       /* 세밀한 괘선 */
-    --accent-garnet: #5E1924;   /* 포인트: 숙성 가넷 와인빛 */
-    --accent-bottle: #3A4936;   /* 보조 포인트: 짙은 보틀 그린 */
-
-    --font-display: 'Cormorant Garamond', 'Noto Serif KR', Georgia, serif;
-    --font-serif: 'Noto Serif KR', Georgia, serif;
-    --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-    --max-width: 1040px;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    background-color: var(--bg-cellar);
-    color: var(--ink-charcoal);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-  }
-
-  body {
-    line-height: 1.62;
-    font-feature-settings: "tnum";
-  }
-
-  /* 상단 내비게이션: 절제된 보틀숍 헤더 */
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    background: rgba(234, 230, 223, 0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--rule-line);
-  }
-
-  .header-inner {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: 15px 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  .brand-lockup {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    text-decoration: none;
-    color: var(--ink-charcoal);
-  }
-
-  .brand-ko {
-    font-family: var(--font-serif);
-    font-size: 1.2rem;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-  }
-
-  .brand-en {
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-    font-style: italic;
-    color: var(--ink-slate);
-  }
-
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-  }
-
-  .nav-links a {
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--ink-slate);
-    text-decoration: none;
-  }
-
-  .nav-links a:hover,
-  .nav-links a:focus-visible {
-    color: var(--ink-charcoal);
-  }
-
-  .header-cta {
-    padding: 8px 16px;
-    background: var(--accent-garnet);
-    color: var(--surface-label) !important;
-    font-weight: 600 !important;
-  }
-
-  /* 메인 레이아웃 */
-  main {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: 0 22px 84px;
-  }
-
-  section {
-    padding: 60px 0;
-    border-bottom: 1px solid var(--rule-line);
-  }
-
-  section:last-of-type {
-    border-bottom: none;
-  }
-
-  /* ==========================================================================
-     1. 히어로: 에디토리얼 비대칭 구성 + 오늘의 셀러 상태
-     ========================================================================== */
-  .hero {
-    padding-top: 48px;
-  }
-
-  .cellar-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.86rem;
-    font-weight: 600;
-    color: var(--ink-charcoal);
-    margin-bottom: 22px;
-  }
-
-  .status-indicator {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: var(--accent-bottle);
-  }
-
-  .status-indicator.closed {
-    background-color: var(--accent-garnet);
-  }
-
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 44px;
-    align-items: center;
-  }
-
-  .hero-title {
-    font-family: var(--font-serif);
-    font-size: clamp(2.05rem, 4.3vw, 3.15rem);
-    font-weight: 700;
-    line-height: 1.24;
-    letter-spacing: -0.035em;
-    margin-bottom: 18px;
-    word-break: keep-all;
-  }
-
-  .hero-desc {
-    font-size: 1.02rem;
-    color: var(--ink-slate);
-    max-width: 46ch;
-    margin-bottom: 28px;
-    word-break: keep-all;
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .btn-garnet {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 14px 26px;
-    background: var(--accent-garnet);
-    color: var(--surface-label);
-    font-size: 0.94rem;
-    font-weight: 600;
-    text-decoration: none;
-    border: 1px solid var(--accent-garnet);
-    cursor: pointer;
-    transition: opacity 0.15s ease;
-  }
-
-  .btn-garnet:hover {
-    opacity: 0.9;
-  }
-
-  .btn-outline {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 14px 22px;
-    background: transparent;
-    color: var(--ink-charcoal);
-    font-size: 0.94rem;
-    font-weight: 600;
-    text-decoration: none;
-    border: 1px solid var(--ink-charcoal);
-    cursor: pointer;
-    transition: background 0.15s ease;
-  }
-
-  .btn-outline:hover {
-    background: var(--surface-label);
-  }
-
-  .hero-frame {
-    background: var(--surface-label);
-    padding: 14px;
-    border: 1px solid var(--rule-line);
-  }
-
-  .hero-frame img {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    display: block;
-  }
-
-  .hero-caption {
-    margin-top: 10px;
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.82rem;
-    color: var(--ink-slate);
-  }
-
-  /* ==========================================================================
-     2. 이달의 셀렉션 (와인 리스트): 와인 라벨(에티켓) 형태의 2열 그리드
-     ========================================================================== */
-  .section-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 14px;
-    margin-bottom: 28px;
-  }
-
-  .section-title {
-    font-family: var(--font-serif);
-    font-size: clamp(1.5rem, 3vw, 2.05rem);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-  }
-
-  .section-note {
-    font-size: 0.9rem;
-    color: var(--ink-slate);
-  }
-
-  .filter-bar {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 28px;
-    flex-wrap: wrap;
-  }
-
-  .filter-btn {
-    padding: 8px 16px;
-    background: transparent;
-    border: 1px solid var(--rule-line);
-    color: var(--ink-slate);
-    font-family: var(--font-sans);
-    font-size: 0.88rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .filter-btn.active {
-    background: var(--ink-charcoal);
-    border-color: var(--ink-charcoal);
-    color: var(--surface-label);
-  }
-
-  .wine-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-  }
-
-  /* 와인 병의 종이 라벨(에티켓)을 닮은 정갈한 구획 */
-  .wine-label-card {
-    background: var(--surface-label);
-    border: 1px solid var(--rule-line);
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 18px;
-  }
-
-  .label-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--rule-line);
-  }
-
-  .wine-origin {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--accent-garnet);
-  }
-
-  .wine-vintage {
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--ink-slate);
-  }
-
-  .wine-title-ko {
-    font-family: var(--font-serif);
-    font-size: 1.18rem;
-    font-weight: 700;
-    color: var(--ink-charcoal);
-    margin-bottom: 2px;
-    word-break: keep-all;
-  }
-
-  .wine-title-en {
-    font-family: var(--font-display);
-    font-size: 1rem;
-    font-style: italic;
-    color: var(--ink-slate);
-    margin-bottom: 10px;
-  }
-
-  .wine-note {
-    font-size: 0.92rem;
-    color: var(--ink-slate);
-    word-break: keep-all;
-  }
-
-  .label-specs {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    padding: 12px 0;
-    border-top: 1px solid var(--rule-line);
-    border-bottom: 1px solid var(--rule-line);
-    font-size: 0.82rem;
-  }
-
-  .spec-item span {
-    display: block;
-    color: var(--ink-slate);
-    margin-bottom: 2px;
-  }
-
-  .spec-item strong {
-    color: var(--ink-charcoal);
-    font-weight: 600;
-  }
-
-  .label-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .wine-price {
-    font-size: 1.08rem;
-    font-weight: 700;
-    color: var(--ink-charcoal);
-  }
-
-  .pick-btn {
-    padding: 7px 14px;
-    background: transparent;
-    border: 1px solid var(--ink-charcoal);
-    color: var(--ink-charcoal);
-    font-family: var(--font-sans);
-    font-size: 0.84rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .pick-btn:hover {
-    background: var(--ink-charcoal);
-    color: var(--surface-label);
-  }
-
-  /* ==========================================================================
-     3. 테이스팅 & 선물 서비스 안내 + 스마트 픽업 예약 폼
-     ========================================================================== */
-  .visit-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 44px;
-  }
-
-  .info-table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-
-  .info-table th,
-  .info-table td {
-    padding: 14px 0;
-    border-bottom: 1px solid var(--rule-line);
-    text-align: left;
-    vertical-align: top;
-    font-size: 0.94rem;
-  }
-
-  .info-table th {
-    width: 104px;
-    font-weight: 600;
-    color: var(--ink-slate);
-  }
-
-  .info-table td {
-    color: var(--ink-charcoal);
-    word-break: keep-all;
-  }
-
-  .map-actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 22px;
-    flex-wrap: wrap;
-  }
-
-  /* 스마트오더(픽업 예약) 및 소믈리에 추천 요청 패널 */
-  .reserve-panel {
-    background: var(--surface-label);
-    border: 1px solid var(--rule-line);
-    padding: 28px;
-  }
-
-  .reserve-panel h3 {
-    font-family: var(--font-serif);
-    font-size: 1.25rem;
-    margin-bottom: 6px;
-  }
-
-  .reserve-panel p {
-    font-size: 0.88rem;
-    color: var(--ink-slate);
-    margin-bottom: 20px;
-  }
-
-  .form-group {
-    margin-bottom: 14px;
-  }
-
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  label {
-    display: block;
-    font-size: 0.83rem;
-    font-weight: 600;
-    margin-bottom: 6px;
-    color: var(--ink-charcoal);
-  }
-
-  input, select {
-    width: 100%;
-    padding: 11px 12px;
-    background: var(--bg-cellar);
-    border: 1px solid var(--rule-line);
-    font-family: var(--font-sans);
-    font-size: 0.94rem;
-    color: var(--ink-charcoal);
-  }
-
-  input:focus, select:focus {
-    outline: 2px solid var(--accent-garnet);
-    border-color: transparent;
-  }
-
-  .reserve-feedback {
-    display: none;
-    margin-top: 14px;
-    padding: 14px;
-    background: var(--bg-cellar);
-    border-left: 3px solid var(--accent-bottle);
-    font-size: 0.88rem;
-  }
-
-  footer {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: 24px 22px 92px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 0.84rem;
-    color: var(--ink-slate);
-  }
-
-  .mobile-dock {
-    display: none;
-  }
-
-  @media (max-width: 820px) {
-    .nav-links a:not(.header-cta) {
-      display: none;
-    }
-
-    .hero-grid,
-    .wine-grid,
-    .visit-grid {
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-
-    .hero-frame img {
-      aspect-ratio: 16 / 10;
-    }
-
-    .form-row {
-      grid-template-columns: 1fr;
-    }
-
-    .mobile-dock {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-top: 1px solid var(--rule-line);
-    }
-
-    .mobile-dock a {
-      padding: 15px 12px;
-      text-align: center;
-      font-size: 0.94rem;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .mobile-dock a:first-child {
-      background: var(--surface-label);
-      color: var(--ink-charcoal);
-    }
-
-    .mobile-dock a:last-child {
-      background: var(--accent-garnet);
-      color: var(--surface-label);
-    }
-  }
+    --white: #FFFFFF;
+    --paper: #F5F3EF;      /* 보틀 진열칸 바탕 */
+    --ink: #1B1A19;
+    --soft: #6B6660;
+    --line: #E4E0D9;
+    --garnet: #8E1B2E;     /* 할인가 · 강조 (와인빛) */
+    --amber: #F0B23E;      /* 배너 강조 (호박빛) */
+    --bottle: #2F3E2C;     /* 영업 중 표시 (보틀 그린) */
+
+    --script: 'Cormorant Garamond', Georgia, serif;
+    --font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --max: 1180px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; background: var(--white); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  body { line-height: 1.6; word-break: keep-all; }
+  a { color: inherit; }
+  button, input, select { font-family: var(--font); }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- 맨 위 안내 줄 ---------- */
+  .util { border-bottom: 1px solid var(--line); font-size: 0.84rem; color: var(--soft); }
+  .util .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 9px; padding-bottom: 9px; }
+  .cellar-status { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink); }
+  .status-indicator { width: 8px; height: 8px; border-radius: 50%; background: var(--bottle); flex-shrink: 0; }
+  .status-indicator.closed { background: var(--garnet); }
+  .util a { text-decoration: none; font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+  /* ---------- 상단 메뉴 ---------- */
+  .site-header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.97); border-bottom: 1px solid var(--line); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 76px; }
+  .brand-lockup { display: flex; flex-direction: column; text-decoration: none; line-height: 1.15; }
+  .brand-ko { font-size: 1.28rem; font-weight: 800; letter-spacing: -0.04em; }
+  .brand-en { font-family: var(--script); font-style: italic; font-size: 0.98rem; color: var(--soft); }
+  .nav-links { display: flex; align-items: center; gap: 34px; }
+  .nav-links a { font-size: 1rem; font-weight: 500; text-decoration: none; color: #3E3A36; }
+  .nav-links a:hover { color: var(--garnet); }
+  .nav-links .header-cta { background: var(--ink); color: var(--white); padding: 10px 18px; border-radius: 4px; font-weight: 700; }
+  .nav-links .header-cta:hover { background: var(--garnet); color: var(--white); }
+
+  /* ---------- 1. 시즌 배너 ---------- */
+  .hero { padding: 0 0 0; }
+  .banner { position: relative; overflow: hidden; background: #2A1A14; color: var(--white); min-height: 520px; display: flex; align-items: center; }
+  .banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,10,8,0.86) 0%, rgba(20,10,8,0.55) 52%, rgba(20,10,8,0.2) 100%); }
+  .banner-copy { position: relative; z-index: 1; padding: 72px 0 120px; max-width: 620px; }
+  .banner-script { display: block; font-family: var(--script); font-style: italic; font-size: clamp(1.8rem, 3.6vw, 2.8rem); color: var(--amber); line-height: 1; margin-bottom: 14px; }
+  .hero-title { font-size: clamp(2.1rem, 4.6vw, 3.5rem); font-weight: 800; line-height: 1.22; letter-spacing: -0.05em; margin-bottom: 18px; }
+  .hero-desc { font-size: 1.04rem; color: rgba(255,255,255,0.84); max-width: 46ch; margin-bottom: 30px; }
+  .banner-tags { position: absolute; z-index: 1; right: 24px; top: 24px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .banner-tags span { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-size: 0.84rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; }
+  /* 배너 아래 분류 바로가기 */
+  .quick-cats { position: absolute; z-index: 1; left: 0; right: 0; bottom: 26px; }
+  .quick-cats .wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+  .quick-cats button, .quick-cats a { background: var(--white); color: var(--ink); border: none; padding: 9px 16px; font-size: 0.9rem; font-weight: 700; cursor: pointer; text-decoration: none; border-radius: 2px; }
+  .quick-cats button:hover, .quick-cats a:hover { background: var(--amber); }
+  .quick-cats .dark { background: var(--ink); color: var(--white); }
+
+  .btn-garnet, .btn-outline, .btn-white {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 14px 24px; font-size: 0.95rem; font-weight: 700; text-decoration: none; cursor: pointer; border-radius: 4px; border: 1.5px solid transparent;
+  }
+  .btn-garnet { background: var(--garnet); color: var(--white); }
+  .btn-garnet:hover { background: #721524; }
+  .btn-white { background: var(--white); color: var(--ink); }
+  .btn-white:hover { background: var(--amber); }
+  .btn-outline { background: var(--white); color: var(--ink); border-color: var(--ink); }
+  .btn-outline:hover { background: var(--ink); color: var(--white); }
+
+  /* ---------- 2. 서비스 안내 타일 ---------- */
+  .services { padding: 40px 0 0; }
+  .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .service { display: block; text-decoration: none; padding: 26px 26px 24px; min-height: 150px; position: relative; }
+  .service:nth-child(1) { background: var(--garnet); color: var(--white); }
+  .service:nth-child(2) { background: var(--paper); color: var(--ink); }
+  .service:nth-child(3) { background: var(--amber); color: var(--ink); }
+  .service h3 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
+  .service p { font-size: 0.93rem; opacity: 0.88; max-width: 34ch; }
+
+  /* ---------- 3. 이달의 셀렉션 ---------- */
+  #selection { padding: 84px 0 90px; }
+  .center-head { text-align: center; margin-bottom: 30px; }
+  .center-head .sub { font-size: 0.92rem; color: var(--soft); margin-bottom: 4px; }
+  .section-title { font-size: clamp(1.8rem, 3.4vw, 2.4rem); font-weight: 800; letter-spacing: -0.045em; }
+  .filter-bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 28px; margin-bottom: 36px; border-bottom: 1px solid var(--line); }
+  .filter-btn { padding: 12px 2px; background: none; border: none; border-bottom: 3px solid transparent; margin-bottom: -1px; color: var(--soft); font-size: 1rem; font-weight: 600; cursor: pointer; }
+  .filter-btn:hover { color: var(--ink); }
+  .filter-btn.active { color: var(--ink); font-weight: 800; border-bottom-color: var(--garnet); }
+
+  .wine-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 22px; }
+  .wine-card { display: flex; flex-direction: column; }
+  .wine-photo { position: relative; aspect-ratio: 1; background: var(--paper); display: grid; place-items: center; overflow: hidden; margin-bottom: 16px; }
+  .wine-photo img { width: 100%; height: 100%; object-fit: contain; padding: 8%; }
+  .wine-photo svg { height: 82%; width: auto; }
+  .age-badge { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border-radius: 50%; border: 3px solid #D7261E; background: var(--white); color: var(--ink); font-weight: 900; font-size: 0.95rem; display: grid; place-items: center; letter-spacing: -0.04em; }
+  .off-badge { position: absolute; top: 0; left: 0; background: var(--ink); color: var(--white); font-weight: 800; font-size: 0.9rem; padding: 6px 10px; }
+  .wine-origin { font-size: 0.8rem; font-weight: 600; color: var(--garnet); margin-bottom: 4px; }
+  .wine-title-ko { font-size: 1.04rem; font-weight: 700; line-height: 1.45; letter-spacing: -0.03em; }
+  .wine-title-en { font-family: var(--script); font-style: italic; font-size: 1rem; color: var(--soft); margin-bottom: 10px; }
+  .price-box { border-top: 1px solid var(--line); padding-top: 10px; margin-bottom: 8px; }
+  .price-old { display: block; font-size: 0.88rem; color: #A39D95; text-decoration: line-through; }
+  .wine-price { font-size: 1.12rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .wine-price.sale { color: var(--garnet); }
+  .wine-price small { font-size: 0.82rem; font-weight: 700; margin-left: 6px; }
+  .wine-note { font-size: 0.88rem; color: var(--soft); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 10px; }
+  .label-specs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; }
+  .label-specs span { font-size: 0.76rem; font-weight: 600; color: #4A4641; background: var(--paper); padding: 3px 8px; border-radius: 2px; }
+  .pick-btn { margin-top: auto; width: 100%; padding: 11px; background: var(--white); border: 1.5px solid var(--ink); color: var(--ink); font-size: 0.9rem; font-weight: 700; cursor: pointer; border-radius: 4px; }
+  .pick-btn:hover { background: var(--ink); color: var(--white); }
+
+  /* ---------- 4. 매장 안내 + 픽업 예약 ---------- */
+  #visit { background: var(--paper); padding: 84px 0 96px; }
+  .visit-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
+  .visit-head p { font-size: 0.92rem; color: var(--soft); }
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .info-card { background: var(--white); padding: 8px 26px; }
+  .info-table { width: 100%; border-collapse: collapse; }
+  .info-table th, .info-table td { padding: 15px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 0.95rem; }
+  .info-table tr:last-child th, .info-table tr:last-child td { border-bottom: none; }
+  .info-table th { width: 100px; font-weight: 700; }
+  .info-table td { color: #3E3A36; }
+  .map-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+
+  .reserve-panel { background: var(--white); padding: 32px 30px; border-top: 4px solid var(--garnet); }
+  .reserve-panel h3 { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 6px; }
+  .reserve-panel > p { font-size: 0.93rem; color: var(--soft); margin-bottom: 22px; }
+  .form-group { margin-bottom: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .reserve-panel label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 6px; }
+  .reserve-panel input, .reserve-panel select { width: 100%; padding: 13px 14px; background: var(--white); border: 1.5px solid var(--line); border-radius: 4px; font-size: 0.96rem; color: var(--ink); }
+  .reserve-panel input:focus, .reserve-panel select:focus { outline: none; border-color: var(--garnet); }
+  .reserve-feedback { display: none; margin-top: 14px; padding: 15px 16px; background: var(--paper); border-left: 4px solid var(--bottle); font-size: 0.92rem; line-height: 1.65; }
+  .flash { animation: flash 1.2s ease; }
+  @keyframes flash { 0%, 40% { border-color: var(--amber); background: #FFF6E2; } }
+
+  footer { border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 26px; padding-bottom: 96px; font-size: 0.84rem; color: var(--soft); }
+
+  /* 오른쪽 아래 떠 있는 버튼 */
+  .side-tools { position: fixed; right: 18px; bottom: 26px; z-index: 45; display: flex; flex-direction: column; gap: 8px; }
+  .side-tools a { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; font-size: 0.72rem; font-weight: 800; text-align: center; line-height: 1.2; box-shadow: 0 8px 18px -8px rgba(0,0,0,0.45); }
+  .side-tools .t-call { background: var(--ink); color: var(--white); }
+  .side-tools .t-pick { background: var(--amber); color: var(--ink); }
+
+  .mobile-dock { display: none; }
+
+  @media (max-width: 980px) {
+    .nav-links a:not(.header-cta) { display: none; }
+    .wine-grid { grid-template-columns: repeat(3, 1fr); }
+    .visit-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding: 0 16px; }
+    .util a { display: none; }
+    .header-inner { height: 64px; }
+    .banner { min-height: 0; }
+    .banner-copy { padding: 52px 0 150px; }
+    .banner-tags { display: none; }
+    .service-grid { grid-template-columns: 1fr; }
+    .service { min-height: 0; }
+    .wine-grid { grid-template-columns: repeat(2, 1fr); gap: 30px 12px; }
+    .filter-bar { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; gap: 20px; }
+    .filter-btn { flex-shrink: 0; }
+    .form-row { grid-template-columns: 1fr; }
+    .reserve-panel { padding: 26px 18px; }
+    .info-card { padding: 4px 16px; }
+    .side-tools { display: none; }
+    .mobile-dock { position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; display: grid; grid-template-columns: 1fr 1fr; padding-bottom: env(safe-area-inset-bottom); background: var(--white); border-top: 1px solid var(--line); }
+    .mobile-dock a { padding: 16px 12px; text-align: center; font-size: 0.95rem; font-weight: 800; text-decoration: none; }
+    .mobile-dock a:first-child { color: var(--ink); }
+    .mobile-dock a:last-child { background: var(--garnet); color: var(--white); }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .flash { animation: none; } }
 </style>
 </head>
 <body>
 
-  <!-- 상단 내비게이션 -->
+  <div class="util">
+    <div class="wrap">
+      <div class="cellar-status"><span class="status-indicator" id="statusIndicator"></span><span id="statusText">오늘 셀러 오픈 · 13:00 - 22:00 (금·토 23:00까지)</span></div>
+      <a id="utilPhone" href="tel:031-700-1234">셀러 직통 031-700-1234</a>
+    </div>
+  </div>
+
   <header class="site-header">
-    <div class="header-inner">
+    <div class="wrap header-inner">
       <a href="#" class="brand-lockup">
         <span class="brand-ko" id="navBrandKo">카브 드 분당</span>
         <span class="brand-en" id="navBrandEn">Cave de Bundang</span>
@@ -596,150 +216,143 @@
   </header>
 
   <main>
-    <!-- 1. 히어로 영역 -->
+    <!-- 1. 시즌 배너 -->
     <section class="hero">
-      <div class="cellar-status">
-        <span class="status-indicator" id="statusIndicator"></span>
-        <span id="statusText">오늘 셀러 오픈 · 13:00 - 22:00 (금·토 23:00까지)</span>
-      </div>
-
-      <div class="hero-grid">
-        <div>
-          <h1 class="hero-title" id="heroTitle">오늘의 식탁과 계절에 어울리는 한 병을 고릅니다</h1>
-          <p class="hero-desc" id="heroDesc">소규모 생산자의 내추럴 와인부터 클래식 부르고뉴·샴페인까지, 소믈리에가 직접 시음하고 선별한 300여 종의 보틀을 합리적인 숍 가격으로 제안합니다.</p>
-          <div class="hero-actions">
-            <a href="#visit" class="btn-garnet">보틀 픽업 · 선물 예약</a>
-            <a href="#selection" class="btn-outline">이달의 셀렉션 보기</a>
+      <div class="banner">
+        <img id="heroImg" src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1800&q=80" alt="와인 셀러 및 테이스팅 글라스" />
+        <div class="banner-tags">
+          <span id="heroCaptionLeft">14°C 항온·항습 셀러 보관</span>
+          <span id="heroCaptionRight">주말 무료 테이스팅 운영</span>
+        </div>
+        <div class="wrap" style="width:100%;">
+          <div class="banner-copy">
+            <span class="banner-script" id="bannerScript">Cave de Bundang</span>
+            <h1 class="hero-title" id="heroTitle">오늘의 식탁과 계절에 어울리는 한 병을 고릅니다</h1>
+            <p class="hero-desc" id="heroDesc">소규모 생산자의 내추럴 와인부터 클래식 부르고뉴·샴페인까지, 소믈리에가 직접 시음하고 선별한 300여 종의 보틀을 합리적인 숍 가격으로 제안합니다.</p>
+            <a href="#selection" class="btn-white">이달의 셀렉션 보기</a>
           </div>
         </div>
-
-        <div class="hero-frame">
-          <img id="heroImg" src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=80" alt="와인 셀러 및 테이스팅 글라스" />
-          <div class="hero-caption">
-            <span id="heroCaptionLeft">14°C 항온·항습 셀러 보관</span>
-            <span id="heroCaptionRight">주말 무료 테이스팅 운영</span>
+        <div class="quick-cats">
+          <div class="wrap" id="quickCats">
+            <button type="button" data-jump="red">레드 와인</button>
+            <button type="button" data-jump="white">화이트 · 스파클링</button>
+            <button type="button" data-jump="natural">내추럴 · 오렌지</button>
+            <a href="#visit" class="dark">보틀 픽업 · 선물 예약</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. 이달의 셀렉션 (와인 리스트) -->
+    <!-- 2. 서비스 안내 -->
+    <section class="services" id="services">
+      <div class="wrap service-grid">
+        <a href="#visit" class="service" id="svcTasting"><h3>주말 시음</h3><p id="svcTastingText">매주 금·토 오후 4시–8시, 이달의 추천 와인 3종 무료 시음</p></a>
+        <a href="#visit" class="service" id="svcGift"><h3>선물 포장</h3><p id="svcGiftText">1구·2구 고급 지함 및 오동나무 우드박스 상시 구비</p></a>
+        <a href="#visit" class="service" id="svcPickup"><h3>보틀 픽업 예약</h3><p>원하는 와인을 미리 남겨 주시면 재고를 확인해 매장에 맡겨 둡니다.</p></a>
+      </div>
+    </section>
+
+    <!-- 3. 이달의 셀렉션 -->
     <section id="selection">
-      <div class="section-head">
-        <h2 class="section-title">이달의 셀렉션</h2>
-        <p class="section-note" id="selectionNote">모든 와인은 전용 셀러 보관 후 최적의 상태로 전달됩니다.</p>
+      <div class="wrap">
+        <div class="center-head">
+          <p class="sub" id="selectionNote">모든 와인은 전용 셀러 보관 후 최적의 상태로 전달됩니다.</p>
+          <h2 class="section-title">이달의 셀렉션</h2>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="와인 스타일 분류">
+          <button class="filter-btn active" data-type="all">전체 보틀</button>
+          <button class="filter-btn" data-type="red">레드 와인</button>
+          <button class="filter-btn" data-type="white">화이트 · 스파클링</button>
+          <button class="filter-btn" data-type="natural">내추럴 · 오렌지</button>
+        </div>
+        <div class="wine-grid" id="wineGrid"></div>
       </div>
-
-      <div class="filter-bar" role="tablist" aria-label="와인 스타일 분류">
-        <button class="filter-btn active" data-type="all">전체 보틀</button>
-        <button class="filter-btn" data-type="red">레드 와인</button>
-        <button class="filter-btn" data-type="white">화이트 · 스파클링</button>
-        <button class="filter-btn" data-type="natural">내추럴 · 오렌지</button>
-      </div>
-
-      <div class="wine-grid" id="wineGrid"></div>
     </section>
 
-    <!-- 3. 매장 안내 & 스마트오더(픽업 예약) / 선물 문의 -->
+    <!-- 4. 매장 안내 & 픽업 예약 -->
     <section id="visit">
-      <div class="section-head">
-        <h2 class="section-title">셀러 방문 및 픽업 예약</h2>
-        <p class="section-note">주류 법령에 따라 온라인 결제 후 매장 방문 수령으로 진행됩니다.</p>
-      </div>
-
-      <div class="visit-grid">
-        <div>
-          <table class="info-table">
-            <tbody>
-              <tr>
-                <th>운영시간</th>
-                <td id="infoHours">화–목 13:00 - 22:00 / 금–토 13:00 - 23:00</td>
-              </tr>
-              <tr>
-                <th>정기휴무</th>
-                <td id="infoClosed">매주 월요일 휴무</td>
-              </tr>
-              <tr>
-                <th>주말 시음</th>
-                <td id="infoTasting">매주 금·토 오후 4시–8시, 이달의 추천 와인 3종 무료 시음</td>
-              </tr>
-              <tr>
-                <th>선물 포장</th>
-                <td id="infoGift">1구·2구 고급 지함 및 오동나무 우드박스 상시 구비 (메시지 카드 무료)</td>
-              </tr>
-              <tr>
-                <th>매장전화</th>
-                <td><a id="infoPhoneLink" href="tel:031-700-1234" style="color:inherit; font-weight:700;">031-700-1234</a></td>
-              </tr>
-              <tr>
-                <th>오시는 길</th>
-                <td id="infoAddress">경기도 성남시 분당구 백현로 101, 1층 (정자역 3번 출구 도보 6분)</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div class="map-actions">
-            <a id="naverMapBtn" href="https://map.naver.com" target="_blank" rel="noopener noreferrer" class="btn-outline">네이버 지도로 길찾기</a>
-            <a id="kakaoMapBtn" href="https://map.kakao.com" target="_blank" rel="noopener noreferrer" class="btn-outline">카카오맵으로 보기</a>
-          </div>
+      <div class="wrap">
+        <div class="visit-head">
+          <h2 class="section-title">셀러 방문 및 픽업 예약</h2>
+          <p>주류 법령에 따라 온라인 결제 후 매장 방문 수령으로 진행됩니다.</p>
         </div>
-
-        <!-- 픽업 및 소믈리에 추천 문의 폼 -->
-        <div class="reserve-panel">
-          <h3>보틀 픽업 예약 · 소믈리에 추천 문의</h3>
-          <p>원하시는 와인이나 예산·음식을 적어주시면 재고 확인 후 안내해 드립니다.</p>
-
-          <form id="reserveForm">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="serviceType">문의 구분</label>
-                <select id="serviceType" required>
-                  <option value="보틀 매장 픽업 예약">보틀 매장 픽업 예약</option>
-                  <option value="선물용 와인 추천 및 포장">선물용 와인 추천 및 포장</option>
-                  <option value="프라이빗 시음회 문의">프라이빗 시음회 문의</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="pickupTime">방문 희망 일시</label>
-                <input type="text" id="pickupTime" placeholder="예: 토요일 오후 5시경" required />
-              </div>
+        <div class="visit-grid">
+          <div>
+            <div class="info-card">
+              <table class="info-table">
+                <tbody>
+                  <tr><th>운영시간</th><td id="infoHours">화–목 13:00 - 22:00 / 금–토 13:00 - 23:00</td></tr>
+                  <tr><th>정기휴무</th><td id="infoClosed">매주 월요일 휴무</td></tr>
+                  <tr><th>주말 시음</th><td id="infoTasting">매주 금·토 오후 4시–8시, 이달의 추천 와인 3종 무료 시음</td></tr>
+                  <tr><th>선물 포장</th><td id="infoGift">1구·2구 고급 지함 및 오동나무 우드박스 상시 구비 (메시지 카드 무료)</td></tr>
+                  <tr><th>매장전화</th><td><a id="infoPhoneLink" href="tel:031-700-1234" style="color:inherit; font-weight:800;">031-700-1234</a></td></tr>
+                  <tr><th>오시는 길</th><td id="infoAddress">경기도 성남시 분당구 백현로 101, 1층 (정자역 3번 출구 도보 6분)</td></tr>
+                </tbody>
+              </table>
             </div>
-
-            <div class="form-group">
-              <label for="wineChoice">희망 와인명 또는 예산·페어링 음식</label>
-              <input type="text" id="wineChoice" placeholder="예: 5만원대 한우 스테이크용 레드 추천" required />
+            <div class="map-actions">
+              <a id="naverMapBtn" href="https://map.naver.com" target="_blank" rel="noopener noreferrer" class="btn-outline">네이버 지도로 길찾기</a>
+              <a id="kakaoMapBtn" href="https://map.kakao.com" target="_blank" rel="noopener noreferrer" class="btn-outline">카카오맵으로 보기</a>
             </div>
+          </div>
 
-            <div class="form-row">
-              <div class="form-group">
-                <label for="giftBox">선물 포장 여부</label>
-                <select id="giftBox">
-                  <option value="기본 포장 (쇼핑백)">기본 포장 (쇼핑백)</option>
-                  <option value="1구 고급 선물 박스">1구 고급 선물 박스</option>
-                  <option value="2구 우드 케이스">2구 우드 케이스</option>
-                </select>
+          <div class="reserve-panel">
+            <h3>보틀 픽업 예약 · 소믈리에 추천 문의</h3>
+            <p>원하시는 와인이나 예산·음식을 적어주시면 재고 확인 후 안내해 드립니다.</p>
+            <form id="reserveForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="serviceType">문의 구분</label>
+                  <select id="serviceType" required>
+                    <option value="보틀 매장 픽업 예약">보틀 매장 픽업 예약</option>
+                    <option value="선물용 와인 추천 및 포장">선물용 와인 추천 및 포장</option>
+                    <option value="프라이빗 시음회 문의">프라이빗 시음회 문의</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="pickupTime">방문 희망 일시</label>
+                  <input type="text" id="pickupTime" placeholder="예: 토요일 오후 5시경" required />
+                </div>
               </div>
               <div class="form-group">
-                <label for="customerPhone">연락처</label>
-                <input type="tel" id="customerPhone" placeholder="010-0000-0000" required />
+                <label for="wineChoice">희망 와인명 또는 예산·페어링 음식</label>
+                <input type="text" id="wineChoice" placeholder="예: 5만원대 한우 스테이크용 레드 추천" required />
               </div>
-            </div>
-
-            <button type="submit" class="btn-garnet" style="width:100%;">픽업·추천 문의 내용 정리하기</button>
-          </form>
-
-          <div class="reserve-feedback" id="reserveFeedback"></div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="giftBox">선물 포장 여부</label>
+                  <select id="giftBox">
+                    <option value="기본 포장 (쇼핑백)">기본 포장 (쇼핑백)</option>
+                    <option value="1구 고급 선물 박스">1구 고급 선물 박스</option>
+                    <option value="2구 우드 케이스">2구 우드 케이스</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="customerPhone">연락처</label>
+                  <input type="tel" id="customerPhone" placeholder="010-0000-0000" required />
+                </div>
+              </div>
+              <button type="submit" class="btn-garnet" style="width:100%;">픽업·추천 문의 내용 정리하기</button>
+            </form>
+            <div class="reserve-feedback" id="reserveFeedback" role="status"></div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <span id="footerBizInfo">카브 드 분당 · 대표 신의현 · 사업자등록번호 234-56-78901 · 경고: 지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다.</span>
-    <span>© 2026 Cave de Bundang.</span>
+    <div class="wrap">
+      <span id="footerBizInfo">카브 드 분당 · 대표 홍길동 · 사업자등록번호 234-56-78901 · 경고: 지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다.</span>
+      <span id="copyText">© 2026 Cave de Bundang.</span>
+    </div>
   </footer>
 
-  <!-- 모바일 전용 하단 고정 바 -->
+  <div class="side-tools">
+    <a href="#visit" class="t-pick">픽업<br>예약</a>
+    <a id="sideCall" href="tel:031-700-1234" class="t-call">전화<br>문의</a>
+  </div>
+
   <div class="mobile-dock">
     <a id="mobileCallBtn" href="tel:031-700-1234">소믈리에 전화 문의</a>
     <a href="#visit">보틀 픽업 예약</a>
@@ -758,7 +371,7 @@
 
     heroTitle: "오늘의 식탁과 계절에 어울리는 한 병을 고릅니다",
     heroDesc: "소규모 생산자의 내추럴 와인부터 클래식 부르고뉴·샴페인까지, 소믈리에가 직접 시음하고 선별한 300여 종의 보틀을 합리적인 숍 가격으로 제안합니다.",
-    heroImageUrl: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=80",
+    heroImageUrl: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1800&q=80",
     heroCaptionLeft: "14°C 항온·항습 셀러 보관",
     heroCaptionRight: "주말 무료 테이스팅 운영",
 
@@ -774,6 +387,7 @@
     footerText: "카브 드 분당 · 대표 홍길동 · 사업자등록번호 234-56-78901 · 경고: 지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다.",
 
     // 추천 와인 리스트 (type: "red" | "white" | "natural")
+    // originalPrice(정가)를 넣으면 취소선과 할인율이 자동 표시됩니다. image에 병 사진 주소를 넣으면 사진이 나와요.
     wines: [
       {
         type: "red",
@@ -785,7 +399,9 @@
         grape: "피노 누아 100%",
         body: "미디엄 라이트 · 드라이",
         pairing: "오리 로스트, 버섯 리조또",
-        price: "68,000원"
+        price: "68,000원",
+        originalPrice: "78,000원",
+        image: ""
       },
       {
         type: "white",
@@ -797,7 +413,9 @@
         grape: "피노 누아 · 샤르도네",
         body: "미디엄 · 브뤼(드라이)",
         pairing: "제철 회, 갑각류, 식전주",
-        price: "95,000원"
+        price: "95,000원",
+        originalPrice: "",
+        image: ""
       },
       {
         type: "natural",
@@ -809,7 +427,9 @@
         grape: "쇼이레베 · 바이스부르군더",
         body: "라이트 · 크리스피",
         pairing: "태국·베트남 요리, 염소 치즈",
-        price: "54,000원"
+        price: "54,000원",
+        originalPrice: "60,000원",
+        image: ""
       },
       {
         type: "red",
@@ -821,7 +441,9 @@
         grape: "네비올로 100%",
         body: "풀 바디 · 드라이",
         pairing: "한우 채끝 스테이크, 트러플 파스타",
-        price: "135,000원"
+        price: "135,000원",
+        originalPrice: "",
+        image: ""
       }
     ]
   };
@@ -829,114 +451,141 @@
   /* ==========================================================================
      화면 자동 반영 스크립트 (수정 불필요)
      ========================================================================== */
-  document.title = `${WINE_SHOP_CONFIG.brandKo} — 와인 보틀숍 & 테이스팅 셀러`;
-  document.getElementById("navBrandKo").textContent = WINE_SHOP_CONFIG.brandKo;
-  document.getElementById("navBrandEn").textContent = WINE_SHOP_CONFIG.brandEn;
+  const W = WINE_SHOP_CONFIG;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const hideIf = (el, cond) => { if (el) el.style.display = cond ? "none" : ""; };
+  const won = (s) => { const d = String(s || "").replace(/[^0-9]/g, ""); return d ? Number(d) : null; };
+  const TYPE_LABEL = { red: "레드 와인", white: "화이트 · 스파클링", natural: "내추럴 · 오렌지" };
+  const BOTTLE_COLOR = { red: ["#4E1220", "#2A0A12"], white: ["#D8C67C", "#B9A458"], natural: ["#D98A3D", "#B76A24"] };
 
-  const indicator = document.getElementById("statusIndicator");
-  if (!WINE_SHOP_CONFIG.isOpenToday) indicator.classList.add("closed");
-  document.getElementById("statusText").textContent = WINE_SHOP_CONFIG.statusMessage;
+  document.title = `${W.brandKo} — 와인 보틀숍 & 테이스팅 셀러`;
+  $("navBrandKo").textContent = W.brandKo;
+  $("navBrandEn").textContent = W.brandEn;
+  hideIf($("navBrandEn"), !W.brandEn);
+  $("bannerScript").textContent = W.brandEn || "";
+  hideIf($("bannerScript"), !W.brandEn);
+  $("copyText").textContent = `© ${new Date().getFullYear()} ${W.brandEn || W.brandKo}.`;
 
-  document.getElementById("heroTitle").textContent = WINE_SHOP_CONFIG.heroTitle;
-  document.getElementById("heroDesc").textContent = WINE_SHOP_CONFIG.heroDesc;
-  document.getElementById("heroImg").src = WINE_SHOP_CONFIG.heroImageUrl;
-  document.getElementById("heroCaptionLeft").textContent = WINE_SHOP_CONFIG.heroCaptionLeft;
-  document.getElementById("heroCaptionRight").textContent = WINE_SHOP_CONFIG.heroCaptionRight;
+  if (!W.isOpenToday) $("statusIndicator").classList.add("closed");
+  $("statusText").textContent = W.statusMessage;
+  hideIf($("statusText").parentElement, !W.statusMessage);
 
-  document.getElementById("selectionNote").textContent = WINE_SHOP_CONFIG.selectionNote;
-  document.getElementById("infoHours").textContent = WINE_SHOP_CONFIG.hours;
-  document.getElementById("infoClosed").textContent = WINE_SHOP_CONFIG.closedDay;
-  document.getElementById("infoTasting").textContent = WINE_SHOP_CONFIG.tastingInfo;
-  document.getElementById("infoGift").textContent = WINE_SHOP_CONFIG.giftInfo;
+  $("heroTitle").textContent = W.heroTitle;
+  $("heroDesc").textContent = W.heroDesc;
+  $("heroImg").src = W.heroImageUrl;
+  $("heroImg").addEventListener("error", () => $("heroImg").remove(), { once: true });
+  $("heroCaptionLeft").textContent = W.heroCaptionLeft;
+  $("heroCaptionRight").textContent = W.heroCaptionRight;
+  hideIf($("heroCaptionLeft"), !W.heroCaptionLeft);
+  hideIf($("heroCaptionRight"), !W.heroCaptionRight);
 
-  const phoneLink = document.getElementById("infoPhoneLink");
-  phoneLink.textContent = WINE_SHOP_CONFIG.phone;
-  phoneLink.href = `tel:${WINE_SHOP_CONFIG.phone}`;
-  document.getElementById("mobileCallBtn").href = `tel:${WINE_SHOP_CONFIG.phone}`;
+  $("selectionNote").textContent = W.selectionNote;
+  hideIf($("selectionNote"), !W.selectionNote);
 
-  document.getElementById("infoAddress").textContent = WINE_SHOP_CONFIG.address;
-  document.getElementById("naverMapBtn").href = WINE_SHOP_CONFIG.naverMapUrl;
-  document.getElementById("kakaoMapBtn").href = WINE_SHOP_CONFIG.kakaoMapUrl;
-  document.getElementById("footerBizInfo").textContent = WINE_SHOP_CONFIG.footerText;
+  [["infoHours", "hours"], ["infoClosed", "closedDay"], ["infoTasting", "tastingInfo"], ["infoGift", "giftInfo"], ["infoAddress", "address"]].forEach(([id, k]) => {
+    $(id).textContent = W[k] || ""; hideIf($(id).parentElement, !W[k]);
+  });
+  $("svcTastingText").textContent = W.tastingInfo || "";
+  $("svcGiftText").textContent = W.giftInfo || "";
+  hideIf($("svcTasting"), !W.tastingInfo);
+  hideIf($("svcGift"), !W.giftInfo);
 
-  // 와인 라벨 그리드 렌더링
-  const wineGrid = document.getElementById("wineGrid");
+  const phoneLink = $("infoPhoneLink");
+  phoneLink.textContent = W.phone;
+  ["infoPhoneLink", "mobileCallBtn", "sideCall", "utilPhone"].forEach(id => $(id).href = `tel:${W.phone}`);
+  $("utilPhone").textContent = `셀러 직통 ${W.phone}`;
+  $("naverMapBtn").href = W.naverMapUrl;
+  $("kakaoMapBtn").href = W.kakaoMapUrl;
+  $("footerBizInfo").textContent = W.footerText;
+
+  /* 병 사진이 없을 때 쓰는 보틀 그림 (와인 종류별 색) */
+  function bottleSvg(type) {
+    const [a, b] = BOTTLE_COLOR[type] || BOTTLE_COLOR.red;
+    return `<svg viewBox="0 0 60 200" aria-hidden="true"><defs><linearGradient id="g${type}" x1="0" x2="1"><stop offset="0" stop-color="${b}"/><stop offset=".45" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+      <path d="M24 6h12v44c0 10 18 18 18 38v104c0 3-2 5-5 5H11c-3 0-5-2-5-5V88c0-20 18-28 18-38Z" fill="url(#g${type})"/>
+      <rect x="23" y="2" width="14" height="22" rx="2" fill="#1B1A19" opacity=".85"/>
+      <rect x="9" y="112" width="42" height="46" rx="1" fill="#F7F3EA"/><rect x="15" y="124" width="30" height="3" fill="#8E1B2E"/><rect x="18" y="132" width="24" height="2" fill="#B5ADA0"/><rect x="20" y="138" width="20" height="2" fill="#B5ADA0"/></svg>`;
+  }
+
+  const wineGrid = $("wineGrid");
   const filterBtns = document.querySelectorAll(".filter-btn");
 
   function renderWines(filter = "all") {
-    const list = filter === "all"
-      ? WINE_SHOP_CONFIG.wines
-      : WINE_SHOP_CONFIG.wines.filter(w => w.type === filter);
-
-    wineGrid.innerHTML = list.map(wine => `
-      <article class="wine-label-card">
-        <div>
-          <div class="label-top">
-            <span class="wine-origin">${wine.origin}</span>
-            <span class="wine-vintage">${wine.vintage}</span>
-          </div>
-          <h3 class="wine-title-ko" style="margin-top:12px;">${wine.nameKo}</h3>
-          <div class="wine-title-en">${wine.nameEn}</div>
-          <p class="wine-note">${wine.note}</p>
+    const list = filter === "all" ? W.wines : W.wines.filter(w => w.type === filter);
+    wineGrid.innerHTML = list.map(w => {
+      const now = won(w.price), was = won(w.originalPrice);
+      const off = now && was && was > now ? Math.round((was - now) / was * 100) : 0;
+      const specs = [w.grape, w.body, w.pairing && `페어링 ${w.pairing}`].filter(Boolean);
+      const label = `${w.nameKo}${w.vintage ? ` (${w.vintage})` : ""}`;
+      return `
+      <article class="wine-card">
+        <div class="wine-photo">
+          ${w.image ? `<img src="${esc(w.image)}" alt="${esc(w.nameKo)}" loading="lazy" data-type="${esc(w.type)}" />` : bottleSvg(w.type)}
+          ${off ? `<span class="off-badge">${off}%</span>` : ""}
+          <span class="age-badge" title="청소년 구매 불가">19</span>
         </div>
-
-        <div>
-          <div class="label-specs">
-            <div class="spec-item"><span>품종</span><strong>${wine.grape}</strong></div>
-            <div class="spec-item"><span>스타일</span><strong>${wine.body}</strong></div>
-            <div class="spec-item"><span>추천 페어링</span><strong>${wine.pairing}</strong></div>
-          </div>
-
-          <div class="label-bottom" style="margin-top:14px;">
-            <span class="wine-price">${wine.price}</span>
-            <button type="button" class="pick-btn" onclick="selectWineForPickup('${wine.nameKo} (${wine.vintage})')">픽업 담기</button>
-          </div>
+        ${w.origin || w.vintage ? `<p class="wine-origin">${esc([w.origin, w.vintage].filter(Boolean).join(" · "))}</p>` : ""}
+        <h3 class="wine-title-ko">${esc(w.nameKo)}</h3>
+        ${w.nameEn ? `<p class="wine-title-en">${esc(w.nameEn)}</p>` : `<div style="height:10px"></div>`}
+        <div class="price-box">
+          ${off ? `<span class="price-old">${esc(w.originalPrice)}</span>` : ""}
+          <span class="wine-price${off ? " sale" : ""}">${esc(w.price)}${off ? `<small>${(was - now).toLocaleString("ko-KR")}원 할인</small>` : ""}</span>
         </div>
-      </article>
-    `).join("");
+        ${w.note ? `<p class="wine-note">${esc(w.note)}</p>` : ""}
+        ${specs.length ? `<div class="label-specs">${specs.map(s => `<span>${esc(s)}</span>`).join("")}</div>` : ""}
+        <button type="button" class="pick-btn" data-name="${esc(label)}">픽업 담기</button>
+      </article>`;
+    }).join("");
+    wineGrid.querySelectorAll("img").forEach(img => img.addEventListener("error", () => { img.outerHTML = bottleSvg(img.dataset.type); }, { once: true }));
   }
 
+  function setFilter(type) {
+    filterBtns.forEach(b => b.classList.toggle("active", b.dataset.type === type));
+    renderWines(type);
+  }
   filterBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      filterBtns.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderWines(btn.dataset.type);
-    });
+    const t = btn.dataset.type;
+    if (t !== "all" && !W.wines.some(w => w.type === t)) btn.style.display = "none";
+    btn.addEventListener("click", () => setFilter(t));
+  });
+  document.querySelectorAll("[data-jump]").forEach(b => {
+    if (!W.wines.some(w => w.type === b.dataset.jump)) b.style.display = "none";
+    b.addEventListener("click", () => { setFilter(b.dataset.jump); $("selection").scrollIntoView({ behavior: "smooth" }); });
+  });
+  if (new Set(W.wines.map(w => w.type)).size < 2) document.querySelector(".filter-bar").style.display = "none";
+
+  wineGrid.addEventListener("click", (e) => {
+    const btn = e.target.closest(".pick-btn");
+    if (btn) selectWineForPickup(btn.dataset.name);
   });
 
   renderWines("all");
 
   // '픽업 담기' 클릭 시 하단 예약 폼에 해당 와인명 자동 입력 후 스크롤 이동
   function selectWineForPickup(wineFullName) {
-    const input = document.getElementById("wineChoice");
+    const input = $("wineChoice");
     input.value = wineFullName;
-    document.getElementById("visit").scrollIntoView({ behavior: "smooth" });
-    setTimeout(() => document.getElementById("pickupTime").focus(), 450);
+    input.classList.remove("flash"); void input.offsetWidth; input.classList.add("flash");
+    $("visit").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => $("pickupTime").focus(), 450);
   }
 
   // 픽업 예약 폼 처리
-  const reserveForm = document.getElementById("reserveForm");
-  const reserveFeedback = document.getElementById("reserveFeedback");
-
-  reserveForm.addEventListener("submit", (e) => {
+  $("reserveForm").addEventListener("submit", (e) => {
     e.preventDefault();
-    const service = document.getElementById("serviceType").value;
-    const time = document.getElementById("pickupTime").value;
-    const wine = document.getElementById("wineChoice").value;
-    const box = document.getElementById("giftBox").value;
-    const phone = document.getElementById("customerPhone").value;
+    const service = $("serviceType").value;
+    const time = $("pickupTime").value;
+    const wine = $("wineChoice").value;
+    const box = $("giftBox").value;
+    const phone = $("customerPhone").value;
 
-    const msg = `[${WINE_SHOP_CONFIG.brandKo} ${service}]\n- 희망 보틀/내용: ${wine}\n- 방문 일시: ${time}\n- 포장 옵션: ${box}\n- 연락처: ${phone}`;
+    const msg = `[${W.brandKo} ${service}]\n- 희망 보틀/내용: ${wine}\n- 방문 일시: ${time}\n- 포장 옵션: ${box}\n- 연락처: ${phone}`;
+    if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
 
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(msg).catch(() => {});
-    }
-
-    reserveFeedback.style.display = "block";
-    reserveFeedback.innerHTML = `
-      <strong>문의 양식이 클립보드에 복사되었습니다.</strong><br/>
-      셀러 직통 번호(<strong>${WINE_SHOP_CONFIG.phone}</strong>)로 문자 붙여넣기 또는 전화 주시면 재고 확인 후 바로 홀딩해 드립니다.
-    `;
+    const fb = $("reserveFeedback");
+    fb.style.display = "block";
+    fb.innerHTML = `<strong>문의 양식이 클립보드에 복사되었습니다.</strong><br/>셀러 직통 번호(<strong>${esc(W.phone)}</strong>)로 문자 붙여넣기 또는 전화 주시면 재고 확인 후 바로 홀딩해 드립니다.`;
   });
 </script>
 </body>
