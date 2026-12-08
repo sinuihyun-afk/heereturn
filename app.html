@@ -45,7 +45,7 @@
   :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
 
   /* 앱 틀: 휴대폰은 꽉 차게, 큰 화면은 가운데 휴대폰 폭으로 */
-  .app { position: relative; max-width: 480px; height: 100%; margin: 0 auto; background: var(--bg); overflow: hidden; }
+  .app { position: relative; max-width: 480px; height: 100%; margin: 0 auto; background: var(--bg); overflow: hidden; overflow: clip; }
   @media (min-width: 560px) { body { padding: 24px 0; } .app { height: calc(100% - 48px); max-height: 920px; border-radius: 36px; box-shadow: 0 40px 80px -40px rgba(0, 27, 55, 0.45); } }
 
   /* 상단 막대 */
@@ -232,9 +232,9 @@
   /* ---------- 아래에서 올라오는 창 ---------- */
   .sheet-bg { position: absolute; inset: 0; z-index: 40; background: rgba(0, 12, 30, 0.45); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
   .sheet-bg.open { opacity: 1; pointer-events: auto; }
-  .sheet { position: absolute; z-index: 41; left: 0; right: 0; bottom: 0; max-height: 90%; overflow-y: auto; background: #fff; border-radius: 28px 28px 0 0; padding: 12px 20px calc(var(--bot) + 20px); transform: translateY(105%); transition: transform .45s var(--ease); scrollbar-width: none; }
+  .sheet { position: absolute; z-index: 41; left: 0; right: 0; bottom: 0; max-height: 90%; overflow-y: auto; background: #fff; border-radius: 28px 28px 0 0; padding: 12px 20px calc(var(--bot) + 20px); transform: translateY(105%); visibility: hidden; transition: transform .45s var(--ease), visibility 0s .45s; scrollbar-width: none; }
   .sheet::-webkit-scrollbar { display: none; }
-  .sheet.open { transform: none; }
+  .sheet.open { transform: none; visibility: visible; transition: transform .45s var(--ease); }
   .sheet .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--gray-200); margin: 0 auto 18px; }
   .sheet h3 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.045em; line-height: 1.35; }
   .sheet .lead { font-size: 0.95rem; color: var(--gray-600); margin: 6px 0 20px; }
@@ -271,6 +271,10 @@
   .splash span { font-size: 0.95rem; color: var(--gray-500); animation: screenIn .6s var(--ease) .5s both; }
 
   /* 가입 · 잠금 · 약관 */
+  .soft-join { display: flex; align-items: center; gap: 8px; background: var(--blue-soft); border-radius: 16px; padding: 10px 8px 10px 16px; margin-bottom: 12px; font-size: 0.9rem; font-weight: 600; color: var(--blue-deep); animation: screenIn .4s var(--ease); }
+  .soft-join span { flex: 1; min-width: 0; }
+  .soft-join .sj-go { border: none; background: var(--blue); color: #fff; font-weight: 700; font-size: 0.88rem; padding: 8px 14px; border-radius: 10px; flex-shrink: 0; }
+  .soft-join .sj-x { border: none; background: none; color: var(--blue-deep); font-size: 1.3rem; line-height: 1; width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0; opacity: .6; }
   .locked { position: relative; }
   .locked .blur { filter: blur(6px); opacity: .55; pointer-events: none; user-select: none; }
   .lock-card { position: absolute; left: 12px; right: 12px; top: 50%; transform: translateY(-50%); background: #fff; border-radius: 24px; padding: 26px 22px 22px; text-align: center; box-shadow: 0 24px 50px -24px rgba(0, 27, 55, 0.35); animation: screenIn .5s var(--ease); }
@@ -381,7 +385,7 @@
       <h1 class="big-title"><small>업종이 다른 대표님들</small>누구와 함께할까요?</h1>
       <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="peopleSearch" placeholder="업장 이름, 지역, 찾는 것" aria-label="대표님 찾기" /></label>
       <div class="chips" id="sectorChips"></div>
-      <div class="list-card" id="peopleList"></div>
+      <div id="peopleJoin"></div><div class="list-card" id="peopleList"></div>
     </section>
 
     <!-- 세미나 -->
@@ -436,7 +440,7 @@
     <section class="screen" data-screen="board" data-title="협업">
       <h1 class="big-title"><small>친목을 넘어 거래가 일어나는 판</small>협업 제안</h1>
       <div class="chips" id="typeChips"></div>
-      <div id="boardList"></div>
+      <div id="boardJoin"></div><div id="boardList"></div>
       <p class="note">내가 쓴 제안은 이 휴대폰에만 저장돼요. 「단톡방에 공유」로 대표님들께 알려 주세요.</p>
     </section>
 
@@ -578,9 +582,8 @@
     $("topTitle").textContent = scr.dataset.title;
     $("topLogo").style.display = t === "home" ? "" : "none";
     if (!keepScroll) $("view").scrollTop = 0;
-    $("fab").classList.toggle("show", t === "board" && isMember());
-    if (t === "board" && isMember()) { S.seenBoard = allPosts().length; save(); updateBadge(); }
-    if ((t === "people" || t === "board") && !isMember() && !keepScroll) setTimeout(() => openJoin(t === "people" ? "대표님 찾기는 가입한 대표님만 쓸 수 있어요" : "협업 제안은 가입한 대표님만 볼 수 있어요"), 250);
+    $("fab").classList.toggle("show", t === "board");
+    if (t === "board") { S.seenBoard = allPosts().length; save(); updateBadge(); }
     if (t === "seminar") { const r = $("route"); r.classList.remove("in"); requestAnimationFrame(() => requestAnimationFrame(() => r.classList.add("in"))); }
     if (location.hash !== "#" + t) history.replaceState(null, "", "#" + t);
     onScroll();
@@ -630,7 +633,6 @@
   }
   ["homeGoing", "semGoing"].forEach(id => $(id).addEventListener("click", (e) => {
     e.stopPropagation();
-    if (!isMember()) { openJoin("참석 예정을 표시하려면 가입이 필요해요"); return; }
     S.going = !S.going; save(); renderGoing();
     toast(S.going ? "참석 예정으로 표시했어요. 신청은 초대장에서 해 주세요" : "참석 예정 표시를 지웠어요");
   }));
@@ -650,16 +652,13 @@
     $("sectorChips").innerHTML = used.map(s => `<button type="button" class="${s === sector ? "on" : ""}" data-sector="${esc(s)}">${esc(s)}</button>`).join("");
   }
   function renderPeople() {
-    const lockedOut = !isMember();
-    document.querySelector('[data-screen="people"] .search').style.display = lockedOut ? "none" : "";
-    $("sectorChips").style.display = lockedOut ? "none" : "";
-    if (lockedOut) { $("peopleList").innerHTML = lockHtml(APP.members.slice(0, 5).map(personRow).join(""), "가입한 대표님만 볼 수 있어요", "업장 소개, 함께 드릴 수 있는 것과 찾는 것을 확인하고 협업을 제안해 보세요."); return; }
+    $("peopleJoin").innerHTML = softJoin("내 업장도 소개하고 협업을 제안하려면 가입해 주세요");
     const list = peopleList();
     $("peopleList").innerHTML = list.length ? list.map(personRow).join("") : `<div class="empty"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="25" cy="25" r="14"/><path d="m36 36 10 10"/></svg><p>찾는 대표님이 없어요.<br>다른 말로 찾아보세요.</p></div>`;
   }
   $("sectorChips").addEventListener("click", (e) => { const b = e.target.closest("[data-sector]"); if (!b) return; sector = b.dataset.sector; renderSectorChips(); renderPeople(); });
   $("peopleSearch").addEventListener("input", (e) => { query = e.target.value.trim(); renderPeople(); });
-  document.addEventListener("click", (e) => { const b = e.target.closest("[data-person]"); if (!b) return; if (!isMember()) { openJoin("대표님 정보를 보려면 가입이 필요해요"); return; } openPerson(b.dataset.person); });
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-person]"); if (b) openPerson(b.dataset.person); });
 
   function openPerson(id) {
     if (id === "me") { openProfile(); return; }
@@ -698,13 +697,12 @@
     $("typeChips").innerHTML = ["전체", ...TYPES].map(t => `<button type="button" class="${t === ptype ? "on" : ""}" data-ptype="${t}">${t}</button>`).join("");
   }
   function renderBoard() {
-    $("typeChips").style.display = isMember() ? "" : "none";
-    if (!isMember()) { $("boardList").innerHTML = lockHtml(APP.posts.slice(0, 3).map(postCard).join(""), "가입한 대표님만 볼 수 있어요", "제휴 · 고객 소개 · 공동 마케팅 제안을 보고, 직접 제안을 올릴 수 있어요."); return; }
+    $("boardJoin").innerHTML = softJoin("제안을 직접 올리려면 가입해 주세요");
     const list = allPosts().filter(p => ptype === "전체" || p.type === ptype);
     $("boardList").innerHTML = list.length ? list.map(postCard).join("") : `<div class="card empty"><p>이 종류의 제안은 아직 없어요.<br>먼저 제안해 보세요.</p></div>`;
   }
   $("typeChips").addEventListener("click", (e) => { const b = e.target.closest("[data-ptype]"); if (!b) return; ptype = b.dataset.ptype; renderTypeChips(); renderBoard(); });
-  document.addEventListener("click", (e) => { const b = e.target.closest("[data-post]"); if (!b) return; if (!isMember()) { openJoin("협업 제안을 보려면 가입이 필요해요"); return; } openPost(b.dataset.post); });
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-post]"); if (b) openPost(b.dataset.post); });
   function updateBadge() { const n = Math.max(0, allPosts().length - (S.seenBoard || 0)); $("boardBadge").textContent = n; $("boardBadge").classList.toggle("show", n > 0 && curTab !== "board"); }
 
   function shareText(p) { const m = p.mine ? memberOf("me") : memberOf(p.from); return `[워크밸리 협업 제안 · ${p.type}]\n${p.title}\n\n${p.body}${m ? `\n\n- ${m.biz} (${m.region || ""})` : ""}`; }
@@ -890,6 +888,11 @@
   ];
   function findPII(text) { const s = String(text || ""); const hit = PII_RULES.find(([re]) => re.test(s)); return hit ? hit[1] : null; }
 
+  function softJoin(msg) {
+    if (isMember() || S.hideJoinTip) return "";
+    return `<div class="soft-join"><span>${esc(msg)}</span><button type="button" class="sj-go" data-join>가입</button><button type="button" class="sj-x" data-hide-tip aria-label="안내 닫기">×</button></div>`;
+  }
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-hide-tip]")) { S.hideJoinTip = true; save(); renderPeople(); renderBoard(); } });
   function lockHtml(preview, title, desc) {
     return `<div class="locked"><div class="blur" aria-hidden="true">${preview}</div>
       <div class="lock-card"><span class="li"><svg viewBox="0 0 28 28" fill="none" stroke="#3182F6" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="12" width="16" height="12" rx="3"/><path d="M10 12V9a4 4 0 0 1 8 0v3M14 17v3"/></svg></span>
@@ -1008,7 +1011,7 @@
     $("hello").innerHTML = `<small>함께 키우는 비즈니스</small>${isMember() ? `${esc(P.name)}님,<br>오늘도 함께해요` : "대표님, 반가워요"}`;
     $("setupCard").style.display = isMember() ? "none" : "";
     $("setupBtn").querySelector("b").textContent = "가입하고 내 업장 카드 만들기";
-    $("setupBtn").querySelector("span > span").textContent = "대표님 찾기와 협업 제안은 가입한 대표님만 쓸 수 있어요";
+    $("setupBtn").querySelector("span > span").textContent = "구경은 자유롭게, 제안 쓰기와 관심 표시는 가입 후에 할 수 있어요";
     $("homePeople").innerHTML = APP.members.map(m => `<button type="button" class="mini press" data-person="${m.id}">${avatar(m)}<b>${esc(m.biz)}</b><span>${esc(m.sector)} · ${esc(m.region.split(" ").pop())}</span></button>`).join("");
     const recent = allPosts().slice(0, 3);
     $("homePosts").innerHTML = recent.map(p => { const m = p.mine ? memberOf("me") : memberOf(p.from); return `<button type="button" class="row-item" data-post="${p.id}">${m ? avatar(m) : ""}<span class="tx"><b>${esc(p.title)}</b><span class="meta"><span class="chip ${TYPE_CHIP[p.type] || ""}">${esc(p.type)}</span>${p.mine ? '<span class="chip blue">내 제안</span>' : p.demo ? '<span class="demo">예시</span>' : ""}<span class="chip">${ago(p.date)}</span></span></span><span class="end">${CHEV}</span></button>`; }).join("");
