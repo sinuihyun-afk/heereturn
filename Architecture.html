@@ -12,273 +12,401 @@
      색상: 아래 값만 바꾸면 전체 분위기가 바뀝니다.
      ========================================================================== */
   :root {
-    --white: #FFFFFF;
-    --stone: #EEEDEA;      /* 보조 면 (밝은 석재) */
-    --ink: #1C1D1F;        /* 주 글자 */
+    --paper: #FFFFFF;
+    --plaster: #EEEDEA;    /* 미장 벽 */
+    --cedar: #E2661B;      /* 주 포인트 (적삼목 주황) */
+    --frame: #F4C66B;      /* 첫 화면 액자 테두리 */
+    --slate: #5C6770;      /* 슬레이트 회색 */
+    --chapter: #2B4257;    /* 이야기 카드 테두리 */
+    --ink: #1C1D1F;
     --soft: #6A6C70;
     --line: rgba(28, 29, 31, 0.12);
-    --cedar: #A6633A;      /* 포인트 (적삼목) */
-    --slate: #2B4257;      /* 보조 (창호 슬레이트) */
 
     --font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
-    --max: 1200px;
+    --max: 1240px;
+    --gutter: 24px;
+    --ease: cubic-bezier(.65, 0, .2, 1);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; background: var(--white); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
-  body { line-height: 1.66; word-break: keep-all; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; background: var(--paper); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  body { line-height: 1.66; letter-spacing: -0.025em; word-break: keep-all; overflow-x: hidden; }
   a { color: inherit; }
+  button, input, select { font-family: var(--font); letter-spacing: -0.02em; }
   :focus-visible { outline: 3px solid var(--cedar); outline-offset: 3px; border-radius: 4px; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 
-  /* ---------- 상단 ---------- */
-  .site-header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-  .header-inner { max-width: var(--max); margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .brand-lockup { display: flex; align-items: baseline; gap: 12px; text-decoration: none; }
-  .brand-ko { font-size: 1.08rem; font-weight: 800; letter-spacing: -0.03em; }
-  .brand-reg { font-size: 0.74rem; font-weight: 600; color: var(--soft); white-space: nowrap; }
-  .nav-links { display: flex; align-items: center; gap: 26px; }
-  .nav-links a { font-size: 0.93rem; font-weight: 600; color: var(--soft); text-decoration: none; }
-  .nav-links a:hover { color: var(--ink); }
-  .nav-links .header-cta { color: var(--ink); padding-bottom: 2px; border-bottom: 2px solid var(--cedar); }
-
-  section { padding: 104px 0; }
-
-  /* ---------- 1. 히어로 ---------- */
-  .hero { padding: 40px 0 0; }
-  .hero-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 56px; align-items: stretch; }
-  .hero-copy { display: flex; flex-direction: column; justify-content: center; padding: 24px 0 40px; }
-  .studio-status { display: inline-flex; align-items: center; gap: 10px; font-size: 0.88rem; font-weight: 600; color: var(--soft); margin-bottom: 30px; }
-  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cedar); flex-shrink: 0; }
-  .status-dot.closed { background: #B0B2B6; }
-  .hero-title { font-size: clamp(2.3rem, 4.6vw, 3.9rem); font-weight: 750; line-height: 1.18; letter-spacing: -0.055em; margin-bottom: 24px; }
-  .hero-desc { font-size: 1.07rem; color: var(--soft); max-width: 44ch; margin-bottom: 40px; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-
-  .btn-charcoal, .btn-outline, .btn-cedar {
-    display: inline-flex; align-items: center; justify-content: center;
-    padding: 16px 26px; border-radius: 999px; font-family: var(--font); font-size: 0.98rem; font-weight: 700;
-    text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: background .15s ease, color .15s ease;
-  }
-  .btn-charcoal { background: var(--ink); color: #fff; }
-  .btn-charcoal:hover { background: var(--cedar); }
-  .btn-outline { background: transparent; color: var(--ink); border-color: var(--line); }
-  .btn-outline:hover { border-color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 24px; font-size: 0.97rem; font-weight: 700; text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: background .25s ease, color .25s ease, border-color .25s ease; white-space: nowrap; }
+  .btn svg { width: 15px; height: 15px; transition: transform .3s var(--ease); }
+  .btn:hover svg { transform: translateX(4px); }
   .btn-cedar { background: var(--cedar); color: #fff; }
-  .btn-cedar:hover { background: #8F542F; }
+  .btn-cedar:hover { background: #C4520F; }
+  .btn-ink { background: var(--ink); color: #fff; }
+  .btn-ink:hover { background: var(--cedar); }
+  .btn-line { color: var(--ink); border-color: var(--cedar); background: #fff; }
+  .btn-line:hover { background: var(--cedar); color: #fff; }
 
-  .hero-media { position: relative; min-height: 620px; border-radius: 4px; overflow: hidden; background: var(--stone); }
-  .hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .hero-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; color: #fff; background: linear-gradient(0deg, rgba(0,0,0,0.62), rgba(0,0,0,0)); }
-  #heroCaptionLeft { font-size: 0.92rem; font-weight: 600; }
-  #heroCaptionRight { font-size: 0.82rem; font-weight: 700; background: #fff; color: var(--ink); padding: 5px 12px; border-radius: 999px; }
+  /* ---------- 상단: 전화 · 로고 · 수상 / 메뉴 띠 ---------- */
+  .site-header { position: sticky; top: 0; z-index: 40; background: #fff; transition: box-shadow .3s ease; }
+  .site-header.scrolled { box-shadow: 0 1px 0 var(--line); }
+  .head-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; padding-top: 18px; padding-bottom: 14px; overflow: hidden; max-height: 140px; transition: max-height .45s var(--ease), padding .45s var(--ease), opacity .3s ease; }
+  .site-header.scrolled .head-top { max-height: 0; padding-top: 0; padding-bottom: 0; opacity: 0; }
+  .head-call small { display: block; font-size: 0.9rem; color: var(--soft); }
+  .head-call b { display: block; font-size: 0.9rem; color: var(--cedar); font-weight: 700; }
+  .head-call a { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .brand-lockup { display: flex; align-items: center; gap: 12px; text-decoration: none; justify-self: center; }
+  .brand-mark { width: 50px; height: 40px; flex-shrink: 0; }
+  .brand-mark path { stroke-dasharray: 120; stroke-dashoffset: 120; animation: draw 1.6s var(--ease) .2s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .brand-ko { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.05em; }
+  .brand-reg { display: block; font-size: 0.72rem; font-weight: 700; color: var(--soft); letter-spacing: 0.04em; }
+  .head-badges { justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 0.86rem; color: var(--soft); }
+  .studio-status { display: inline-flex; align-items: center; gap: 8px; max-width: 360px; text-align: right; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cedar); flex-shrink: 0; animation: pulse 2s ease-in-out infinite; }
+  .status-dot.closed { background: #B0B2B6; animation: none; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(226,102,27,0.18); } }
+  .head-nav { border-top: 1px solid var(--line); }
+  .head-nav .wrap { display: flex; align-items: stretch; height: 64px; }
+  .nav-home { width: 96px; background: var(--cedar); display: grid; place-items: center; flex-shrink: 0; }
+  .nav-home svg { width: 44px; height: 30px; }
+  .nav-links { flex: 1; display: flex; justify-content: space-around; align-items: center; }
+  .nav-links a { font-size: 1.12rem; font-weight: 500; text-decoration: none; position: relative; padding: 6px 4px; }
+  .nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--cedar); transform: scaleX(0); transition: transform .35s var(--ease); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta { background: var(--cedar); color: #fff; display: flex; align-items: center; gap: 10px; padding: 0 26px; font-weight: 800; text-decoration: none; flex-shrink: 0; font-size: 1rem; }
+  .nav-cta:hover { background: #C4520F; }
 
-  .arch-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 56px; background: var(--stone); border-radius: 4px; }
-  .arch-cell { padding: 26px 28px; }
-  .arch-cell + .arch-cell { border-left: 1px solid rgba(28,29,31,0.08); }
-  .arch-label { font-size: 0.84rem; font-weight: 600; color: var(--cedar); margin-bottom: 4px; }
-  .arch-value { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1.4; }
+  /* ---------- 1. 첫 화면: 노란 액자 속 슬라이드 ---------- */
+  .hero { position: relative; padding: calc(var(--fr, 1) * 18px) calc(var(--fr, 1) * 18px) 0; background: var(--frame); }
+  .hero-frame { position: relative; height: min(76vh, 780px); min-height: 520px; overflow: hidden; background: #CBC9C3; }
+  .h-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.3s var(--ease); }
+  .h-slide.is-active { opacity: 1; z-index: 1; }
+  .h-slide img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(calc(1.12 + var(--hp, 0) * 0.08)) translateX(2%); transition: transform 7s linear; }
+  .h-slide.is-active img { transform: scale(calc(1 + var(--hp, 0) * 0.08)) translateX(0); }
+  .hero-frame::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, rgba(0,0,0,0.35), rgba(0,0,0,0) 55%); pointer-events: none; }
+  .h-award { position: absolute; z-index: 3; top: 26px; right: 26px; background: #fff; color: var(--ink); font-size: 0.86rem; font-weight: 800; padding: 8px 14px; display: flex; align-items: center; gap: 8px; }
+  .h-award::before { content: ""; width: 10px; height: 10px; background: var(--cedar); transform: rotate(45deg); }
+  .h-caption { position: absolute; z-index: 3; right: 0; bottom: 56px; max-width: 70%; background: rgba(28,29,31,0.86); color: #fff; padding: 16px 28px; font-size: clamp(1.1rem, 2.2vw, 2rem); font-weight: 900; letter-spacing: -0.04em; transform: translateX(105%); transition: transform .9s var(--ease) .35s; }
+  .h-caption em { font-style: normal; color: var(--frame); }
+  .h-caption.in { transform: none; }
+  .h-dots { position: absolute; z-index: 3; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 10px; }
+  .h-dots button { width: 12px; height: 12px; border-radius: 50%; border: none; background: #fff; cursor: pointer; padding: 0; transition: background .3s ease, width .3s var(--ease); }
+  .h-dots button.on { background: var(--cedar); width: 32px; border-radius: 6px; }
+  .hero-copy { position: absolute; z-index: 4; left: calc(var(--fr, 1) * 18px + 4%); top: 50%; transform: translateY(calc(-50% - var(--hp, 0) * 60px)); width: min(560px, 48%); background: rgba(255,255,255,0.96); padding: clamp(26px, 3vw, 40px); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.35); }
+  .hero-copy::before { content: ""; position: absolute; left: 0; top: 0; width: 6px; height: 100%; background: var(--cedar); transform-origin: top; animation: grow 1s var(--ease) .3s both; }
+  @keyframes grow { from { transform: scaleY(0); } }
+  .hero-title { font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 800; line-height: 1.24; letter-spacing: -0.055em; margin-bottom: 16px; text-wrap: balance; }
+  .hero-title .w { display: inline-block; opacity: 0; transform: translateY(0.6em) rotate(2deg); animation: rise .9s var(--ease) forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .hero-desc { font-size: 0.98rem; color: var(--soft); margin-bottom: 24px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-  /* ---------- 공통 제목 ---------- */
-  .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; margin-bottom: 40px; }
-  .section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 750; line-height: 1.16; letter-spacing: -0.055em; }
-  .section-note { font-size: 1rem; color: var(--soft); justify-self: end; max-width: 44ch; }
+  /* 업무 범위 띠 */
+  .arch-strip { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--frame); padding: 0 calc(var(--fr, 1) * 18px) calc(var(--fr, 1) * 18px); }
+  .arch-cell { background: #fff; padding: 26px 30px; position: relative; overflow: hidden; }
+  .arch-cell + .arch-cell { border-left: 1px solid var(--line); }
+  .arch-cell::after { content: ""; position: absolute; left: 30px; right: 30px; bottom: 16px; height: 2px; background: var(--cedar); transform: scaleX(0); transform-origin: left; transition: transform 1s var(--ease) var(--d, 0s); }
+  .arch-cell.in::after { transform: scaleX(1); }
+  .arch-label { font-size: 0.86rem; font-weight: 700; color: var(--cedar); margin-bottom: 4px; }
+  .arch-value { font-size: 1.14rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.4; }
 
-  /* ---------- 2. 포트폴리오 ---------- */
-  .filter-bar { display: flex; flex-wrap: wrap; gap: 22px; margin-bottom: 36px; border-bottom: 1px solid var(--line); }
-  .filter-btn { padding: 0 0 14px; border: none; background: none; color: var(--soft); font-family: var(--font); font-size: 1rem; font-weight: 700; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
-  .filter-btn:hover { color: var(--ink); }
-  .filter-btn.active { color: var(--ink); border-color: var(--ink); }
+  /* ---------- 공통 제목 (지붕 선이 그려집니다) ---------- */
+  .sec { padding: clamp(96px, 11vw, 150px) 0 0; }
+  .sec-head { text-align: center; margin-bottom: 44px; position: relative; }
+  .sec-title { display: inline-block; position: relative; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; letter-spacing: -0.055em; line-height: 1.2; }
+  .roof { position: absolute; right: -86px; top: -54px; width: 120px; height: 130px; color: var(--slate); pointer-events: none; }
+  .roof path { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--draw, 0)); }
+  .sec-sub { display: block; font-size: 0.92rem; color: var(--soft); letter-spacing: 0.22em; margin-top: 18px; }
+  .sec-note { color: var(--soft); font-size: 1rem; margin-top: 10px; }
 
-  .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 32px; }
-  .project-card { display: flex; flex-direction: column; }
-  .project-thumb { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; background: var(--stone); margin-bottom: 22px; }
-  .project-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
-  .project-card:hover .project-thumb img { transform: scale(1.03); }
-  .project-code { position: absolute; top: 14px; left: 14px; background: rgba(255,255,255,0.92); padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-  .project-body { display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 20px; }
-  .project-header { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin-bottom: 8px; }
-  .project-title { font-size: 1.32rem; font-weight: 750; letter-spacing: -0.04em; line-height: 1.36; }
-  .project-year { font-size: 0.86rem; font-weight: 700; color: var(--cedar); white-space: nowrap; }
-  .project-desc { font-size: 0.97rem; color: var(--soft); margin-bottom: 16px; }
-  .project-specs { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-  .project-specs th, .project-specs td { padding: 9px 0; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
-  .project-specs th { width: 96px; color: var(--soft); font-weight: 600; white-space: nowrap; padding-right: 12px; }
-  .project-specs td { font-weight: 600; }
-  .project-consult-btn { align-self: flex-start; padding: 12px 20px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--white); color: var(--ink); font-family: var(--font); font-size: 0.92rem; font-weight: 700; cursor: pointer; }
-  .project-consult-btn:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
+  /* ---------- 2. 이런 집은 어때요 (탭 + 넓은 사례 카드) ---------- */
+  .tab-row { display: flex; align-items: center; gap: 0; margin-bottom: 40px; }
+  .filter-bar { display: flex; flex-wrap: wrap; }
+  .filter-btn { min-width: 170px; padding: 15px 22px; border: 1px solid #E98C8C; background: #fff; color: var(--ink); font-size: 1rem; font-weight: 500; cursor: pointer; transition: background .25s ease, color .25s ease; margin-left: -1px; }
+  .filter-btn:hover { color: #D85F5F; }
+  .filter-btn.active { background: #E87070; border-color: #E87070; color: #fff; }
+  .tab-line { flex: 1; height: 1px; background: #E98C8C; transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--ease); }
+  .tab-row.in .tab-line { transform: scaleX(1); }
+  .tab-count { margin-left: 18px; padding: 10px 22px; border: 1.5px solid #E87070; color: #D85F5F; font-weight: 700; font-size: 0.95rem; white-space: nowrap; }
 
-  /* ---------- 3. 절차 + 상담 ---------- */
-  #consult { background: var(--stone); }
-  .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 48px; }
-  .process li { list-style: none; background: var(--white); border-radius: 4px; padding: 24px 22px 26px; }
-  .process b { display: block; font-size: 2rem; font-weight: 300; color: var(--cedar); line-height: 1; margin-bottom: 18px; letter-spacing: -0.04em; }
-  .process span { display: block; font-size: 1.02rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.45; }
+  .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .project-card { position: relative; display: flex; flex-direction: column; }
+  .project-thumb { position: relative; aspect-ratio: 4 / 2.9; overflow: hidden; background: var(--plaster); clip-path: inset(0 0 calc((1 - var(--rv, 0)) * 100%) 0); transition: clip-path 1.1s var(--ease); }
+  .project-card.in .project-thumb { --rv: 1; }
+  .project-thumb img { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; transform: translate3d(0, var(--py, 0px), 0) scale(var(--zs, 1.18)); transition: scale 1.4s var(--ease); will-change: transform; }
+  .project-card.in .project-thumb img { --zs: 1; }
+  .project-thumb .hover { position: absolute; inset: 0; z-index: 2; background: rgba(28,29,31,0.86); color: #fff; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; opacity: 0; visibility: hidden; transform: translateY(24px); transition: opacity .45s ease, transform .55s var(--ease), visibility 0s linear .55s; }
+  .project-card:hover .hover, .project-card:focus-within .hover { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .hover .project-desc { font-size: 0.9rem; opacity: 0.9; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .project-specs { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-bottom: 16px; }
+  .project-specs th, .project-specs td { padding: 6px 0; text-align: left; vertical-align: top; border-top: 1px solid rgba(255,255,255,0.18); }
+  .project-specs th { width: 76px; opacity: 0.65; font-weight: 600; white-space: nowrap; padding-right: 10px; }
+  .project-code { position: absolute; z-index: 1; top: 14px; left: 14px; background: var(--cedar); color: #fff; padding: 4px 12px; font-size: 0.76rem; font-weight: 800; }
+  .project-meta { text-align: center; padding-top: 18px; }
+  .project-title { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.04em; line-height: 1.4; }
+  .project-year { display: block; font-size: 0.92rem; color: var(--soft); margin-top: 2px; }
+  .project-consult-btn { margin-top: 12px; padding: 11px 18px; border: 1.5px solid var(--cedar); background: #fff; color: var(--cedar); font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: background .2s ease, color .2s ease; }
+  .project-consult-btn:hover { background: var(--cedar); color: #fff; }
+  .hover .project-consult-btn { background: var(--cedar); color: #fff; align-self: flex-start; margin-top: 0; }
+  .project-meta .project-consult-btn { display: none; }
 
-  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
-  .info-table { width: 100%; border-collapse: collapse; }
-  .info-table th, .info-table td { padding: 16px 0; text-align: left; vertical-align: top; font-size: 0.97rem; border-bottom: 1px solid var(--line); }
-  .info-table th { width: 120px; font-weight: 600; color: var(--soft); white-space: nowrap; padding-right: 12px; }
+  /* ---------- 3. 이름이 흐르는 띠 ---------- */
+  .ticker { margin-top: clamp(96px, 11vw, 150px); overflow: hidden; padding: 26px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .ticker div { display: flex; gap: 60px; white-space: nowrap; transform: translate3d(var(--tx, 0px), 0, 0); will-change: transform; }
+  .ticker span { font-size: clamp(2.4rem, 6vw, 5rem); font-weight: 900; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1.5px var(--slate); }
+  .ticker span:nth-child(3n+2) { color: var(--cedar); -webkit-text-stroke: 0; }
+
+  /* ---------- 4. 설계 절차 (미장 벽 바탕, 선이 이어집니다) ---------- */
+  #consult { position: relative; margin-top: clamp(96px, 11vw, 150px); padding: clamp(96px, 10vw, 140px) 0; overflow: hidden; background: var(--plaster); }
+  .plaster { position: absolute; inset: -10% 0; background-size: cover; background-position: center; opacity: 0.22; transform: translate3d(0, var(--ply, 0px), 0); filter: grayscale(1) contrast(1.1); pointer-events: none; }
+  #consult::before { content: ""; position: absolute; inset: 0; opacity: 0.5; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E"); }
+  #consult .wrap { position: relative; }
+  .process-wrap { position: relative; margin-bottom: 80px; }
+  .process-line { position: absolute; left: 6%; right: 6%; top: 34px; height: 3px; background: rgba(28,29,31,0.1); }
+  .process-line i { position: absolute; inset: 0; background: var(--cedar); transform-origin: left; transform: scaleX(var(--pl, 0)); }
+  .process { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .process li { list-style: none; text-align: center; opacity: 0.35; transform: translateY(18px); transition: opacity .6s ease, transform .6s var(--ease); }
+  .process li.on { opacity: 1; transform: none; }
+  .process b { display: grid; place-items: center; width: 70px; height: 70px; margin: 0 auto 18px; border-radius: 50%; background: #fff; border: 3px solid var(--line); font-size: 1.3rem; font-weight: 800; color: var(--ink); transition: background .4s ease, border-color .4s ease, color .4s ease, transform .5s var(--ease); }
+  .process li.on b { background: var(--cedar); border-color: var(--cedar); color: #fff; transform: scale(1.08); }
+  .process span { display: block; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.45; max-width: 14em; margin: 0 auto; }
+
+  /* ---------- 5. 프로젝트 이야기 카드 (옆으로 흐름) ---------- */
+  .chapters { padding: clamp(96px, 11vw, 150px) 0 0; overflow: hidden; }
+  .chapter-rail { display: flex; gap: 32px; padding: 0 var(--gutter); transform: translate3d(var(--cx, 0px), 0, 0); will-change: transform; }
+  .chapter { flex: 0 0 clamp(300px, 34vw, 520px); background: var(--chapter); padding: 16px; position: relative; text-decoration: none; color: #fff; cursor: pointer; border: none; font: inherit; text-align: left; transition: transform .4s var(--ease); }
+  .chapter:hover { transform: translateY(-8px); }
+  .chapter .ph { display: block; position: relative; aspect-ratio: 16 / 9.4; overflow: hidden; background: #3A5470; }
+  .chapter img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .9s var(--ease); }
+  .chapter:hover img { transform: scale(1.06); }
+  .chapter .tag { position: absolute; z-index: 1; top: 0; right: 0; background: var(--chapter); padding: 6px 14px 6px 26px; clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%); font-size: 0.86rem; font-weight: 900; letter-spacing: 0.02em; }
+  .chapter .tag, .chapter .ttl { display: block; }
+  .chapter .ttl { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 16px; font-size: clamp(1.2rem, 2vw, 1.7rem); font-weight: 900; line-height: 1.25; letter-spacing: -0.04em; text-shadow: 0 2px 0 rgba(0,0,0,0.6), 0 0 18px rgba(0,0,0,0.5); }
+  .chapter .ttl em { font-style: normal; color: var(--frame); }
+  .chapter .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.55), rgba(0,0,0,0) 55%); }
+  .chapter p { padding: 14px 4px 2px; font-size: 0.92rem; opacity: 0.85; }
+
+  /* ---------- 6. 상담 ---------- */
+  .visit-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+  .slide-l { opacity: 0; transform: translateX(-60px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .slide-r { opacity: 0; transform: translateX(60px); transition: opacity .9s var(--ease) .12s, transform .9s var(--ease) .12s; }
+  .slide-l.in, .slide-r.in { opacity: 1; transform: none; }
+  .info-table { width: 100%; border-collapse: collapse; background: rgba(255,255,255,0.7); }
+  .info-table th, .info-table td { padding: 17px 18px; text-align: left; vertical-align: top; font-size: 0.97rem; border-bottom: 1px solid var(--line); }
+  .info-table tr:first-child th, .info-table tr:first-child td { border-top: 3px solid var(--cedar); }
+  .info-table th { width: 128px; font-weight: 600; color: var(--soft); white-space: nowrap; }
   .info-table tr.hidden { display: none; }
+  .info-table td a { text-decoration: none; font-weight: 800; font-size: 1.2rem; color: var(--cedar); }
   .map-actions { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
-  .map-actions .btn-outline { padding: 12px 20px; font-size: 0.92rem; background: var(--white); }
 
-  .consult-panel { background: var(--white); border-radius: 4px; padding: 36px 34px; }
-  .consult-panel h3 { font-size: 1.5rem; font-weight: 750; letter-spacing: -0.045em; margin-bottom: 8px; }
+  .consult-panel { background: #fff; padding: clamp(28px, 3.4vw, 46px); box-shadow: 0 30px 60px -40px rgba(0,0,0,0.3); position: relative; }
+  .consult-panel::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--cedar); }
+  .consult-panel h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.045em; margin-bottom: 8px; }
   .consult-panel > p { font-size: 0.96rem; color: var(--soft); margin-bottom: 26px; }
   .form-group { margin-bottom: 16px; }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .consult-panel label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
-  .consult-panel input, .consult-panel select {
-    width: 100%; padding: 12px 0; border: none; border-bottom: 1.5px solid var(--line); border-radius: 0;
-    background: transparent; font-family: var(--font); font-size: 1rem; color: var(--ink);
-  }
+  .consult-panel input, .consult-panel select { width: 100%; padding: 13px 15px; border: 1px solid #CFCFCF; border-radius: 0; background: #fff; font-size: 0.98rem; color: var(--ink); transition: border-color .2s ease, box-shadow .2s ease; }
   .consult-panel input::placeholder { color: #A5A7AB; }
-  .consult-panel input:focus, .consult-panel select:focus { outline: none; border-bottom-color: var(--cedar); }
-  .consult-panel .btn-charcoal { margin-top: 10px; }
-  .consult-feedback { display: none; margin-top: 18px; padding: 16px 18px; border-radius: 4px; background: var(--stone); border-left: 4px solid var(--cedar); font-size: 0.93rem; line-height: 1.65; }
+  .consult-panel input:focus, .consult-panel select:focus { outline: none; border-color: var(--cedar); box-shadow: 0 0 0 3px rgba(226,102,27,0.15); }
+  .consult-panel .btn { width: 100%; margin-top: 8px; padding: 17px; }
+  .consult-feedback { display: none; margin-top: 18px; padding: 16px 18px; background: var(--plaster); border-left: 4px solid var(--cedar); font-size: 0.93rem; line-height: 1.65; }
   .flash { animation: flash 1.2s ease; }
-  @keyframes flash { 0%, 40% { border-bottom-color: var(--cedar); background: rgba(166,99,58,0.1); } }
+  @keyframes flash { 0%, 40% { border-color: var(--cedar); background: rgba(226,102,27,0.1); } }
 
-  footer { border-top: 1px solid var(--line); }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 30px; padding-bottom: 96px; font-size: 0.86rem; color: var(--soft); }
+  .rise { opacity: 0; transform: translateY(36px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0s); }
+  .rise.in { opacity: 1; transform: none; }
+
+  footer { background: #23272B; color: rgba(255,255,255,0.6); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 34px; padding-bottom: 40px; font-size: 0.86rem; }
+
+  /* 오른쪽 빠른 메뉴 */
+  .quick { position: fixed; right: clamp(10px, 1.6vw, 26px); top: 50%; z-index: 45; display: grid; background: #fff; box-shadow: 0 8px 28px rgba(0,0,0,0.14); transform: translate(calc(100% + 30px), -50%); transition: transform .5s var(--ease); }
+  .quick.show { transform: translate(0, -50%); }
+  .quick a, .quick button { width: 74px; height: 70px; display: grid; place-items: center; align-content: center; gap: 4px; border: none; border-bottom: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-size: 0.72rem; font-weight: 600; cursor: pointer; }
+  .quick a:hover, .quick button:hover { background: var(--plaster); }
+  .quick svg { width: 26px; height: 26px; color: var(--slate); }
+  .quick button { border-bottom: none; background: #F3F3F3; }
 
   .mobile-dock { display: none; }
 
-  @media (max-width: 920px) {
-    .nav-links a:not(.header-cta) { display: none; }
-    .hero-grid, .project-grid, .visit-grid, .section-head { grid-template-columns: 1fr; }
-    .hero-copy { padding: 8px 0 0; }
-    .hero-media { min-height: 420px; }
-    .section-note { justify-self: start; }
-    .process { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 1000px) {
+    .head-badges { display: none; }
+    .head-top { grid-template-columns: 1fr auto; }
+    .nav-links a { font-size: 0.98rem; }
+    .project-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-copy { width: min(520px, 62%); }
+    .visit-grid { grid-template-columns: 1fr; }
+    .quick { display: none; }
   }
-  @media (max-width: 600px) {
-    section { padding: 72px 0; }
-    .wrap, .header-inner { padding-left: 18px; padding-right: 18px; }
-    .brand-reg { display: none; }
-    .arch-strip, .form-row, .process { grid-template-columns: 1fr; }
-    .arch-cell + .arch-cell { border-left: none; border-top: 1px solid rgba(28,29,31,0.08); }
-    .hero-media { min-height: 340px; }
-    .filter-bar { gap: 16px; overflow-x: auto; flex-wrap: nowrap; }
-    .filter-btn { white-space: nowrap; }
-    .consult-panel { padding: 28px 20px; }
-    .info-table th { width: 96px; white-space: normal; }
+  @media (max-width: 680px) {
+    :root { --gutter: 16px; }
+    .head-top { grid-template-columns: 1fr; padding-top: 12px; padding-bottom: 10px; }
+    .head-call { display: none; }
+    .brand-lockup { justify-self: start; }
+    .brand-ko { font-size: 1.2rem; }
+    .brand-mark { width: 40px; height: 32px; }
+    .head-nav .wrap { height: 52px; padding: 0; }
+    .nav-home { display: none; }
+    .nav-links { overflow-x: auto; justify-content: flex-start; gap: 18px; padding: 0 16px; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { white-space: nowrap; font-size: 0.95rem; }
+    .nav-cta { display: none; }
+    .hero { padding: 10px 10px 0; }
+    .hero-frame { height: 62vh; min-height: 400px; }
+    .h-caption { bottom: 48px; max-width: 92%; padding: 12px 18px; }
+    .hero-copy { position: relative; left: auto; top: auto; transform: none; width: auto; margin: 0; box-shadow: none; }
+    .arch-strip { grid-template-columns: 1fr; padding: 0 10px 10px; }
+    .arch-cell + .arch-cell { border-left: none; border-top: 1px solid var(--line); }
+    .roof { right: -54px; top: -40px; width: 80px; height: 90px; }
+    .tab-row { flex-wrap: wrap; gap: 10px; }
+    .filter-btn { min-width: 0; flex: 1 0 auto; padding: 12px 14px; font-size: 0.92rem; }
+    .tab-line, .tab-count { display: none; }
+    .project-grid { grid-template-columns: 1fr; }
+    .project-meta .project-consult-btn { display: inline-block; }
+    .project-thumb .hover { display: none; }
+    .process { grid-template-columns: 1fr 1fr; gap: 30px 14px; }
+    .process-line { display: none; }
+    .chapter { flex-basis: 82vw; }
+    .form-row { grid-template-columns: 1fr; }
+    .info-table th { width: 92px; white-space: normal; }
+    footer .wrap { padding-bottom: 96px; }
     .mobile-dock {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-      background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.97); border-top: 1px solid var(--line);
     }
-    .mobile-dock a { padding: 14px 10px; border-radius: 999px; text-align: center; font-weight: 700; text-decoration: none; font-size: 0.96rem; }
-    .mobile-dock a:first-child { background: var(--white); color: var(--ink); border: 1.5px solid var(--line); }
-    .mobile-dock a:last-child { background: var(--ink); color: #fff; }
+    .mobile-dock a { padding: 14px 10px; text-align: center; font-weight: 700; text-decoration: none; font-size: 0.96rem; }
+    .mobile-dock a:first-child { color: var(--cedar); box-shadow: inset 0 0 0 1.5px var(--cedar); }
+    .mobile-dock a:last-child { background: var(--cedar); color: #fff; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .flash, .project-thumb img { animation: none; transition: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+    .h-slide, .h-slide img, .h-caption, .project-thumb, .project-thumb img, .rise, .slide-l, .slide-r, .process li, .tab-line { transition: none !important; }
+    .project-thumb { clip-path: none; } .project-thumb img { scale: 1; }
+    .rise, .slide-l, .slide-r { opacity: 1; transform: none; }
+    .process li { opacity: 1; transform: none; }
+  }
 </style>
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="header-inner">
+  <header class="site-header" id="siteHeader">
+    <div class="wrap head-top">
+      <div class="head-call">
+        <small id="headLead">오래 머무는 집을 함께 짓는,</small>
+        <b>무료 건축 상담</b>
+        <a id="headPhone" href="tel:031-708-3100">031-708-3100</a>
+      </div>
       <a href="#" class="brand-lockup">
-        <span class="brand-ko" id="navBrandKo">아틀리에 선 건축사사무소</span>
-        <span class="brand-reg" id="navBrandReg">REGISTERED ARCHITECTS</span>
+        <svg class="brand-mark" viewBox="0 0 50 40" fill="none" aria-hidden="true"><path d="M3 38V18L22 4l13 9 5-5 7 6M3 38h12" stroke="#E2661B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" pathLength="120"/></svg>
+        <span><span class="brand-ko" id="navBrandKo">아틀리에 선 건축사사무소</span><span class="brand-reg" id="navBrandReg">REGISTERED ARCHITECTS</span></span>
       </a>
-      <nav class="nav-links" aria-label="주요 메뉴">
-        <a href="#projects">준공 작업 아카이브</a>
-        <a href="#consult">설계 절차 및 상담</a>
-        <a href="#consult" class="header-cta">건축 · 대지 상담</a>
-      </nav>
+      <div class="head-badges">
+        <span class="studio-status"><span class="status-dot" id="statusDot"></span><span id="statusText">사전 예약제 건축 상담 · 대지 지번 지참 시 가배치·법규 1차 검토 진행</span></span>
+      </div>
+    </div>
+    <div class="head-nav">
+      <div class="wrap">
+        <a href="#" class="nav-home" aria-label="처음으로"><svg viewBox="0 0 44 30" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 28V14L18 4l10 7 4-4 8 6"/></svg></a>
+        <nav class="nav-links" aria-label="주요 메뉴">
+          <a href="#projects">준공 사례</a>
+          <a href="#process">설계 절차</a>
+          <a href="#chapters">프로젝트 이야기</a>
+          <a href="#visit">오시는 길</a>
+        </nav>
+        <a href="#consultForm" class="nav-cta">건축 · 대지 상담 <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></a>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- 1. 히어로 -->
-    <section class="hero">
-      <div class="wrap">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <div class="studio-status">
-              <span class="status-dot" id="statusDot"></span>
-              <span id="statusText">사전 예약제 건축 상담 · 대지 지번 지참 시 가배치·법규 1차 검토 진행</span>
-            </div>
-            <h1 class="hero-title" id="heroTitle">땅의 맥락과 빛의 깊이를 읽어 오래 머무는 건축을 짓습니다</h1>
-            <p class="hero-desc" id="heroDesc">단독주택과 협소주택, 근린생활시설 신축부터 노후 건축물 리모델링까지, 기획 설계와 인허가, 공사 감리, 준공 후 유지관리까지 대표 건축사가 직접 책임집니다.</p>
-            <div class="hero-actions">
-              <a href="#consult" class="btn-charcoal">대지 검토 · 건축 상담 예약</a>
-              <a href="#projects" class="btn-outline">준공 포트폴리오 보기</a>
-            </div>
-          </div>
-
-          <div class="hero-media">
-            <img id="heroImg" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="노출 콘크리트와 목재가 조화된 단독주택 외관" />
-            <div class="hero-caption">
-              <span id="heroCaptionLeft">판교 운중동 단독주택 · 노출 콘크리트 & 적삼목</span>
-              <span id="heroCaptionRight">2025 경기도 건축문화상 본상</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="arch-strip">
-          <div class="arch-cell"><div class="arch-label">업무 범위</div><div class="arch-value" id="specScope">기획 · 설계 · 인허가 · 감리</div></div>
-          <div class="arch-cell"><div class="arch-label">초기 대지 검토</div><div class="arch-value" id="specReview">지번 기준 법규 · 규모 산출</div></div>
-          <div class="arch-cell"><div class="arch-label">시공 연계</div><div class="arch-value" id="specBuild">투명한 내역 공개 · 책임 감리</div></div>
+    <!-- 1. 첫 화면 -->
+    <section class="hero" id="hero" aria-roledescription="carousel" aria-label="준공 사례">
+      <div class="hero-frame" id="heroFrame">
+        <div class="h-slide is-active"><img id="heroImg" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=2000&q=80" alt="흰색과 나무색이 어우러진 단독주택 외관" /></div>
+        <span class="h-award" id="heroCaptionRight">2025 경기도 건축문화상 본상</span>
+        <div class="h-caption" id="heroCaption"><span id="heroCaptionLeft">판교 운중동 단독주택 · 노출 콘크리트 & 적삼목</span></div>
+        <div class="h-dots" id="heroDots"></div>
+      </div>
+      <div class="hero-copy" id="heroCopy">
+        <h1 class="hero-title" id="heroTitle">땅의 맥락과 빛의 깊이를 읽어 오래 머무는 건축을 짓습니다</h1>
+        <p class="hero-desc" id="heroDesc">단독주택과 협소주택, 근린생활시설 신축부터 노후 건축물 리모델링까지, 기획 설계와 인허가, 공사 감리, 준공 후 유지관리까지 대표 건축사가 직접 책임집니다.</p>
+        <div class="hero-actions">
+          <a href="#consultForm" class="btn btn-cedar">대지 검토 · 건축 상담 예약</a>
+          <a href="#projects" class="btn btn-line">준공 포트폴리오 보기</a>
         </div>
       </div>
     </section>
+    <div class="arch-strip" id="archStrip">
+      <div class="arch-cell"><div class="arch-label">업무 범위</div><div class="arch-value" id="specScope">기획 · 설계 · 인허가 · 감리</div></div>
+      <div class="arch-cell" style="--d:.15s"><div class="arch-label">초기 대지 검토</div><div class="arch-value" id="specReview">지번 기준 법규 · 규모 산출</div></div>
+      <div class="arch-cell" style="--d:.3s"><div class="arch-label">시공 연계</div><div class="arch-value" id="specBuild">투명한 내역 공개 · 책임 감리</div></div>
+    </div>
 
     <!-- 2. 준공 작업 아카이브 -->
-    <section id="projects">
+    <section class="sec" id="projects">
       <div class="wrap">
-        <div class="section-head">
-          <h2 class="section-title">준공 작업 아카이브</h2>
-          <p class="section-note" id="projectNote">각 프로젝트의 대지 조건과 구조, 연면적 개요를 함께 확인하실 수 있습니다.</p>
+        <div class="sec-head">
+          <h2 class="sec-title">이런 집은 어때요
+            <svg class="roof" viewBox="0 0 120 130" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path pathLength="1" d="M10 80 52 8l50 74"/><path pathLength="1" d="M30 80 60 28l42 66v32"/><path pathLength="1" d="M48 84 70 46l32 48"/><path pathLength="1" d="M88 74v52"/></svg>
+          </h2>
+          <span class="sec-sub">CONSTRUCTION CASE</span>
+          <p class="sec-note" id="projectNote">각 프로젝트의 대지 조건과 구조, 연면적 개요를 함께 확인하실 수 있습니다.</p>
         </div>
-
-        <div class="filter-bar" role="tablist" aria-label="건축 유형 분류">
-          <button class="filter-btn active" role="tab" aria-selected="true" data-category="all">전체 작업</button>
-          <button class="filter-btn" role="tab" aria-selected="false" data-category="house">단독 · 협소주택</button>
-          <button class="filter-btn" role="tab" aria-selected="false" data-category="commercial">근린생활 · 사옥</button>
-          <button class="filter-btn" role="tab" aria-selected="false" data-category="remodel">리모델링 · 용도변경</button>
+        <div class="tab-row" id="tabRow">
+          <div class="filter-bar" role="tablist" aria-label="건축 유형 분류">
+            <button class="filter-btn active" role="tab" aria-selected="true" data-category="all">전체 작업</button>
+            <button class="filter-btn" role="tab" aria-selected="false" data-category="house">단독 · 협소주택</button>
+            <button class="filter-btn" role="tab" aria-selected="false" data-category="commercial">근린생활 · 사옥</button>
+            <button class="filter-btn" role="tab" aria-selected="false" data-category="remodel">리모델링 · 용도변경</button>
+          </div>
+          <span class="tab-line"></span>
+          <span class="tab-count" id="tabCount">준공 4건</span>
         </div>
-
         <div class="project-grid" id="projectGrid"></div>
       </div>
     </section>
 
-    <!-- 3. 설계 절차 및 건축 상담 -->
+    <!-- 3. 흐르는 이름 띠 -->
+    <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+
+    <!-- 4. 설계 절차 및 상담 -->
     <section id="consult">
+      <div class="plaster" id="plaster"></div>
       <div class="wrap">
-        <div class="section-head">
-          <h2 class="section-title">설계 절차 및 건축 상담 신청</h2>
-          <p class="section-note" id="consultNote">원활한 1:1 대면 상담을 위해 방문 전 대지 주소(지번)를 남겨주시면 미리 검토해 둡니다.</p>
+        <div class="sec-head" id="process">
+          <h2 class="sec-title">설계 절차 및 건축 상담</h2>
+          <span class="sec-sub">PROCESS</span>
+          <p class="sec-note" id="consultNote">원활한 1:1 대면 상담을 위해 방문 전 대지 주소(지번)를 남겨주시면 미리 검토해 둡니다.</p>
+        </div>
+        <div class="process-wrap" id="processWrap">
+          <div class="process-line"><i></i></div>
+          <ol class="process" id="processSteps" aria-label="진행 절차"></ol>
         </div>
 
-        <ol class="process" id="processSteps" aria-label="진행 절차"></ol>
-
-        <div class="visit-grid">
-          <div>
+        <div class="visit-grid" id="visit">
+          <div class="slide-l">
             <table class="info-table">
               <tbody>
                 <tr><th>전문 분야</th><td id="infoField">단독·다가구주택 신축, 상가·사옥 설계, 노후 건물 대수선·리모델링, 건축 인허가</td></tr>
                 <tr class="hidden" id="processRow"><th>진행 절차</th><td id="infoProcess">① 대지·법규 검토 → ② 기획·평면 설계 → ③ 실시설계·인허가 → ④ 시공사 선정 및 감리</td></tr>
                 <tr><th>상담 준비물</th><td id="infoPrep">검토 희망 대지 지번(주소), 대략적인 건축 예산 및 희망 공간 구성 메모</td></tr>
-                <tr><th>사무소 전화</th><td><a id="infoPhoneLink" href="tel:031-708-3100" style="color:inherit; font-weight:800;">031-708-3100</a></td></tr>
+                <tr><th>사무소 전화</th><td><a id="infoPhoneLink" href="tel:031-708-3100">031-708-3100</a></td></tr>
                 <tr><th>이메일 문의</th><td id="infoEmail" style="font-weight:700;">studio@atelier-seon.kr</td></tr>
                 <tr><th>아틀리에 위치</th><td id="infoAddress">경기도 성남시 분당구 판교역로 192번길 14, 4층 (판교역 1번 출구 도보 6분)</td></tr>
               </tbody>
             </table>
             <div class="map-actions">
-              <a id="naverMapBtn" href="https://map.naver.com" target="_blank" rel="noopener noreferrer" class="btn-outline">네이버 지도로 위치 보기</a>
-              <a id="kakaoMapBtn" href="https://map.kakao.com" target="_blank" rel="noopener noreferrer" class="btn-outline">카카오맵 길찾기</a>
+              <a id="naverMapBtn" href="https://map.naver.com" target="_blank" rel="noopener noreferrer" class="btn btn-line">네이버 지도로 위치 보기</a>
+              <a id="kakaoMapBtn" href="https://map.kakao.com" target="_blank" rel="noopener noreferrer" class="btn btn-line">카카오맵 길찾기</a>
             </div>
           </div>
 
-          <div class="consult-panel">
+          <div class="consult-panel slide-r" id="consultForm">
             <h3>건축 설계 · 대지 법규 검토 신청</h3>
             <p>프로젝트 유형과 대지 위치를 남겨주시면 대표 건축사가 1차 검토 후 연락드립니다.</p>
-
             <form id="archForm">
               <div class="form-row">
                 <div class="form-group">
@@ -310,26 +438,44 @@
                   <input type="tel" id="clientPhone" placeholder="010-0000-0000" required />
                 </div>
               </div>
-              <button type="submit" class="btn-charcoal" style="width:100%;">건축 상담 신청 내용 정리하기</button>
+              <button type="submit" class="btn btn-ink">건축 상담 신청 내용 정리하기 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
             </form>
-
             <div class="consult-feedback" id="archFeedback" role="status"></div>
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- 5. 프로젝트 이야기 -->
+    <section class="chapters" id="chapters">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title">프로젝트 이야기</h2>
+          <span class="sec-sub">PROJECT STORY</span>
+        </div>
+      </div>
+      <div class="chapter-rail" id="chapterRail"></div>
+      <div style="height: clamp(96px, 11vw, 150px)"></div>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
       <span id="footerBizInfo">아틀리에 선 건축사사무소 · 대표 건축사 김도현 (건축사면허 제18492호) · 사업자등록번호 901-23-45678</span>
-      <span>© 2026 Atelier Seon Architects. All rights reserved.</span>
+      <span id="copyText">© 2026 아틀리에 선 건축사사무소</span>
     </div>
   </footer>
 
+  <nav class="quick" id="quick" aria-label="빠른 메뉴">
+    <a href="#projects"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 12 13 4l10 8v11H3z"/><path d="M10 23v-6h6v6"/></svg>준공 사례</a>
+    <a id="quickCall" href="tel:031-708-3100"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 6a2 2 0 0 1 2-2"/></svg>전화 상담</a>
+    <a href="#consultForm"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5h18v13H9l-5 4z"/><path d="M9 11h.01M13 11h.01M17 11h.01" stroke-linecap="round" stroke-width="2.6"/></svg>상담 신청</a>
+    <button type="button" id="toTop"><svg viewBox="0 0 26 26" fill="none" stroke="#E2661B" stroke-width="2.2"><path d="M7 15l6-6 6 6"/></svg>TOP</button>
+  </nav>
+
   <div class="mobile-dock">
     <a id="mobileCallBtn" href="tel:031-708-3100">건축사 직통 전화</a>
-    <a href="#consult">대지 · 건축 상담</a>
+    <a href="#consultForm">대지 · 건축 상담</a>
   </div>
 
 <script>
@@ -349,9 +495,12 @@
     specReview: "지번 기준 법규 · 규모 산출",
     specBuild: "투명한 내역 공개 · 책임 감리",
 
-    heroImageUrl: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
+    heroImageUrl: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=2000&q=80",
     heroCaptionLeft: "판교 운중동 단독주택 · 노출 콘크리트 & 적삼목",
     heroCaptionRight: "2025 경기도 건축문화상 본상",
+
+    // 설계 절차 구역 바탕에 옅게 깔리는 사진 (비우면 미장 질감만)
+    processImageUrl: "https://images.unsplash.com/photo-1768839725085-829e6ac7ac26?auto=format&fit=crop&w=2000&q=60",
 
     projectNote: "각 프로젝트의 대지 조건과 구조, 연면적 개요를 함께 확인하실 수 있습니다.",
     consultNote: "원활한 1:1 대면 상담을 위해 방문 전 대지 주소(지번)를 남겨주시면 미리 검토해 둡니다.",
@@ -384,7 +533,7 @@
         location: "경기도 성남시 분당구 운중동",
         area: "대지 264㎡ / 연면적 198㎡ (지상 2층)",
         structure: "철근콘크리트조 · 외장 송판무늬 노출콘크리트",
-        imageUrl: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+        imageUrl: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80"
       },
       {
         category: "commercial",
@@ -395,7 +544,7 @@
         location: "서울특별시 성동구 성수동2가",
         area: "대지 215㎡ / 연면적 482㎡ (지하 1층, 지상 4층)",
         structure: "철근콘크리트조 · 외장 전벽돌 치장쌓기",
-        imageUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80"
+        imageUrl: "https://images.unsplash.com/photo-1620418028350-c335d6765483?auto=format&fit=crop&w=1200&q=80"
       },
       {
         category: "house",
@@ -406,7 +555,7 @@
         location: "경기도 양평군 서종면 문호리",
         area: "대지 430㎡ / 연면적 142㎡ (지상 2층)",
         structure: "중목구조(프리컷) · 외장 탄화 적삼목 사이딩",
-        imageUrl: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80"
+        imageUrl: "https://images.unsplash.com/photo-1758448756207-54505680d130?auto=format&fit=crop&w=1200&q=80"
       },
       {
         category: "remodel",
@@ -417,7 +566,7 @@
         location: "서울특별시 서대문구 연희동",
         area: "대지 195㎡ / 연면적 238㎡ (지하 1층, 지상 2층)",
         structure: "기존 조적조 보강 + 철골 증축",
-        imageUrl: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"
+        imageUrl: "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=1200&q=80"
       }
     ]
   };
@@ -427,49 +576,56 @@
      ========================================================================== */
   const A = ARCH_CONFIG;
   const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const hideIf = (el, cond) => { if (el) el.style.display = cond ? "none" : ""; };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const noImg = (root) => root.querySelectorAll("img").forEach(img => img.addEventListener("error", () => { img.style.visibility = "hidden"; }, { once: true }));
+  const ARROW = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg>`;
+  let scrollReady = false;
 
   document.title = `${A.brandKo} — 설계 · 감리 · 공간 구축`;
   $("navBrandKo").textContent = A.brandKo;
-  $("navBrandReg").textContent = A.brandReg;
+  $("navBrandReg").textContent = A.brandReg || "";
   hideIf($("navBrandReg"), !A.brandReg);
+  $("copyText").textContent = `© ${new Date().getFullYear()} ${A.brandKo}`;
 
   if (!A.isOpenForConsult) $("statusDot").classList.add("closed");
-  $("statusText").textContent = A.statusMessage;
+  $("statusText").textContent = A.statusMessage || "";
   hideIf($("statusText").parentElement, !A.statusMessage);
 
-  $("heroTitle").textContent = A.heroTitle;
+  /* 첫 화면 제목: 단어가 차례로 올라옵니다 */
+  $("heroTitle").innerHTML = String(A.heroTitle || "").split(/\s+/).map((w, i) => `<span class="w" style="animation-delay:${(0.25 + i * 0.07).toFixed(2)}s">${esc(w)}</span>`).join(" ");
+  $("heroTitle").setAttribute("aria-label", A.heroTitle || "");
   $("heroDesc").textContent = A.heroDesc;
+  $("heroImg").src = A.heroImageUrl;
+  $("heroCaptionRight").textContent = A.heroCaptionRight || "";
+  hideIf($("heroCaptionRight"), !A.heroCaptionRight);
+
   $("specScope").textContent = A.specScope;
   $("specReview").textContent = A.specReview;
   $("specBuild").textContent = A.specBuild;
   ["specScope", "specReview", "specBuild"].forEach(id => hideIf($(id).closest(".arch-cell"), !A[id]));
   hideIf(document.querySelector(".arch-strip"), !A.specScope && !A.specReview && !A.specBuild);
 
-  $("heroImg").src = A.heroImageUrl;
-  $("heroCaptionLeft").textContent = A.heroCaptionLeft;
-  $("heroCaptionRight").textContent = A.heroCaptionRight;
-  hideIf($("heroCaptionLeft"), !A.heroCaptionLeft);
-  hideIf($("heroCaptionRight"), !A.heroCaptionRight);
-
-  $("projectNote").textContent = A.projectNote;
+  $("projectNote").textContent = A.projectNote || "";
   hideIf($("projectNote"), !A.projectNote);
   if (A.consultNote !== undefined) { $("consultNote").textContent = A.consultNote; hideIf($("consultNote"), !A.consultNote); }
 
-  $("infoField").textContent = A.field;
-  $("infoProcess").textContent = A.process;
-  $("infoPrep").textContent = A.prep;
+  $("infoField").textContent = A.field || "";
+  $("infoProcess").textContent = A.process || "";
+  $("infoPrep").textContent = A.prep || "";
   [["infoField", "field"], ["infoPrep", "prep"]].forEach(([id, k]) => hideIf($(id).parentElement, !A[k]));
 
   /* 진행 절차: ①②③④ 로 적혀 있으면 단계로, 아니면 표 안에 그대로 */
   (function () {
-    if (!A.process) { $("processSteps").style.display = "none"; return; }
+    if (!A.process) { $("processWrap").style.display = "none"; return; }
     const steps = A.process.split(/\s*(?:→|->)\s*/).map(s => s.replace(/^[①-⑳]\s*/, "").trim()).filter(Boolean);
     if (steps.length >= 2) {
       $("processSteps").innerHTML = steps.map((s, i) => `<li><b>${String(i + 1).padStart(2, "0")}</b><span>${esc(s)}</span></li>`).join("");
+      $("processSteps").style.gridTemplateColumns = innerWidth > 680 ? `repeat(${steps.length}, 1fr)` : "";
     } else {
-      $("processSteps").style.display = "none";
+      $("processWrap").style.display = "none";
       $("processRow").classList.remove("hidden");
     }
   })();
@@ -477,58 +633,92 @@
   const phoneLink = $("infoPhoneLink");
   phoneLink.textContent = A.phone;
   phoneLink.href = `tel:${A.phone}`;
-  $("mobileCallBtn").href = `tel:${A.phone}`;
-
-  $("infoEmail").textContent = A.email;
+  ["mobileCallBtn", "headPhone", "quickCall"].forEach(id => $(id).href = `tel:${A.phone}`);
+  $("headPhone").textContent = A.phone;
+  $("infoEmail").textContent = A.email || "";
   hideIf($("infoEmail").parentElement, !A.email);
   $("infoAddress").textContent = A.address;
   $("naverMapBtn").href = A.naverMapUrl;
   $("kakaoMapBtn").href = A.kakaoMapUrl;
   $("footerBizInfo").textContent = A.footerText;
+  if (A.processImageUrl) $("plaster").style.backgroundImage = `url("${A.processImageUrl}")`;
 
-  /* 상담 신청서 건축 유형 목록 */
   const types = (A.projectTypes && A.projectTypes.length) ? A.projectTypes : ["주택 신축", "근린생활시설 신축", "리모델링 · 증축"];
   $("projectType").innerHTML = types.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
 
-  // 준공 프로젝트 그리드 렌더링
+  /* ---------- 1. 첫 화면 슬라이드: 사진이 겹치며 바뀌고 설명 띠가 옆에서 들어옵니다 ---------- */
+  const frame = $("heroFrame");
+  const captions = [A.heroCaptionLeft || A.brandKo];
+  A.projects.filter(p => p.imageUrl).forEach(p => {
+    frame.insertAdjacentHTML("afterbegin", "");
+    const d = document.createElement("div");
+    d.className = "h-slide";
+    d.innerHTML = `<img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" loading="lazy" />`;
+    frame.insertBefore(d, $("heroCaptionRight"));
+    captions.push(`${p.location ? p.location.split(" ").slice(-1)[0] + " " : ""}${p.title}`);
+  });
+  noImg(frame);
+  const hSlides = [...frame.querySelectorAll(".h-slide")];
+  let hIdx = 0, hTimer = null;
+  $("heroDots").innerHTML = hSlides.map((_, i) => `<button type="button" aria-label="${i + 1}번 사진"></button>`).join("");
+  const hDots = [...$("heroDots").children];
+  hDots.forEach((d, i) => d.addEventListener("click", () => heroGo(i)));
+  function heroGo(n) {
+    hIdx = (n + hSlides.length) % hSlides.length;
+    hSlides.forEach((s, i) => s.classList.toggle("is-active", i === hIdx));
+    hDots.forEach((d, i) => d.classList.toggle("on", i === hIdx));
+    const cap = $("heroCaption");
+    cap.classList.remove("in"); void cap.offsetWidth;
+    const words = String(captions[hIdx]).split(" ");
+    cap.innerHTML = `<span id="heroCaptionLeft">${words.length > 1 ? esc(words.slice(0, -1).join(" ")) + " " : ""}<em>${esc(words.slice(-1)[0])}</em></span>`;
+    cap.classList.add("in");
+    clearTimeout(hTimer);
+    if (!reduce && hSlides.length > 1) hTimer = setTimeout(() => heroGo(hIdx + 1), 5500);
+  }
+  hideIf($("heroDots"), hSlides.length < 2);
+  let hx = null;
+  frame.addEventListener("pointerdown", (e) => { hx = e.clientX; });
+  frame.addEventListener("pointerup", (e) => { if (hx === null) return; const d = e.clientX - hx; hx = null; if (Math.abs(d) > 50) heroGo(hIdx + (d < 0 ? 1 : -1)); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(hTimer); else heroGo(hIdx); });
+  heroGo(0);
+
+  /* ---------- 2. 준공 사례 카드 ---------- */
   const projectGrid = $("projectGrid");
   const filterBtns = document.querySelectorAll(".filter-btn");
+  let thumbs = [];
 
   function renderProjects(filter = "all") {
     const list = filter === "all" ? A.projects : A.projects.filter(p => p.category === filter);
-
-    projectGrid.innerHTML = list.map(prj => `
-      <article class="project-card">
-        <div class="project-thumb">
+    projectGrid.innerHTML = list.map((prj, i) => `
+      <article class="project-card" style="--d:${(i % 3) * 0.12}s">
+        <div class="project-thumb" style="transition-delay:${(i % 3) * 0.12}s">
           <img src="${esc(prj.imageUrl || A.heroImageUrl)}" alt="${esc(prj.title)}" loading="lazy" />
           ${prj.code ? `<span class="project-code">${esc(prj.code)}</span>` : ""}
-        </div>
-        <div class="project-body">
-          <div>
-            <div class="project-header">
-              <h3 class="project-title">${esc(prj.title)}</h3>
-              ${prj.year ? `<span class="project-year">${esc(prj.year)}</span>` : ""}
-            </div>
+          <div class="hover">
             ${prj.desc ? `<p class="project-desc">${esc(prj.desc)}</p>` : ""}
-            ${(prj.location || prj.area || prj.structure) ? `<table class="project-specs">
-              <tbody>
-                ${prj.location ? `<tr><th>대지 위치</th><td>${esc(prj.location)}</td></tr>` : ""}
-                ${prj.area ? `<tr><th>규모 · 면적</th><td>${esc(prj.area)}</td></tr>` : ""}
-                ${prj.structure ? `<tr><th>구조 · 외장</th><td>${esc(prj.structure)}</td></tr>` : ""}
-              </tbody>
-            </table>` : ""}
+            ${(prj.location || prj.area || prj.structure) ? `<table class="project-specs"><tbody>
+              ${prj.area ? `<tr><th>규모 · 면적</th><td>${esc(prj.area)}</td></tr>` : ""}
+              ${prj.structure ? `<tr><th>구조 · 외장</th><td>${esc(prj.structure)}</td></tr>` : ""}
+            </tbody></table>` : ""}
+            <button type="button" class="project-consult-btn" data-title="${esc(prj.title)}">유사 규모 건축 상담 신청</button>
           </div>
+        </div>
+        <div class="project-meta">
+          <h3 class="project-title">${esc(prj.title)}</h3>
+          ${prj.year ? `<span class="project-year">${esc(prj.year)}${prj.location ? ` · ${esc(prj.location.split(" ").slice(1).join(" "))}` : ""}</span>` : ""}
           <button type="button" class="project-consult-btn" data-title="${esc(prj.title)}">유사 규모 건축 상담 신청</button>
         </div>
-      </article>
-    `).join("");
+      </article>`).join("");
+    noImg(projectGrid);
+    $("tabCount").textContent = `준공 ${list.length}건`;
+    thumbs = [...projectGrid.querySelectorAll(".project-thumb img")];
+    watchCards();
+    if (scrollReady) tick();
   }
-
   projectGrid.addEventListener("click", (e) => {
     const btn = e.target.closest(".project-consult-btn");
     if (btn) selectSimilarProject(btn.dataset.title);
   });
-
   filterBtns.forEach(btn => {
     const c = btn.dataset.category;
     if (c !== "all" && !A.projects.some(p => p.category === c)) btn.style.display = "none";
@@ -541,22 +731,106 @@
   });
   hideIf(document.querySelector(".filter-bar"), new Set(A.projects.map(p => p.category)).size < 2);
 
+  /* 화면에 들어오면 한 번 나타나게 하는 감시자 */
+  const io = (!reduce && "IntersectionObserver" in window) ? new IntersectionObserver((es) => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.15 }) : null;
+  const watch = (el) => { if (io) io.observe(el); else el.classList.add("in"); };
+  function watchCards() { projectGrid.querySelectorAll(".project-card").forEach(watch); }
   renderProjects("all");
+  document.querySelectorAll(".rise, .slide-l, .slide-r, .arch-cell, #tabRow").forEach(watch);
 
-  // 유사 프로젝트 선택 시 하단 상담 폼에 자동 입력
+  /* ---------- 3. 흐르는 이름 띠 ---------- */
+  const tickWords = [A.brandKo, ...A.projects.map(p => (p.title || "").replace(/[〈〉<>]/g, "")).slice(0, 4), A.brandReg].filter(Boolean);
+  $("ticker").innerHTML = [...tickWords, ...tickWords].map(w => `<span>${esc(w)}</span>`).join("");
+
+  /* ---------- 5. 프로젝트 이야기 카드 ---------- */
+  $("chapterRail").innerHTML = A.projects.map((p, i) => {
+    const t = String(p.title || "");
+    const m = t.match(/^(.*?)(〈.*〉)?$/);
+    return `
+      <button type="button" class="chapter" data-title="${esc(t)}">
+        <span class="ph"><img src="${esc(p.imageUrl || A.heroImageUrl)}" alt="" loading="lazy" />
+          <span class="tag">CHAPTER #${String(i + 1).padStart(2, "0")}</span>
+          <span class="ttl">${esc((m && m[1]) || t)}${m && m[2] ? `<br/><em>${esc(m[2])}</em>` : ""}</span>
+        </span>
+        <p>${esc(p.year || "")}${p.area ? ` · ${esc(p.area)}` : ""}</p>
+      </button>`;
+  }).join("");
+  noImg($("chapterRail"));
+  hideIf($("chapters"), A.projects.length < 2);
+  $("chapterRail").addEventListener("click", (e) => { const c = e.target.closest(".chapter"); if (c) selectSimilarProject(c.dataset.title); });
+
+  /* ---------- 스크롤에 맞춰 움직이는 장면들 ---------- */
+  const header = $("siteHeader"), hero = $("hero"), quick = $("quick");
+  const roofs = [...document.querySelectorAll(".sec-head")];
+  const tickerEl = $("ticker"), consultEl = $("consult"), plaster = $("plaster");
+  const processWrap = $("processWrap"), steps = () => [...$("processSteps").children];
+  const rail = $("chapterRail"), chaptersEl = $("chapters");
+  const local = (el) => { const r = el.getBoundingClientRect(); return { r, p: clamp((innerHeight - r.top) / (innerHeight + r.height)) }; };
+  let ticking = false;
+
+  function tick() {
+    ticking = false;
+    const vh = innerHeight, y = scrollY;
+    header.classList.toggle("scrolled", y > 80);
+    quick.classList.toggle("show", y > vh * 0.6);
+    if (reduce) return;
+
+    /* 1. 첫 화면: 노란 액자가 얇아지고 사진이 다가오며 안내 상자가 위로 */
+    const hp = clamp(y / (hero.offsetHeight || vh));
+    document.documentElement.style.setProperty("--fr", (1 - hp).toFixed(3));
+    hero.style.setProperty("--hp", hp.toFixed(3));
+
+    /* 제목 옆 지붕 선이 그려집니다 */
+    roofs.forEach(h => {
+      const s = h.querySelector(".roof"); if (!s) return;
+      const p = local(h).p; s.style.setProperty("--draw", clamp((p - 0.15) / 0.35).toFixed(3));
+    });
+
+    /* 2. 사례 사진이 카드 안에서 위아래로 */
+    thumbs.forEach(img => {
+      const b = img.parentElement.getBoundingClientRect();
+      if (b.bottom < 0 || b.top > vh) return;
+      img.style.setProperty("--py", (((b.top + b.height / 2) / vh - 0.5) * -40).toFixed(1) + "px");
+    });
+
+    /* 3. 이름 띠가 스크롤 방향으로 흐릅니다 */
+    const tk = local(tickerEl.parentElement);
+    if (tk.r.bottom > 0 && tk.r.top < vh) tickerEl.style.setProperty("--tx", (-tk.p * tickerEl.scrollWidth * 0.35).toFixed(1) + "px");
+
+    /* 4. 절차: 선이 이어지고 단계가 차례로 켜지며 바탕이 천천히 움직입니다 */
+    const cs = local(consultEl);
+    if (cs.r.bottom > 0 && cs.r.top < vh) plaster.style.setProperty("--ply", ((cs.p - 0.5) * -120).toFixed(1) + "px");
+    const pw = processWrap.getBoundingClientRect();
+    const pp = clamp((vh * 0.85 - pw.top) / (vh * 0.55));
+    processWrap.querySelector(".process-line i").parentElement.style.setProperty("--pl", pp.toFixed(3));
+    const st = steps();
+    st.forEach((li, i) => li.classList.toggle("on", pp >= (i + 0.2) / st.length || (innerWidth <= 680 && pw.top < vh * 0.8)));
+
+    /* 5. 이야기 카드가 옆으로 흐릅니다 */
+    const ch = local(chaptersEl);
+    if (ch.r.bottom > 0 && ch.r.top < vh) {
+      const travel = Math.max(0, rail.scrollWidth - innerWidth + 60);
+      rail.style.setProperty("--cx", (60 - ch.p * (travel + 120)).toFixed(1) + "px");
+    }
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }, { passive: true });
+  addEventListener("resize", tick);
+  scrollReady = true;
+  tick();
+
+  $("toTop").addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }));
+
+  /* ---------- 유사 사례 선택 시 상담 폼에 자동 입력 ---------- */
   function selectSimilarProject(projectTitle) {
     const scaleInput = $("targetScale");
     scaleInput.value = `참고 사례: ${projectTitle}`;
     scaleInput.classList.remove("flash"); void scaleInput.offsetWidth; scaleInput.classList.add("flash");
-    $("consult").scrollIntoView({ behavior: "smooth" });
-    setTimeout(() => $("landAddress").focus(), 450);
+    $("consultForm").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    setTimeout(() => $("landAddress").focus({ preventScroll: true }), 700);
   }
 
-  // 건축 상담 폼 제출 처리
-  const archForm = $("archForm");
-  const archFeedback = $("archFeedback");
-
-  archForm.addEventListener("submit", (e) => {
+  /* ---------- 건축 상담 폼 ---------- */
+  $("archForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const type = $("projectType").value;
     const land = $("landAddress").value;
@@ -566,16 +840,11 @@
     const phone = $("clientPhone").value;
 
     const summary = `[${A.brandKo} 건축 상담 신청]\n- 건축유형: ${type}\n- 대지위치: ${land}\n- 희망규모: ${scale}\n- 희망일정: ${timing}\n- 성함/연락처: ${name} (${phone})`;
+    if (navigator.clipboard) navigator.clipboard.writeText(summary).catch(() => {});
 
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(summary).catch(() => {});
-    }
-
-    archFeedback.style.display = "block";
-    archFeedback.innerHTML = `
-      <strong>건축 상담 신청 내용이 클립보드에 복사되었습니다.</strong><br/>
-      아틀리에 직통 번호(<strong>${esc(A.phone)}</strong>)로 문자 붙여넣기 또는 전화 주시면 대지 법규 1차 검토 후 상담 일정을 확정해 드립니다.
-    `;
+    const fb = $("archFeedback");
+    fb.style.display = "block";
+    fb.innerHTML = `<strong>건축 상담 신청 내용이 클립보드에 복사되었습니다.</strong><br/>아틀리에 직통 번호(<strong>${esc(A.phone)}</strong>)로 문자 붙여넣기 또는 전화 주시면 대지 법규 1차 검토 후 상담 일정을 확정해 드립니다.`;
   });
 </script>
 </body>
