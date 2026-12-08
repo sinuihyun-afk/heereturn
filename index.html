@@ -329,13 +329,18 @@
   .modal-box .btn { border-radius: 16px; }
   .fb-group { border: 0; margin: 0 0 20px; padding: 0; }
   .fb-group legend { font-size: 1rem; font-weight: 800; margin-bottom: 12px; padding: 0; }
-  .fb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fb-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
   .field textarea { resize: vertical; }
+  .field { min-width: 0; }
+  .field input, .field textarea, .field select { min-width: 0; max-width: 100%; display: block; }
+  /* iOS(사파리 · 카카오톡 브라우저)는 시간 · 날짜 칸이 칸 밖으로 넘치고 가운데 정렬되는 문제가 있어 맞춥니다 */
+  .field input[type="time"], .field input[type="date"] { -webkit-appearance: none; appearance: none; min-height: 52px; line-height: 1.3; text-align: left; }
+  .field input[type="time"]::-webkit-date-and-time-value, .field input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
   .field .hint { font-size: 0.82rem; color: var(--ink-mute); margin-top: 6px; }
-  .days { display: flex; flex-wrap: wrap; gap: 6px; }
+  .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; max-width: 420px; }
   .days label { position: relative; margin: 0; }
   .days input { position: absolute; opacity: 0; width: 0; }
-  .days span { display: block; padding: 9px 14px; border-radius: 12px; background: var(--paper); font-weight: 700; font-size: 0.92rem; cursor: pointer; border: 1.5px solid transparent; }
+  .days span { display: block; text-align: center; padding: 9px 0; border-radius: 12px; background: var(--paper); font-weight: 700; font-size: 0.92rem; cursor: pointer; border: 1.5px solid transparent; }
   .days input:checked + span { background: var(--cobalt); color: #fff; }
   .days input:focus-visible + span { outline: 3px solid var(--cobalt); }
   .fb-more { border-top: 1px solid var(--line); padding-top: 16px; margin-bottom: 18px; }
@@ -401,7 +406,7 @@
     .next { padding: 32px 24px; border-radius: 28px; }
     .program { padding: 24px 22px; }
     .record-body { padding: 24px 22px 26px; }
-    .fb-row { grid-template-columns: 1fr; }
+    .fb-row { grid-template-columns: minmax(0, 1fr); }
     .tag-long { display: none; }
     .modal-box { padding: 30px 22px; }
   }
