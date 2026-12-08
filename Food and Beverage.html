@@ -426,10 +426,10 @@
     <div class="top-in">
       <a href="#" class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.6" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="10"/><path d="M11 22h18M12 22c0 5 4 8 8 8s8-3 8-8M16 16c0-3 2-3 2-6M22 16c0-3 2-3 2-6"/></svg><span id="logo">온기정</span></a>
       <nav aria-label="주요 메뉴">
-        <a href="#noteSec">이야기</a>
-        <a href="#menu">차림표</a>
-        <a href="#visit">오시는 길</a>
-        <a href="#book">예약</a>
+        <a href="#noteSec" id="navNote">이야기</a>
+        <a href="#menu" id="navMenu">차림표</a>
+        <a href="#visit" id="navVisit">오시는 길</a>
+        <a href="#book" id="navBook">예약</a>
       </nav>
       <a class="call" id="headPhone" href="tel:02-1234-5678"><small>예약 문의</small><span id="headPhoneText">02-1234-5678</span></a>
     </div>
@@ -510,16 +510,16 @@
     <section class="menu" id="menu">
       <div class="wrap">
         <div class="menu-head" id="menuHead">
-          <h2>차림표</h2>
+          <h2 id="menuTitle">차림표</h2>
           <div class="menu-tabs" role="tablist" aria-label="메뉴 분류">
-            <button role="tab" aria-selected="true" data-category="all">전체</button>
-            <button role="tab" aria-selected="false" data-category="signature">대표 메뉴</button>
-            <button role="tab" aria-selected="false" data-category="side">곁들임 · 음료</button>
+            <button role="tab" aria-selected="true" data-category="all" id="tabAll">전체</button>
+            <button role="tab" aria-selected="false" data-category="signature" id="tabSignature">대표 메뉴</button>
+            <button role="tab" aria-selected="false" data-category="side" id="tabSide">곁들임 · 음료</button>
           </div>
         </div>
         <div class="menu-board" id="menuList"></div>
         <div class="origin rise" id="originBox">
-          <h3>원산지 표시</h3>
+          <h3 id="originTitle">원산지 표시</h3>
           <table><tbody id="originTable"></tbody></table>
         </div>
         <p class="menu-foot" id="menuFoot">재료가 떨어지면 일찍 마감합니다. 저녁 늦게 오실 때는 전화로 먼저 확인해 주세요.</p>
@@ -557,7 +557,7 @@
     <section class="visit" id="visit">
       <div class="wrap visit-grid">
         <div class="rise">
-          <h2>오시는 길</h2>
+          <h2 id="visitTitle">오시는 길</h2>
           <table class="hours" aria-label="요일별 영업시간"><tbody id="hoursTable"></tbody></table>
           <div class="place">
             <p class="addr" id="address">서울특별시 동작구 사당로 123, 1층</p>
@@ -571,8 +571,8 @@
         </div>
 
         <div class="book-box rise" id="book" style="--d:.15s">
-          <h3>예약 · 포장 주문</h3>
-          <p>적어 주신 내용을 문자로 보내 주시면 확인하고 답장 드립니다.</p>
+          <h3 id="bookTitle">예약 · 포장 주문</h3>
+          <p id="bookText">적어 주신 내용을 문자로 보내 주시면 확인하고 답장 드립니다.</p>
           <form id="bookingForm">
             <div class="types" role="radiogroup" aria-label="이용 방법">
               <label><input type="radio" name="type" value="매장 식사" checked><span>매장 식사</span></label>
@@ -613,7 +613,7 @@
       <svg class="cloud a" viewBox="0 0 340 80" aria-hidden="true"><path d="M60 10h190a12 12 0 0 1 0 24H140M10 40h120a12 12 0 0 1 0 24H90M160 40h60a8 8 0 0 1 0 16M230 54h100M190 70h90"/></svg>
       <svg class="cloud b" viewBox="0 0 340 80" aria-hidden="true"><path d="M20 10h190a12 12 0 0 1 0 24H100M60 40h120a12 12 0 0 1 0 24H140M200 40h60a8 8 0 0 1 0 16M10 70h100"/></svg>
       <div class="wrap">
-        <div class="g-head"><h2>SNS</h2><div class="g-links" id="snsLinks"></div></div>
+        <div class="g-head"><h2 id="snsTitle">SNS</h2><div class="g-links" id="snsLinks"></div></div>
         <div class="g-grid" id="galleryGrid"></div>
       </div>
     </section>
@@ -758,7 +758,21 @@
       ["옥돔", "국내산 (제주)"],
       ["녹두", "국내산"]
     ],
-    menuFoot: "재료가 떨어지면 일찍 마감합니다. 저녁 늦게 오실 때는 전화로 먼저 확인해 주세요."
+    menuFoot: "재료가 떨어지면 일찍 마감합니다. 저녁 늦게 오실 때는 전화로 먼저 확인해 주세요.",
+
+    // 화면 곳곳의 제목 · 안내 문구 (줄바꿈 \n 다음 글자는 굵게 보입니다)
+    labels: {
+      navNote: "이야기", navMenu: "차림표", navVisit: "오시는 길", navBook: "예약",
+      sideWord: "솥밥",
+      menuTitle: "차림표", tabAll: "전체", tabSignature: "대표 메뉴", tabSide: "곁들임 · 음료",
+      originTitle: "원산지 표시",
+      tickerTitle: "오늘도 솥에 올라가는\n대표 메뉴",
+      tickerText: "메뉴를 고르셨다면 아래 예약 칸에 적어 주세요.",
+      visitTitle: "오시는 길",
+      bookTitle: "예약 · 포장 주문",
+      bookText: "적어 주신 내용을 문자로 보내 주시면 확인하고 답장 드립니다.",
+      snsTitle: "SNS"
+    }
   };
 
   /* ==========================================================================
@@ -784,7 +798,16 @@
   $("metaDesc").setAttribute("content", `${STORE.name}. ${STORE.tagline.replace(/\n/g, " ")} 문의 ${STORE.phone}`);
   $("logo").textContent = STORE.name;
   $("sideL").textContent = STORE.name;
-  $("sideR").textContent = STORE.name;
+  /* 제목 · 안내 문구 (labels) */
+  const LB = Object.assign({ navNote: "이야기", navMenu: "차림표", navVisit: "오시는 길", navBook: "예약", sideWord: STORE.name,
+    menuTitle: "차림표", tabAll: "전체", tabSignature: "대표 메뉴", tabSide: "곁들임 · 음료", originTitle: "원산지 표시",
+    tickerTitle: "오늘도 솥에 올라가는\n대표 메뉴", tickerText: "메뉴를 고르셨다면 아래 예약 칸에 적어 주세요.",
+    visitTitle: "오시는 길", bookTitle: "예약 · 포장 주문", bookText: "적어 주신 내용을 문자로 보내 주시면 확인하고 답장 드립니다.", snsTitle: "SNS" }, STORE.labels || {});
+  ["navNote","navMenu","navVisit","navBook","menuTitle","tabAll","tabSignature","tabSide","originTitle","tickerText","visitTitle","bookTitle","bookText","snsTitle"]
+    .forEach(k => { const el = $(k); if (el) el.textContent = LB[k]; });
+  $("sideR").textContent = LB.sideWord;
+  const tt = String(LB.tickerTitle || "").split("\n");
+  $("tickerTitle").innerHTML = tt.length > 1 ? `${esc(tt[0])}<b>${esc(tt.slice(1).join(" "))}</b>` : esc(tt[0]);
 
   /* 간판 글씨: 한 글자씩 떨어집니다 */
   $("storeName").setAttribute("aria-label", STORE.name);
