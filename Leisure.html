@@ -124,6 +124,15 @@
   .cat-banner b { position: relative; z-index: 1; font-size: clamp(3rem, 7vw, 5.6rem); font-weight: 900; letter-spacing: calc(-0.02em + var(--ls, 0) * 0.2em); line-height: 1; text-shadow: 0 2px 24px rgba(0,0,0,0.25); white-space: nowrap; }
   .cat-banner small { position: absolute; z-index: 1; bottom: 16px; font-size: 0.92rem; font-weight: 600; opacity: 0.92; }
 
+  /* 분야 띠 아래 사진 모음: 스크롤하면 칸마다 서로 다른 속도로 오르내립니다 */
+  .cat-gallery { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 16px; margin: 0 0 60px; padding-top: 30px; align-items: start; }
+  .cg { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #DDE8E6; transform: translate3d(0, var(--gy, 0px), 0); will-change: transform; margin: 0; }
+  .cg:first-child { aspect-ratio: 4 / 4.4; }
+  .cg:nth-child(even) { margin-top: 40px; }
+  .cg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .cg:hover img { transform: scale(1.06); }
+  .cg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.45), rgba(0,0,0,0) 45%); }
+  .cg figcaption { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 14px; color: #fff; font-size: 0.95rem; font-weight: 600; }
   .course-grid { display: block; }
   .course-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 52px 28px; }
   .course-card { display: flex; flex-direction: column; }
@@ -219,6 +228,10 @@
     .filter-bar { gap: 6px 20px; }
     .filter-btn { font-size: 1.08rem; }
     .cat-banner { margin: 50px 0 30px; }
+    .cat-gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; margin: -6px calc(var(--gutter) * -1) 40px; padding: 0 var(--gutter); scrollbar-width: none; }
+    .cat-gallery::-webkit-scrollbar { display: none; }
+    .cg, .cg:first-child { flex: 0 0 62vw; aspect-ratio: 3 / 4; scroll-snap-align: start; transform: none !important; }
+    .cg:nth-child(even) { margin-top: 0; }
     .course-book-btn { padding: 9px 12px; font-size: 0.82rem; }
     .field-strip { grid-template-columns: 1fr; gap: 30px; }
     .field-block { aspect-ratio: 16 / 9; }
@@ -239,6 +252,7 @@
     html { scroll-behavior: auto; } .flash { animation: none; }
     .slide-track, .slide img, .slide-copy > *, .rise, .tile img { transition: none !important; }
     .rise { opacity: 1; transform: none; }
+    .cg { transform: none !important; }
   }
 </style>
 </head>
@@ -433,11 +447,35 @@
     heroCaptionLeft: "북한강 청정 수역 · 투어링 카약 & SUP",
     heroCaptionRight: "온수 샤워실 · 락커 완비",
 
-    // 분야별 띠 사진과 큰 글자 (비우면 그 분야 첫 프로그램 사진을 씁니다)
+    // 분야별 띠 사진 · 큰 글자 · 사진 모음 4장 (비우면 기본 사진을 씁니다)
     categoryBanners: {
-      water: { word: "PADDLE", image: "https://images.unsplash.com/photo-1506223064838-a9dff537fe98?auto=format&fit=crop&w=2000&q=80" },
-      camp: { word: "CAMP", image: "https://images.unsplash.com/photo-1628087235616-4e146afcd061?auto=format&fit=crop&w=2000&q=80" },
-      lesson: { word: "LESSON", image: "https://images.unsplash.com/photo-1761473454456-2a5fdd55b82b?auto=format&fit=crop&w=2000&q=80" }
+      water: {
+        word: "PADDLE", image: "https://images.unsplash.com/photo-1506223064838-a9dff537fe98?auto=format&fit=crop&w=2000&q=80",
+        gallery: [
+          { image: "https://images.unsplash.com/photo-1557151498-af2467d6f7f4?auto=format&fit=crop&w=900&q=80", label: "해 질 녘 패들보드 투어" },
+          { image: "https://images.unsplash.com/photo-1588472235276-7638965471e2?auto=format&fit=crop&w=900&q=80", label: "1인승 카약 자유 패들링" },
+          { image: "https://images.unsplash.com/photo-1562388831-a7a060b9c1fe?auto=format&fit=crop&w=900&q=80", label: "가족·친구 단체 카약" },
+          { image: "https://images.unsplash.com/photo-1786594910954-707048f99aba?auto=format&fit=crop&w=900&q=80", label: "강변 출발 포인트" }
+        ]
+      },
+      camp: {
+        word: "CAMP", image: "https://images.unsplash.com/photo-1628087235616-4e146afcd061?auto=format&fit=crop&w=2000&q=80",
+        gallery: [
+          { image: "https://images.unsplash.com/photo-1478827536114-da961b7f86d2?auto=format&fit=crop&w=900&q=80", label: "별 보는 밤 캠핑" },
+          { image: "https://images.unsplash.com/photo-1787650676416-61bfff8a9cab?auto=format&fit=crop&w=900&q=80", label: "캔버스 티피 사이트" },
+          { image: "https://images.unsplash.com/photo-1508873696983-2dfd5898f08b?auto=format&fit=crop&w=900&q=80", label: "반려견 동반 구역" },
+          { image: "https://images.unsplash.com/photo-1599056407101-7c557a4a0144?auto=format&fit=crop&w=900&q=80", label: "강과 산이 보이는 데크" }
+        ]
+      },
+      lesson: {
+        word: "LESSON", image: "https://images.unsplash.com/photo-1761473454456-2a5fdd55b82b?auto=format&fit=crop&w=2000&q=80",
+        gallery: [
+          { image: "https://images.unsplash.com/photo-1566014727721-c2f1effe7220?auto=format&fit=crop&w=900&q=80", label: "출발 전 자세 교정" },
+          { image: "https://images.unsplash.com/photo-1561380308-37f1615747b0?auto=format&fit=crop&w=900&q=80", label: "소그룹 실기 코칭" },
+          { image: "https://images.unsplash.com/photo-1762695427546-192db51ce0f3?auto=format&fit=crop&w=900&q=80", label: "장비 점검과 정비" },
+          { image: "https://images.unsplash.com/photo-1757997878422-e6abac9fb400?auto=format&fit=crop&w=900&q=80", label: "수료 후 투어 코스" }
+        ]
+      }
     },
 
     courseNote: "모든 프로그램에는 안전 장비 대여, 기초 강습, 온수 샤워실 이용이 포함됩니다.",
@@ -498,6 +536,18 @@
         imageUrl: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=80"
       },
       {
+        category: "camp",
+        badge: "1박 패키지",
+        title: "강변 벨텐트 글램핑 원나잇 & 불멍 세트",
+        duration: "1 NIGHT",
+        desc: "세팅이 끝난 벨텐트에서 하룻밤을 보내고, 저녁에는 화로대와 장작으로 불멍을, 아침에는 강변 산책과 커피를 즐기는 패키지입니다.",
+        level: "전 연령 (최대 4인)",
+        included: "벨텐트·침구·전기·화로대·장작·조식 커피",
+        price: "169,000원",
+        priceSub: "1사이트 기준 · 주말 199,000원",
+        imageUrl: "https://images.unsplash.com/photo-1624923686627-514dd5e57bae?auto=format&fit=crop&w=900&q=80"
+      },
+      {
         category: "lesson",
         badge: "1:2 소수정예",
         title: "아웃도어 패들링 원데이 마스터 클래스",
@@ -508,6 +558,18 @@
         price: "95,000원",
         priceSub: "1인 기준 · 최대 정원 4명",
         imageUrl: "https://images.unsplash.com/photo-1554913968-6ba85b94df1f?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        category: "lesson",
+        badge: "어린이 전용",
+        title: "주말 키즈 수상안전 & 첫 카약 교실",
+        duration: "90 MIN",
+        desc: "구명조끼 착용법, 물에 떴을 때 자세, 노 젓기 기초를 놀이처럼 배우는 어린이 전용 수업입니다. 보호자는 강변 데크에서 함께 지켜볼 수 있습니다.",
+        level: "만 7–12세 (보호자 동반)",
+        included: "어린이 구명조끼·헬멧·2인승 카약·강사 2인",
+        price: "32,000원",
+        priceSub: "1인 기준 · 형제 할인 10%",
+        imageUrl: "https://images.unsplash.com/photo-1601283261983-543e77949437?auto=format&fit=crop&w=900&q=80"
       }
     ]
   };
@@ -522,10 +584,18 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const noImg = (root) => root.querySelectorAll("img").forEach(img => img.addEventListener("error", () => { img.style.visibility = "hidden"; }, { once: true }));
+  const U = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80`;
+  /* 사진 모음을 넣지 않은 분야는 아래 기본 사진을 씁니다 */
   const CAT = {
-    water: { label: "카약 · 패들보드(SUP)", word: "PADDLE" },
-    camp: { label: "캠프닉 · 글램핑 데이", word: "CAMP" },
-    lesson: { label: "입문 자격 · 집중 강습", word: "LESSON" }
+    water: { label: "카약 · 패들보드(SUP)", word: "PADDLE", gallery: [
+      { image: U("photo-1557151498-af2467d6f7f4"), label: "해 질 녘 패들보드" }, { image: U("photo-1588472235276-7638965471e2"), label: "카약 패들링" },
+      { image: U("photo-1562388831-a7a060b9c1fe"), label: "단체 카약" }, { image: U("photo-1786594910954-707048f99aba"), label: "강변 출발 포인트" }] },
+    camp: { label: "캠프닉 · 글램핑 데이", word: "CAMP", gallery: [
+      { image: U("photo-1478827536114-da961b7f86d2"), label: "별 보는 밤" }, { image: U("photo-1787650676416-61bfff8a9cab"), label: "캔버스 티피" },
+      { image: U("photo-1508873696983-2dfd5898f08b"), label: "물가 텐트" }, { image: U("photo-1599056407101-7c557a4a0144"), label: "강변 풍경" }] },
+    lesson: { label: "입문 자격 · 집중 강습", word: "LESSON", gallery: [
+      { image: U("photo-1566014727721-c2f1effe7220"), label: "자세 교정" }, { image: U("photo-1561380308-37f1615747b0"), label: "소그룹 실기" },
+      { image: U("photo-1762695427546-192db51ce0f3"), label: "장비 점검" }, { image: U("photo-1757997878422-e6abac9fb400"), label: "투어 코스" }] }
   };
   const usedCats = Object.keys(CAT).filter(c => L.courses.some(x => x.category === c));
   let scrollReady = false;
@@ -650,7 +720,7 @@
   const bannerOf = (c) => {
     const b = (L.categoryBanners || {})[c] || {};
     const first = L.courses.find(x => x.category === c && x.imageUrl) || {};
-    return { word: b.word || CAT[c].word, image: b.image || first.imageUrl || L.heroImageUrl };
+    return { word: b.word || CAT[c].word, image: b.image || first.imageUrl || L.heroImageUrl, gallery: ((b.gallery && b.gallery.length) ? b.gallery : CAT[c].gallery).filter(g => g.image).slice(0, 4) };
   };
   $("tileGrid").innerHTML = usedCats.map((c, i) => {
     const first = L.courses.find(x => x.category === c && x.imageUrl) || {};
@@ -695,10 +765,11 @@
       const list = L.courses.filter(x => x.category === c);
       return `
         <div class="cat-banner"><img src="${esc(b.image)}" alt="" loading="lazy" /><b>${esc(b.word)}</b><small>${esc(CAT[c].label)}</small></div>
+        ${b.gallery.length ? `<div class="cat-gallery">${b.gallery.map(g => `<figure class="cg"><img src="${esc(g.image)}" alt="${esc(g.label || "")}" loading="lazy" />${g.label ? `<figcaption>${esc(g.label)}</figcaption>` : ""}</figure>`).join("")}</div>` : ""}
         <div class="course-row">${list.map(cardHTML).join("")}</div>`;
     }).join("");
     noImg(courseGrid);
-    moving = [...courseGrid.querySelectorAll(".cat-banner, .course-thumb img")];
+    moving = [...courseGrid.querySelectorAll(".cat-banner, .course-thumb img, .cg")];
     if (scrollReady) tick();
   }
   courseGrid.addEventListener("click", (e) => {
@@ -742,6 +813,13 @@
     };
     tiles().forEach(img => { const p = move(img.parentElement); if (p !== null) img.style.setProperty("--py", (p * -40).toFixed(1) + "px"); });
     moving.forEach(el => {
+      if (el.classList.contains("cg")) {
+        if (innerWidth <= 640) return;
+        const p = move(el); if (p === null) return;
+        const i = [...el.parentElement.children].indexOf(el);
+        el.style.setProperty("--gy", (p * [-50, 40, -30, 60][i % 4]).toFixed(1) + "px");
+        return;
+      }
       if (el.classList.contains("cat-banner")) {
         const p = move(el); if (p === null) return;
         el.style.setProperty("--by", (p * -90).toFixed(1) + "px");
