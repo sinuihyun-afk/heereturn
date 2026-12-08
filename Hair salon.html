@@ -661,11 +661,11 @@
       { title: "리뷰 · 지도 보기", text: "다녀가신 분들의 후기와 오시는 길을 네이버에서 확인하세요.", link: "", image: "https://images.unsplash.com/photo-1717160676422-155f41965293?auto=format&fit=crop&w=1000&q=80" }
     ],
 
-    // 인스타그램 (계정이 없으면 instagram: [] )
+    // 인스타그램 (계정이 없으면 instagram: [] ) · url 을 비우면 아이디로 주소를 만듭니다
     instaTitle: "이번 주 살롱에서 완성한 스타일",
     instagram: [
-      { id: "atelier_gyeol", url: "https://www.instagram.com/" },
-      { id: "atelier_gyeol_color", url: "https://www.instagram.com/" }
+      { id: "atelier_gyeol", url: "" },
+      { id: "atelier_gyeol_color", url: "" }
     ],
     instaImages: [
       "https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=500&q=80",
@@ -676,7 +676,7 @@
       "https://images.unsplash.com/photo-1773904215697-e6c21fc27ac2?auto=format&fit=crop&w=500&q=80"
     ],
 
-    // 유튜브 영상 카드 (영상이 없으면 videos: [] )
+    // 유튜브 영상 카드 (영상이 없으면 videos: [] ) · image 를 비우고 유튜브 주소를 넣으면 미리보기 사진이 자동으로 들어갑니다
     videoTitle: "영상으로 먼저 둘러보기",
     videos: [
       { title: "살롱 둘러보기 | 단독 시술룸", text: "예약부터 마무리까지, 손님 동선 그대로", url: "https://www.youtube.com/", image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80" },
@@ -940,13 +940,16 @@
   /* ---------- 인스타그램 · 영상 ---------- */
   const IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
   const igs = (B.instagram || []).filter(g => g && g.id), igImgs = (B.instaImages || []).filter(Boolean);
-  const igFirst = igs[0] ? (igs[0].url || "https://www.instagram.com/" + igs[0].id.replace(/^@/, "")) : "";
+  /* 주소가 비었거나 인스타그램 첫 화면 주소 그대로면 아이디로 주소를 만듭니다 */
+  const igUrl = (g) => (!g.url || /^https?:\/\/(www\.)?instagram\.com\/?$/i.test(g.url)) ? "https://www.instagram.com/" + g.id.replace(/^@/, "") + "/" : g.url;
+  const igFirst = igs[0] ? igUrl(igs[0]) : "";
   $("instaTitle").textContent = B.instaTitle || "살롱의 요즘 스타일";
-  $("instaIds").innerHTML = igs.map(g => `<a href="${esc(g.url || "https://www.instagram.com/" + g.id.replace(/^@/, ""))}" target="_blank" rel="noopener noreferrer">${IG}${esc(g.id.replace(/^@/, ""))}</a>`).join("");
+  $("instaIds").innerHTML = igs.map(g => `<a href="${esc(igUrl(g))}" target="_blank" rel="noopener noreferrer">${IG}${esc(g.id.replace(/^@/, ""))}</a>`).join("");
   $("instaGrid").innerHTML = igImgs.slice(0, 6).map((src, i) => `<a href="${esc(igFirst || "#")}"${igFirst ? ' target="_blank" rel="noopener noreferrer"' : ""} aria-label="인스타그램 사진 ${i + 1}"><img src="${esc(src)}" alt="" loading="lazy" /></a>`).join("");
   noImg($("instaGrid"));
   hideIf($("instaBlock"), !igs.length && !igImgs.length);
-  const vids = (B.videos || []).filter(v => v && v.title);
+  const ytThumb = (u) => { const m = String(u || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/); return m ? `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg` : ""; };
+  const vids = (B.videos || []).filter(v => v && v.title).map(v => Object.assign({}, v, { image: v.image || ytThumb(v.url) }));
   $("videoTitle").textContent = B.videoTitle || "영상으로 먼저 둘러보기";
   $("videoGrid").innerHTML = vids.map(v => `<a class="video-card" href="${esc(v.url || "#")}" target="_blank" rel="noopener noreferrer">
       <div class="video-thumb">${v.image ? `<img src="${esc(v.image)}" alt="" loading="lazy" />` : ""}<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span></div>
