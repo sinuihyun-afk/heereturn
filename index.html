@@ -311,9 +311,9 @@
   .foot nav a:hover { color: var(--ink); }
 
   /* ---------- 생성 창 (내 정보로 만들기) ---------- */
-  .modal { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(0, 12, 30, 0.5); backdrop-filter: blur(4px); padding: 20px; overflow-y: auto; align-items: center; justify-content: center; }
+  .modal { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(0, 12, 30, 0.5); backdrop-filter: blur(4px); padding: 20px; overflow-y: auto; align-items: flex-start; justify-content: center; overscroll-behavior: contain; }
   .modal.open { display: flex; }
-  .modal-box { background: var(--white); border-radius: 28px; max-width: 540px; width: 100%; padding: 34px 32px; position: relative; animation: pop .45s var(--ease); }
+  .modal-box { margin: auto 0; flex-shrink: 0; background: var(--white); border-radius: 28px; max-width: 540px; width: 100%; padding: 34px 32px; position: relative; animation: pop .45s var(--ease); }
   @keyframes pop { from { opacity: 0; transform: translateY(40px) scale(0.97); } }
   .modal-close { position: absolute; top: 18px; right: 18px; width: 38px; height: 38px; border-radius: 50%; border: none; background: var(--paper); font-size: 1.3rem; font-weight: 700; cursor: pointer; color: var(--ink-soft); }
   .modal-close:hover { background: #E5E8EB; }
@@ -339,7 +339,13 @@
   .days input:checked + span { background: var(--cobalt); color: #fff; }
   .days input:focus-visible + span { outline: 3px solid var(--cobalt); }
   .fb-more { border-top: 1px solid var(--line); padding-top: 16px; margin-bottom: 18px; }
-  .fb-more summary { cursor: pointer; font-weight: 800; font-size: 0.98rem; padding: 4px 0 12px; }
+  .fb-more summary { cursor: pointer; font-weight: 800; font-size: 0.98rem; padding: 10px 0 12px; list-style: none; display: flex; align-items: center; gap: 8px; }
+  .fb-more summary::-webkit-details-marker { display: none; }
+  .fb-more summary::before { content: ""; width: 0; height: 0; border-left: 7px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; transition: transform .2s; flex-shrink: 0; }
+  .fb-more[open] > summary::before { transform: rotate(90deg); }
+  .fb-more summary::after { content: "펼치기"; margin-left: auto; flex-shrink: 0; font-size: 0.78rem; font-weight: 700; color: var(--cobalt-deep, #1B64DA); background: var(--mist, #E8F3FF); padding: 4px 10px; border-radius: 99px; }
+  .fb-more[open] > summary::after { content: "접기"; }
+  .fb-more[open] > summary { position: sticky; top: -20px; z-index: 3; background: var(--white, #fff); margin: 0 -6px; padding-left: 6px; padding-right: 6px; box-shadow: 0 6px 10px -8px rgba(0,0,0,.18); }
   .fb-sub { margin: 18px 0 8px; font-weight: 800; font-size: 0.9rem; color: var(--blue, #3182F6); }
   .fb-sub:first-child { margin-top: 0; }
   .pb-count { font-weight: 600; font-size: 0.85rem; color: var(--gray-500, #8B95A1); margin-left: 6px; }
@@ -1836,7 +1842,7 @@
     selectedTheme = { sector, bg, primary, accent };
     showForm("generic");
     document.getElementById("modalSectorLabel").textContent = `${sector} 샘플 기반 생성`;
-    modal.classList.add("open");
+    modal.classList.add("open"); modal.scrollTop = 0;
     document.getElementById("genStoreName").focus();
   }
 
@@ -1844,7 +1850,7 @@
     showForm("insure");
     document.getElementById("modalSectorLabel").textContent = `${sector} 샘플 기반 생성`;
     document.getElementById("isError").style.display = "none";
-    modal.classList.add("open");
+    modal.classList.add("open"); modal.scrollTop = 0;
     document.getElementById("isName").focus();
   }
 
@@ -1852,7 +1858,7 @@
     showForm("wine");
     document.getElementById("modalSectorLabel").textContent = `${sector} 샘플 기반 생성`;
     document.getElementById("wnError").style.display = "none";
-    modal.classList.add("open");
+    modal.classList.add("open"); modal.scrollTop = 0;
     document.getElementById("wnName").focus();
   }
 
@@ -1860,7 +1866,7 @@
     showForm("edu");
     document.getElementById("modalSectorLabel").textContent = `${sector} 샘플 기반 생성`;
     document.getElementById("edError").style.display = "none";
-    modal.classList.add("open");
+    modal.classList.add("open"); modal.scrollTop = 0;
     document.getElementById("edName").focus();
   }
 
@@ -1868,7 +1874,7 @@
     showForm("agri");
     document.getElementById("modalSectorLabel").textContent = `${sector} 샘플 기반 생성`;
     document.getElementById("agError").style.display = "none";
-    modal.classList.add("open");
+    modal.classList.add("open"); modal.scrollTop = 0;
     document.getElementById("agName").focus();
   }
 
@@ -1876,7 +1882,7 @@
     showForm("salon");
     document.getElementById("modalSectorLabel").textContent = `${sector} 샘플 기반 생성`;
     document.getElementById("hsError").style.display = "none";
-    modal.classList.add("open");
+    modal.classList.add("open"); modal.scrollTop = 0;
     document.getElementById("hsName").focus();
   }
 
@@ -1884,7 +1890,7 @@
     showForm("apparel");
     document.getElementById("modalSectorLabel").textContent = `${sector} 샘플 기반 생성`;
     document.getElementById("apError").style.display = "none";
-    modal.classList.add("open");
+    modal.classList.add("open"); modal.scrollTop = 0;
     document.getElementById("apName").focus();
   }
 
@@ -1892,7 +1898,7 @@
     showForm("mfg");
     document.getElementById("modalSectorLabel").textContent = `${sector} 샘플 기반 생성`;
     document.getElementById("mfError").style.display = "none";
-    modal.classList.add("open");
+    modal.classList.add("open"); modal.scrollTop = 0;
     document.getElementById("mfName").focus();
   }
 
@@ -1900,7 +1906,7 @@
     showForm("facility");
     document.getElementById("modalSectorLabel").textContent = `${sector} 샘플 기반 생성`;
     document.getElementById("fcError").style.display = "none";
-    modal.classList.add("open");
+    modal.classList.add("open"); modal.scrollTop = 0;
     document.getElementById("fcName").focus();
   }
 
@@ -1908,7 +1914,7 @@
     showForm("stay");
     document.getElementById("modalSectorLabel").textContent = `${sector} 샘플 기반 생성`;
     document.getElementById("stError").style.display = "none";
-    modal.classList.add("open");
+    modal.classList.add("open"); modal.scrollTop = 0;
     document.getElementById("stName").focus();
   }
 
@@ -1916,7 +1922,7 @@
     showForm("leisure");
     document.getElementById("modalSectorLabel").textContent = `${sector} 샘플 기반 생성`;
     document.getElementById("lsError").style.display = "none";
-    modal.classList.add("open");
+    modal.classList.add("open"); modal.scrollTop = 0;
     document.getElementById("lsName").focus();
   }
 
@@ -1924,7 +1930,7 @@
     showForm("arch");
     document.getElementById("modalSectorLabel").textContent = `${sector} 샘플 기반 생성`;
     document.getElementById("arError").style.display = "none";
-    modal.classList.add("open");
+    modal.classList.add("open"); modal.scrollTop = 0;
     document.getElementById("arName").focus();
   }
 
@@ -1932,7 +1938,7 @@
     showForm("const");
     document.getElementById("modalSectorLabel").textContent = `${sector} 샘플 기반 생성`;
     document.getElementById("ctError").style.display = "none";
-    modal.classList.add("open");
+    modal.classList.add("open"); modal.scrollTop = 0;
     document.getElementById("ctName").focus();
   }
 
@@ -1940,7 +1946,7 @@
     showForm("consult");
     document.getElementById("modalSectorLabel").textContent = `${sector} 샘플 기반 생성`;
     document.getElementById("csError").style.display = "none";
-    modal.classList.add("open");
+    modal.classList.add("open"); modal.scrollTop = 0;
     document.getElementById("csName").focus();
   }
 
@@ -1948,7 +1954,7 @@
     showForm("aimkt");
     document.getElementById("modalSectorLabel").textContent = `${sector} 샘플 기반 생성`;
     document.getElementById("mkError").style.display = "none";
-    modal.classList.add("open");
+    modal.classList.add("open"); modal.scrollTop = 0;
     document.getElementById("mkName").focus();
   }
 
@@ -1957,7 +1963,7 @@
     document.getElementById("modalSectorLabel").textContent = `${sector} 샘플 기반 생성`;
     document.getElementById("fbError").style.display = "none";
     try { fillFnbForm(); } catch (ex) { console.error(ex); }
-    modal.classList.add("open");
+    modal.classList.add("open"); modal.scrollTop = 0;
     document.getElementById("fbName").focus();
   }
   function closeModal() { modal.classList.remove("open"); }
