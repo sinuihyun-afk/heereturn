@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>시그널랩 스튜디오 — AI 콘텐츠 자동화 및 퍼포먼스 마케팅</title>
+<title>시그널랩 스튜디오 — AX · ERP · CRM 업무 자동화와 AI 마케팅</title>
 
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
@@ -12,305 +12,588 @@
      색상: 아래 값만 바꾸면 전체 분위기가 바뀝니다.
      ========================================================================== */
   :root {
-    --bg: #F2F3F5;
+    --bg: #F3F7FC;         /* 옅은 하늘빛 바탕 */
     --white: #FFFFFF;
-    --ink: #1A1D26;
-    --soft: #5B6070;
-    --line: rgba(26, 29, 38, 0.1);
-    --red: #D8432B;        /* 주 포인트 (주홍) */
-    --red-dark: #B83B24;
-    --cobalt: #2449A8;     /* 보조 포인트 (코발트) */
-    --cobalt-soft: #E3E9F7;
-    --red-soft: #FBE7E3;
+    --ink: #0E1B33;
+    --soft: #5A6578;
+    --line: rgba(14, 27, 51, 0.1);
+    --blue: #1565F0;       /* 주 포인트 */
+    --blue-deep: #0D4FC4;
+    --blue-soft: #E6EFFE;
+    --navy: #0B2448;       /* 어두운 구역 */
+    --teal: #0F3E43;       /* 알림 띠 */
+    --mint: #1FC48E;       /* 보조 포인트 */
+    --violet: #5B4CF0;
 
     --font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
-    --max: 1140px;
+    --max: 1200px;
+    --gutter: 24px;
+    --ease: cubic-bezier(.65, 0, .2, 1);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 80px; background: var(--bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
-  body { line-height: 1.62; word-break: keep-all; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; background: var(--white); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  body { line-height: 1.62; letter-spacing: -0.025em; word-break: keep-all; overflow-x: hidden; }
   a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 6px; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+  button, input, select { font-family: var(--font); letter-spacing: -0.02em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 
-  /* ---------- 상단 ---------- */
-  .site-header {
-    position: sticky; top: 0; z-index: 40;
-    background: rgba(242, 243, 245, 0.86);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
-  }
-  .header-inner { max-width: var(--max); margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .brand-lockup { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-  .brand-mark { width: 30px; height: 30px; border-radius: 9px; background: var(--ink); position: relative; flex-shrink: 0; }
-  .brand-mark::before { content: ""; position: absolute; left: 11px; top: 9px; border-left: 11px solid var(--red); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
-  .brand-ko { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; }
-  .brand-tag { font-size: 0.74rem; font-weight: 700; color: var(--cobalt); background: var(--cobalt-soft); padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
-  .nav-links { display: flex; align-items: center; gap: 6px; }
-  .nav-links a { font-size: 0.92rem; font-weight: 600; color: var(--soft); text-decoration: none; padding: 9px 12px; border-radius: 10px; }
-  .nav-links a:hover { color: var(--ink); background: var(--white); }
-  .nav-links .header-cta { background: var(--red); color: var(--white); padding: 10px 16px; }
-  .nav-links .header-cta:hover { background: var(--red-dark); color: var(--white); }
-
-  main { padding-bottom: 40px; }
-  section { padding: 96px 0; }
-
-  /* ---------- 1. 히어로 ---------- */
-  .hero { padding: 56px 0 72px; }
-  .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 64px; align-items: center; }
-  .studio-status {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 8px 14px 8px 12px; border-radius: 999px; background: var(--white);
-    font-size: 0.88rem; font-weight: 600; color: var(--soft); margin-bottom: 26px;
-    border: 1px solid var(--line);
-  }
-  .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); flex-shrink: 0; box-shadow: 0 0 0 4px var(--red-soft); }
-  .status-dot.standby { background: var(--cobalt); box-shadow: 0 0 0 4px var(--cobalt-soft); }
-  .hero-title { font-size: clamp(2.3rem, 5.2vw, 4rem); font-weight: 850; line-height: 1.12; letter-spacing: -0.055em; margin-bottom: 22px; }
-  .hero-desc { font-size: 1.08rem; color: var(--soft); max-width: 46ch; margin-bottom: 34px; }
-
-  .metric-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 32px; }
-  .metric-cell { background: var(--white); border-radius: 16px; padding: 18px 18px 20px; }
-  .metric-label { font-size: 0.82rem; font-weight: 600; color: var(--soft); margin-bottom: 6px; }
-  .metric-value { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; }
-  .metric-cell:first-child .metric-value { color: var(--red); }
-
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn-vermilion, .btn-outline {
-    display: inline-flex; align-items: center; justify-content: center;
-    padding: 16px 24px; border-radius: 12px; font-family: var(--font); font-size: 0.98rem; font-weight: 700;
-    text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: background .15s ease, transform .1s ease;
-  }
-  .btn-vermilion:active, .btn-outline:active { transform: scale(0.98); }
-  .btn-vermilion { background: var(--red); color: var(--white); }
-  .btn-vermilion:hover { background: var(--red-dark); }
-  .btn-outline { background: var(--white); color: var(--ink); border-color: var(--line); }
+  .btn-vermilion, .btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 26px; border-radius: 8px; font-size: 1rem; font-weight: 700; text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .3s ease; white-space: nowrap; }
+  .btn-vermilion svg, .btn-outline svg { width: 15px; height: 15px; transition: transform .3s var(--ease); }
+  .btn-vermilion:hover svg, .btn-outline:hover svg { transform: translateX(4px); }
+  .btn-vermilion { background: var(--blue); color: #fff; box-shadow: 0 14px 28px -16px rgba(21,101,240,0.8); }
+  .btn-vermilion:hover { background: var(--blue-deep); }
+  .btn-outline { background: var(--white); color: var(--ink); border-color: #CBD3DF; }
   .btn-outline:hover { border-color: var(--ink); }
 
-  /* 우측: 숏폼 화면처럼 보이는 세로 프레임 */
-  .hero-media { justify-self: center; width: 100%; max-width: 340px; position: relative; }
-  .reel {
-    position: relative; aspect-ratio: 9 / 16; border-radius: 30px; overflow: hidden;
-    background: var(--ink); border: 8px solid var(--ink);
-    box-shadow: 0 40px 70px -35px rgba(26, 29, 38, 0.6);
-  }
-  .reel img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 22px; }
-  .reel::after { content: ""; position: absolute; inset: 0; border-radius: 22px; background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, transparent 22%, transparent 58%, rgba(0,0,0,0.75) 100%); pointer-events: none; }
-  .reel-bars { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; gap: 4px; z-index: 2; }
-  .reel-bars i { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,0.4); overflow: hidden; position: relative; }
-  .reel-bars i:first-child { background: #fff; }
-  .reel-bars i:nth-child(2)::after { content: ""; position: absolute; inset: 0; background: #fff; transform-origin: left; animation: progress 6s linear infinite; }
-  @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  .hero-caption { position: absolute; left: 18px; right: 18px; bottom: 22px; z-index: 2; color: #fff; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
-  #heroCaptionLeft { font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
-  #heroCaptionRight { font-size: 0.8rem; font-weight: 700; background: var(--red); padding: 4px 10px; border-radius: 6px; }
-  .reel-side { position: absolute; right: -54px; top: 46%; display: flex; flex-direction: column; gap: 12px; }
-  .reel-side span { width: 44px; height: 44px; border-radius: 50%; background: var(--white); display: grid; place-items: center; box-shadow: 0 10px 24px -12px rgba(0,0,0,0.35); }
-  .reel-side svg { width: 20px; height: 20px; }
+  /* ---------- 상단 ---------- */
+  .site-header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: box-shadow .3s ease; }
+  .site-header.solid { box-shadow: 0 10px 30px -22px rgba(14,27,51,0.5); }
+  .header-inner { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); height: 78px; display: flex; align-items: center; gap: 28px; }
+  .brand-lockup { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand-mark { width: 32px; height: 32px; flex-shrink: 0; }
+  .brand-ko { font-size: 1.32rem; font-weight: 900; letter-spacing: -0.05em; color: var(--navy); }
+  .brand-tag { font-size: 0.72rem; font-weight: 800; color: var(--blue); background: var(--blue-soft); padding: 4px 9px; border-radius: 6px; white-space: nowrap; }
+  .nav-links { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 34px); margin-left: auto; }
+  .nav-links a { font-size: 1.02rem; font-weight: 700; text-decoration: none; padding: 6px 0; color: var(--ink); position: relative; }
+  .nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--blue); transform: scaleX(0); transition: transform .3s var(--ease); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-links .header-cta { padding: 11px 20px; border: 1.5px solid var(--blue); border-radius: 8px; color: var(--blue); display: inline-flex; gap: 8px; align-items: center; }
+  .nav-links .header-cta::after { display: none; }
+  .nav-links .header-cta:hover { background: var(--blue); color: #fff; }
+  .nav-links .header-cta svg { width: 14px; height: 14px; }
 
-  /* ---------- 2. 패키지 ---------- */
-  .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; margin-bottom: 36px; }
-  .section-title { font-size: clamp(1.9rem, 3.8vw, 2.9rem); font-weight: 850; line-height: 1.15; letter-spacing: -0.05em; }
-  .section-note { font-size: 1rem; color: var(--soft); justify-self: end; max-width: 44ch; }
+  .event-bar { background: var(--teal); color: #fff; }
+  .event-bar .wrap { display: flex; align-items: center; gap: 14px; min-height: 58px; padding-top: 8px; padding-bottom: 8px; }
+  .event-pill { flex-shrink: 0; background: var(--blue); font-size: 0.78rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+  .studio-status { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; font-weight: 600; flex: 1; min-width: 0; }
+  #statusText { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); flex-shrink: 0; box-shadow: 0 0 0 0 rgba(31,196,142,0.7); animation: ping 2s ease-out infinite; }
+  .status-dot.standby { background: #F2B45A; animation: none; }
+  @keyframes ping { 70% { box-shadow: 0 0 0 9px rgba(31,196,142,0); } 100% { box-shadow: 0 0 0 0 rgba(31,196,142,0); } }
+  .event-more { flex-shrink: 0; font-size: 0.9rem; font-weight: 700; text-decoration: none; padding: 7px 16px; border: 1px solid rgba(255,255,255,0.5); border-radius: 999px; transition: background .2s ease, color .2s ease; }
+  .event-more:hover { background: #fff; color: var(--teal); }
 
-  #solutions { background: var(--white); border-radius: 36px; margin: 0 12px; }
-  .filter-bar { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 5px; border-radius: 14px; background: var(--bg); margin-bottom: 28px; }
-  .filter-btn { padding: 10px 16px; border: none; border-radius: 10px; background: transparent; color: var(--soft); font-family: var(--font); font-size: 0.92rem; font-weight: 700; cursor: pointer; }
-  .filter-btn:hover { color: var(--ink); }
-  .filter-btn.active { background: var(--white); color: var(--ink); box-shadow: 0 2px 8px -4px rgba(26,29,38,0.3); }
+  /* ---------- 1. 첫 화면 ---------- */
+  .hero { position: relative; padding: clamp(56px, 7vw, 90px) 0 clamp(70px, 8vw, 110px); background: radial-gradient(70% 90% at 78% 40%, #DCEBFF 0%, rgba(220,235,255,0) 70%), linear-gradient(180deg, #F7FAFE 0%, #FFFFFF 100%); overflow: hidden; overflow: clip; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 72px); align-items: center; }
+  .hero-brand { display: flex; align-items: center; gap: 18px; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+  .hero-word { font-size: clamp(2.8rem, 5.6vw, 4.6rem); font-weight: 900; letter-spacing: -0.06em; line-height: 1; background: linear-gradient(90deg, var(--blue) 0%, var(--blue) 62%, var(--mint) 62%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-word-sub { font-size: 1.08rem; color: var(--soft); line-height: 1.45; }
+  .hero-word-sub b { display: block; color: var(--ink); font-weight: 800; font-size: 1.16rem; }
+  .metric-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding: 22px 0 6px; }
+  .metric-cell { opacity: 0; transform: translateY(14px); animation: up .7s var(--ease) forwards; animation-delay: var(--d, .2s); }
+  @keyframes up { to { opacity: 1; transform: none; } }
+  .metric-label { font-size: 0.95rem; color: var(--soft); }
+  .metric-label b { color: var(--blue); font-weight: 900; font-size: 1.15rem; }
+  .metric-cell:nth-child(3) .metric-label b { color: var(--mint); }
+  .metric-value { font-size: 1.04rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.4; margin-top: 2px; }
+  .hero-title { font-size: clamp(2.4rem, 4.8vw, 4.1rem); font-weight: 900; line-height: 1.16; letter-spacing: -0.06em; margin: 34px 0 24px; }
+  .hero-title .l1, .hero-title .l2 { display: block; overflow: hidden; padding-bottom: 0.06em; }
+  .hero-title .l2 { color: var(--blue); }
+  .hero-title i { font-style: normal; display: inline-block; transform: translateY(105%); animation: rise .9s var(--ease) forwards; }
+  .hero-title .l2 i { animation-delay: .18s; }
+  @keyframes rise { to { transform: none; } }
+  .hero-desc { font-size: 1.12rem; color: var(--soft); max-width: 36em; margin-bottom: 34px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .hero-note { margin-top: 30px; padding-left: 14px; border-left: 3px solid var(--blue); font-size: 1rem; font-weight: 700; color: var(--navy); }
 
-  .solution-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .solution-card { background: var(--bg); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
-  .solution-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .solution-code { font-size: 0.8rem; font-weight: 700; color: var(--soft); }
-  .solution-code::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 8px; vertical-align: 1px; background: var(--cat, var(--ink)); }
-  .solution-card[data-cat="shortform"] { --cat: var(--red); }
-  .solution-card[data-cat="performance"] { --cat: var(--cobalt); }
-  .solution-card[data-cat="local"] { --cat: #2F7D5B; }
-  .solution-price-tag { font-size: 1.15rem; font-weight: 850; letter-spacing: -0.03em; margin-top: 16px; display: block; }
-  .solution-title { font-size: 1.28rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1.35; margin: 6px 0 10px; }
-  .solution-desc { font-size: 0.95rem; color: var(--soft); }
-  .solution-specs { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--white); border-radius: 14px; overflow: hidden; margin-bottom: 12px; }
-  .solution-specs th, .solution-specs td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--bg); }
+  /* 오른쪽: 실제 업무 화면처럼 보이는 창 */
+  .hero-media { position: relative; perspective: 1400px; }
+  .mock { position: relative; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 50px 90px -50px rgba(11,36,72,0.55), 0 0 0 1px rgba(14,27,51,0.06); transform: rotateX(calc(var(--tilt, 1) * 10deg)) rotateY(calc(var(--tilt, 1) * -8deg)) translateY(calc(var(--tilt, 1) * 20px)); transform-origin: 50% 80%; transition: transform .2s linear; }
+  .mock-top { background: var(--navy); color: #fff; display: flex; align-items: center; gap: 14px; padding: 16px 18px; }
+  .mock-top .dots { display: flex; gap: 5px; } .mock-top .dots i { width: 8px; height: 8px; border-radius: 50%; background: #fff; opacity: 0.9; }
+  .mock-top strong { font-size: 1rem; font-weight: 800; white-space: nowrap; }
+  .mock-top .crumb { font-size: 0.76rem; opacity: 0.75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .mock-top .ai { margin-left: auto; font-size: 0.76rem; font-weight: 700; border: 1px solid rgba(255,255,255,0.4); padding: 5px 10px; border-radius: 6px; white-space: nowrap; }
+  .mock-body { display: grid; grid-template-columns: 104px minmax(0, 1fr); min-height: 420px; }
+  .mock-side { background: var(--navy); padding: 14px 8px; display: grid; align-content: start; gap: 6px; }
+  .mock-side span { font-size: 0.76rem; font-weight: 700; color: rgba(255,255,255,0.85); padding: 9px 10px; border-radius: 8px; transition: background .4s ease; }
+  .mock-side span.on { background: var(--blue); color: #fff; }
+  .mock-main { padding: 22px 22px 18px; }
+  .mock-main h4 { font-size: 1.46rem; font-weight: 900; letter-spacing: -0.04em; }
+  .mock-main > p { font-size: 0.8rem; color: var(--soft); margin: 2px 0 16px; }
+  .steps4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .st { border: 1px solid #DCE3EE; border-radius: 10px; padding: 12px 14px; font-size: 0.86rem; transition: border-color .4s ease, background .4s ease; }
+  .st b { font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .st b em { font-style: normal; font-weight: 500; color: var(--soft); font-size: 0.78rem; width: 16px; }
+  .st small { display: block; color: var(--soft); font-size: 0.72rem; margin: 4px 0 0 24px; }
+  .st.done { border-color: var(--blue); background: #F4F8FF; }
+  .st.done b { color: var(--blue); }
+  .st.done b em { color: var(--blue); font-size: 0; } .st.done b em::before { content: "✓"; font-size: 0.86rem; font-weight: 900; }
+  .mock-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 0.78rem; }
+  .mock-table th { background: #F2F5FA; text-align: left; font-weight: 700; padding: 8px 10px; color: var(--soft); }
+  .mock-table td { padding: 9px 10px; border-bottom: 1px solid #EDF1F6; }
+  .mock-table td:last-child { color: var(--mint); font-weight: 700; width: 64px; }
+  .mock-table td.wait { color: var(--blue); }
+  .mock-tabs { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 22px; }
+  .mock-tabs span { position: relative; font-size: 0.86rem; color: var(--soft); padding-top: 12px; border-top: 2px solid #D9E0EA; }
+  .mock-tabs span i { position: absolute; left: 0; top: -2px; height: 2px; background: var(--blue); width: 0; }
+  .mock-tabs span.on { color: var(--blue); font-weight: 800; }
+  .mock-tabs span.on i { animation: bar var(--cycle, 7.8s) linear forwards; }
+  @keyframes bar { to { width: 100%; } }
+  .mock-cap { margin-top: 18px; }
+  .mock-cap strong { font-size: 1rem; font-weight: 900; color: var(--navy); }
+  .mock-cap strong small { font-size: 0.82rem; font-weight: 600; color: var(--soft); margin-left: 8px; }
+  .mock-cap p { font-size: 1.04rem; font-weight: 800; margin-top: 2px; }
+  /* 떠 있는 사진 카드 */
+  .float-card { position: absolute; left: -46px; bottom: 112px; width: 170px; border-radius: 16px; overflow: hidden; background: var(--navy); box-shadow: 0 30px 50px -24px rgba(11,36,72,0.6); transform: translate3d(0, var(--fy, 0px), 0) rotate(-4deg); border: 5px solid #fff; z-index: 2; }
+  .float-card .ph { aspect-ratio: 4 / 5; position: relative; }
+  .float-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-caption { position: absolute; left: 10px; right: 10px; bottom: 10px; display: grid; gap: 6px; color: #fff; }
+  #heroCaptionRight { justify-self: start; font-size: 0.68rem; font-weight: 800; background: var(--mint); color: var(--navy); padding: 3px 8px; border-radius: 5px; }
+  #heroCaptionLeft { font-size: 0.78rem; font-weight: 800; line-height: 1.35; text-shadow: 0 1px 8px rgba(0,0,0,0.5); }
+  .float-card .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(11,36,72,0.85)); }
+  .hero-caption { z-index: 1; }
+
+  /* ---------- 공통 제목 ---------- */
+  .sec { padding: clamp(96px, 11vw, 140px) 0; }
+  .kicker { display: flex; align-items: center; gap: 12px; font-size: 0.98rem; font-weight: 800; color: var(--navy); margin-bottom: 22px; }
+  .kicker b { color: var(--blue); }
+  .big { font-size: clamp(2.3rem, 4.8vw, 4rem); font-weight: 900; letter-spacing: -0.06em; line-height: 1.16; }
+  .big .hl { color: var(--blue); }
+  .big .wd { display: inline-block; opacity: 0; transform: translateY(0.5em); transition: opacity .7s ease, transform .8s var(--ease); transition-delay: var(--d, 0s); }
+  .in .big .wd, .big.in .wd { opacity: 1; transform: none; }
+  .lead { font-size: 1.12rem; color: var(--soft); }
+  .lead b { color: var(--ink); font-weight: 800; display: block; font-size: 1.24rem; margin-bottom: 14px; line-height: 1.55; }
+  .ghost-label { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 500; color: #8E99AA; letter-spacing: -0.02em; margin-bottom: 4px; }
+
+  /* ---------- 2. 반복은 시스템이 ---------- */
+  #flow { background: linear-gradient(180deg, #EEF5FF 0%, #F5F9FF 100%); }
+  .flow-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 50px; align-items: end; margin-bottom: 60px; }
+  .uc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; }
+  .uc-photo { position: relative; aspect-ratio: 16 / 9.4; border-radius: 16px; overflow: hidden; background: #D9E4F3; clip-path: inset(100% 0 0 0 round 16px); transition: clip-path 1.1s var(--ease); transition-delay: var(--d, 0s); }
+  .uc-grid.in .uc-photo { clip-path: inset(0 0 0 0 round 16px); }
+  .uc-photo img { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; transform: translate3d(0, var(--py, 0px), 0) scale(1.03); transition: scale 1s var(--ease); }
+  .uc:hover .uc-photo img { scale: 1.08; }
+  .uc-label { font-size: 0.95rem; font-weight: 800; color: var(--blue); margin: 26px 0 8px; }
+  .uc h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 900; letter-spacing: -0.05em; line-height: 1.3; }
+  .uc p { font-size: 1.04rem; color: var(--soft); margin-top: 10px; }
+  .uc-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 30px; padding: 18px 0; border-top: 1px solid #D5DFEC; border-bottom: 1px solid #D5DFEC; }
+  .uc-flow span { font-size: 1.04rem; font-weight: 800; color: var(--navy); opacity: 0.3; transition: opacity .5s ease, color .5s ease; }
+  .uc-flow span.lit { opacity: 1; }
+  .uc-flow i { font-style: normal; color: var(--blue); font-weight: 900; opacity: 0.3; transition: opacity .5s ease; }
+  .uc-flow i.lit { opacity: 1; }
+
+  /* ---------- 3. AI가 먼저 해 둡니다 (어두운 구역) ---------- */
+  #agents { background: radial-gradient(80% 120% at calc(20% + var(--ag, 0) * 60%) 0%, #12386F 0%, var(--navy) 55%, #071A35 100%); color: #fff; }
+  #agents .kicker { color: #6FB2FF; }
+  #agents .lead { color: rgba(255,255,255,0.8); margin-top: 18px; }
+  .ag-split { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 40px 0 46px; padding: 22px 0; border-top: 1px solid rgba(255,255,255,0.14); border-bottom: 1px solid rgba(255,255,255,0.14); font-size: 1rem; color: rgba(255,255,255,0.75); }
+  .ag-split b { color: #7FC0FF; margin-right: 14px; font-weight: 800; }
+  .ag-split div:last-child b { color: #5EE0B4; }
+  .ag-grid { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 22px; }
+  .ag { border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; overflow: hidden; background: rgba(255,255,255,0.03); opacity: 0; transform: translateY(50px); transition: opacity .9s ease, transform .9s var(--ease), border-color .3s ease, background .3s ease; transition-delay: var(--d, 0s); }
+  .ag-grid.in .ag { opacity: 1; transform: none; }
+  .ag:hover { border-color: rgba(127,192,255,0.6); background: rgba(255,255,255,0.06); }
+  .ag-ph { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #163563; }
+  .ag-ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: scale 1s var(--ease); }
+  .ag:hover .ag-ph img { scale: 1.07; }
+  .ag-ph em { position: absolute; left: 16px; bottom: 12px; font-style: normal; font-weight: 800; font-size: 0.92rem; }
+  .ag-ph .play { position: absolute; right: 14px; bottom: 12px; width: 40px; height: 40px; border-radius: 50%; background: rgba(11,36,72,0.75); display: grid; place-items: center; border: 1px solid rgba(255,255,255,0.4); }
+  .ag-ph .play svg { width: 14px; height: 14px; margin-left: 2px; }
+  .ag-ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(7,26,53,0.7)); }
+  .ag-ph em, .ag-ph .play { z-index: 1; }
+  .ag-in { padding: 22px 22px 18px; }
+  .ag h3 { font-size: 1.4rem; font-weight: 900; letter-spacing: -0.04em; }
+  .ag .sub { font-size: 0.95rem; font-weight: 800; color: #6FB2FF; margin: 6px 0 6px; }
+  .ag p { font-size: 0.97rem; color: rgba(255,255,255,0.82); }
+  .ag-more { margin-top: 18px; display: flex; justify-content: space-between; font-size: 0.82rem; color: rgba(255,255,255,0.7); }
+  .ag-rule { margin-top: 46px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 1rem; color: rgba(255,255,255,0.8); }
+  .ag-rule b { color: #5EE0B4; margin-right: 24px; }
+
+  /* ---------- 4. 서비스 (목록 + 결과물 예시) ---------- */
+  #solutions { background: #fff; }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 44px 0 40px; }
+  .filter-btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px; border: 1px solid #D6DDE8; background: #fff; color: var(--ink); font-size: 1rem; font-weight: 700; cursor: pointer; transition: background .25s ease, color .25s ease, border-color .25s ease; }
+  .filter-btn svg { width: 18px; height: 18px; }
+  .filter-btn:hover { border-color: var(--ink); }
+  .filter-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .solution-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+  .svc-list { border-top: 1px solid var(--line); }
+  .svc { position: relative; display: block; width: 100%; text-align: left; background: none; border: none; border-bottom: 1px solid var(--line); padding: 30px 0 30px 24px; cursor: pointer; }
+  .svc::before { content: ""; position: absolute; left: 0; top: 30px; bottom: 30px; width: 3px; background: var(--blue); transform: scaleY(0); transition: transform .4s var(--ease); }
+  .svc.on::before { transform: scaleY(1); }
+  .svc strong { display: block; font-size: clamp(1.3rem, 2vw, 1.75rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.3; color: #A6B0BF; transition: color .3s ease; }
+  .svc span { display: block; font-size: 1rem; color: #A6B0BF; margin-top: 6px; transition: color .3s ease; }
+  .svc.on strong { color: var(--ink); }
+  .svc.on span { color: var(--blue); }
+  .svc:hover strong { color: var(--ink); }
+  .svc i { position: absolute; left: 24px; bottom: -1px; height: 3px; width: 0; background: linear-gradient(90deg, var(--blue), var(--violet)); }
+  .svc.on i { animation: bar 7s linear forwards; animation-play-state: paused; }
+  #solutions.run .svc.on i { animation-play-state: running; }
+  .solution-grid:hover .svc.on i { animation-play-state: paused !important; }
+  .svc-panel { position: sticky; top: 110px; background: #EEF1FE; border-radius: 26px; padding: 22px; }
+  .solution-card { background: #fff; border-radius: 18px; padding: 28px 28px 24px; }
+  .solution-card > * { animation: up .6s var(--ease) both; }
+  .solution-card > *:nth-child(2) { animation-delay: .06s; } .solution-card > *:nth-child(3) { animation-delay: .14s; } .solution-card > *:nth-child(4) { animation-delay: .22s; } .solution-card > *:nth-child(5) { animation-delay: .3s; } .solution-card > *:nth-child(6) { animation-delay: .38s; }
+  .solution-code { font-size: 0.86rem; font-weight: 800; color: var(--blue); }
+  .solution-title { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1.4; margin: 6px 0 18px; }
+  .bubble { margin-left: auto; width: fit-content; max-width: 88%; background: var(--blue); color: #fff; font-weight: 700; font-size: 0.97rem; padding: 13px 18px; border-radius: 14px 14px 4px 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+  .chips span { font-size: 0.82rem; font-weight: 700; color: var(--blue); background: var(--blue-soft); padding: 6px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; }
+  .chips span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
+  .answer { background: #F3F5F9; border-radius: 12px; padding: 16px 18px; font-size: 0.97rem; }
+  .answer .solution-price-tag { display: block; font-size: 1.2rem; font-weight: 900; color: var(--navy); margin-bottom: 4px; }
+  .solution-specs { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 16px; border: 1px solid #E3E8F0; border-radius: 12px; overflow: hidden; }
+  .solution-specs th, .solution-specs td { padding: 12px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid #EDF1F6; }
   .solution-specs tr:last-child th, .solution-specs tr:last-child td { border-bottom: none; }
-  .solution-specs th { width: 104px; color: var(--soft); font-weight: 600; white-space: nowrap; }
+  .solution-specs th { width: 100px; color: var(--soft); font-weight: 600; white-space: nowrap; background: #FAFBFD; }
   .solution-specs td { font-weight: 700; }
-  .solution-btn { width: 100%; padding: 14px; border-radius: 12px; border: none; background: var(--ink); color: var(--white); font-family: var(--font); font-size: 0.94rem; font-weight: 700; cursor: pointer; }
-  .solution-btn:hover { background: var(--cat, var(--ink)); }
+  .solution-specs tr { animation: up .5s var(--ease) both; }
+  .solution-specs tr:nth-child(1) { animation-delay: .35s; } .solution-specs tr:nth-child(2) { animation-delay: .45s; } .solution-specs tr:nth-child(3) { animation-delay: .55s; }
+  .solution-btn { width: 100%; margin-top: 18px; padding: 15px; border-radius: 10px; border: none; background: var(--ink); color: #fff; font-size: 0.97rem; font-weight: 700; cursor: pointer; transition: background .2s ease; }
+  .solution-btn:hover { background: var(--blue); }
+  .svc-foot { background: #fff; border-radius: 18px; padding: 18px 22px; margin-top: 14px; font-size: 0.96rem; color: var(--soft); }
+  .section-note { font-size: 0.95rem; color: var(--soft); margin-top: 22px; }
 
-  /* ---------- 3. 진행 방식 + 진단 ---------- */
-  .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 40px; counter-reset: p; }
-  .process li { list-style: none; background: var(--white); border-radius: 18px; padding: 22px 20px 24px; position: relative; }
-  .process b { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--bg); font-size: 0.92rem; font-weight: 800; margin-bottom: 14px; }
-  .process li:last-child b { background: var(--red); color: #fff; }
-  .process span { display: block; font-size: 1rem; font-weight: 700; line-height: 1.45; letter-spacing: -0.02em; }
-  .process-plain { background: var(--white); border-radius: 18px; padding: 20px; font-weight: 600; margin-bottom: 40px; }
+  /* ---------- 5. 업종별 적용 ---------- */
+  #cases { background: #F2F4F7; }
+  .case-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 44px 0 40px; }
+  .case-tab { padding: 13px 22px; border-radius: 999px; border: 1px solid #D6DDE8; background: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; color: var(--ink); transition: background .25s ease, color .25s ease; }
+  .case-tab.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .case-body { display: grid; grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr); gap: 30px; align-items: stretch; }
+  .pain { background: linear-gradient(165deg, #1F2F6B 0%, #2A3D7E 60%, #4A5C98 100%); color: #fff; border-radius: 22px; padding: 40px 36px; display: flex; flex-direction: column; animation: up .6s var(--ease) both; }
+  .pain .q { font-size: 3.4rem; font-weight: 900; line-height: 0.6; color: #6F86FF; font-style: italic; }
+  .pain small { font-size: 0.9rem; font-weight: 700; opacity: 0.7; margin-top: 50px; }
+  .pain h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1.5; margin-top: 10px; }
+  .pain .ch { margin-top: auto; padding-top: 30px; }
+  .pain .ch small { margin: 0 0 10px; display: block; }
+  .pain .ch span { display: inline-block; font-size: 0.86rem; font-weight: 700; background: rgba(255,255,255,0.14); padding: 7px 14px; border-radius: 999px; margin: 0 6px 6px 0; }
+  .rows-head { display: grid; grid-template-columns: 1.1fr 1fr 0.9fr; gap: 20px; padding: 0 36px 14px; font-size: 0.92rem; font-weight: 700; color: var(--soft); }
+  .rows-head span:last-child { color: var(--blue); }
+  .row { display: grid; grid-template-columns: 1.1fr 1fr 0.9fr; gap: 20px; align-items: center; background: #fff; border-radius: 18px; padding: 26px 30px; margin-bottom: 14px; opacity: 0; transform: translateX(40px); animation: slide .7s var(--ease) forwards; animation-delay: var(--d, 0s); }
+  @keyframes slide { to { opacity: 1; transform: none; } }
+  .row .task { font-size: 1.06rem; font-weight: 600; display: flex; gap: 12px; line-height: 1.5; }
+  .row .task em { font-style: normal; color: var(--blue); font-weight: 800; font-size: 0.95rem; padding-top: 2px; }
+  .row .sys { display: flex; flex-wrap: wrap; gap: 6px; position: relative; padding-left: 26px; }
+  .row .sys::before, .eff::before { content: "→"; position: absolute; left: 0; top: 50%; transform: translateY(-50%); color: #A6B0BF; }
+  .row .sys span { font-size: 0.86rem; font-weight: 700; color: var(--blue); background: var(--blue-soft); padding: 7px 12px; border-radius: 8px; }
+  .eff { position: relative; padding-left: 26px; }
+  .eff div { background: linear-gradient(120deg, #3E4FF5, #6A4DF2); color: #fff; font-weight: 800; font-size: 1rem; text-align: center; padding: 18px 14px; border-radius: 12px; line-height: 1.45; transform: scale(0.9); opacity: 0; animation: pop .5s var(--ease) forwards; animation-delay: calc(var(--d, 0s) + .35s); }
+  @keyframes pop { to { transform: none; opacity: 1; } }
+  .case-note { font-size: 0.92rem; color: var(--soft); margin-top: 18px; }
 
-  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
-  .info-table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 22px; overflow: hidden; }
-  .info-table th, .info-table td { padding: 16px 20px; text-align: left; vertical-align: top; font-size: 0.95rem; border-bottom: 1px solid var(--bg); }
+  /* ---------- 6. 진행 절차 ---------- */
+  .process { list-style: none; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 18px; margin-top: 50px; position: relative; }
+  .process::before, .process::after { content: ""; position: absolute; left: 0; right: 0; top: 27px; height: 2px; background: #DDE4EE; }
+  .process::after { background: linear-gradient(90deg, var(--blue), var(--mint)); transform-origin: left; transform: scaleX(var(--pl, 0)); }
+  .process li { position: relative; z-index: 1; }
+  .process b { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: #fff; border: 2px solid #DDE4EE; font-size: 1.1rem; font-weight: 900; color: #A6B0BF; margin-bottom: 20px; transition: all .4s var(--ease); }
+  .process li.lit b { background: var(--blue); border-color: var(--blue); color: #fff; transform: translateY(-4px); box-shadow: 0 14px 24px -14px rgba(21,101,240,0.9); }
+  .process span { display: block; font-size: 1.08rem; font-weight: 700; line-height: 1.5; opacity: 0.4; transition: opacity .4s ease; }
+  .process li.lit span { opacity: 1; }
+
+  /* ---------- 7. 자주 묻는 질문 ---------- */
+  #faq { padding-top: 0; }
+  .faq-list { margin-top: 50px; border-top: 2px solid var(--ink); }
+  .faq { border-bottom: 1px solid var(--line); }
+  .faq button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 28px 4px; background: none; border: none; text-align: left; font-size: clamp(1.08rem, 1.6vw, 1.3rem); font-weight: 600; color: var(--ink); cursor: pointer; }
+  .faq button svg { width: 22px; height: 22px; flex-shrink: 0; transition: transform .35s var(--ease); }
+  .faq.open button svg { transform: rotate(180deg); }
+  .faq .ans { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
+  .faq.open .ans { grid-template-rows: 1fr; }
+  .faq .ans > div { overflow: hidden; }
+  .faq .ans p { padding: 0 4px 28px; color: var(--soft); font-size: 1.02rem; max-width: 56em; }
+
+  /* ---------- 8. 진단 안내 띠 ---------- */
+  .cta-card { background: #fff; border: 1px solid #DCE3EE; border-radius: 22px; padding: clamp(30px, 4vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap; transform: scale(calc(0.94 + var(--cs, 1) * 0.06)); opacity: calc(0.4 + var(--cs, 1) * 0.6); box-shadow: 0 30px 60px -50px rgba(14,27,51,0.6); }
+  .cta-card small { font-size: 0.95rem; font-weight: 800; color: var(--blue); }
+  .cta-card h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 900; letter-spacing: -0.05em; margin: 6px 0 10px; }
+  .cta-card p { color: var(--soft); }
+
+  /* ---------- 9. 무료 진단 신청 ---------- */
+  #audit { background: var(--bg); }
+  .audit-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; flex-wrap: wrap; margin-bottom: 40px; }
+  .audit-head .big { font-size: clamp(2rem, 3.6vw, 3rem); }
+  .audit-head p { color: var(--soft); max-width: 30em; }
+  .visit-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 24px; align-items: start; }
+  .info-table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 20px; overflow: hidden; }
+  .info-table th, .info-table td { padding: 17px 22px; text-align: left; vertical-align: top; font-size: 0.96rem; border-bottom: 1px solid #EDF1F6; }
   .info-table tr:last-child th, .info-table tr:last-child td { border-bottom: none; }
-  .info-table th { width: 128px; font-weight: 600; color: var(--soft); white-space: nowrap; }
+  .info-table th { width: 124px; font-weight: 600; color: var(--soft); white-space: nowrap; }
   .info-table tr.hidden { display: none; }
+  .info-table td a { font-weight: 900; font-size: 1.2rem; color: var(--blue); text-decoration: none; }
   .map-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
   .map-actions .btn-outline { padding: 13px 18px; font-size: 0.92rem; }
-
-  .audit-panel { background: var(--ink); color: var(--white); border-radius: 26px; padding: 34px 32px 34px; }
-  .audit-panel h3 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1.3; margin-bottom: 8px; }
-  .audit-panel > p { font-size: 0.95rem; color: rgba(255,255,255,0.68); margin-bottom: 24px; }
+  .audit-panel { background: var(--navy); color: #fff; border-radius: 24px; padding: clamp(28px, 3.4vw, 42px); position: relative; overflow: hidden; }
+  .audit-panel::before { content: ""; position: absolute; width: 360px; height: 360px; right: -140px; top: -160px; border-radius: 50%; background: radial-gradient(circle, rgba(21,101,240,0.55), transparent 70%); }
+  .audit-panel > * { position: relative; }
+  .audit-panel h3 { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.04em; margin-bottom: 8px; }
+  .audit-panel > p { font-size: 0.96rem; color: rgba(255,255,255,0.72); margin-bottom: 24px; }
   .form-group { margin-bottom: 14px; }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .audit-panel label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; color: rgba(255,255,255,0.86); }
-  .audit-panel input {
-    width: 100%; padding: 13px 14px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,0.12);
-    background: rgba(255,255,255,0.07); font-family: var(--font); font-size: 0.96rem; color: var(--white);
-  }
+  .audit-panel label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 6px; color: rgba(255,255,255,0.88); }
+  .audit-panel input { width: 100%; padding: 14px 15px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.07); font-size: 0.96rem; color: #fff; }
   .audit-panel input::placeholder { color: rgba(255,255,255,0.4); }
-  .audit-panel input:focus { outline: none; border-color: var(--red); background: rgba(255,255,255,0.1); }
-  .audit-panel .btn-vermilion { margin-top: 6px; padding: 16px; }
-  .audit-feedback { display: none; margin-top: 16px; padding: 16px 18px; border-radius: 14px; background: rgba(255,255,255,0.08); border-left: 4px solid var(--red); font-size: 0.92rem; line-height: 1.65; }
-  .audit-feedback strong { color: #fff; }
+  .audit-panel input:focus { outline: none; border-color: #5EA0FF; background: rgba(255,255,255,0.1); }
+  .audit-panel .btn-vermilion { width: 100%; margin-top: 6px; padding: 17px; }
+  .audit-feedback { display: none; margin-top: 16px; padding: 16px 18px; border-radius: 12px; background: rgba(255,255,255,0.08); border-left: 4px solid var(--mint); font-size: 0.92rem; line-height: 1.65; }
   .flash { animation: flash 1.2s ease; }
-  @keyframes flash { 0%, 40% { border-color: var(--red); background: rgba(216,67,43,0.18); } }
+  @keyframes flash { 0%, 40% { border-color: var(--mint); background: rgba(31,196,142,0.2); } }
 
-  footer { max-width: var(--max); margin: 0 auto; padding: 28px 20px 96px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.86rem; color: var(--soft); border-top: 1px solid var(--line); }
+  footer { background: #fff; border-top: 1px solid var(--line); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; padding-top: 44px; padding-bottom: 50px; }
+  .foot-brand { font-size: 1.8rem; font-weight: 900; letter-spacing: -0.06em; color: var(--navy); }
+  .foot-brand + p { font-size: 0.88rem; color: var(--soft); }
+  .foot-info { font-size: 0.9rem; color: var(--soft); display: grid; gap: 6px; justify-items: end; text-align: right; }
+  .foot-info a { color: var(--blue); font-weight: 800; text-decoration: none; }
+
+  /* 오른쪽 아래 AI 상담 단추 */
+  .ai-bot { position: fixed; right: 26px; bottom: 26px; z-index: 35; width: 76px; height: 76px; border-radius: 50%; background: linear-gradient(140deg, var(--blue), var(--violet)); color: #fff; display: grid; place-items: center; text-decoration: none; box-shadow: 0 18px 34px -14px rgba(21,101,240,0.9); animation: bob 3.6s ease-in-out infinite; }
+  .ai-bot svg { width: 34px; height: 34px; }
+  .ai-bot::after { content: ""; position: absolute; right: 4px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--mint); border: 3px solid #fff; }
+  .ai-bot span { position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); font-size: 0.72rem; font-weight: 900; background: var(--navy); padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  @keyframes bob { 50% { transform: translateY(-6px); } }
 
   .mobile-dock { display: none; }
 
-  @media (max-width: 900px) {
-    .nav-links a:not(.header-cta) { display: none; }
-    .hero-grid, .solution-grid, .visit-grid, .section-head { grid-template-columns: 1fr; }
-    .hero-grid { gap: 48px; }
-    .section-note { justify-self: start; }
-    .hero-media { max-width: 300px; }
-    .reel-side { right: -50px; }
-    .process { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 1100px) {
+    .float-card { left: -14px; width: 140px; }
   }
-  @media (max-width: 600px) {
-    section { padding: 68px 0; }
-    .brand-tag { display: none; }
-    .metric-strip, .form-row, .process { grid-template-columns: 1fr; }
-    #solutions { margin: 0 6px; border-radius: 26px; }
-    .solution-card { padding: 22px 18px; }
-    .audit-panel { padding: 28px 20px; }
-    .info-table th { width: 92px; padding-right: 8px; white-space: normal; }
-    .info-table th, .info-table td { padding: 14px 14px; }
-    .hero-media { max-width: 250px; margin-left: -40px; }
+  @media (max-width: 960px) {
+    .nav-links a:not(.header-cta) { display: none; }
+    .hero-grid, .flow-head, .solution-grid, .case-body, .visit-grid { grid-template-columns: minmax(0, 1fr); }
+    .svc-panel { position: relative; top: 0; }
+    .uc-grid { gap: 56px; grid-template-columns: minmax(0, 1fr); }
+    .ag-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .process { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 30px; }
+    .process::before, .process::after { display: none; }
+    .float-card { left: auto; right: -6px; bottom: -30px; }
+  }
+  @media (max-width: 640px) {
+    :root { --gutter: 18px; }
+    .brand-tag, .event-more { display: none; }
+    .header-inner { height: 64px; }
+    .nav-links .header-cta { padding: 9px 13px; font-size: 0.9rem; }
+    .event-bar .wrap { min-height: 50px; }
+    #statusText { white-space: normal; font-size: 0.86rem; }
+    .hero-brand { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .metric-strip { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .mock-body { grid-template-columns: 76px minmax(0, 1fr); min-height: 0; }
+    .mock-side span { font-size: 0.66rem; padding: 7px 6px; }
+    .mock-main { padding: 16px 14px; }
+    .mock-top .crumb { display: none; }
+    .steps4 { grid-template-columns: minmax(0, 1fr); }
+    .float-card { width: 116px; bottom: -40px; }
+    .ag-split { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .ag-grid { grid-template-columns: minmax(0, 1fr); }
+    .rows-head { display: none; }
+    .row { grid-template-columns: minmax(0, 1fr); padding: 22px 20px; gap: 14px; }
+    .row .sys::before, .eff::before { content: "↓"; left: 2px; }
+    .pain { padding: 30px 24px; }
+    .pain small { margin-top: 24px; }
+    .process { grid-template-columns: minmax(0, 1fr); }
+    .form-row { grid-template-columns: minmax(0, 1fr); }
+    .info-table th { width: 92px; white-space: normal; padding-right: 8px; }
+    .info-table th, .info-table td { padding: 14px; }
+    .foot-info { justify-items: start; text-align: left; }
+    .ai-bot { display: none; }
+    footer { padding-bottom: 80px; }
     .mobile-dock {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-      background: rgba(242,243,245,0.94); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.96); border-top: 1px solid var(--line);
     }
-    .mobile-dock a { padding: 14px 10px; border-radius: 12px; text-align: center; font-weight: 700; text-decoration: none; font-size: 0.96rem; }
-    .mobile-dock a:first-child { background: var(--white); color: var(--ink); border: 1.5px solid var(--line); }
-    .mobile-dock a:last-child { background: var(--red); color: var(--white); }
+    .mobile-dock a { padding: 14px 10px; border-radius: 10px; text-align: center; font-weight: 700; text-decoration: none; font-size: 0.96rem; }
+    .mobile-dock a:first-child { color: var(--ink); box-shadow: inset 0 0 0 1.5px #CBD3DF; }
+    .mobile-dock a:last-child { background: var(--blue); color: #fff; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .reel-bars i:nth-child(2)::after { animation: none; transform: scaleX(0.6); }
-    .flash { animation: none; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    .uc-photo { clip-path: none; }
+    .ag, .big .wd { opacity: 1; transform: none; }
+    .mock { transform: none; }
   }
 </style>
 </head>
 <body>
 
-  <header class="site-header">
+  <header class="site-header" id="siteHeader">
     <div class="header-inner">
       <a href="#" class="brand-lockup">
-        <span class="brand-mark" aria-hidden="true"></span>
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0B2448"/><path d="M9 10l7 6-7 6" fill="none" stroke="#1FC48E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 22h6" stroke="#5EA0FF" stroke-width="3" stroke-linecap="round"/></svg>
         <span class="brand-ko" id="navBrandKo">시그널랩 스튜디오</span>
-        <span class="brand-tag" id="navBrandTag">AI CONTENT & GROWTH</span>
+        <span class="brand-tag" id="navBrandTag">AX · ERP · CRM</span>
       </a>
       <nav class="nav-links" aria-label="주요 메뉴">
-        <a href="#solutions">AI 마케팅 패키지</a>
-        <a href="#audit">진행 방식 및 채널 진단</a>
-        <a href="#audit" class="header-cta">무료 채널 진단 신청</a>
+        <a href="#flow">우리 회사 AX</a>
+        <a href="#solutions">서비스 · 단가</a>
+        <a href="#cases">업종별 적용</a>
+        <a href="#faq">자주 묻는 질문</a>
+        <a href="#audit" class="header-cta">무료 진단 신청 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
       </nav>
     </div>
   </header>
 
+  <div class="event-bar" id="eventBar">
+    <div class="wrap">
+      <span class="event-pill">안내</span>
+      <div class="studio-status">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">AX 진단 · ERP 구축 · AI CRM 운영까지 한 팀이 직접 설계 · 월 단위 투명 정산</span>
+      </div>
+      <a href="#audit" class="event-more">자세히 보기 →</a>
+    </div>
+  </div>
+
   <main>
-    <!-- 1. 히어로 -->
-    <section class="hero">
+    <!-- 1. 첫 화면 -->
+    <section class="hero" id="hero">
       <div class="wrap hero-grid">
         <div>
-          <div class="studio-status">
-            <span class="status-dot" id="statusDot"></span>
-            <span id="statusText">생성형 AI 파이프라인 + 전문 디렉터 검수 · 월 단위 투명 정산제 운영</span>
+          <div class="hero-brand">
+            <span class="hero-word" id="heroWord">AX·ERP</span>
+            <span class="hero-word-sub" id="heroWordSub">AI가 결합된<b>맞춤형 업무 시스템</b></span>
           </div>
-          <h1 class="hero-title" id="heroTitle">기획부터 숏폼·광고 소재 제작까지, AI로 마케팅 속도와 효율을 바꿉니다</h1>
-          <p class="hero-desc" id="heroDesc">매장 사진 몇 장과 핵심 강점만 전달해 주세요. 생성형 AI 영상·카피 엔진과 퍼포먼스 마케터의 데이터 분석을 결합해 인스타그램 릴스, 유튜브 쇼츠, 네이버 플레이스 유입을 체계적으로 설계합니다.</p>
-
           <div class="metric-strip">
-            <div class="metric-cell"><div class="metric-label">초안 제작 리드타임</div><div class="metric-value" id="specSpeed">브리핑 후 48시간 내</div></div>
-            <div class="metric-cell"><div class="metric-label">평균 소재 생산량</div><div class="metric-value" id="specVolume">기존 대비 3.5배 확대</div></div>
-            <div class="metric-cell"><div class="metric-label">성과 리포팅</div><div class="metric-value" id="specReport">주간 전환 데이터 투명 공개</div></div>
+            <div class="metric-cell" style="--d:.15s"><div class="metric-label" id="specSpeedLabel"><b>속</b>도 · 첫 화면</div><div class="metric-value" id="specSpeed">진단 후 2주 내 첫 화면</div></div>
+            <div class="metric-cell" style="--d:.25s"><div class="metric-label" id="specVolumeLabel"><b>효</b>율 · 반복 업무</div><div class="metric-value" id="specVolume">반복 입력 업무 절반으로</div></div>
+            <div class="metric-cell" style="--d:.35s"><div class="metric-label" id="specReportLabel"><b>보</b>고 · 운영 현황</div><div class="metric-value" id="specReport">주간 운영 리포트 자동 발송</div></div>
           </div>
-
+          <h1 class="hero-title" id="heroTitle">고객 관리부터 업무 처리까지, AI가 연결해 일하는 회사로</h1>
+          <p class="hero-desc" id="heroDesc">흩어진 엑셀·메신저·장부를 하나의 ERP와 CRM으로 묶고, 문의 응대·자료 정리·보고서 초안은 AI가 먼저 처리합니다. 지금 일하는 방식 그대로 시작해 필요한 기능만 단계적으로 붙입니다.</p>
           <div class="hero-actions">
-            <a href="#audit" class="btn-vermilion">내 채널 · 매장 무료 진단 신청</a>
-            <a href="#solutions" class="btn-outline">AI 마케팅 패키지 · 단가 보기</a>
+            <a href="#solutions" class="btn-vermilion">서비스 · 단가 보기 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+            <a href="#audit" class="btn-outline">우리 회사 무료 AX 진단</a>
           </div>
+          <p class="hero-note" id="heroNote">새 프로그램을 배울 필요 없이, 하던 방식 그대로 시작합니다.</p>
         </div>
 
-        <div class="hero-media">
-          <div class="reel">
-            <div class="reel-bars" aria-hidden="true"><i></i><i></i><i></i></div>
-            <img id="heroImg" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" alt="데이터 기반 AI 마케팅 분석 및 콘텐츠 기획" />
-            <div class="hero-caption">
-              <span id="heroCaptionRight">불법 트래픽 · 어뷰징 0%</span>
-              <span id="heroCaptionLeft">AI 숏폼 스튜디오 · 멀티채널 퍼포먼스</span>
+        <div class="hero-media" id="heroMedia">
+          <div class="mock" id="mock">
+            <div class="mock-top"><span class="dots"><i></i><i></i><i></i></span><strong id="mockBrand">시그널랩 · AX</strong><span class="crumb">고객 접점 → CRM → ERP → 리포트</span><span class="ai">✦ AI 도우미</span></div>
+            <div class="mock-body">
+              <div class="mock-side" id="mockSide"><span class="on">고객 접점</span><span>CRM</span><span>ERP</span><span>리포트</span><span>AI 도우미</span></div>
+              <div class="mock-main">
+                <h4 id="mockTitle">고객 접점</h4>
+                <p id="mockSub">홈페이지·카카오톡·전화 문의를 한곳으로 모읍니다.</p>
+                <div class="steps4" id="mockSteps">
+                  <div class="st"><b><em>01</em>고객 접점</b><small>문의 수집</small></div>
+                  <div class="st"><b><em>02</em>CRM</b><small>고객 이력</small></div>
+                  <div class="st"><b><em>03</em>ERP</b><small>주문 · 재고 · 정산</small></div>
+                  <div class="st"><b><em>04</em>AI 리포트</b><small>요약 · 알림</small></div>
+                </div>
+                <table class="mock-table"><thead><tr><th>연결된 업무 자료</th><th>상태</th></tr></thead>
+                  <tbody id="mockRows"><tr><td>홈페이지 견적 문의 → CRM 등록</td><td>연결</td></tr><tr><td>주문서 → ERP 재고 차감</td><td class="wait">정리 중</td></tr><tr><td>주간 매출 요약 → 대표 알림</td><td class="wait">정리 중</td></tr></tbody>
+                </table>
+              </div>
             </div>
           </div>
-          <div class="reel-side" aria-hidden="true">
-            <span><svg viewBox="0 0 24 24" fill="#D8432B"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.3 1.1 4.1 2.3h3C14.3 6.1 15.6 5 17.6 5 21 5 23.1 8.4 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg></span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="#1A1D26" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="#1A1D26" stroke-width="2" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></span>
+          <div class="float-card" id="floatCard">
+            <div class="ph"><img id="heroImg" src="https://images.unsplash.com/photo-1637249769470-3c4f4506a263?auto=format&fit=crop&w=600&q=80" alt="노트북으로 업무를 보는 사람" /></div>
+            <div class="hero-caption">
+              <span id="heroCaptionRight">원본 데이터 100% 고객 소유</span>
+              <span id="heroCaptionLeft">AX 진단 · ERP · AI CRM</span>
+            </div>
           </div>
+          <div class="mock-cap"><strong><span id="mockCapBrand">시그널랩</span><small>직접 설계 · 개발</small></strong><p>필요한 Web · CRM · ERP를 만듭니다</p></div>
+          <div class="mock-tabs" id="mockTabs"><span class="on"><i></i>고객 Web</span><span><i></i>CRM · ERP</span><span><i></i>AI 도우미</span></div>
         </div>
       </div>
     </section>
 
-    <!-- 2. 패키지 -->
-    <section id="solutions">
+    <!-- 2. 반복은 시스템이 -->
+    <section id="flow" class="sec">
       <div class="wrap">
-        <div class="section-head">
-          <h2 class="section-title">AI 마케팅 솔루션 및 패키지</h2>
-          <p class="section-note" id="solutionNote">장기 약정 위약금 없이 1개월 단위 테스트 운영 후 성과에 따라 연장하실 수 있습니다.</p>
+        <div class="flow-head">
+          <div>
+            <p class="kicker"><b>AX</b> 업무 전환 · 빠르고 편한 업무 처리</p>
+            <h2 class="big" data-words>반복은 시스템이,<br/><span class="hl">결정은 대표님이.</span></h2>
+          </div>
+          <p class="lead"><b>기록하고, 연결하고, AI와 함께 처리하는 ERP · CRM.</b>매일 반복되는 입력·정리·안내·집계는 시스템에 맡깁니다. 홈페이지 · 고객관리 · 주문 · 재고 · 알림 · AI 중 그 회사에 필요한 것만 넣습니다.</p>
         </div>
+        <div class="uc-grid" id="ucGrid"></div>
+      </div>
+    </section>
 
-        <div class="filter-bar" role="tablist" aria-label="AI 마케팅 분야 분류">
-          <button class="filter-btn active" role="tab" aria-selected="true" data-category="all">전체 패키지</button>
-          <button class="filter-btn" role="tab" aria-selected="false" data-category="shortform">AI 숏폼 · 릴스 · 쇼츠</button>
-          <button class="filter-btn" role="tab" aria-selected="false" data-category="performance">메타 · 검색 퍼포먼스 광고</button>
-          <button class="filter-btn" role="tab" aria-selected="false" data-category="local">네이버 플레이스 · 브랜드 콘텐츠</button>
+    <!-- 3. AI가 먼저 해 둡니다 -->
+    <section id="agents" class="sec">
+      <div class="wrap">
+        <p class="kicker">AI와 함께하는 업무 · 실제로는 이렇게 돕습니다</p>
+        <h2 class="big" data-words>AI가 먼저 해 둡니다.</h2>
+        <p class="lead">읽고, 찾고, 정리하고, 초안을 쓰는 일은 AI가 합니다. 담당자는 확인하고 보내기만 하면 됩니다.</p>
+        <div class="ag-split"><div><b>정해진 처리는 시스템이</b>주문 · 결제 · 재고 · 알림</div><div><b>읽고 정리하는 일은 AI가</b>문의 이해 · 자료 검색 · 답변 초안</div></div>
+        <div class="ag-grid" id="agGrid"></div>
+        <p class="ag-rule"><b>AI 운영 원칙</b>필요한 정보와 초안은 AI가 준비하고, 중요한 판단과 실행은 담당자가 확인합니다.</p>
+      </div>
+    </section>
+
+    <!-- 4. 서비스 -->
+    <section id="solutions" class="sec">
+      <div class="wrap">
+        <p class="ghost-label">AX Services</p>
+        <h2 class="big" data-words>진단부터 운영까지,<br/>AX 전 과정을 함께합니다</h2>
+        <div class="filter-bar" role="tablist" aria-label="서비스 분야 분류">
+          <button class="filter-btn active" role="tab" aria-selected="true" data-category="all">전체 서비스</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="local"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M3 8h14M8 8v9"/></svg><span>AX · ERP 자동화</span></button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="performance"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="3"/><path d="M2 17c0-3 2.2-5 5-5s5 2 5 5M13 4a3 3 0 0 1 0 6M15 12c2 .6 3 2.4 3 5"/></svg><span>CRM · 고객 관리</span></button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-category="shortform"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2" width="10" height="16" rx="2"/><path d="M9 8l3 2-3 2z" fill="currentColor"/></svg><span>AI 콘텐츠 · 마케팅</span></button>
         </div>
-
         <div class="solution-grid" id="solutionGrid"></div>
+        <p class="section-note" id="solutionNote">장기 약정 위약금 없이 1개월 단위로 운영하고, 성과를 보고 연장하실 수 있습니다.</p>
       </div>
     </section>
 
-    <!-- 3. 운영 프로세스 + 무료 채널 진단 -->
-    <section id="audit">
+    <!-- 5. 업종별 적용 -->
+    <section id="cases" class="sec">
       <div class="wrap">
-        <div class="section-head">
-          <h2 class="section-title">운영 프로세스 및 무료 채널 진단</h2>
-          <p class="section-note">현재 운영 중인 인스타그램·스마트플레이스·자사몰 주소를 남겨주시면 개선 포인트를 정리해 드립니다.</p>
-        </div>
+        <p class="ghost-label">Use Cases</p>
+        <h2 class="big" data-words>업종 · 업무별로<br/>이렇게 적용합니다</h2>
+        <div class="case-tabs" id="caseTabs" role="tablist" aria-label="업종 선택"></div>
+        <div id="caseBody"></div>
+        <p class="case-note">적용 예시이며, 실제 과제는 진단 단계에서 함께 정합니다.</p>
+      </div>
+    </section>
 
+    <!-- 6. 진행 절차 -->
+    <section id="process" class="sec" style="padding-bottom:clamp(70px,8vw,100px)">
+      <div class="wrap">
+        <p class="ghost-label">Process</p>
+        <h2 class="big" data-words>이렇게 진행합니다</h2>
         <ol class="process" id="processSteps" aria-label="진행 절차"></ol>
+      </div>
+    </section>
 
+    <!-- 7. 자주 묻는 질문 -->
+    <section id="faq" class="sec">
+      <div class="wrap">
+        <p class="ghost-label">FAQ</p>
+        <h2 class="big" data-words>자주 묻는 질문</h2>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <section style="padding-bottom:clamp(70px,8vw,100px)">
+      <div class="wrap">
+        <div class="cta-card" id="ctaCard">
+          <div>
+            <small>시작 단계 · 무료 AX 진단</small>
+            <h2>어디서부터 바꿀지 모르겠다면, 진단부터.</h2>
+            <p>지금 쓰는 채널과 업무 흐름을 알려 주시면 ERP · CRM · AI 중 먼저 바꿀 곳과 순서를 정리해 드립니다.</p>
+          </div>
+          <a href="#audit" class="btn-vermilion">무료 AX 진단 시작 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. 운영 안내 + 무료 진단 -->
+    <section id="audit" class="sec">
+      <div class="wrap">
+        <div class="audit-head">
+          <h2 class="big" data-words>무료 진단 · 맞춤 견적 신청</h2>
+          <p>지금 쓰는 홈페이지 · 고객관리 엑셀 · 주문 채널을 알려 주시면 개선 포인트와 견적을 정리해 드립니다.</p>
+        </div>
         <div class="visit-grid">
           <div>
             <table class="info-table">
               <tbody>
-                <tr class="hidden" id="processRow"><th>진행 절차</th><td id="infoProcess">① 채널·경쟁사 AI 진단 → ② 타깃 카피·콘티 설계 → ③ AI 생성 및 디자이너 후반 보정 → ④ 발행 및 광고 효율 최적화</td></tr>
-                <tr><th>활용 AI 엔진</th><td id="infoStack">Claude·GPT 카피라이팅, Runway·Kling AI 영상 생성, Adobe Premiere·After Effects 후반 편집</td></tr>
-                <tr><th>원본 소유권</th><td id="infoOwnership">제작 완료된 모든 영상·이미지·랜딩페이지 원본 파일은 100% 고객사 귀속</td></tr>
-                <tr><th>적합 업종</th><td id="infoTargets">요식업·카페, 뷰티·패션, 병의원·학원, B2B 제조·건축·전문직 로컬 및 온라인 브랜드</td></tr>
-                <tr><th>스튜디오 직통</th><td><a id="infoPhoneLink" href="tel:02-6952-8840" style="color:inherit; font-weight:800;">02-6952-8840</a></td></tr>
+                <tr class="hidden" id="processRow"><th>진행 절차</th><td id="infoProcess">① 업무 흐름 · 데이터 AX 진단 → ② ERP · CRM 화면 설계 → ③ 구축 및 AI 자동화 연결 → ④ 직원 교육 · 운영 개선</td></tr>
+                <tr><th>활용 기술</th><td id="infoStack">Claude · GPT 업무 에이전트, 카카오 알림톡 · 네이버 연동, 클라우드 ERP · CRM 맞춤 개발</td></tr>
+                <tr><th>데이터 소유권</th><td id="infoOwnership">구축한 시스템의 고객 · 주문 · 매출 데이터와 원본 파일은 100% 고객사 소유</td></tr>
+                <tr><th>적합 업종</th><td id="infoTargets">요식업 · 카페, 유통 · 쇼핑몰, 병의원 · 학원, 제조 · 건설 · 전문직 중소기업</td></tr>
+                <tr><th>직통 전화</th><td><a id="infoPhoneLink" href="tel:02-6952-8840">02-6952-8840</a></td></tr>
                 <tr><th>제안서 메일</th><td id="infoEmail" style="font-weight:700;">hello@signallab-studio.kr</td></tr>
                 <tr><th>오피스 위치</th><td id="infoAddress">서울특별시 마포구 양화로 161, 6층 (홍대입구역 2번 출구 도보 3분)</td></tr>
               </tbody>
@@ -322,23 +605,22 @@
           </div>
 
           <div class="audit-panel">
-            <h3>무료 마케팅 채널 진단 · 맞춤 견적 신청</h3>
-            <p>업종과 현재 운영 중인 채널 링크를 남겨주시면 AI 진단 리포트와 제안서를 보내드립니다.</p>
-
+            <h3>무료 AX 진단 · 맞춤 견적 신청</h3>
+            <p>업종과 지금 쓰는 채널 · 도구를 남겨 주시면 진단 리포트와 제안서를 보내 드립니다.</p>
             <form id="mktForm">
               <div class="form-row">
                 <div class="form-group">
-                  <label for="selectedSolution">관심 AI 마케팅 패키지</label>
-                  <input type="text" id="selectedSolution" placeholder="예: AI 숏폼 월 12편 정기 패키지" required />
+                  <label for="selectedSolution">관심 서비스</label>
+                  <input type="text" id="selectedSolution" placeholder="예: 맞춤형 ERP 구축" required />
                 </div>
                 <div class="form-group">
                   <label for="businessType">업종 / 지역</label>
-                  <input type="text" id="businessType" placeholder="예: 분당 정자동 프리미엄 헤어살롱" required />
+                  <input type="text" id="businessType" placeholder="예: 분당 정자동 식자재 유통" required />
                 </div>
               </div>
               <div class="form-group">
-                <label for="channelUrl">현재 운영 중인 SNS · 플레이스 · 홈페이지 주소</label>
-                <input type="text" id="channelUrl" placeholder="예: instagram.com/brand 또는 네이버 플레이스 상호명" required />
+                <label for="channelUrl">지금 쓰는 홈페이지 · 쇼핑몰 · 관리 도구</label>
+                <input type="text" id="channelUrl" placeholder="예: 자사몰 주소, 엑셀로 고객 관리 중" required />
               </div>
               <div class="form-row">
                 <div class="form-group">
@@ -350,9 +632,8 @@
                   <input type="tel" id="clientPhone" placeholder="010-0000-0000" required />
                 </div>
               </div>
-              <button type="submit" class="btn-vermilion" style="width:100%;">무료 채널 진단 신청 내용 정리하기</button>
+              <button type="submit" class="btn-vermilion">진단 신청 내용 정리하기</button>
             </form>
-
             <div class="audit-feedback" id="mktFeedback" role="status"></div>
           </div>
         </div>
@@ -361,41 +642,57 @@
   </main>
 
   <footer>
-    <span id="footerBizInfo">시그널랩 스튜디오(주) · 대표 디렉터 신의현 · 사업자등록번호 312-86-90123</span>
-    <span>© 2026 SignalLab AI Marketing Studio. All rights reserved.</span>
+    <div class="wrap foot">
+      <div>
+        <div class="foot-brand" id="footBrand">시그널랩 스튜디오</div>
+        <p id="footTag">AX · ERP · CRM · AI와 함께하는 업무</p>
+      </div>
+      <div class="foot-info">
+        <span><a href="#audit">상담 문의 →</a></span>
+        <span id="footerBizInfo">시그널랩 스튜디오(주) · 대표 디렉터 신의현 · 사업자등록번호 312-86-90123</span>
+        <span id="copyText">© 2026 시그널랩 스튜디오</span>
+      </div>
+    </div>
   </footer>
 
+  <a href="#audit" class="ai-bot" aria-label="AI 상담 신청"><svg viewBox="0 0 34 34" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="6" y="10" width="22" height="16" rx="6"/><path d="M17 5v5M12 17v2M22 17v2M13 22h8"/></svg><span>AI 상담</span></a>
+
   <div class="mobile-dock">
-    <a id="mobileCallBtn" href="tel:02-6952-8840">디렉터 직통 전화</a>
-    <a href="#audit">무료 채널 진단</a>
+    <a id="mobileCallBtn" href="tel:02-6952-8840">직통 전화</a>
+    <a href="#audit">무료 AX 진단</a>
   </div>
 
 <script>
   /* ==========================================================================
-     [AI 마케팅 에이전시 · 크리에이터 대표님 전용 커스터마이징 구역]
-     아래 따옴표("") 안의 텍스트, 패키지 단가, 연락처만 수정하면 전체가 자동 반영됩니다.
+     [AX · ERP · CRM 업무 자동화 · AI 마케팅 대표님 전용 커스터마이징 구역]
+     아래 따옴표("") 안의 텍스트, 서비스 단가, 연락처만 수정하면 전체가 자동 반영됩니다.
      ========================================================================== */
   const AI_MKT_CONFIG = {
     brandKo: "시그널랩 스튜디오",
-    brandTag: "AI CONTENT & GROWTH",
+    brandTag: "AX · ERP · CRM",
     isAcceptingProjects: true,
-    statusMessage: "생성형 AI 파이프라인 + 전문 디렉터 검수 · 월 단위 투명 정산제 운영",
+    statusMessage: "AX 진단 · ERP 구축 · AI CRM 운영까지 한 팀이 직접 설계 · 월 단위 투명 정산",
 
-    heroTitle: "기획부터 숏폼·광고 소재 제작까지, AI로 마케팅 속도와 효율을 바꿉니다",
-    heroDesc: "매장 사진 몇 장과 핵심 강점만 전달해 주세요. 생성형 AI 영상·카피 엔진과 퍼포먼스 마케터의 데이터 분석을 결합해 인스타그램 릴스, 유튜브 쇼츠, 네이버 플레이스 유입을 체계적으로 설계합니다.",
-    specSpeed: "브리핑 후 48시간 내",
-    specVolume: "기존 대비 3.5배 확대",
-    specReport: "주간 전환 데이터 투명 공개",
+    heroTitle: "고객 관리부터 업무 처리까지, AI가 연결해 일하는 회사로",
+    heroDesc: "흩어진 엑셀·메신저·장부를 하나의 ERP와 CRM으로 묶고, 문의 응대·자료 정리·보고서 초안은 AI가 먼저 처리합니다. 지금 일하는 방식 그대로 시작해 필요한 기능만 단계적으로 붙입니다.",
+    specSpeed: "진단 후 2주 내 첫 화면",
+    specVolume: "반복 입력 업무 절반으로",
+    specReport: "주간 운영 리포트 자동 발송",
 
-    heroImageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
-    heroCaptionLeft: "AI 숏폼 스튜디오 · 멀티채널 퍼포먼스",
-    heroCaptionRight: "불법 트래픽 · 어뷰징 0%",
+    heroImageUrl: "https://images.unsplash.com/photo-1637249769470-3c4f4506a263?auto=format&fit=crop&w=900&q=80",
+    heroCaptionLeft: "AX 진단 · ERP · AI CRM",
+    heroCaptionRight: "원본 데이터 100% 고객 소유",
 
-    solutionNote: "장기 약정 위약금 없이 1개월 단위 테스트 운영 후 성과에 따라 연장하실 수 있습니다.",
-    process: "① 채널·경쟁사 AI 진단 → ② 타깃 카피·콘티 설계 → ③ AI 생성 및 디자이너 후반 보정 → ④ 발행 및 광고 효율 최적화",
-    stack: "Claude·GPT 카피라이팅, Runway·Kling AI 영상 생성, Adobe Premiere·After Effects 후반 편집",
-    ownership: "제작 완료된 모든 영상·이미지·랜딩페이지 원본 파일은 100% 고객사 귀속",
-    targets: "요식업·카페, 뷰티·패션, 병의원·학원, B2B 제조·건축·전문직 로컬 및 온라인 브랜드",
+    // 첫 화면 큰 글자와 옆 설명 (선택)
+    heroWord: "AX·ERP",
+    heroWordSub: "AI가 결합된|맞춤형 업무 시스템",
+    heroNote: "새 프로그램을 배울 필요 없이, 하던 방식 그대로 시작합니다.",
+
+    solutionNote: "장기 약정 위약금 없이 1개월 단위로 운영하고, 성과를 보고 연장하실 수 있습니다.",
+    process: "① 업무 흐름 · 데이터 AX 진단 → ② ERP · CRM 화면 설계 → ③ 구축 및 AI 자동화 연결 → ④ 직원 교육 · 운영 개선",
+    stack: "Claude · GPT 업무 에이전트, 카카오 알림톡 · 네이버 연동, 클라우드 ERP · CRM 맞춤 개발",
+    ownership: "구축한 시스템의 고객 · 주문 · 매출 데이터와 원본 파일은 100% 고객사 소유",
+    targets: "요식업 · 카페, 유통 · 쇼핑몰, 병의원 · 학원, 제조 · 건설 · 전문직 중소기업",
     phone: "02-6952-8840",
     email: "hello@signallab-studio.kr",
     address: "서울특별시 마포구 양화로 161, 6층 (홍대입구역 2번 출구 도보 3분)",
@@ -403,180 +700,414 @@
     kakaoMapUrl: "https://map.kakao.com",
     footerText: "시그널랩 스튜디오(주) · 대표 디렉터 신의현 · 사업자등록번호 312-86-90123",
 
-    // AI 마케팅 패키지 리스트 (category: "shortform" | "performance" | "local")
+    // 서비스 분야 이름 (선택 · 키는 그대로 두세요)
+    categoryLabels: { local: "AX · ERP 자동화", performance: "CRM · 고객 관리", shortform: "AI 콘텐츠 · 마케팅" },
+
+    // 서비스 · 단가 리스트 (category: "local" | "performance" | "shortform")
     solutions: [
       {
-        category: "shortform",
-        code: "PKG-01 · AI SHORT-FORM",
-        priceTag: "월 99만원 (VAT 별도)",
-        title: "인스타 릴스 · 유튜브 쇼츠 AI 정기 제작 패키지",
-        desc: "매장·제품 원본 사진과 짧은 스마트폰 영상만 보내주시면 AI 모션 연출, 성우 내레이션, 자막 디자인을 결합한 고전환 숏폼을 매주 정기 납품합니다.",
-        output: "월 12편 제작 (주 3회 업로드 규격 · 썸네일 포함)",
-        cycle: "자료 전달 후 48시간 내 1차 시안 공유",
-        bestFor: "음식점, 카페, 뷰티 살롱, 패션 브랜드, 숙박·레저"
+        category: "local",
+        code: "AX Diagnosis",
+        priceTag: "1회 200만원 (VAT 별도)",
+        title: "AX 진단 · 업무 자동화 로드맵",
+        desc: "대표·직원 인터뷰와 실제 업무 자료를 보고, 어떤 일을 시스템과 AI에 맡길지 우선순위를 정합니다. 바로 줄일 수 있는 반복 업무부터 순서대로 정리합니다.",
+        output: "업무 흐름도, 자동화 우선순위표, 3개월 실행 로드맵",
+        cycle: "계약 후 2주 내 진단 리포트 전달",
+        bestFor: "엑셀 · 메신저로 업무를 나눠 하는 직원 5~50명 규모 회사"
+      },
+      {
+        category: "local",
+        code: "Custom ERP",
+        priceTag: "구축 900만원부터",
+        title: "맞춤형 ERP 구축 (주문 · 재고 · 정산)",
+        desc: "주문 접수부터 출고, 재고, 거래처 정산, 장부까지 한 화면에서 관리하도록 회사 업무에 맞춰 만듭니다. 직원은 휴대폰 앱으로, 대표는 대시보드로 확인합니다.",
+        output: "관리자 ERP, 직원용 모바일 앱, 매출 · 재고 대시보드",
+        cycle: "설계 2주 · 구축 6~8주 · 안정화 4주",
+        bestFor: "유통 · 쇼핑몰, 식자재, 제조 · 부품, 프랜차이즈 본사"
       },
       {
         category: "performance",
-        code: "PKG-02 · AD CREATIVE & ROAS",
+        code: "AI CRM",
+        priceTag: "월 120만원 (VAT 별도)",
+        title: "AI CRM · 고객 응대 자동화",
+        desc: "홈페이지 · 카카오톡 · 전화 문의를 고객 카드 하나로 모으고, AI가 문의 내용을 정리해 답변 초안과 다음 연락 일정을 제안합니다. 놓치는 상담이 줄어듭니다.",
+        output: "고객 통합 CRM, AI 상담 요약 · 답변 초안, 재방문 알림 자동화",
+        cycle: "2주 세팅 후 월간 운영 · 개선",
+        bestFor: "병의원 · 학원, 인테리어 · 건축, 상담 신청형 B2B 서비스"
+      },
+      {
+        category: "performance",
+        code: "CRM Growth",
         priceTag: "월 130만원 + 광고비 실비",
-        title: "AI 다변량 광고 소재 테스트 & 메타·구글 퍼포먼스",
-        desc: "하나의 상품으로 10가지 이상의 AI 후킹 카피와 이미지·영상 베리에이션을 빠르게 생성하여 클릭률(CTR)과 전환 단가(CPA)가 가장 좋은 소재에 예산을 집중합니다.",
-        output: "월 20종 광고 소재 제작 + 매체 세팅 및 주간 성과 리포트",
-        cycle: "주 1회 소재 교체 및 타깃 모수 최적화",
-        bestFor: "자사몰 커머스, 온라인 강의, B2B 상담 신청형 서비스"
+        title: "CRM 연동 퍼포먼스 광고 · 재구매 캠페인",
+        desc: "광고로 들어온 고객이 실제 계약 · 구매까지 이어졌는지 CRM 데이터로 확인하고, 재구매 가능성이 높은 고객에게 알림톡 · 문자 캠페인을 자동으로 보냅니다.",
+        output: "광고 → 상담 → 계약 전환 리포트, 고객 등급별 자동 캠페인",
+        cycle: "주 1회 소재 · 타깃 최적화, 월간 성과 리뷰",
+        bestFor: "자사몰 커머스, 온라인 강의, 반복 구매가 있는 매장"
       },
       {
-        category: "local",
-        code: "PKG-03 · LOCAL & CONTENT",
-        priceTag: "월 75만원 (VAT 별도)",
-        title: "네이버 플레이스 · 브랜드 블로그 AI 콘텐츠 세팅",
-        desc: "지역 핵심 검색 키워드 분석을 바탕으로 고객이 신뢰할 수 있는 정보형 브랜드 블로그 원고, AI 고화질 이미지 보정, 플레이스 소식·쿠폰 자동화 세팅을 지원합니다.",
-        output: "월 8건 브랜드 원고 + 플레이스 대표 이미지·메뉴판 리뉴얼",
-        cycle: "주 2회 정기 발행 및 월간 유입 키워드 분석",
-        bestFor: "병의원, 학원, 인테리어·건축, 지역 기반 전문 서비스"
-      },
-      {
-        category: "local",
-        code: "PKG-04 · AI WORKFLOW SETUP",
-        priceTag: "1회 구축 150만원",
-        title: "사내 마케팅팀 · 1인 대표 맞춤형 AI 자동화 구축",
-        desc: "외주 대행에 의존하지 않고 대표님과 직원이 직접 홍보 영상·카드뉴스·리뷰 답글·모바일 초대장을 10분 만에 만들 수 있도록 전용 AI 프롬프트와 템플릿을 세팅해 드립니다.",
-        output: "업종 맞춤형 AI 프롬프트 키트 + 1:1 실무 워크숍 2회",
-        cycle: "계약 후 2주 내 구축 및 실무 교육 완료",
-        bestFor: "자체 마케팅 역량을 내재화하려는 중소기업 · 소상공인"
+        category: "shortform",
+        code: "AI Content",
+        priceTag: "월 99만원 (VAT 별도)",
+        title: "AI 숏폼 · 브랜드 콘텐츠 정기 제작",
+        desc: "매장 · 제품 사진과 짧은 영상만 보내 주시면 AI 연출과 디자이너 보정으로 릴스 · 쇼츠 · 블로그 원고를 매주 만들어 드립니다. CRM 고객 반응과 함께 성과를 봅니다.",
+        output: "월 12편 숏폼 + 블로그 원고 4건",
+        cycle: "자료 전달 후 48시간 내 1차 시안",
+        bestFor: "음식점 · 카페, 뷰티 · 패션, 숙박 · 레저"
       }
+    ],
+
+    // 업무 장면 2가지 (선택)
+    useCases: [
+      { label: "소상공인 ERP", title: "주문부터 배송, 장부까지 한 번에.", desc: "반복되는 주문 업무를 연결하고, 대표는 필요한 현황만 확인합니다.", flow: ["주문 · 결제", "출고 · 배송", "재고 · 장부"], arrow: "→", image: "https://images.unsplash.com/photo-1449247666642-264389f5f5b1?auto=format&fit=crop&w=1200&q=80" },
+      { label: "기업 CRM", title: "고객의 질문부터 직원의 처리까지.", desc: "고객 접점과 내부 업무, 현장 처리를 하나의 시스템으로 연결합니다.", flow: ["홈페이지 + AI 상담", "CRM + AI 비서", "직원 앱"], arrow: "⇄", image: "https://images.unsplash.com/photo-1707157284454-553ef0a4ed0d?auto=format&fit=crop&w=1200&q=80" }
+    ],
+
+    // AI 도우미 4가지 (선택)
+    agents: [
+      { title: "AI 메일 도우미", sub: "이메일 자동화", desc: "문의 정리부터 답변 초안까지", image: "https://images.unsplash.com/photo-1558959355-d9922ff0b767?auto=format&fit=crop&w=800&q=80" },
+      { title: "AI 상담 직원", sub: "홈페이지 · 카카오톡 상담", desc: "고객의 질문을 다음 안내로", image: "https://images.unsplash.com/photo-1563986768817-257bf91c5753?auto=format&fit=crop&w=800&q=80" },
+      { title: "AI 교육 도우미", sub: "직원 교육", desc: "회사 매뉴얼로 배우는 업무", image: "https://images.unsplash.com/photo-1532619675605-1ede6c2ed2b0?auto=format&fit=crop&w=800&q=80" },
+      { title: "AI 업무 비서", sub: "ERP 업무 조회", desc: "지금 할 일을 빠르게 확인", image: "https://images.unsplash.com/photo-1637249769470-3c4f4506a263?auto=format&fit=crop&w=800&q=80" }
+    ],
+
+    // 업종별 적용 예시 (선택)
+    cases: [
+      { name: "고객 서비스", pain: "문의는 밤낮없이 들어오는데, 응대할 사람과 시간은 한정되어 있습니다.", channels: ["웹 채팅", "카카오톡", "이메일", "전화"],
+        rows: [{ task: "24시간 고객 응대와 상담 이력 자동 기록", systems: ["상담 시스템", "CRM"], effect: "야간 · 주말 포함 즉시 응대" },
+               { task: "문의 내용 기반 맞춤 상품 · 서비스 추천", systems: ["CRM", "상품 DB"], effect: "추천 기반 전환 확대" },
+               { task: "A/S 접수 안내와 담당자 연결 시 대화 요약 전달", systems: ["A/S 관리", "ERP"], effect: "반복 상담 감소" }] },
+      { name: "유통 · 쇼핑몰", pain: "주문 채널은 늘어나는데 재고와 출고는 아직 엑셀로 맞추고 있습니다.", channels: ["자사몰", "스마트스토어", "전화 주문"],
+        rows: [{ task: "여러 채널 주문을 한 화면으로 자동 수집", systems: ["쇼핑몰 연동", "ERP"], effect: "주문 누락 0건 목표" },
+               { task: "재고 부족 상품 자동 알림과 발주서 초안", systems: ["ERP", "거래처 DB"], effect: "품절 · 과재고 감소" },
+               { task: "재구매 주기 고객에게 알림톡 자동 발송", systems: ["CRM", "알림톡"], effect: "재구매율 개선" }] },
+      { name: "제조", pain: "견적 · 생산 · 납기 정보가 사람마다 흩어져 있어 확인에 시간이 걸립니다.", channels: ["이메일 RFQ", "전화", "현장"],
+        rows: [{ task: "견적 요청 사양을 표준과 비교한 검토표 작성", systems: ["ERP", "제품 사양서"], effect: "견적 회신 시간 단축" },
+               { task: "작업 지시 · 생산 실적을 모바일로 기록", systems: ["직원 앱", "ERP"], effect: "실시간 공정 현황" },
+               { task: "거래처별 납기 · 미수금 주간 요약 보고", systems: ["ERP", "AI 리포트"], effect: "대표 보고 자동화" }] },
+      { name: "병의원 · 학원", pain: "예약 · 상담 · 재방문 안내를 직원이 일일이 전화로 하고 있습니다.", channels: ["네이버 예약", "카카오톡", "전화"],
+        rows: [{ task: "예약 · 상담 신청을 고객 카드로 자동 정리", systems: ["예약 연동", "CRM"], effect: "상담 누락 방지" },
+               { task: "방문 후 맞춤 안내 · 후기 요청 자동 발송", systems: ["CRM", "알림톡"], effect: "재방문 · 후기 증가" },
+               { task: "자주 묻는 질문 AI 응대와 직원 연결", systems: ["AI 상담", "상담 이력"], effect: "전화 응대 부담 감소" }] }
+    ],
+
+    // 자주 묻는 질문 (선택)
+    faq: [
+      { q: "AX(AI 전환)는 무엇인가요?", a: "AI와 시스템으로 회사의 반복 업무 방식을 바꾸는 일입니다. 새 프로그램을 들이는 것보다, 지금 하는 일 중 어디를 맡길지 정하는 것부터 시작합니다." },
+      { q: "지금 쓰는 엑셀 · 쇼핑몰 · ERP와 연동할 수 있나요?", a: "네. 기존 엑셀 자료를 옮겨 오고, 쇼핑몰 · 네이버 · 카카오 · 기존 ERP와 연동하는 방식으로 하던 일을 끊지 않고 전환합니다." },
+      { q: "ERP와 CRM은 꼭 같이 해야 하나요?", a: "아닙니다. 고객 관리가 급하면 CRM부터, 주문 · 재고가 급하면 ERP부터 시작하고 필요할 때 연결합니다." },
+      { q: "작은 매장도 도입할 수 있나요?", a: "규모보다 일이 얼마나 반복되는지가 중요합니다. 1인 매장은 주문 · 예약 · 고객 알림처럼 꼭 필요한 기능만 넣어 가볍게 시작합니다." },
+      { q: "데이터 보안과 비용은 어떻게 관리하나요?", a: "고객 데이터는 고객사 계정에 저장하고 접근 권한을 직원별로 나눕니다. AI 사용료는 월별로 투명하게 정산합니다." }
     ]
   };
 
   /* ==========================================================================
      화면 자동 반영 스크립트 (수정 불필요)
      ========================================================================== */
+  const M = AI_MKT_CONFIG;
   const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
-  document.title = `${AI_MKT_CONFIG.brandKo} — AI 콘텐츠 자동화 및 퍼포먼스 마케팅`;
-  $("navBrandKo").textContent = AI_MKT_CONFIG.brandKo;
-  $("navBrandTag").textContent = AI_MKT_CONFIG.brandTag;
+  const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const hideIf = (el, cond) => { if (el) el.style.display = cond ? "none" : ""; };
-  hideIf($("navBrandTag"), !AI_MKT_CONFIG.brandTag);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const noImg = (root) => root.querySelectorAll("img").forEach(img => img.addEventListener("error", () => { img.style.visibility = "hidden"; }, { once: true }));
+  const U = (id, w = 800) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
+  const pick = (v, def) => v === undefined ? def : v;
+  const LABEL = Object.assign({ local: "AX · ERP 자동화", performance: "CRM · 고객 관리", shortform: "AI 콘텐츠 · 마케팅" }, M.categoryLabels || {});
 
-  if (!AI_MKT_CONFIG.isAcceptingProjects) $("statusDot").classList.add("standby");
-  $("statusText").textContent = AI_MKT_CONFIG.statusMessage;
+  document.title = `${M.brandKo} — AX · ERP · CRM 업무 자동화`;
+  $("navBrandKo").textContent = M.brandKo;
+  $("navBrandTag").textContent = M.brandTag || "";
+  hideIf($("navBrandTag"), !M.brandTag);
+  ["mockBrand"].forEach(id => $(id).textContent = `${M.brandKo} · AX`);
+  $("mockCapBrand").textContent = M.brandKo;
+  $("footBrand").textContent = M.brandKo;
+  $("footTag").textContent = M.brandTag ? `${M.brandTag} · AI와 함께하는 업무` : "AI와 함께하는 업무";
+  $("copyText").textContent = `© ${new Date().getFullYear()} ${M.brandKo}`;
 
-  $("heroTitle").textContent = AI_MKT_CONFIG.heroTitle;
-  $("heroDesc").textContent = AI_MKT_CONFIG.heroDesc;
-  $("specSpeed").textContent = AI_MKT_CONFIG.specSpeed;
-  $("specVolume").textContent = AI_MKT_CONFIG.specVolume;
-  $("specReport").textContent = AI_MKT_CONFIG.specReport;
-  ["specSpeed", "specVolume", "specReport"].forEach(id => hideIf($(id).closest(".metric-cell"), !AI_MKT_CONFIG[id]));
-  hideIf(document.querySelector(".metric-strip"), !AI_MKT_CONFIG.specSpeed && !AI_MKT_CONFIG.specVolume && !AI_MKT_CONFIG.specReport);
-  hideIf($("statusText").parentElement, !AI_MKT_CONFIG.statusMessage);
+  if (!M.isAcceptingProjects) $("statusDot").classList.add("standby");
+  $("statusText").textContent = M.statusMessage || "";
+  hideIf($("statusText").parentElement, !M.statusMessage);
+  hideIf($("eventBar"), !M.statusMessage);
 
-  $("heroImg").src = AI_MKT_CONFIG.heroImageUrl;
-  $("heroCaptionLeft").textContent = AI_MKT_CONFIG.heroCaptionLeft;
-  $("heroCaptionRight").textContent = AI_MKT_CONFIG.heroCaptionRight;
-  hideIf($("heroCaptionLeft"), !AI_MKT_CONFIG.heroCaptionLeft);
-  hideIf($("heroCaptionRight"), !AI_MKT_CONFIG.heroCaptionRight);
+  /* 첫 화면 큰 글자 */
+  const word = pick(M.heroWord, M.brandTag ? M.brandTag.split(/\s*·\s*/).slice(0, 2).join("·") : "AX·ERP");
+  $("heroWord").textContent = word;
+  const ws = String(pick(M.heroWordSub, "AI가 결합된|맞춤형 업무 시스템")).split("|");
+  $("heroWordSub").innerHTML = `${esc(ws[0])}${ws[1] ? `<b>${esc(ws[1])}</b>` : ""}`;
+  hideIf($("heroWord").parentElement, !word);
+  $("heroNote").textContent = pick(M.heroNote, "");
+  hideIf($("heroNote"), !$("heroNote").textContent);
 
-  $("solutionNote").textContent = AI_MKT_CONFIG.solutionNote;
-  $("infoProcess").textContent = AI_MKT_CONFIG.process;
-  $("infoStack").textContent = AI_MKT_CONFIG.stack;
-  $("infoOwnership").textContent = AI_MKT_CONFIG.ownership;
-  $("infoTargets").textContent = AI_MKT_CONFIG.targets;
-  [["infoStack", "stack"], ["infoOwnership", "ownership"], ["infoTargets", "targets"]].forEach(([id, k]) => hideIf($(id).parentElement, !AI_MKT_CONFIG[k]));
-  hideIf($("solutionNote"), !AI_MKT_CONFIG.solutionNote);
-
-  /* 진행 절차: ①②③④ 로 적혀 있으면 단계 카드로, 아니면 표 안에 그대로 보여 줍니다 */
+  /* 제목: 쉼표 앞은 검정, 뒤는 파랑 */
   (function () {
-    const steps = AI_MKT_CONFIG.process.split(/\s*(?:→|->)\s*/).map(s => s.replace(/^[①-⑳]\s*/, "").trim()).filter(Boolean);
-    if (!AI_MKT_CONFIG.process) { $("processSteps").style.display = "none"; return; }
+    const t = String(M.heroTitle || "");
+    let a, b; const k = t.indexOf(",");
+    if (k > 0 && k < t.length - 1) { a = t.slice(0, k + 1); b = t.slice(k + 1).trim(); }
+    else { const w = t.split(/\s+/); const h = Math.ceil(w.length / 2); a = w.slice(0, h).join(" "); b = w.slice(h).join(" "); }
+    $("heroTitle").innerHTML = `<span class="l1"><i>${esc(a)}</i></span>${b ? `<span class="l2"><i>${esc(b)}</i></span>` : ""}`;
+  })();
+  $("heroDesc").textContent = M.heroDesc;
+  $("specSpeed").textContent = M.specSpeed;
+  $("specVolume").textContent = M.specVolume;
+  $("specReport").textContent = M.specReport;
+  ["specSpeed", "specVolume", "specReport"].forEach(id => hideIf($(id).closest(".metric-cell"), !M[id]));
+  hideIf(document.querySelector(".metric-strip"), !M.specSpeed && !M.specVolume && !M.specReport);
+
+  $("heroImg").src = M.heroImageUrl;
+  $("heroCaptionLeft").textContent = M.heroCaptionLeft || "";
+  $("heroCaptionRight").textContent = M.heroCaptionRight || "";
+  hideIf($("heroCaptionLeft"), !M.heroCaptionLeft);
+  hideIf($("heroCaptionRight"), !M.heroCaptionRight);
+  noImg($("floatCard"));
+
+  $("solutionNote").textContent = M.solutionNote || "";
+  hideIf($("solutionNote"), !M.solutionNote);
+  $("infoProcess").textContent = M.process;
+  $("infoStack").textContent = M.stack;
+  $("infoOwnership").textContent = M.ownership;
+  $("infoTargets").textContent = M.targets;
+  [["infoStack", "stack"], ["infoOwnership", "ownership"], ["infoTargets", "targets"]].forEach(([id, k]) => hideIf($(id).parentElement, !M[k]));
+
+  /* 진행 절차 */
+  let procItems = [];
+  (function () {
+    if (!M.process) { hideIf($("process"), true); return; }
+    const steps = M.process.split(/\s*(?:→|->)\s*/).map(s => s.replace(/^[①-⑳]\s*/, "").trim()).filter(Boolean);
     if (steps.length >= 2) {
-      $("processSteps").innerHTML = steps.map((s, i) => `<li><b>${i + 1}</b><span>${esc(s)}</span></li>`).join("");
-    } else {
-      $("processSteps").style.display = "none";
-      $("processRow").classList.remove("hidden");
-    }
+      $("processSteps").innerHTML = steps.map((s, i) => `<li><b>${String(i + 1).padStart(2, "0")}</b><span>${esc(s)}</span></li>`).join("");
+      $("processSteps").style.setProperty("--n", Math.min(steps.length, 5));
+      procItems = [...$("processSteps").children];
+    } else { hideIf($("process"), true); $("processRow").classList.remove("hidden"); }
   })();
 
   const phoneLink = $("infoPhoneLink");
-  phoneLink.textContent = AI_MKT_CONFIG.phone;
-  phoneLink.href = `tel:${AI_MKT_CONFIG.phone}`;
-  $("mobileCallBtn").href = `tel:${AI_MKT_CONFIG.phone}`;
+  phoneLink.textContent = M.phone;
+  phoneLink.href = `tel:${M.phone}`;
+  $("mobileCallBtn").href = `tel:${M.phone}`;
+  $("infoEmail").textContent = M.email || "";
+  hideIf($("infoEmail").parentElement, !M.email);
+  $("infoAddress").textContent = M.address;
+  $("naverMapBtn").href = M.naverMapUrl;
+  $("kakaoMapBtn").href = M.kakaoMapUrl;
+  $("footerBizInfo").textContent = M.footerText;
 
-  $("infoEmail").textContent = AI_MKT_CONFIG.email;
-  hideIf($("infoEmail").parentElement, !AI_MKT_CONFIG.email);
-  $("infoAddress").textContent = AI_MKT_CONFIG.address;
-  $("naverMapBtn").href = AI_MKT_CONFIG.naverMapUrl;
-  $("kakaoMapBtn").href = AI_MKT_CONFIG.kakaoMapUrl;
-  $("footerBizInfo").textContent = AI_MKT_CONFIG.footerText;
+  /* 제목 단어를 하나씩 */
+  document.querySelectorAll("[data-words]").forEach(h => {
+    let i = 0;
+    const walk = (node) => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const parts = n.textContent.split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        parts.forEach(p => { if (!p) return; if (/^\s+$/.test(p)) frag.appendChild(document.createTextNode(p)); else { const s = document.createElement("span"); s.className = "wd"; s.style.setProperty("--d", (i++ * 0.07).toFixed(2) + "s"); s.textContent = p; frag.appendChild(s); } });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n);
+    });
+    walk(h);
+  });
 
-  // AI 마케팅 솔루션 그리드 렌더링
+  /* ---------- 첫 화면 업무 창: 단계가 차례로 연결됩니다 ---------- */
+  const MOCK = [
+    { t: "고객 접점", s: "홈페이지 · 카카오톡 · 전화 문의를 한곳으로 모읍니다.", tab: 0 },
+    { t: "CRM", s: "고객별 상담 이력과 다음 연락 일정을 정리합니다.", tab: 1 },
+    { t: "ERP", s: "주문 · 재고 · 정산을 하나의 화면에서 처리합니다.", tab: 1 },
+    { t: "리포트", s: "매출 · 상담 현황을 매주 자동으로 요약합니다.", tab: 2 },
+    { t: "AI 도우미", s: "답변 초안과 할 일을 AI가 먼저 준비합니다.", tab: 2 }
+  ];
+  const sideEls = [...$("mockSide").children], stepEls = [...$("mockSteps").children], rowStat = [...$("mockRows").querySelectorAll("td:last-child")], tabEls = [...$("mockTabs").children];
+  let mIdx = 0, lastTab = -1;
+  function mockGo(n) {
+    mIdx = n % MOCK.length;
+    const m = MOCK[mIdx];
+    sideEls.forEach((s, i) => s.classList.toggle("on", i === mIdx));
+    $("mockTitle").textContent = m.t; $("mockSub").textContent = m.s;
+    stepEls.forEach((s, i) => s.classList.toggle("done", i <= Math.min(mIdx, 3)));
+    rowStat.forEach((td, i) => { const done = mIdx >= i + 1 || i === 0; td.textContent = done ? (i === 0 ? "연결" : "완료") : "정리 중"; td.classList.toggle("wait", !done); });
+    if (m.tab !== lastTab) { tabEls.forEach((t, i) => { t.classList.remove("on"); void t.offsetWidth; t.classList.toggle("on", i === m.tab); }); lastTab = m.tab; }
+  }
+  $("mockTabs").style.setProperty("--cycle", "5.2s");
+  mockGo(0);
+  if (!reduce) setInterval(() => { if (!document.hidden) mockGo(mIdx + 1); }, 2600);
+
+  /* ---------- 2. 업무 장면 ---------- */
+  const DEF_UC = [
+    { label: "소상공인 ERP", title: "주문부터 배송, 장부까지 한 번에.", desc: "반복되는 주문 업무를 연결하고, 대표는 필요한 현황만 확인합니다.", flow: ["주문 · 결제", "출고 · 배송", "재고 · 장부"], arrow: "→", image: U("photo-1449247666642-264389f5f5b1", 1200) },
+    { label: "기업 CRM", title: "고객의 질문부터 직원의 처리까지.", desc: "고객 접점과 내부 업무, 현장 처리를 하나의 시스템으로 연결합니다.", flow: ["홈페이지 + AI 상담", "CRM + AI 비서", "직원 앱"], arrow: "⇄", image: U("photo-1707157284454-553ef0a4ed0d", 1200) }
+  ];
+  const ucs = pick(M.useCases, DEF_UC).filter(u => u && u.title);
+  $("ucGrid").innerHTML = ucs.map((u, i) => `
+    <article class="uc">
+      <div class="uc-photo" style="--d:${(i * 0.15).toFixed(2)}s"><img src="${esc(u.image || M.heroImageUrl)}" alt="" loading="lazy" /></div>
+      ${u.label ? `<p class="uc-label">${esc(u.label)}</p>` : ""}
+      <h3>${esc(u.title)}</h3>
+      ${u.desc ? `<p>${esc(u.desc)}</p>` : ""}
+      ${(u.flow && u.flow.length) ? `<div class="uc-flow">${u.flow.map((f, k) => `${k ? `<i>${esc(u.arrow || "→")}</i>` : ""}<span>${esc(f)}</span>`).join("")}</div>` : ""}
+    </article>`).join("");
+  noImg($("ucGrid"));
+  hideIf($("ucGrid"), !ucs.length);
+
+  /* ---------- 3. AI 도우미 ---------- */
+  const DEF_AG = [
+    { title: "AI 메일 도우미", sub: "이메일 자동화", desc: "문의 정리부터 답변 초안까지", image: U("photo-1558959355-d9922ff0b767") },
+    { title: "AI 상담 직원", sub: "홈페이지 · 카카오톡 상담", desc: "고객의 질문을 다음 안내로", image: U("photo-1563986768817-257bf91c5753") },
+    { title: "AI 교육 도우미", sub: "직원 교육", desc: "회사 매뉴얼로 배우는 업무", image: U("photo-1532619675605-1ede6c2ed2b0") },
+    { title: "AI 업무 비서", sub: "ERP 업무 조회", desc: "지금 할 일을 빠르게 확인", image: U("photo-1637249769470-3c4f4506a263") }
+  ];
+  const ags = pick(M.agents, DEF_AG).filter(a => a && a.title);
+  $("agGrid").innerHTML = ags.map((a, i) => `
+    <article class="ag" style="--d:${(i * 0.12).toFixed(2)}s">
+      <div class="ag-ph"><img src="${esc(a.image || M.heroImageUrl)}" alt="" loading="lazy" /><em>${String(i + 1).padStart(2, "0")}</em><span class="play"><svg viewBox="0 0 14 14" fill="#fff"><path d="M3 1.5l9 5.5-9 5.5z"/></svg></span></div>
+      <div class="ag-in"><h3>${esc(a.title)}</h3>${a.sub ? `<p class="sub">${esc(a.sub)}</p>` : ""}${a.desc ? `<p>${esc(a.desc)}</p>` : ""}<div class="ag-more"><span>도입 상담</span><span>↓</span></div></div>
+    </article>`).join("");
+  $("agGrid").style.setProperty("--n", Math.min(Math.max(ags.length, 1), 4));
+  noImg($("agGrid"));
+  hideIf($("agents"), !ags.length);
+  $("agGrid").addEventListener("click", (e) => { const a = e.target.closest(".ag"); if (a) { $("selectedSolution").value = a.querySelector("h3").textContent; $("audit").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); } });
+
+  /* ---------- 4. 서비스: 왼쪽 목록 + 오른쪽 결과물 예시 ---------- */
   const solutionGrid = $("solutionGrid");
   const filterBtns = document.querySelectorAll(".filter-btn");
-
-  function renderSolutions(filter = "all") {
-    const list = filter === "all"
-      ? AI_MKT_CONFIG.solutions
-      : AI_MKT_CONFIG.solutions.filter(s => s.category === filter);
-
-    solutionGrid.innerHTML = list.map(item => `
+  let current = [], sIdx = 0;
+  filterBtns.forEach(b => { const c = b.dataset.category; if (LABEL[c]) { const sp = b.querySelector("span"); if (sp) sp.textContent = LABEL[c]; } });
+  function panel(item) {
+    const chips = String(item.bestFor || "").split(/\s*,\s*/).filter(Boolean).slice(0, 4);
+    return `
       <article class="solution-card" data-cat="${esc(item.category)}">
-        <div>
-          <div class="solution-header">
-            <span class="solution-code">${esc(item.code || "")}</span>
-          </div>
-          <span class="solution-price-tag">${esc(item.priceTag)}</span>
-          <h3 class="solution-title">${esc(item.title)}</h3>
-          <p class="solution-desc">${esc(item.desc)}</p>
-        </div>
-        <div>
-          ${(item.output || item.cycle || item.bestFor) ? `<table class="solution-specs">
-            <tbody>
-              ${item.output ? `<tr><th>제공 산출물</th><td>${esc(item.output)}</td></tr>` : ""}
-              ${item.cycle ? `<tr><th>제작 주기</th><td>${esc(item.cycle)}</td></tr>` : ""}
-              ${item.bestFor ? `<tr><th>추천 업종</th><td>${esc(item.bestFor)}</td></tr>` : ""}
-            </tbody>
-          </table>` : ""}
-          <button type="button" class="solution-btn" data-title="${esc(item.title)}">이 패키지로 무료 채널 진단 신청</button>
-        </div>
-      </article>
-    `).join("");
+        <span class="solution-code">${esc(item.code || LABEL[item.category] || "")}</span>
+        <h3 class="solution-title">${esc(item.title)}</h3>
+        <div class="bubble">우리 회사에 「${esc(item.title)}」 적용하면 어떻게 달라지나요?</div>
+        ${chips.length ? `<div class="chips">${chips.map(c => `<span>${esc(c)}</span>`).join("")}</div>` : `<div style="height:14px"></div>`}
+        <div class="answer"><span class="solution-price-tag">${esc(item.priceTag || "")}</span>${esc(item.desc || "")}</div>
+        ${(item.output || item.cycle || item.bestFor) ? `<table class="solution-specs"><tbody>
+          ${item.output ? `<tr><th>제공 산출물</th><td>${esc(item.output)}</td></tr>` : ""}
+          ${item.cycle ? `<tr><th>진행 주기</th><td>${esc(item.cycle)}</td></tr>` : ""}
+          ${item.bestFor ? `<tr><th>추천 대상</th><td>${esc(item.bestFor)}</td></tr>` : ""}
+        </tbody></table>` : ""}
+        <button type="button" class="solution-btn" data-title="${esc(item.title)}">이 서비스로 무료 진단 신청</button>
+      </article>`;
   }
-
+  function showSvc(n) {
+    if (!current.length) return;
+    sIdx = (n + current.length) % current.length;
+    solutionGrid.querySelectorAll(".svc").forEach((s, i) => { s.classList.toggle("on", i === sIdx); s.setAttribute("aria-selected", i === sIdx ? "true" : "false"); const bar = s.querySelector("i"); bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = ""; });
+    $("svcCard").innerHTML = panel(current[sIdx]);
+  }
+  function renderSolutions(filter = "all") {
+    current = filter === "all" ? M.solutions.slice() : M.solutions.filter(s => s.category === filter);
+    solutionGrid.innerHTML = `
+      <div class="svc-list" role="tablist" aria-label="서비스 목록">${current.map((s, i) => `<button type="button" class="svc" role="tab" data-i="${i}"><strong>${esc(s.title)}</strong><span>${esc(s.priceTag || LABEL[s.category] || "")}</span><i></i></button>`).join("")}</div>
+      <div class="svc-panel"><div id="svcCard"></div><div class="svc-foot">${esc(LABEL[filter] || "AX · ERP · CRM")} — 회사 업무와 데이터에 맞춰 범위와 단가를 조정합니다.</div></div>`;
+    showSvc(0);
+  }
   solutionGrid.addEventListener("click", (e) => {
-    const btn = e.target.closest(".solution-btn");
-    if (btn) selectSolution(btn.dataset.title);
+    const s = e.target.closest(".svc"); if (s) { showSvc(+s.dataset.i); return; }
+    const btn = e.target.closest(".solution-btn"); if (btn) selectSolution(btn.dataset.title);
   });
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      filterBtns.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
-      renderSolutions(btn.dataset.category);
-    });
-  });
-
+  solutionGrid.addEventListener("animationend", (e) => { if (e.target.matches(".svc.on i") && !reduce) showSvc(sIdx + 1); });
   filterBtns.forEach(btn => {
     const c = btn.dataset.category;
-    if (c !== "all" && !AI_MKT_CONFIG.solutions.some(s => s.category === c)) btn.style.display = "none";
+    if (c !== "all" && !M.solutions.some(s => s.category === c)) btn.style.display = "none";
+    btn.addEventListener("click", () => {
+      filterBtns.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+      btn.classList.add("active"); btn.setAttribute("aria-selected", "true");
+      renderSolutions(c);
+    });
   });
-  hideIf(document.querySelector(".filter-bar"), new Set(AI_MKT_CONFIG.solutions.map(s => s.category)).size < 2);
+  hideIf(document.querySelector(".filter-bar"), new Set(M.solutions.map(s => s.category)).size < 2);
   renderSolutions("all");
 
-  // 솔루션 선택 시 하단 무료 진단 폼에 자동 입력
+  /* ---------- 5. 업종별 적용 ---------- */
+  const cases = (pick(M.cases, []) || []).filter(c => c && c.name && c.rows && c.rows.length);
+  function showCase(n) {
+    const c = cases[n];
+    [...$("caseTabs").children].forEach((t, i) => { t.classList.toggle("on", i === n); t.setAttribute("aria-selected", i === n ? "true" : "false"); });
+    $("caseBody").innerHTML = `<div class="case-body">
+      <div class="pain"><span class="q">"</span><small>현장의 고민</small><h3>${esc(c.pain || "")}</h3>
+        ${(c.channels && c.channels.length) ? `<div class="ch"><small>연결 채널</small>${c.channels.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}</div>
+      <div><div class="rows-head"><span>적용 업무</span><span>연동 시스템</span><span>기대 효과</span></div>
+        ${c.rows.map((r, i) => `<div class="row" style="--d:${(0.1 + i * 0.16).toFixed(2)}s"><div class="task"><em>${String(i + 1).padStart(2, "0")}</em>${esc(r.task)}</div><div class="sys">${(r.systems || []).map(s => `<span>${esc(s)}</span>`).join("")}</div><div class="eff"><div>${esc(r.effect || "")}</div></div></div>`).join("")}
+      </div></div>`;
+  }
+  $("caseTabs").innerHTML = cases.map((c, i) => `<button type="button" class="case-tab" role="tab" data-i="${i}">${esc(c.name)}</button>`).join("");
+  $("caseTabs").addEventListener("click", (e) => { const t = e.target.closest(".case-tab"); if (t) showCase(+t.dataset.i); });
+  hideIf($("cases"), !cases.length);
+  let caseShown = false;
+
+  /* ---------- 7. 자주 묻는 질문 ---------- */
+  const faqs = (pick(M.faq, []) || []).filter(f => f && f.q);
+  $("faqList").innerHTML = faqs.map((f, i) => `<div class="faq"><button type="button" aria-expanded="false" aria-controls="fa${i}">${esc(f.q)}<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l6 6 6-6"/></svg></button><div class="ans" id="fa${i}"><div><p>${esc(f.a || "")}</p></div></div></div>`).join("");
+  $("faqList").addEventListener("click", (e) => { const b = e.target.closest(".faq button"); if (!b) return; const f = b.parentElement, open = !f.classList.contains("open"); f.classList.toggle("open", open); b.setAttribute("aria-expanded", open ? "true" : "false"); });
+  hideIf($("faq"), !faqs.length);
+  hideIf(document.querySelector('.nav-links a[href="#faq"]'), !faqs.length);
+  hideIf(document.querySelector('.nav-links a[href="#cases"]'), !cases.length);
+
+  /* 화면에 들어오면 한 번 나타나게 하는 감시자 */
+  const io = (!reduce && "IntersectionObserver" in window) ? new IntersectionObserver((es) => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add("in");
+    if (en.target.id === "caseTabs" && cases.length && !caseShown) { caseShown = true; showCase(0); }
+    io.unobserve(en.target);
+  }), { threshold: 0.15 }) : null;
+  const watch = (el) => { if (!el) return; if (io) io.observe(el); else { el.classList.add("in"); if (el.id === "caseTabs" && cases.length && !caseShown) { caseShown = true; showCase(0); } } };
+  [$("ucGrid"), $("agGrid"), $("caseTabs"), ...document.querySelectorAll("[data-words]")].forEach(watch);
+  if ("IntersectionObserver" in window) new IntersectionObserver((es) => $("solutions").classList.toggle("run", es[0].isIntersecting), { threshold: 0.25 }).observe($("solutions"));
+  else $("solutions").classList.add("run");
+
+  /* ---------- 스크롤에 맞춰 움직이는 장면들 ---------- */
+  const header = $("siteHeader"), mock = $("mock"), floatCard = $("floatCard"), agents = $("agents"), proc = $("processSteps"), cta = $("ctaCard");
+  const local = (el) => { const r = el.getBoundingClientRect(); return { r, p: clamp((innerHeight - r.top) / (innerHeight + r.height)) }; };
+  let ticking = false, loaded = false;
+  function tick() {
+    ticking = false;
+    const vh = innerHeight, y = scrollY;
+    header.classList.toggle("solid", y > 10);
+    if (reduce) { if (proc) { proc.style.setProperty("--pl", 1); procItems.forEach(li => li.classList.add("lit")); } return; }
+
+    /* 1. 업무 창이 기울어진 상태에서 바로 섭니다 · 사진 카드는 따로 움직입니다 */
+    const hp = clamp(y / (vh * 0.6));
+    mock.style.setProperty("--tilt", (Math.max(0, 1 - hp) * (loaded ? 0.35 : 1)).toFixed(3));
+    floatCard.style.setProperty("--fy", (y * -0.18).toFixed(1) + "px");
+
+    /* 2. 업무 장면 사진이 위아래로 · 흐름 단계에 차례로 불이 들어옵니다 */
+    document.querySelectorAll(".uc").forEach(uc => {
+      const b = uc.getBoundingClientRect();
+      if (b.bottom < 0 || b.top > vh) return;
+      const img = uc.querySelector(".uc-photo img"); if (img) img.style.setProperty("--py", (((b.top + b.height / 2) / vh - 0.5) * -40).toFixed(1) + "px");
+      const p = clamp((vh - b.top) / (vh * 0.9));
+      const parts = [...uc.querySelectorAll(".uc-flow > *")];
+      parts.forEach((el, i) => el.classList.toggle("lit", p > 0.55 + i * 0.07));
+    });
+
+    /* 3. 어두운 구역 배경의 빛이 옆으로 흐릅니다 */
+    const ag = local(agents); if (ag.r.bottom > 0 && ag.r.top < vh) agents.style.setProperty("--ag", ag.p.toFixed(3));
+
+    /* 6. 절차 선이 늘어나며 단계에 불이 들어옵니다 */
+    if (proc && procItems.length && proc.offsetParent) {
+      const pp = clamp((local(proc).p - 0.22) / 0.33);
+      proc.style.setProperty("--pl", pp.toFixed(3));
+      procItems.forEach((li, i) => li.classList.toggle("lit", pp >= i / Math.max(1, procItems.length - 1) - 0.02));
+    }
+
+    /* 8. 진단 안내 카드가 다가옵니다 */
+    const c = local(cta); if (c.r.bottom > 0 && c.r.top < vh) cta.style.setProperty("--cs", clamp((c.p - 0.05) / 0.3).toFixed(3));
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }, { passive: true });
+  addEventListener("resize", tick);
+  tick();
+  setTimeout(() => { loaded = true; tick(); }, 300);
+
+  // 서비스 선택 시 하단 무료 진단 폼에 자동 입력
   function selectSolution(solutionTitle) {
     const input = $("selectedSolution");
     input.value = solutionTitle;
     input.classList.remove("flash"); void input.offsetWidth; input.classList.add("flash");
-    $("audit").scrollIntoView({ behavior: "smooth" });
-    setTimeout(() => $("businessType").focus(), 450);
+    $("audit").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    setTimeout(() => $("businessType").focus({ preventScroll: true }), 700);
   }
 
-  // 무료 채널 진단 폼 제출 처리
+  // 무료 진단 폼 제출 처리
   const mktForm = $("mktForm");
   const mktFeedback = $("mktFeedback");
-
   mktForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const solution = $("selectedSolution").value;
@@ -585,16 +1116,13 @@
     const name = $("clientName").value;
     const phone = $("clientPhone").value;
 
-    const summary = `[${AI_MKT_CONFIG.brandKo} 무료 채널 진단 신청]\n- 관심패키지: ${solution}\n- 업종/지역: ${biz}\n- 채널주소: ${url}\n- 담당자/연락처: ${name} (${phone})`;
-
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(summary).catch(() => {});
-    }
+    const summary = `[${M.brandKo} 무료 AX 진단 신청]\n- 관심서비스: ${solution}\n- 업종/지역: ${biz}\n- 사용 중인 채널·도구: ${url}\n- 담당자/연락처: ${name} (${phone})`;
+    if (navigator.clipboard) navigator.clipboard.writeText(summary).catch(() => {});
 
     mktFeedback.style.display = "block";
     mktFeedback.innerHTML = `
-      <strong>무료 채널 진단 신청 내용이 클립보드에 복사되었습니다.</strong><br/>
-      디렉터 직통 번호(<strong>${esc(AI_MKT_CONFIG.phone)}</strong>)로 문자 붙여넣기 또는 이메일(<strong>${esc(AI_MKT_CONFIG.email)}</strong>)로 보내주시면 AI 채널 진단서를 정리해 연락드립니다.
+      <strong>무료 진단 신청 내용이 클립보드에 복사되었습니다.</strong><br/>
+      직통 번호(<strong>${esc(M.phone)}</strong>)로 문자 붙여넣기${M.email ? ` 또는 이메일(<strong>${esc(M.email)}</strong>)로` : "로"} 보내 주시면 진단 리포트를 정리해 연락드립니다.
     `;
   });
 </script>
