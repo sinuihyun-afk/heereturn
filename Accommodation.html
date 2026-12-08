@@ -12,259 +12,357 @@
      색상: 아래 값만 바꾸면 전체 분위기가 바뀝니다.
      ========================================================================== */
   :root {
-    --mist: #EEF0EC;       /* 바탕 (아침 안개) */
-    --white: #FFFFFF;
+    --paper: #FFFFFF;
+    --fog: #F4F5F3;        /* 옅은 바탕 */
     --pine: #2F4A3B;       /* 주 색상 (소나무 숲) */
-    --pine-deep: #213529;
+    --pine-soft: #E7EEE9;
     --wood: #B07A4F;       /* 포인트 (삼나무 목재) */
-    --ink: #1F2420;
-    --soft: #646B66;
-    --line: rgba(31, 36, 32, 0.1);
+    --sale: #E5483A;       /* 혜택 강조 */
+    --ink: #141714;
+    --soft: #6A706B;
+    --line: rgba(20, 23, 20, 0.1);
 
     --font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
-    --max: 1180px;
+    --max: 1200px;
+    --gutter: 24px;
+    --ease: cubic-bezier(.65, 0, .2, 1);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 80px; background: var(--mist); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
-  body { line-height: 1.7; word-break: keep-all; }
+  html { scroll-behavior: smooth; scroll-padding-top: 86px; background: var(--paper); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  body { line-height: 1.65; letter-spacing: -0.025em; word-break: keep-all; }
   a { color: inherit; }
+  button, input, select { font-family: var(--font); letter-spacing: -0.02em; }
   :focus-visible { outline: 3px solid var(--wood); outline-offset: 3px; border-radius: 8px; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 14px 22px; border-radius: 999px; font-size: 0.96rem; font-weight: 700; text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: background .2s ease, border-color .2s ease, color .2s ease; white-space: nowrap; }
+  .btn-white { background: #fff; color: var(--ink); }
+  .btn-white:hover { background: #F0F0EE; }
+  .btn-pine { background: var(--pine); color: #fff; }
+  .btn-pine:hover { background: #22372B; }
+  .btn-line { background: #fff; color: var(--ink); border-color: var(--line); }
+  .btn-line:hover { border-color: var(--ink); }
+  .btn svg { width: 14px; height: 14px; }
 
   /* ---------- 상단 ---------- */
-  .site-header { position: sticky; top: 0; z-index: 40; background: rgba(238,240,236,0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-  .header-inner { max-width: var(--max); margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .brand-lockup { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
-  .brand-ko { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.03em; }
-  .brand-en { font-size: 0.86rem; font-weight: 400; color: var(--soft); letter-spacing: 0.01em; }
-  .nav-links { display: flex; align-items: center; gap: 24px; }
-  .nav-links a { font-size: 0.93rem; font-weight: 500; color: var(--soft); text-decoration: none; }
-  .nav-links a:hover { color: var(--ink); }
-  .nav-links .header-cta { background: var(--pine); color: #fff; padding: 10px 20px; border-radius: 999px; font-weight: 600; }
-  .nav-links .header-cta:hover { background: var(--pine-deep); color: #fff; }
+  .site-header { position: sticky; top: 0; z-index: 40; background: #fff; transition: box-shadow .3s ease; }
+  .site-header.scrolled { box-shadow: 0 1px 0 var(--line); }
+  .header-inner { max-width: var(--max); margin: 0 auto; padding: 14px var(--gutter); display: flex; align-items: center; gap: 24px; }
+  .brand-lockup { display: flex; align-items: baseline; gap: 8px; text-decoration: none; flex-shrink: 0; }
+  .brand-ko { font-size: 1.35rem; font-weight: 850; letter-spacing: -0.06em; color: var(--pine); }
+  .brand-en { font-size: 0.8rem; font-weight: 500; color: var(--soft); }
+  .quick-search { flex: 1; max-width: 460px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 20px; border-radius: 999px; border: 1.5px solid var(--line); text-decoration: none; color: var(--soft); font-size: 0.95rem; transition: border-color .2s ease; }
+  .quick-search:hover { border-color: var(--pine); }
+  .quick-search svg { width: 20px; height: 20px; color: var(--pine); flex-shrink: 0; }
+  .nav-links { display: flex; align-items: center; gap: 22px; margin-left: auto; }
+  .nav-links a { font-size: 0.92rem; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 6px; }
+  .nav-links a:hover { color: var(--pine); }
+  .nav-links svg { width: 18px; height: 18px; }
 
-  section { padding: 110px 0; }
-
-  /* ---------- 1. 히어로 ---------- */
-  .hero { padding: 20px 0 0; }
-  .hero-photo { position: relative; border-radius: 28px; overflow: hidden; height: min(78vh, 720px); min-height: 480px; background: #CCD3CC; }
-  .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20,30,24,0.65) 0%, rgba(20,30,24,0.1) 45%, rgba(20,30,24,0) 70%); }
-  .hero-copy { position: absolute; z-index: 1; left: 48px; right: 48px; bottom: 44px; color: #fff; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 32px; align-items: end; }
-  .stay-status { display: inline-flex; align-items: center; gap: 10px; font-size: 0.88rem; font-weight: 500; margin-bottom: 18px; padding: 8px 14px 8px 12px; border-radius: 999px; background: rgba(255,255,255,0.16); backdrop-filter: blur(8px); }
-  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #9DE0B5; flex-shrink: 0; }
-  .status-dot.full { background: #E7B48A; }
-  .hero-title { font-size: clamp(2.2rem, 4.8vw, 3.8rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.05em; }
-  .hero-side { justify-self: end; max-width: 340px; }
-  .hero-desc { font-size: 1rem; color: rgba(255,255,255,0.86); margin-bottom: 22px; }
+  /* ---------- 1. 첫 화면: 가운데 사진 + 양옆 살짝 보이는 슬라이드 ---------- */
+  .hero { padding: 18px 0 0; overflow: hidden; }
+  .hero-stage { position: relative; transform: scale(var(--hs, 1)); transform-origin: 50% 0; will-change: transform; }
+  .slide-track { display: flex; gap: 20px; transition: transform .9s var(--ease); will-change: transform; }
+  .slide { position: relative; flex: 0 0 min(76vw, 1100px); aspect-ratio: 16 / 7.4; border-radius: 24px; overflow: hidden; background: #DDE2DC; color: #fff; transition: opacity .6s ease; }
+  .slide:not(.is-active) { opacity: calc(0.55 - var(--hp, 0) * 0.5); cursor: pointer; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06); transition: transform 6s linear; }
+  .slide.is-active img { transform: scale(1); }
+  .slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,18,13,0.62) 0%, rgba(10,18,13,0.12) 60%), linear-gradient(0deg, rgba(10,18,13,0.35), transparent 40%); }
+  .slide-copy { position: absolute; z-index: 1; left: clamp(24px, 5vw, 72px); bottom: clamp(26px, 4.4vw, 64px); max-width: min(560px, 80%); }
+  .slide-copy small { display: inline-block; font-size: 0.86rem; font-weight: 700; background: rgba(255,255,255,0.92); color: var(--pine); padding: 5px 12px; border-radius: 999px; margin-bottom: 16px; }
+  .slide-title { font-size: clamp(1.7rem, 3.4vw, 3rem); font-weight: 850; line-height: 1.22; letter-spacing: -0.055em; margin-bottom: 12px; text-wrap: balance; }
+  .slide-desc { font-size: clamp(0.92rem, 1.1vw, 1.02rem); opacity: 0.92; margin-bottom: 20px; }
+  .slide-copy, .slide-copy > * { transition: opacity .6s ease .2s, transform .7s var(--ease) .2s; }
+  .slide:not(.is-active) .slide-copy > * { opacity: 0; transform: translateY(16px); }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-  .hero-caption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px 8px 0; font-size: 0.88rem; color: var(--soft); }
-  .hero-caption span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--wood); margin-right: 8px; vertical-align: 2px; }
+  .hero-arrow { position: absolute; z-index: 3; top: 50%; transform: translateY(-50%); width: 54px; height: 54px; border-radius: 50%; border: none; background: #fff; color: var(--ink); box-shadow: 0 4px 16px rgba(0,0,0,0.14); cursor: pointer; display: grid; place-items: center; }
+  .hero-arrow svg { width: 18px; height: 18px; }
+  .hero-arrow.prev { left: calc(50% - min(38vw, 550px) + 18px); }
+  .hero-arrow.next { right: calc(50% - min(38vw, 550px) + 18px); }
+  .hero-count { position: absolute; z-index: 3; bottom: 20px; right: calc(50% - min(38vw, 550px) + 24px); display: flex; align-items: center; gap: 6px; }
+  .hero-count span, .hero-count button { height: 34px; border-radius: 999px; border: none; background: rgba(0,0,0,0.42); color: #fff; font-size: 0.86rem; font-weight: 700; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+  .hero-count span { padding: 0 14px; }
+  .hero-count button { width: 34px; cursor: pointer; }
+  .hero-count svg { width: 11px; height: 11px; }
+  .hero-caption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; max-width: var(--max); margin: 0 auto; padding: 14px var(--gutter) 0; font-size: 0.88rem; color: var(--soft); }
 
-  .btn-forest, .btn-outline, .btn-light, .btn-glass {
-    display: inline-flex; align-items: center; justify-content: center;
-    padding: 15px 24px; border-radius: 999px; font-family: var(--font); font-size: 0.96rem; font-weight: 600;
-    text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: background .15s ease;
-  }
-  .btn-light { background: #fff; color: var(--pine); }
-  .btn-light:hover { background: #F1EEE8; }
-  .btn-glass { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.45); }
-  .btn-glass:hover { background: rgba(255,255,255,0.22); }
-  .btn-forest { background: var(--pine); color: #fff; }
-  .btn-forest:hover { background: var(--pine-deep); }
-  .btn-outline { background: var(--white); color: var(--ink); border-color: var(--line); }
-  .btn-outline:hover { border-color: var(--pine); }
+  /* 공지 띠 */
+  .notice { margin-top: 30px; }
+  .notice-bar { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-radius: 16px; background: var(--fog); font-size: 0.98rem; }
+  .notice-bar b { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 700; color: #fff; background: var(--pine); padding: 4px 11px; border-radius: 999px; }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #9DE0B5; }
+  .status-dot.full { background: #F2B08A; }
+
+  /* 바로가기 아이콘 줄 */
+  .shortcuts { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+  .shortcuts::-webkit-scrollbar { display: none; }
+  .shortcut { flex: 1 0 92px; display: grid; justify-items: center; gap: 10px; background: none; border: none; cursor: pointer; text-decoration: none; color: var(--ink); font-size: 0.94rem; font-weight: 500; }
+  .shortcut i { width: 76px; height: 76px; border-radius: 24px; background: var(--fog); display: grid; place-items: center; transition: transform .3s var(--ease), background .2s ease; }
+  .shortcut:hover i { transform: translateY(-4px); background: var(--pine-soft); }
+  .shortcut svg { width: 38px; height: 38px; }
 
   /* ---------- 공통 제목 ---------- */
-  .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; margin-bottom: 40px; }
-  .section-title { font-size: clamp(2rem, 3.8vw, 2.9rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.05em; }
-  .section-note { font-size: 1rem; color: var(--soft); justify-self: end; max-width: 44ch; }
+  .sec { padding: clamp(72px, 8vw, 110px) 0 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .sec-title { font-size: clamp(1.5rem, 2.4vw, 1.9rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1.3; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .sec-title small { font-size: 1rem; font-weight: 500; color: var(--soft); letter-spacing: -0.02em; }
+  .sec-more { font-size: 0.95rem; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 4px; }
 
   /* ---------- 2. 객실 ---------- */
-  .filter-bar { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 5px; border-radius: 999px; background: var(--white); margin-bottom: 32px; }
-  .filter-btn { padding: 10px 18px; border-radius: 999px; border: none; background: transparent; color: var(--soft); font-family: var(--font); font-size: 0.93rem; font-weight: 600; cursor: pointer; }
-  .filter-btn:hover { color: var(--ink); }
-  .filter-btn.active { background: var(--pine); color: #fff; }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .filter-btn { padding: 11px 20px; border-radius: 999px; border: none; background: var(--fog); color: var(--ink); font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: background .2s ease, color .2s ease; }
+  .filter-btn:hover { background: #E8EAE7; }
+  .filter-btn.active { background: var(--ink); color: #fff; }
+  .room-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .room-card { display: flex; flex-direction: column; }
+  .room-thumb { position: relative; aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; background: #DDE2DC; margin-bottom: 14px; }
+  .room-thumb img { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; display: block; transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
+  .room-tag { position: absolute; z-index: 1; top: 12px; left: 12px; background: rgba(255,255,255,0.94); color: var(--pine); padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+  .room-name { font-size: 1.08rem; font-weight: 600; letter-spacing: -0.04em; line-height: 1.4; }
+  .room-area { font-size: 0.86rem; color: var(--soft); }
+  .room-rate { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.04em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .room-rate small { display: block; font-size: 0.82rem; font-weight: 500; color: var(--soft); letter-spacing: -0.02em; }
+  .room-desc { font-size: 0.88rem; color: var(--soft); margin: 10px 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .room-specs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .room-specs span { font-size: 0.78rem; font-weight: 600; color: var(--pine); background: var(--pine-soft); padding: 4px 10px; border-radius: 6px; }
+  .room-book-btn { margin-top: auto; align-self: flex-start; padding: 11px 18px; border-radius: 999px; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: background .2s ease, color .2s ease; }
+  .room-book-btn:hover { background: var(--ink); color: #fff; }
 
-  .room-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-  .room-card { background: var(--white); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; padding: 10px; }
-  .room-thumb { position: relative; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; background: #DDE2DC; }
-  .room-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .room-tag { position: absolute; top: 14px; left: 14px; background: rgba(255,255,255,0.92); color: var(--pine); padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
-  .room-body { padding: 22px 18px 16px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 22px; }
-  .room-header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
-  .room-name { font-size: 1.32rem; font-weight: 650; letter-spacing: -0.04em; }
-  .room-area { font-size: 0.85rem; font-weight: 500; color: var(--soft); }
-  .room-desc { font-size: 0.96rem; color: var(--soft); margin-bottom: 16px; }
-  .room-specs { display: flex; flex-wrap: wrap; gap: 8px; }
-  .room-specs span { font-size: 0.85rem; font-weight: 600; background: var(--mist); padding: 6px 12px; border-radius: 999px; }
-  .room-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
-  .room-rate { font-size: 1.36rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1.25; }
-  .room-rate small { display: block; font-size: 0.8rem; font-weight: 500; color: var(--soft); letter-spacing: 0; margin-top: 2px; }
-  .room-book-btn { padding: 13px 20px; border-radius: 999px; border: none; background: var(--pine); color: #fff; font-family: var(--font); font-size: 0.93rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
-  .room-book-btn:hover { background: var(--wood); }
+  /* ---------- 3. 머무는 동안: 큰 사진 + 안내 ---------- */
+  .stay-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); border: 1px solid var(--line); border-radius: 28px; overflow: hidden; }
+  .stay-photo { position: relative; min-height: 460px; overflow: hidden; color: #fff; clip-path: inset(0 calc(var(--rv, 0) * 1%) 0 0); }
+  .stay-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(var(--ss, 1.15)); will-change: transform; }
+  .stay-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,18,13,0.5) 0%, rgba(10,18,13,0.05) 45%, rgba(10,18,13,0.45) 100%); }
+  .stay-photo h2 { position: absolute; z-index: 1; left: 44px; right: 44px; top: 44px; font-size: clamp(1.6rem, 2.6vw, 2.3rem); font-weight: 800; line-height: 1.3; letter-spacing: -0.05em; }
+  .stay-photo .btn { position: absolute; z-index: 1; left: 44px; bottom: 40px; }
+  .info-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 28px; align-content: center; }
+  .info-item { padding: 22px 18px; border-radius: 18px; transition: background .2s ease; }
+  .info-item:hover { background: var(--fog); }
+  .info-item svg { width: 34px; height: 34px; color: var(--pine); margin-bottom: 12px; }
+  .info-item dt { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+  .info-item dd { font-size: 0.92rem; color: var(--soft); }
 
-  /* ---------- 3. 이용 안내 + 예약 ---------- */
-  #visit { background: var(--white); }
-  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
-  .info-list { display: grid; gap: 10px; }
-  .info-item { display: grid; grid-template-columns: 112px 1fr; gap: 14px; padding: 18px 20px; background: var(--mist); border-radius: 18px; font-size: 0.96rem; }
-  .info-item dt { color: var(--soft); font-weight: 600; }
-  .info-item.hidden { display: none; }
-  .map-actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
-  .map-actions .btn-outline { padding: 13px 20px; font-size: 0.92rem; }
+  /* ---------- 4. 직통 예약 혜택: 옆으로 흐르는 카드 ---------- */
+  .offers { margin-top: clamp(72px, 8vw, 110px); padding: clamp(56px, 6vw, 80px) 0; overflow: hidden;
+    background: linear-gradient(110deg, hsl(calc(28 + var(--hue, 0) * 40), 45%, 94%) 0%, hsl(calc(150 + var(--hue, 0) * 30), 18%, 92%) 55%, hsl(calc(210 - var(--hue, 0) * 30), 30%, 93%) 100%); }
+  .offer-rail { display: flex; gap: 20px; padding: 0 max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); will-change: transform; transform: translate3d(var(--ox, 0px), 0, 0); }
+  .offer { position: relative; flex: 0 0 clamp(260px, 27vw, 340px); aspect-ratio: 3 / 4.5; border-radius: 22px; overflow: hidden; color: #fff; background: linear-gradient(160deg, #3D5E4B, #1F3328); }
+  .offer:nth-child(3n+2) { background: linear-gradient(160deg, #A8774F, #5E3D25); }
+  .offer:nth-child(3n) { background: linear-gradient(160deg, #50607A, #263247); }
+  .offer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .offer::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 50%); }
+  .offer div { position: absolute; z-index: 1; left: 28px; right: 28px; top: 30px; }
+  .offer b { display: block; font-size: 1.45rem; font-weight: 800; line-height: 1.32; letter-spacing: -0.05em; margin-bottom: 10px; }
+  .offer p { font-size: 0.92rem; opacity: 0.9; }
 
-  .booking-panel { background: var(--pine); color: #fff; border-radius: 28px; padding: 36px 32px; }
-  .booking-panel h3 { font-size: 1.5rem; font-weight: 650; letter-spacing: -0.04em; margin-bottom: 8px; }
-  .booking-panel > p { font-size: 0.96rem; color: rgba(255,255,255,0.72); margin-bottom: 26px; }
+  /* ---------- 5. 직통 예약 ---------- */
+  #visit { padding: clamp(80px, 9vw, 130px) 0; }
+  .visit-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .visit-note { font-size: 1rem; color: var(--soft); margin: -8px 0 26px; }
+  .contact-list { border-top: 2px solid var(--ink); }
+  .contact-list div { display: grid; grid-template-columns: 100px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 0.97rem; }
+  .contact-list dt { color: var(--soft); font-weight: 600; }
+  .contact-list a { font-weight: 800; font-size: 1.2rem; text-decoration: none; color: var(--pine); }
+  .map-actions { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+
+  .booking-panel { background: var(--pine); color: #fff; border-radius: 28px; padding: clamp(28px, 3.4vw, 44px); }
+  .booking-panel h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.045em; margin-bottom: 8px; }
+  .booking-panel > p { font-size: 0.96rem; color: rgba(255,255,255,0.75); margin-bottom: 26px; }
   .form-group { margin-bottom: 14px; }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .booking-panel label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: rgba(255,255,255,0.9); }
-  .booking-panel input, .booking-panel select {
-    width: 100%; padding: 14px 16px; border-radius: 14px; border: 1.5px solid rgba(255,255,255,0.16);
-    background: rgba(255,255,255,0.08); font-family: var(--font); font-size: 0.97rem; color: #fff;
-  }
+  .booking-panel input, .booking-panel select { width: 100%; padding: 14px 16px; border-radius: 14px; border: 1.5px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.08); font-size: 0.97rem; color: #fff; }
   .booking-panel select option { color: var(--ink); }
   .booking-panel input::placeholder { color: rgba(255,255,255,0.45); }
   .booking-panel input:focus, .booking-panel select:focus { outline: none; border-color: #E2C29E; }
-  .booking-panel .btn-light { margin-top: 8px; }
+  .booking-panel .btn { width: 100%; margin-top: 8px; padding: 17px; }
   .booking-feedback { display: none; margin-top: 16px; padding: 16px 18px; border-radius: 14px; background: rgba(255,255,255,0.1); border-left: 4px solid var(--wood); font-size: 0.93rem; line-height: 1.65; }
   .flash { animation: flash 1.2s ease; }
   @keyframes flash { 0%, 40% { border-color: #E2C29E; background: rgba(226,194,158,0.22); } }
 
-  footer { background: var(--pine-deep); color: rgba(255,255,255,0.6); }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 30px; padding-bottom: 96px; font-size: 0.86rem; }
+  /* 화면에 들어오면 한 번 올라오며 나타납니다 */
+  .rise { opacity: 0; transform: translateY(36px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0s); }
+  .rise.in { opacity: 1; transform: none; }
+
+  footer { background: var(--fog); color: var(--soft); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 34px; padding-bottom: 40px; font-size: 0.86rem; }
+
+  .to-top { position: fixed; right: clamp(14px, 2vw, 30px); bottom: clamp(14px, 3vh, 30px); z-index: 45; width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink); box-shadow: 0 4px 16px rgba(0,0,0,0.1); cursor: pointer; display: grid; place-items: center; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .3s ease, transform .3s ease; }
+  .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+  .to-top svg { width: 20px; height: 20px; }
 
   .mobile-dock { display: none; }
 
-  @media (max-width: 920px) {
-    .nav-links a:not(.header-cta) { display: none; }
-    .room-grid, .visit-grid, .section-head { grid-template-columns: 1fr; }
-    .section-note { justify-self: start; }
-    .hero-copy { grid-template-columns: 1fr; left: 28px; right: 28px; bottom: 30px; gap: 18px; }
-    .hero-side { justify-self: start; max-width: none; }
-    .hero-photo { height: 640px; }
-    .hero-photo::after { background: linear-gradient(0deg, rgba(20,30,24,0.82) 0%, rgba(20,30,24,0.3) 60%, rgba(20,30,24,0) 85%); }
+  @media (max-width: 1000px) {
+    .nav-links a span { display: none; }
+    .room-grid { grid-template-columns: repeat(2, 1fr); }
+    .stay-card { grid-template-columns: 1fr; }
+    .stay-photo { min-height: 360px; }
+    .visit-grid { grid-template-columns: 1fr; }
   }
-  @media (max-width: 600px) {
-    section { padding: 72px 0; }
-    .wrap, .header-inner { padding-left: 16px; padding-right: 16px; }
-    .brand-en { display: none; }
+  @media (max-width: 640px) {
+    :root { --gutter: 16px; }
+    .brand-en, .nav-links { display: none; }
+    .header-inner { gap: 12px; }
+    .quick-search { padding: 11px 16px; font-size: 0.86rem; }
+    .slide { flex-basis: 86vw; aspect-ratio: 4 / 5; border-radius: 20px; }
+    .slide::after { background: linear-gradient(0deg, rgba(10,18,13,0.78) 0%, rgba(10,18,13,0.1) 65%); }
+    .slide-copy { left: 20px; right: 20px; bottom: 64px; max-width: none; }
+    .slide { aspect-ratio: 4 / 5.4; }
+    .slide-title { font-size: 1.6rem; }
+    .slide-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 14px; }
+    .hero-actions .btn { padding: 11px 16px; font-size: 0.88rem; }
+    .hero-arrow { display: none; }
+    .hero-count { right: calc(7vw + 16px); bottom: 16px; }
+    .shortcuts { justify-content: flex-start; }
+    .shortcut { flex-basis: 76px; font-size: 0.84rem; }
+    .shortcut i { width: 62px; height: 62px; border-radius: 20px; }
+    .shortcut svg { width: 30px; height: 30px; }
+    .room-grid { gap: 22px 12px; }
+    .room-book-btn { padding: 9px 14px; font-size: 0.84rem; }
+    .stay-photo h2 { left: 24px; right: 24px; top: 28px; }
+    .stay-photo .btn { left: 24px; bottom: 24px; }
+    .info-list { grid-template-columns: 1fr; padding: 12px; }
+    .offer { flex-basis: 74vw; }
     .form-row { grid-template-columns: 1fr; }
-    .hero-photo { border-radius: 22px; height: 600px; }
-    .hero-copy { left: 20px; right: 20px; bottom: 24px; }
-    .filter-bar { border-radius: 20px; }
-    .room-card { border-radius: 24px; }
-    .room-footer { flex-wrap: wrap; }
-    .info-item { grid-template-columns: 1fr; gap: 2px; }
-    .booking-panel { padding: 28px 20px; border-radius: 24px; }
+    .contact-list div { grid-template-columns: 1fr; gap: 2px; }
+    .to-top { display: none; }
+    footer .wrap { padding-bottom: 96px; }
     .mobile-dock {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-      background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.97); border-top: 1px solid var(--line);
     }
-    .mobile-dock a { padding: 14px 10px; border-radius: 999px; text-align: center; font-weight: 600; text-decoration: none; font-size: 0.96rem; }
-    .mobile-dock a:first-child { background: var(--white); color: var(--pine); border: 1.5px solid var(--pine); }
+    .mobile-dock a { padding: 14px 10px; border-radius: 999px; text-align: center; font-weight: 700; text-decoration: none; font-size: 0.96rem; }
+    .mobile-dock a:first-child { color: var(--pine); box-shadow: inset 0 0 0 1.5px var(--pine); }
     .mobile-dock a:last-child { background: var(--pine); color: #fff; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .flash { animation: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; } .flash { animation: none; }
+    .slide-track, .slide img, .slide-copy > *, .rise, .shortcut i { transition: none !important; }
+    .rise { opacity: 1; transform: none; }
+    .stay-photo { clip-path: none !important; }
+  }
 </style>
 </head>
 <body>
 
-  <header class="site-header">
+  <header class="site-header" id="siteHeader">
     <div class="header-inner">
       <a href="#" class="brand-lockup">
         <span class="brand-ko" id="navBrandKo">스테이 여백</span>
         <span class="brand-en" id="navBrandEn">Stay Yeobaek</span>
       </a>
+      <a href="#visit" class="quick-search" aria-label="날짜와 인원으로 직통 예약 문의">
+        <span>날짜 · 인원 남기고 직통 예약 문의</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </a>
       <nav class="nav-links" aria-label="주요 메뉴">
-        <a href="#rooms">객실 안내</a>
-        <a href="#visit">이용 수칙 및 위치</a>
-        <a href="#visit" class="header-cta">직통 숙박 예약</a>
+        <a href="#rooms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg><span>객실 안내</span></a>
+        <a href="#stay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>이용 안내</span></a>
+        <a href="#visit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>직통 예약</span></a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- 1. 히어로 -->
-    <section class="hero">
-      <div class="wrap">
-        <div class="hero-photo">
-          <img id="heroImg" src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=80" alt="스테이 대표 객실 및 정원 전경" />
-          <div class="hero-copy">
-            <div>
-              <div class="stay-status">
-                <span class="status-dot" id="statusDot"></span>
-                <span id="statusText">공식 홈페이지 직통 예약 · 연박(2박 이상) 시 10% 우대 및 조식 무료</span>
-              </div>
-              <h1 class="hero-title" id="heroTitle">소나무 숲과 돌담 사이, 온전한 쉼을 위한 독채 스테이</h1>
-            </div>
-            <div class="hero-side">
-              <p class="hero-desc" id="heroDesc">삼나무 향이 머무는 프라이빗 노천탕과 정갈한 제철 아침 다과상을 준비했습니다. 하루 단 네 팀만을 위한 고요한 공간에서 계절의 속도를 느껴보세요.</p>
+    <!-- 1. 첫 화면 슬라이드 -->
+    <section class="hero" id="hero" aria-roledescription="carousel" aria-label="스테이 둘러보기">
+      <div class="hero-stage" id="heroStage">
+        <div class="slide-track" id="slideTrack">
+          <article class="slide is-active">
+            <img id="heroImg" src="https://images.unsplash.com/photo-1668461363398-1fd41bf2ca79?auto=format&fit=crop&w=2000&q=80" alt="숲을 마주한 나무 데크" />
+            <div class="slide-copy">
+              <small id="heroBadge">하루 네 팀만 받습니다</small>
+              <h1 class="slide-title" id="heroTitle">소나무 숲과 돌담 사이, 온전한 쉼을 위한 독채 스테이</h1>
+              <p class="slide-desc" id="heroDesc">삼나무 향이 머무는 프라이빗 노천탕과 정갈한 제철 아침 다과상을 준비했습니다.</p>
               <div class="hero-actions">
-                <a href="#visit" class="btn-light">일정 확인 및 직통 예약</a>
-                <a href="#rooms" class="btn-glass">객실 구조 · 요금 보기</a>
+                <a href="#visit" class="btn btn-white">일정 확인 및 직통 예약</a>
+                <a href="#rooms" class="btn btn-line" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.6)">객실 구조 · 요금 보기</a>
               </div>
             </div>
-          </div>
+          </article>
         </div>
-        <div class="hero-caption">
-          <span id="heroCaptionLeft">전 객실 독립 정원 · 히노끼 노천탕</span>
-          <span id="heroCaptionRight">체크인 15:00 · 체크아웃 11:00</span>
-        </div>
+        <button type="button" class="hero-arrow prev" id="heroPrev" aria-label="이전 사진"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg></button>
+        <button type="button" class="hero-arrow next" id="heroNext" aria-label="다음 사진"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></button>
+        <div class="hero-count"><button type="button" id="heroPause" aria-label="자동 넘김 멈춤"></button><span id="heroCount">1 / 1</span></div>
+      </div>
+      <div class="hero-caption">
+        <span id="heroCaptionLeft">전 객실 독립 정원 · 히노끼 노천탕</span>
+        <span id="heroCaptionRight">체크인 15:00 · 체크아웃 11:00</span>
       </div>
     </section>
 
-    <!-- 2. 객실 안내 및 요금 -->
-    <section id="rooms">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 class="section-title">객실 안내 및 요금</h2>
-          <p class="section-note" id="roomNote">모든 객실 요금에는 2인 수제 아침 다과상과 웰컴 티 서비스가 포함됩니다.</p>
-        </div>
+    <div class="wrap">
+      <!-- 공지 띠 -->
+      <div class="notice">
+        <div class="notice-bar"><b><span class="status-dot" id="statusDot"></span>혜택</b><span id="statusText">공식 홈페이지 직통 예약 · 연박(2박 이상) 시 10% 우대 및 조식 무료</span></div>
+      </div>
+      <!-- 바로가기 -->
+      <nav class="shortcuts" id="shortcuts" aria-label="바로가기"></nav>
+    </div>
 
+    <!-- 2. 객실 안내 및 요금 -->
+    <section class="sec" id="rooms">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title">객실 안내 및 요금 <small id="roomNote">모든 객실 요금에는 2인 수제 아침 다과상과 웰컴 티 서비스가 포함됩니다.</small></h2>
+        </div>
         <div class="filter-bar" role="tablist" aria-label="객실 유형 분류">
           <button class="filter-btn active" role="tab" aria-selected="true" data-category="all" id="filterAll">전체 객실 (4동)</button>
           <button class="filter-btn" role="tab" aria-selected="false" data-category="private">독채 · 노천탕</button>
           <button class="filter-btn" role="tab" aria-selected="false" data-category="hanok">한옥 · 중정 마당</button>
           <button class="filter-btn" role="tab" aria-selected="false" data-category="suite">숲 전망 스위트</button>
         </div>
-
         <div class="room-grid" id="roomGrid"></div>
       </div>
     </section>
 
-    <!-- 3. 이용 안내 및 직통 예약 -->
+    <!-- 3. 머무는 동안 -->
+    <section class="sec" id="stay">
+      <div class="wrap">
+        <div class="stay-card">
+          <div class="stay-photo" id="stayPhoto">
+            <img id="stayImg" src="" alt="" loading="lazy" />
+            <h2 id="stayTitle">머무는 동안<br/>준비해 둔 것들</h2>
+            <a href="#visit" class="btn btn-white">예약 문의하기 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></a>
+          </div>
+          <dl class="info-list">
+            <div class="info-item rise"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 30V12l12-8 12 8v18"/><path d="M13 30v-9h8v9"/></svg><dt>입 · 퇴실 시간</dt><dd id="infoCheckTime">체크인 15:00 / 체크아웃 11:00 (레이트 체크아웃 사전 문의)</dd></div>
+            <div class="info-item rise" style="--d:.08s"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h24a12 12 0 0 1-24 0z"/><path d="M12 11c0-2 2-2 2-4M18 11c0-2 2-2 2-4"/></svg><dt>조식 · 다과</dt><dd id="infoBreakfast">오전 08:30 – 09:30 객실 문 앞 개별 바구니로 정갈한 제철 조식 제공</dd></div>
+            <div class="info-item rise" style="--d:.16s"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14h22a11 11 0 0 1-22 0z"/><path d="M11 25l-3 6M23 25l3 6M17 6c-2 2 2 3 0 5"/></svg><dt>부대 · 바비큐</dt><dd id="infoAmenity">전 객실 발뮤다 주방가전, 이솝 어메니티, 개별 웨버 가스 그릴 이용 가능</dd></div>
+            <div class="info-item rise" style="--d:.24s"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6a11 11 0 1 0 6 18 9 9 0 0 1-6-18z"/></svg><dt>안내 수칙</dt><dd id="infoPolicy">고요한 휴식을 위해 밤 10시 이후 야외 소음 제한 · 전 구역 금연</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 직통 예약 혜택 -->
+    <section class="offers" id="offers">
+      <div class="wrap"><div class="sec-head"><h2 class="sec-title">직통 예약 혜택</h2></div></div>
+      <div class="offer-rail" id="offerRail"></div>
+    </section>
+
+    <!-- 5. 이용 안내 및 직통 예약 -->
     <section id="visit">
       <div class="wrap">
-        <div class="section-head">
-          <h2 class="section-title">이용 안내 및 직통 예약 문의</h2>
-          <p class="section-note" id="visitNote">공식 직통 예약 시 중개 수수료 없는 최저가 혜택과 얼리 체크인(30분)을 지원합니다.</p>
-        </div>
-
+        <div class="sec-head"><h2 class="sec-title">이용 안내 및 직통 예약 문의</h2></div>
+        <p class="visit-note" id="visitNote">공식 직통 예약 시 중개 수수료 없는 최저가 혜택과 얼리 체크인(30분)을 지원합니다.</p>
         <div class="visit-grid">
-          <div>
-            <dl class="info-list">
-              <div class="info-item"><dt>입 · 퇴실 시간</dt><dd id="infoCheckTime">체크인 15:00 / 체크아웃 11:00 (레이트 체크아웃 사전 문의)</dd></div>
-              <div class="info-item"><dt>조식 · 다과</dt><dd id="infoBreakfast">오전 08:30 – 09:30 객실 문 앞 개별 바구니로 정갈한 제철 조식 제공</dd></div>
-              <div class="info-item"><dt>부대 · 바비큐</dt><dd id="infoAmenity">전 객실 발뮤다 주방가전, 이솝 어메니티, 개별 웨버 가스 그릴 이용 가능</dd></div>
-              <div class="info-item"><dt>안내 수칙</dt><dd id="infoPolicy">고요한 휴식을 위해 밤 10시 이후 야외 소음 제한 · 전 구역 금연</dd></div>
-              <div class="info-item"><dt>스테이 직통</dt><dd><a id="infoPhoneLink" href="tel:033-644-2026" style="color:inherit; font-weight:700;">033-644-2026</a></dd></div>
-              <div class="info-item"><dt>오시는 길</dt><dd id="infoAddress">강원특별자치도 강릉시 사천면 해안로 812-14 (강릉역 차량 15분 · 객실별 전용 주차)</dd></div>
+          <div class="rise">
+            <dl class="contact-list">
+              <div><dt>스테이 직통</dt><dd><a id="infoPhoneLink" href="tel:033-644-2026">033-644-2026</a></dd></div>
+              <div><dt>오시는 길</dt><dd id="infoAddress">강원특별자치도 강릉시 사천면 해안로 812-14 (강릉역 차량 15분 · 객실별 전용 주차)</dd></div>
             </dl>
             <div class="map-actions">
-              <a id="naverBookingBtn" href="https://map.naver.com" target="_blank" rel="noopener noreferrer" class="btn-outline">네이버 실시간 예약 · 지도</a>
-              <a id="kakaoMapBtn" href="https://map.kakao.com" target="_blank" rel="noopener noreferrer" class="btn-outline">카카오맵 길찾기</a>
+              <a id="naverBookingBtn" href="https://map.naver.com" target="_blank" rel="noopener noreferrer" class="btn btn-line">네이버 실시간 예약 · 지도</a>
+              <a id="kakaoMapBtn" href="https://map.kakao.com" target="_blank" rel="noopener noreferrer" class="btn btn-line">카카오맵 길찾기</a>
             </div>
           </div>
 
-          <div class="booking-panel">
+          <div class="booking-panel rise" id="bookingPanel">
             <h3>희망 일정 · 직통 예약 신청</h3>
             <p>투숙 날짜와 객실을 남겨주시면 공실 확인 후 예약 확정 안내 문자를 보내드립니다.</p>
-
             <form id="stayForm">
               <div class="form-row">
                 <div class="form-group">
@@ -294,9 +392,8 @@
                 <label for="extraOption">추가 옵션 · 요청사항 (선택)</label>
                 <select id="extraOption"></select>
               </div>
-              <button type="submit" class="btn-light" style="width:100%;">예약 문의 내용 정리하기</button>
+              <button type="submit" class="btn btn-white">예약 문의 내용 정리하기</button>
             </form>
-
             <div class="booking-feedback" id="stayFeedback" role="status"></div>
           </div>
         </div>
@@ -307,9 +404,11 @@
   <footer>
     <div class="wrap">
       <span id="footerBizInfo">스테이 여백 · 대표 윤서진 · 농어촌민박 신고필증 제2026-강릉-014호 · 사업자등록번호 789-01-23456</span>
-      <span>© 2026 Stay Yeobaek. All rights reserved.</span>
+      <span id="copyText">© 2026 Stay Yeobaek</span>
     </div>
   </footer>
+
+  <button type="button" class="to-top" id="toTop" aria-label="맨 위로"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12l6-6 6 6"/></svg></button>
 
   <div class="mobile-dock">
     <a id="mobileCallBtn" href="tel:033-644-2026">스테이 전화 문의</a>
@@ -329,9 +428,20 @@
 
     heroTitle: "소나무 숲과 돌담 사이, 온전한 쉼을 위한 독채 스테이",
     heroDesc: "삼나무 향이 머무는 프라이빗 노천탕과 정갈한 제철 아침 다과상을 준비했습니다. 하루 단 네 팀만을 위한 고요한 공간에서 계절의 속도를 느껴보세요.",
-    heroImageUrl: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=80",
+    heroBadge: "하루 네 팀만 받습니다",
+    heroImageUrl: "https://images.unsplash.com/photo-1668461363398-1fd41bf2ca79?auto=format&fit=crop&w=2000&q=80",
     heroCaptionLeft: "전 객실 독립 정원 · 히노끼 노천탕",
     heroCaptionRight: "체크인 15:00 · 체크아웃 11:00",
+
+    // 이용 안내 구역의 큰 사진 (비우면 첫 화면 사진)
+    stayImageUrl: "https://images.unsplash.com/photo-1633839323577-fe4bd3079fab?auto=format&fit=crop&w=1400&q=80",
+    // 직통 예약 혜택 카드 (비우면 추가 옵션 목록으로 자동 구성)
+    offers: [
+      { title: "연박 10% 우대", sub: "2박 이상 직통 예약 시 조식까지 무료", image: "https://images.unsplash.com/photo-1610178169668-530baa052915?auto=format&fit=crop&w=900&q=80" },
+      { title: "개별 바비큐 그릴", sub: "객실 데크에 세팅 · 1팀 30,000원", image: "https://images.unsplash.com/photo-1769989074037-9873b4c72dcf?auto=format&fit=crop&w=900&q=80" },
+      { title: "불멍 화로대 세트", sub: "장작과 화로대 준비 · 1팀 25,000원", image: "https://images.unsplash.com/photo-1603991488459-73de26c7c4f8?auto=format&fit=crop&w=900&q=80" },
+      { title: "얼리 체크인 30분", sub: "직통 예약 고객만 드리는 혜택", image: "https://images.unsplash.com/photo-1582490841511-81e1363fb48c?auto=format&fit=crop&w=900&q=80" }
+    ],
 
     roomNote: "모든 객실 요금에는 2인 수제 아침 다과상과 웰컴 티 서비스가 포함됩니다.",
     visitNote: "공식 직통 예약 시 중개 수수료 없는 최저가 혜택과 얼리 체크인(30분)을 지원합니다.",
@@ -364,7 +474,7 @@
         bedding: "킹 베드 1개 + 추가 요이불 세트 제공",
         rateMain: "360,000원 ~",
         rateSub: "비수기 주중 기준 · 주말 440,000원",
-        imageUrl: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80"
+        imageUrl: "https://images.unsplash.com/photo-1773423386572-4ad451dc6c26?auto=format&fit=crop&w=900&q=80"
       },
       {
         category: "hanok",
@@ -376,7 +486,7 @@
         bedding: "저상형 퀸 베드 1개 + 순면 구스 침구",
         rateMain: "310,000원 ~",
         rateSub: "비수기 주중 기준 · 주말 380,000원",
-        imageUrl: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80"
+        imageUrl: "https://images.unsplash.com/photo-1764147385097-6b05bf26bf09?auto=format&fit=crop&w=900&q=80"
       },
       {
         category: "suite",
@@ -388,7 +498,7 @@
         bedding: "슈퍼킹 베드 1개",
         rateMain: "270,000원 ~",
         rateSub: "비수기 주중 기준 · 주말 330,000원",
-        imageUrl: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=900&q=80"
+        imageUrl: "https://images.unsplash.com/photo-1613487700221-38271bedcb52?auto=format&fit=crop&w=900&q=80"
       },
       {
         category: "private",
@@ -400,7 +510,7 @@
         bedding: "킹 베드 1개 + 퀸 베드 1개 + 추가 침구",
         rateMain: "480,000원 ~",
         rateSub: "비수기 주중 기준 · 주말 560,000원",
-        imageUrl: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+        imageUrl: "https://images.unsplash.com/photo-1770236597929-c7a79705fdba?auto=format&fit=crop&w=900&q=80"
       }
     ]
   };
@@ -410,42 +520,46 @@
      ========================================================================== */
   const S = STAY_CONFIG;
   const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const hideIf = (el, cond) => { if (el) el.style.display = cond ? "none" : ""; };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const noImg = (root) => root.querySelectorAll("img").forEach(img => img.addEventListener("error", () => { img.style.visibility = "hidden"; }, { once: true }));
+  const CAT_LABEL = { private: "독채 · 노천탕", hanok: "한옥 · 중정 마당", suite: "숲 전망 스위트" };
 
   document.title = `${S.brandKo} — 프라이빗 독채 스테이`;
   $("navBrandKo").textContent = S.brandKo;
-  $("navBrandEn").textContent = S.brandEn;
+  $("navBrandEn").textContent = S.brandEn || "";
   hideIf($("navBrandEn"), !S.brandEn);
+  $("copyText").textContent = `© ${new Date().getFullYear()} ${S.brandEn || S.brandKo}`;
 
   if (!S.isAvailableNow) $("statusDot").classList.add("full");
-  $("statusText").textContent = S.statusMessage;
+  $("statusText").textContent = S.statusMessage || "";
   hideIf($("statusText").parentElement, !S.statusMessage);
 
   $("heroTitle").textContent = S.heroTitle;
   $("heroDesc").textContent = S.heroDesc;
+  $("heroBadge").textContent = S.heroBadge || "";
+  hideIf($("heroBadge"), !S.heroBadge);
   $("heroImg").src = S.heroImageUrl;
-  $("heroCaptionLeft").textContent = S.heroCaptionLeft;
-  $("heroCaptionRight").textContent = S.heroCaptionRight;
+  $("heroCaptionLeft").textContent = S.heroCaptionLeft || "";
+  $("heroCaptionRight").textContent = S.heroCaptionRight || "";
   hideIf($("heroCaptionLeft"), !S.heroCaptionLeft);
   hideIf($("heroCaptionRight"), !S.heroCaptionRight);
 
-  $("roomNote").textContent = S.roomNote;
+  $("roomNote").textContent = S.roomNote || "";
   hideIf($("roomNote"), !S.roomNote);
   if (S.visitNote !== undefined) { $("visitNote").textContent = S.visitNote; hideIf($("visitNote"), !S.visitNote); }
   $("filterAll").textContent = `전체 객실 (${S.rooms.length}동)`;
 
-  $("infoCheckTime").textContent = S.checkTime;
-  $("infoBreakfast").textContent = S.breakfast;
-  $("infoAmenity").textContent = S.amenity;
-  $("infoPolicy").textContent = S.policy;
-  [["infoCheckTime", "checkTime"], ["infoBreakfast", "breakfast"], ["infoAmenity", "amenity"], ["infoPolicy", "policy"]].forEach(([id, k]) => hideIf($(id).parentElement, !S[k]));
+  [["infoCheckTime", "checkTime"], ["infoBreakfast", "breakfast"], ["infoAmenity", "amenity"], ["infoPolicy", "policy"]].forEach(([id, k]) => {
+    $(id).textContent = S[k] || ""; hideIf($(id).parentElement, !S[k]);
+  });
 
   const phoneLink = $("infoPhoneLink");
   phoneLink.textContent = S.phone;
   phoneLink.href = `tel:${S.phone}`;
   $("mobileCallBtn").href = `tel:${S.phone}`;
-
   $("infoAddress").textContent = S.address;
   $("naverBookingBtn").href = S.naverBookingUrl;
   $("kakaoMapBtn").href = S.kakaoMapUrl;
@@ -455,76 +569,232 @@
   const extras = (S.extraOptions && S.extraOptions.length) ? S.extraOptions : ["기본 숙박"];
   $("extraOption").innerHTML = extras.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
 
-  // 객실 그리드 렌더링
+  /* ---------- 1. 첫 화면 슬라이드: 객실 사진이 이어집니다 ---------- */
+  const track = $("slideTrack");
+  track.insertAdjacentHTML("beforeend", S.rooms.filter(r => r.imageUrl).map(r => `
+    <article class="slide" aria-hidden="true">
+      <img src="${esc(r.imageUrl)}" alt="${esc(r.name)}" loading="lazy" />
+      <div class="slide-copy">
+        ${r.tag ? `<small>${esc(r.tag)}</small>` : ""}
+        <h2 class="slide-title">${esc(r.name)}</h2>
+        <p class="slide-desc">${esc(r.rateMain)}${r.area ? ` · ${esc(r.area)}` : ""}</p>
+        <div class="hero-actions"><button type="button" class="btn btn-white room-book-btn" data-name="${esc(r.name)}" style="border:none">이 객실 예약 문의</button></div>
+      </div>
+    </article>`).join(""));
+  noImg(track);
+  /* 양옆에 다음·이전 사진이 늘 보이도록 앞뒤로 한 벌씩 복사해 이어 붙입니다 */
+  const slides = [...track.children];
+  const N = slides.length;
+  if (N > 1) {
+    const before = slides.map(s => { const c = s.cloneNode(true); c.classList.remove("is-active"); c.dataset.clone = "1"; c.removeAttribute("id"); c.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); return c; });
+    const after = before.map(c => c.cloneNode(true));
+    before.forEach(c => track.insertBefore(c, slides[0]));
+    after.forEach(c => track.appendChild(c));
+  }
+  const all = [...track.children];
+  const DUR = 5500, PAUSE = `<svg viewBox="0 0 10 10" fill="currentColor"><rect x="1.5" y="1" width="2.5" height="8"/><rect x="6" y="1" width="2.5" height="8"/></svg>`, PLAY = `<svg viewBox="0 0 10 10" fill="currentColor"><path d="M2 1l7 4-7 4z"/></svg>`;
+  let pos = N > 1 ? N : 0, timer = null, paused = false;   // pos: 전체 줄에서의 위치 (가운데 한 벌이 진짜)
+  function place(animate = true) {
+    const s = all[pos], stage = $("heroStage");
+    if (!animate) track.style.transition = "none";
+    track.style.transform = `translate3d(${(stage.clientWidth / 2 - (s.offsetLeft + s.offsetWidth / 2)).toFixed(1)}px, 0, 0)`;
+    if (!animate) { void track.offsetWidth; track.style.transition = ""; }
+  }
+  function mark() {
+    const real = ((pos % N) + N) % N;
+    all.forEach((s, i) => { const on = i === pos; s.classList.toggle("is-active", on); s.setAttribute("aria-hidden", on ? "false" : "true"); });
+    $("heroCount").textContent = `${real + 1} / ${N}`;
+  }
+  function go(n, animate = true) {
+    pos = n;
+    mark(); place(animate && !reduce);
+    clearTimeout(timer);
+    if (!reduce && !paused && N > 1) timer = setTimeout(() => go(pos + 1), DUR);
+  }
+  /* 복사본 위에서 멈추면 같은 진짜 사진 위치로 몰래 되돌립니다 */
+  track.addEventListener("transitionend", (e) => {
+    if (e.target !== track || N < 2) return;
+    if (pos < N || pos >= 2 * N) { pos = N + (((pos % N) + N) % N); mark(); place(false); }
+  });
+  $("heroPrev").addEventListener("click", () => go(pos - 1));
+  $("heroNext").addEventListener("click", () => go(pos + 1));
+  $("heroPause").innerHTML = PAUSE;
+  $("heroPause").addEventListener("click", () => {
+    paused = !paused;
+    $("heroPause").innerHTML = paused ? PLAY : PAUSE;
+    $("heroPause").setAttribute("aria-label", paused ? "자동 넘김 다시 시작" : "자동 넘김 멈춤");
+    go(pos);
+  });
+  track.addEventListener("click", (e) => {
+    const book = e.target.closest(".room-book-btn");
+    if (book) { selectRoomForBooking(book.dataset.name); return; }
+    const s = e.target.closest(".slide");
+    if (s && !s.classList.contains("is-active")) go(all.indexOf(s));
+  });
+  let sx = null;
+  track.addEventListener("pointerdown", (e) => { sx = e.clientX; });
+  track.addEventListener("pointerup", (e) => { if (sx === null) return; const d = e.clientX - sx; sx = null; if (Math.abs(d) > 50) go(pos + (d < 0 ? 1 : -1)); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else go(pos); });
+  addEventListener("resize", () => place(false));
+  if (N < 2) { hideIf($("heroPrev"), true); hideIf($("heroNext"), true); hideIf($("heroCount").parentElement, true); }
+  go(pos, false);
+
+  /* ---------- 바로가기 아이콘 ---------- */
+  const ICON = {
+    private: '<svg viewBox="0 0 38 38" fill="none"><path d="M6 18 19 7l13 11v13H6z" fill="#CFE3D6"/><path d="M6 18 19 7l13 11" stroke="#2F4A3B" stroke-width="2.4" stroke-linejoin="round"/><rect x="15" y="22" width="8" height="9" rx="1.5" fill="#2F4A3B"/></svg>',
+    hanok: '<svg viewBox="0 0 38 38" fill="none"><path d="M4 15c6-1 10-6 15-8 5 2 9 7 15 8" stroke="#2F4A3B" stroke-width="2.4" stroke-linecap="round"/><rect x="9" y="17" width="20" height="14" fill="#F3E2CF"/><path d="M9 17h20v14H9zM19 17v14M14 22h10" stroke="#B07A4F" stroke-width="2"/></svg>',
+    suite: '<svg viewBox="0 0 38 38" fill="none"><rect x="5" y="17" width="28" height="10" rx="3" fill="#DCE6F2"/><path d="M5 27v4M33 27v4M5 20V12a3 3 0 0 1 3-3h22a3 3 0 0 1 3 3v8" stroke="#3E5A7A" stroke-width="2.4" stroke-linecap="round"/><rect x="9" y="13" width="8" height="5" rx="2" fill="#3E5A7A"/><rect x="21" y="13" width="8" height="5" rx="2" fill="#3E5A7A"/></svg>',
+    time: '<svg viewBox="0 0 38 38" fill="none"><circle cx="19" cy="19" r="13" fill="#FBE4D3"/><path d="M19 11v8l5 4" stroke="#C0632F" stroke-width="2.6" stroke-linecap="round"/></svg>',
+    meal: '<svg viewBox="0 0 38 38" fill="none"><path d="M5 19h28a14 14 0 0 1-28 0z" fill="#F7E7B9"/><path d="M5 19h28" stroke="#9C7A1E" stroke-width="2.4" stroke-linecap="round"/><path d="M14 13c0-2.5 2.5-2.5 2.5-5M21 13c0-2.5 2.5-2.5 2.5-5" stroke="#9C7A1E" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    fire: '<svg viewBox="0 0 38 38" fill="none"><path d="M19 5c2 6 9 8 9 17a9 9 0 0 1-18 0c0-5 3-6 4-10 1 3 3 4 3 4s-1-6 2-11z" fill="#F6B49B"/><path d="M19 31a4 4 0 0 1-4-4c0-3 4-5 4-8 1 3 4 5 4 8a4 4 0 0 1-4 4z" fill="#E5483A"/></svg>',
+    map: '<svg viewBox="0 0 38 38" fill="none"><path d="M19 34s11-10 11-19a11 11 0 0 0-22 0c0 9 11 19 11 19z" fill="#D3E4F7"/><circle cx="19" cy="15" r="4.5" fill="#2F6FD6"/></svg>'
+  };
+  const sc = [];
+  Object.keys(CAT_LABEL).forEach(c => { if (S.rooms.some(r => r.category === c)) sc.push(`<button type="button" class="shortcut" data-cat="${c}"><i>${ICON[c]}</i>${CAT_LABEL[c]}</button>`); });
+  if (S.checkTime) sc.push(`<a class="shortcut" href="#stay"><i>${ICON.time}</i>입 · 퇴실</a>`);
+  if (S.breakfast) sc.push(`<a class="shortcut" href="#stay"><i>${ICON.meal}</i>조식 · 다과</a>`);
+  if (S.amenity) sc.push(`<a class="shortcut" href="#stay"><i>${ICON.fire}</i>부대 시설</a>`);
+  sc.push(`<a class="shortcut" href="#visit"><i>${ICON.map}</i>오시는 길</a>`);
+  $("shortcuts").innerHTML = sc.join("");
+  $("shortcuts").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-cat]"); if (!b) return;
+    setFilter(b.dataset.cat);
+    $("rooms").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+  });
+
+  /* ---------- 2. 객실 카드 ---------- */
   const roomGrid = $("roomGrid");
   const filterBtns = document.querySelectorAll(".filter-btn");
 
   function renderRooms(filter = "all") {
     const list = filter === "all" ? S.rooms : S.rooms.filter(r => r.category === filter);
-
-    roomGrid.innerHTML = list.map(room => `
-      <article class="room-card">
+    roomGrid.innerHTML = list.map((room, i) => `
+      <article class="room-card rise in" style="--d:${(i % 4) * 0.08}s">
         <div class="room-thumb">
           <img src="${esc(room.imageUrl || S.heroImageUrl)}" alt="${esc(room.name)}" loading="lazy" />
           ${room.tag ? `<span class="room-tag">${esc(room.tag)}</span>` : ""}
         </div>
-        <div class="room-body">
-          <div>
-            <div class="room-header">
-              <h3 class="room-name">${esc(room.name)}</h3>
-              ${room.area ? `<span class="room-area">${esc(room.area)}</span>` : ""}
-            </div>
-            ${room.desc ? `<p class="room-desc">${esc(room.desc)}</p>` : ""}
-            ${(room.capacity || room.bedding) ? `<div class="room-specs">
-              ${room.capacity ? `<span>${esc(room.capacity)}</span>` : ""}
-              ${room.bedding ? `<span>${esc(room.bedding)}</span>` : ""}
-            </div>` : ""}
-          </div>
-          <div class="room-footer">
-            <div class="room-rate">
-              ${esc(room.rateMain)}
-              ${room.rateSub ? `<small>${esc(room.rateSub)}</small>` : ""}
-            </div>
-            <button type="button" class="room-book-btn" data-name="${esc(room.name)}">이 객실 예약 문의</button>
-          </div>
-        </div>
-      </article>
-    `).join("");
+        <h3 class="room-name">${esc(room.name)}</h3>
+        ${room.area ? `<span class="room-area">${esc(room.area)}</span>` : ""}
+        <div class="room-rate">${esc(room.rateMain)}${room.rateSub ? `<small>${esc(room.rateSub)}</small>` : ""}</div>
+        ${room.desc ? `<p class="room-desc">${esc(room.desc)}</p>` : ""}
+        ${(room.capacity || room.bedding) ? `<div class="room-specs">
+          ${room.capacity ? `<span>${esc(room.capacity)}</span>` : ""}
+          ${room.bedding ? `<span>${esc(room.bedding)}</span>` : ""}
+        </div>` : ""}
+        <button type="button" class="room-book-btn" data-name="${esc(room.name)}">이 객실 예약 문의</button>
+      </article>`).join("");
+    noImg(roomGrid);
+    roomThumbs = [...roomGrid.querySelectorAll(".room-thumb img")];
+    if (scrollReady) tick();
   }
+  let roomThumbs = [], scrollReady = false;
 
   roomGrid.addEventListener("click", (e) => {
     const btn = e.target.closest(".room-book-btn");
     if (btn) selectRoomForBooking(btn.dataset.name);
   });
-
+  function setFilter(c) {
+    filterBtns.forEach(b => { const on = b.dataset.category === c; b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+    renderRooms(c);
+  }
   filterBtns.forEach(btn => {
     const c = btn.dataset.category;
     if (c !== "all" && !S.rooms.some(r => r.category === c)) btn.style.display = "none";
-    btn.addEventListener("click", () => {
-      filterBtns.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
-      renderRooms(c);
-    });
+    btn.addEventListener("click", () => setFilter(c));
   });
   hideIf(document.querySelector(".filter-bar"), new Set(S.rooms.map(r => r.category)).size < 2);
-
   renderRooms("all");
 
-  // 객실 선택 시 하단 예약 폼에 자동 입력
+  /* ---------- 3. 이용 안내 큰 사진 ---------- */
+  $("stayImg").src = S.stayImageUrl || S.heroImageUrl;
+  noImg($("stayPhoto"));
+  hideIf($("stay"), !S.checkTime && !S.breakfast && !S.amenity && !S.policy);
+
+  /* ---------- 4. 직통 예약 혜택 카드 ---------- */
+  let offers = (S.offers || []).filter(o => o.title);
+  if (!offers.length) {
+    if (S.statusMessage) offers.push({ title: "직통 예약 혜택", sub: S.statusMessage });
+    extras.forEach(t => {
+      const m = String(t).match(/^(.*?)\s*\((.*)\)\s*$/);
+      offers.push(m ? { title: m[1], sub: m[2] } : { title: t, sub: "" });
+    });
+  }
+  $("offerRail").innerHTML = offers.map(o => `
+    <div class="offer">${o.image ? `<img src="${esc(o.image)}" alt="" loading="lazy" />` : ""}
+      <div><b>${esc(o.title)}</b>${o.sub ? `<p>${esc(o.sub)}</p>` : ""}</div>
+    </div>`).join("");
+  noImg($("offerRail"));
+  hideIf($("offers"), offers.length < 2);
+
+  /* ---------- 스크롤에 맞춰 움직이는 장면들 ---------- */
+  const header = $("siteHeader"), hero = $("hero"), stage = $("heroStage");
+  const stayPhoto = $("stayPhoto"), stayImg = $("stayImg"), offersEl = $("offers"), rail = $("offerRail");
+  const local = (el) => { const r = el.getBoundingClientRect(); return { r, p: clamp((innerHeight - r.top) / (innerHeight + r.height)) }; };
+  let ticking = false;
+  function tick() {
+    ticking = false;
+    const vh = innerHeight, y = scrollY;
+    header.classList.toggle("scrolled", y > 8);
+    $("toTop").classList.toggle("show", y > vh);
+    if (reduce) return;
+
+    /* 1. 첫 화면: 내리면 슬라이드가 살짝 작아지고 양옆 사진이 흐려집니다 */
+    const hp = clamp(y / (hero.offsetHeight || vh));
+    stage.style.setProperty("--hs", (1 - hp * 0.06).toFixed(4));
+    stage.style.setProperty("--hp", hp.toFixed(3));
+
+    /* 2. 객실 사진이 카드 안에서 위아래로 */
+    roomThumbs.forEach(img => {
+      const b = img.parentElement.getBoundingClientRect();
+      if (b.bottom < 0 || b.top > vh) return;
+      img.style.setProperty("--py", (((b.top + b.height / 2) / vh - 0.5) * -36).toFixed(1) + "px");
+    });
+
+    /* 3. 큰 사진이 오른쪽에서 열리며 커졌다 제자리로 */
+    const st = local(stayPhoto);
+    if (st.r.bottom > 0 && st.r.top < vh) {
+      const g = clamp((st.p - 0.05) / 0.4);
+      stayPhoto.style.setProperty("--rv", ((1 - g) * 100).toFixed(1));
+      stayImg.style.setProperty("--ss", (1.15 - g * 0.15).toFixed(3));
+    }
+
+    /* 4. 혜택 카드가 옆으로 흐르고 바탕색이 천천히 바뀝니다 */
+    const of = local(offersEl);
+    if (of.r.bottom > 0 && of.r.top < vh) {
+      const travel = Math.max(0, rail.scrollWidth - innerWidth);
+      rail.style.setProperty("--ox", (-of.p * (travel + 120) + 60).toFixed(1) + "px");
+      offersEl.style.setProperty("--hue", of.p.toFixed(3));
+    }
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }, { passive: true });
+  addEventListener("resize", tick);
+  scrollReady = true;
+  tick();
+
+  /* 화면에 들어오면 한 번 올라오며 나타납니다 */
+  if (!reduce && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.12 });
+    document.querySelectorAll(".rise:not(.in)").forEach(el => io.observe(el));
+    /* 객실 카드는 처음 한 번만 차례로 올라옵니다 */
+    const cardsIO = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { roomGrid.querySelectorAll(".room-card").forEach(c => { c.classList.remove("in"); void c.offsetWidth; c.classList.add("in"); }); cardsIO.disconnect(); } }, { threshold: 0.1 });
+    roomGrid.querySelectorAll(".room-card").forEach(c => c.classList.remove("in"));
+    cardsIO.observe(roomGrid);
+  } else document.querySelectorAll(".rise").forEach(el => el.classList.add("in"));
+
+  $("toTop").addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }));
+
+  /* ---------- 객실 선택 시 예약 폼에 자동 입력 ---------- */
   function selectRoomForBooking(roomName) {
     const input = $("selectedRoom");
     input.value = roomName;
     input.classList.remove("flash"); void input.offsetWidth; input.classList.add("flash");
-    $("visit").scrollIntoView({ behavior: "smooth" });
-    setTimeout(() => $("stayDates").focus(), 450);
+    $("bookingPanel").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    setTimeout(() => $("stayDates").focus({ preventScroll: true }), 700);
   }
 
-  // 직통 숙박 예약 폼 처리
-  const stayForm = $("stayForm");
-  const stayFeedback = $("stayFeedback");
-
-  stayForm.addEventListener("submit", (e) => {
+  /* ---------- 직통 숙박 예약 폼 ---------- */
+  $("stayForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const dates = $("stayDates").value;
     const guests = $("guestCount").value;
@@ -534,16 +804,11 @@
     const option = $("extraOption").value;
 
     const msg = `[${S.brandKo} 직통 숙박 예약 문의]\n- 희망일정: ${dates}\n- 희망객실: ${room}\n- 투숙인원: ${guests}\n- 추가옵션: ${option}\n- 예약자/연락처: ${name} (${phone})`;
+    if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
 
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(msg).catch(() => {});
-    }
-
-    stayFeedback.style.display = "block";
-    stayFeedback.innerHTML = `
-      <strong>숙박 예약 문의 내용이 클립보드에 복사되었습니다.</strong><br/>
-      스테이 직통 번호(<strong>${esc(S.phone)}</strong>)로 문자 붙여넣기 또는 전화 주시면 공실 확인 후 바로 확정 안내해 드립니다.
-    `;
+    const fb = $("stayFeedback");
+    fb.style.display = "block";
+    fb.innerHTML = `<strong>숙박 예약 문의 내용이 클립보드에 복사되었습니다.</strong><br/>스테이 직통 번호(<strong>${esc(S.phone)}</strong>)로 문자 붙여넣기 또는 전화 주시면 공실 확인 후 바로 확정 안내해 드립니다.`;
   });
 </script>
 </body>
