@@ -358,8 +358,19 @@
     .b-items { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px 0 20px; }
     .b-item { justify-content: flex-start; font-size: 0.94rem; }
     .b-item svg { width: 30px; height: 30px; }
-    .ch-row { grid-template-columns: minmax(0, 1fr); }
-    .ch { border-left: none; margin-left: 0; padding: 18px 0 0; border-top: 1px solid var(--line); }
+    .ch-row { grid-template-columns: minmax(0, 1fr); row-gap: 12px; padding: 30px 0; }
+    .ch-row h2 { font-size: 1.6rem; margin-bottom: 6px; }
+    /* 휴대폰: 아이콘 왼쪽 · 글자 오른쪽의 카드로 */
+    .ch { display: grid; grid-template-columns: 58px minmax(0, 1fr); grid-template-areas: "ic name" "ic lead" "btns btns"; column-gap: 16px; row-gap: 2px; align-items: center;
+      border: 1px solid var(--line); border-left: 1px solid var(--line); margin-left: 0; padding: 18px; border-radius: 18px; background: #fff; box-shadow: 0 12px 24px -22px rgba(19,48,91,0.5); }
+    .ch:first-of-type { border-left: 1px solid var(--line); padding: 18px; }
+    .ch .ic { grid-area: ic; width: 58px; height: 58px; margin: 0; align-self: start; }
+    .ch .ic svg { width: 30px; height: 30px; }
+    .ch h3 { grid-area: name; margin: 0; font-size: 1.16rem; }
+    .ch p { grid-area: lead; font-size: 0.92rem; line-height: 1.5; }
+    .ch p br { display: none; }
+    .ch .btns { grid-area: btns; margin-top: 14px; }
+    .ch .btns .line-btn { flex: 1; justify-content: center; padding: 11px 12px; border-radius: 10px; }
     .cat-nav { top: 64px; }
     .p-cards { grid-template-columns: minmax(0, 1fr); }
     .pc { padding: 22px 20px; }
@@ -847,7 +858,7 @@
     const [a, b] = String(r.title || "").split("|");
     return `<div class="ch-row"><h2>${esc(a)}${b ? `<br><span class="hl">${esc(b)}</span>` : ""}</h2>
       ${r.items.slice(0, 3).map((it, k) => `<div class="ch" style="--d:${(k * 0.12 + 0.1).toFixed(2)}s;--icbg:${ICB[k % 3][0]};--icc:${ICB[k % 3][1]}">
-        <span class="ic">${icon(it.icon)}</span>${it.lead ? `<p>${br(it.lead)}</p>` : ""}<h3>${esc(it.name)}</h3>
+        <span class="ic">${icon(it.icon)}</span>${it.lead ? `<p>${esc(it.lead).replace(/\n/g, "<br> ")}</p>` : ""}<h3>${esc(it.name)}</h3>
         <div class="btns">${(it.buttons || []).map(bt => bt.tel ? `<a class="line-btn" href="tel:${esc(C.phone)}">${esc(bt.label)}</a>` : `<button type="button" class="line-btn" data-topic="${esc(bt.topic || it.name)}">${esc(bt.label)}</button>`).join("")}</div></div>`).join("")}</div>`;
   }).join("");
   hideIf($("channels"), !chs.length);
