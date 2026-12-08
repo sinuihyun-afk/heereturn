@@ -1,14 +1,15 @@
 /**
- * 워크밸리 앱 회원 명단 받기 (Google Apps Script)
+ * 워크밸리 앱 회원 명단 받기 (Google Apps Script) · 2판: 회원가입 / 로그인 분리
  *
- * 1. 회원 명단으로 쓸 새 Google 시트를 만들고, 메뉴 [확장 프로그램 > Apps Script]를 엽니다.
- * 2. 원래 있던 코드를 모두 지우고 이 파일 내용을 그대로 붙여 넣은 뒤 저장합니다.
- * 3. 아래 TOKEN 값을 원하는 글자로 바꾸고, app.html 의 APP.sheetToken 도 똑같이 맞춥니다.
- * 4. [배포 > 새 배포 > 유형: 웹 앱]
- *      다음 사용자 인증 정보로 실행: 나
- *      액세스 권한이 있는 사용자: 모든 사용자
- *    로 배포하고, 나오는 "웹 앱 URL"(…/exec)을 app.html 의 APP.sheetUrl 에 붙여 넣습니다.
- * 5. 코드를 고친 뒤에는 [배포 > 배포 관리 > 수정 > 버전: 새 버전]으로 다시 배포해야 반영됩니다.
+ * 처음 설치
+ *  1. 회원 명단 Google 시트에서 [확장 프로그램 > Apps Script]를 엽니다.
+ *  2. 원래 있던 코드를 모두 지우고 이 파일 내용을 그대로 붙여 넣은 뒤 저장합니다.
+ *  3. [배포 > 새 배포 > 유형: 웹 앱] · 실행: 나 · 액세스: 모든 사용자 로 배포합니다.
+ *  4. 나오는 웹 앱 URL(…/exec)을 app.html 의 APP.sheetUrl 에 붙여 넣습니다.
+ *
+ * 이미 배포한 뒤 이 코드로 바꿀 때 (주소는 그대로 유지)
+ *  [배포 > 배포 관리 > 연필(수정) > 버전: 새 버전 > 배포]
+ *  ※ "새 배포"를 누르면 주소가 바뀌니 꼭 "배포 관리"에서 새 버전으로 올려 주세요.
  *
  * 이 시트는 회원 개인정보가 담기므로 링크 공유를 켜지 말고, Google 계정에 2단계 인증을 써 주세요.
  */
@@ -16,38 +17,45 @@
 const TOKEN = 'workvalley-2026';   // app.html 의 APP.sheetToken 과 같아야 합니다
 const SHEET_NAME = '회원명단';
 const HEADERS = ['가입일시', '회원번호', '이름(호칭)', '업장 이름', '업종', '지역', '한 줄 소개', '드릴 수 있는 것', '찾는 것',
-                 '만14세 이상', '이용약관', '개인정보 수집·이용', '운영정책', '동의 일시', '약관 버전', '최근 수정'];
+                 '만14세 이상', '이용약관', '개인정보 수집·이용', '운영정책', '동의 일시', '약관 버전', '최근 수정', '인증 키(암호화)'];
+const COL = { joined: 1, id: 2, name: 3, biz: 4, sector: 5, region: 6, intro: 7, offer: 8, want: 9, agreedAt: 14, version: 15, key: 17 };
+const MAX_FAIL = 5;          // 간편 비밀번호 연속 실패 허용 횟수
+const LOCK_SEC = 600;        // 잠금 시간(초)
 
 function doPost(e) {
+  let data = {};
+  try { data = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (err) { return reply_({ ok: false, error: 'bad' }); }
+  if (data.token !== TOKEN) return reply_({ ok: false, error: 'token' });
+  if (data.action === 'login') return login_(data);
+
   const lock = LockService.getScriptLock();
   try {
     lock.waitLock(10000);
-    const data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
-    if (data.token !== TOKEN) return reply_({ ok: false, error: 'token' });
-
     const id = String(data.id || '');
     if (!/^m_[0-9a-f]{16}$/.test(id)) return reply_({ ok: false, error: 'id' });
-
+    const key = String(data.key || '');
     const sheet = sheet_();
-    const ids = sheet.getLastRow() > 1 ? sheet.getRange(2, 2, sheet.getLastRow() - 1, 1).getValues().map(r => r[0]) : [];
-    const at = ids.indexOf(id);            // 0부터 · 실제 행 번호는 at + 2
+    const rows = values_(sheet);
+    const at = rows.findIndex(r => r[COL.id - 1] === id);     // 0부터 · 실제 행 번호는 at + 2
+    const stored = at >= 0 ? String(rows[at][COL.key - 1] || '') : '';
+    const keyOk = !stored || stored === key;                  // 인증 키가 있는 회원은 키가 맞아야 함
 
-    if (data.action === 'withdraw') {      // 탈퇴: 해당 회원 행을 바로 삭제
-      if (at >= 0) sheet.deleteRow(at + 2);
+    if (data.action === 'withdraw') {                          // 탈퇴: 해당 회원 행을 바로 삭제
+      if (at >= 0) { if (!keyOk) return reply_({ ok: false, error: 'auth' }); sheet.deleteRow(at + 2); }
       return reply_({ ok: true });
     }
     if (data.action !== 'join' && data.action !== 'update') return reply_({ ok: false, error: 'action' });
+    if (at >= 0 && !keyOk) return reply_({ ok: false, error: 'auth' });
 
     const p = data.profile || {};
     const a = data.agreed || {};
     if (!clean_(p.name) || !clean_(p.biz) || !a.age || !a.terms || !a.privacy) return reply_({ ok: false, error: 'required' });
+    if (key && !/^[0-9a-f]{64}$/.test(key)) return reply_({ ok: false, error: 'key' });
 
     const now = new Date();
-    const joinedAt = at >= 0 ? sheet.getRange(at + 2, 1).getValue() : now;
-    const row = [joinedAt, id, clean_(p.name), clean_(p.biz), clean_(p.sector), clean_(p.region), clean_(p.intro),
+    const row = [at >= 0 ? rows[at][COL.joined - 1] : now, id, clean_(p.name), clean_(p.biz), clean_(p.sector), clean_(p.region), clean_(p.intro),
                  clean_(p.offer), clean_(p.want), yes_(a.age), yes_(a.terms), yes_(a.privacy), yes_(a.policy),
-                 clean_(a.at), clean_(a.version), now];
-
+                 clean_(a.at), clean_(a.version), now, stored || key];
     if (at >= 0) sheet.getRange(at + 2, 1, 1, row.length).setValues([row]);
     else sheet.appendRow(row);
     return reply_({ ok: true });
@@ -58,21 +66,50 @@ function doPost(e) {
   }
 }
 
+/* 로그인: 이름 + 업장 이름으로 찾고, 간편 비밀번호로 확인 */
+function login_(data) {
+  const name = norm_(data.name), biz = norm_(data.biz), pin = String(data.pin || '');
+  if (!name || !biz || !/^\d{4,6}$/.test(pin)) return reply_({ ok: false, error: 'notfound' });
+  const cache = CacheService.getScriptCache();
+  const failKey = 'fail_' + Utilities.base64EncodeWebSafe(name + '|' + biz).slice(0, 200);
+  const fails = Number(cache.get(failKey) || 0);
+  if (fails >= MAX_FAIL) return reply_({ ok: false, error: 'locked' });
+
+  const rows = values_(sheet_());
+  const found = rows.filter(r => norm_(r[COL.name - 1]) === name && norm_(r[COL.biz - 1]) === biz);
+  if (!found.length) return reply_({ ok: false, error: 'notfound' });
+  const withKey = found.filter(r => String(r[COL.key - 1] || ''));
+  if (!withKey.length) return reply_({ ok: false, error: 'nokey' });
+
+  const hit = withKey.find(r => sha256_(r[COL.id - 1] + ':' + pin) === String(r[COL.key - 1]));
+  if (!hit) {
+    cache.put(failKey, String(fails + 1), LOCK_SEC);
+    return reply_({ ok: false, error: fails + 1 >= MAX_FAIL ? 'locked' : 'wrong' });
+  }
+  cache.remove(failKey);
+  const g = (c) => String(hit[c - 1] == null ? '' : hit[c - 1]).replace(/^'/, '');
+  return reply_({ ok: true, id: g(COL.id), agreedAt: g(COL.agreedAt), version: g(COL.version),
+    profile: { name: g(COL.name), biz: g(COL.biz), sector: g(COL.sector), region: g(COL.region), intro: g(COL.intro), offer: g(COL.offer), want: g(COL.want) } });
+}
+
 /* 주소가 잘 배포됐는지 브라우저로 확인할 때 */
 function doGet() {
-  return reply_({ ok: true, service: 'workvalley-members' });
+  return reply_({ ok: true, service: 'workvalley-members', version: 2 });
 }
 
 function sheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) sh = ss.insertSheet(SHEET_NAME);
-  if (sh.getLastRow() === 0) {
-    sh.appendRow(HEADERS);
-    sh.setFrozenRows(1);
-    sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#E8F3FF');
-  }
+  if (sh.getLastRow() === 0) sh.appendRow(HEADERS);
+  if (sh.getRange(1, COL.key).getValue() !== HEADERS[COL.key - 1]) sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
+  sh.setFrozenRows(1);
+  sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#E8F3FF');
   return sh;
+}
+function values_(sh) {
+  const n = sh.getLastRow() - 1;
+  return n > 0 ? sh.getRange(2, 1, n, HEADERS.length).getValues() : [];
 }
 
 /* 글자 수 제한 + 시트 수식 실행 막기 (=, +, -, @ 로 시작하는 값) */
@@ -80,7 +117,12 @@ function clean_(v) {
   const s = String(v == null ? '' : v).replace(/[\u0000-\u001F]/g, ' ').trim().slice(0, 120);
   return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
+function norm_(v) { return String(v == null ? '' : v).replace(/^'/, '').replace(/\s+/g, '').toLowerCase().slice(0, 120); }
 function yes_(v) { return v ? '동의' : ''; }
+function sha256_(s) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(s), Utilities.Charset.UTF_8)
+    .map(b => ((b + 256) % 256).toString(16).padStart(2, '0')).join('');
+}
 
 function reply_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);

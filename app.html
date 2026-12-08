@@ -78,6 +78,9 @@
   .next-sec svg { width: 18px; height: 18px; animation: nudge 1.8s ease-in-out infinite; }
   @keyframes nudge { 0%, 100% { transform: translateY(0); opacity: .6; } 50% { transform: translateY(5px); opacity: 1; } }
   .end-pad { height: 30vh; }
+  .app-foot { margin: 8px 16px 0; padding: 22px 8px 12px; border-top: 1px solid var(--gray-200); text-align: center; }
+  .app-foot .legal-links { padding: 0 0 10px; }
+  .app-foot p { font-size: 0.78rem; color: var(--gray-500); line-height: 1.7; }
   @keyframes screenIn { from { opacity: 0; transform: translateY(14px); } }
   .big-title { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.05em; line-height: 1.35; padding: 10px 6px 18px; }
   .big-title small { display: block; font-size: 0.95rem; font-weight: 600; color: var(--gray-600); letter-spacing: -0.02em; margin-bottom: 4px; }
@@ -287,6 +290,7 @@
   .soft-join { display: flex; align-items: center; gap: 8px; background: var(--blue-soft); border-radius: 16px; padding: 10px 8px 10px 16px; margin-bottom: 12px; font-size: 0.9rem; font-weight: 600; color: var(--blue-deep); animation: screenIn .4s var(--ease); }
   .soft-join span { flex: 1; min-width: 0; }
   .soft-join .sj-go { border: none; background: var(--blue); color: #fff; font-weight: 700; font-size: 0.88rem; padding: 8px 14px; border-radius: 10px; flex-shrink: 0; }
+  .soft-join .sj-login { border: none; background: #fff; color: var(--blue-deep); font-weight: 700; font-size: 0.88rem; padding: 8px 12px; border-radius: 10px; flex-shrink: 0; }
   .soft-join .sj-x { border: none; background: none; color: var(--blue-deep); font-size: 1.3rem; line-height: 1; width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0; opacity: .6; }
   .locked { position: relative; }
   .locked .blur { filter: blur(6px); opacity: .55; pointer-events: none; user-select: none; }
@@ -391,7 +395,6 @@
         <div id="homePosts"></div>
       </div>
       <p class="note">예시로 넣은 대표님과 제안에는 「예시」 표시가 붙어 있어요.</p>
-      <div class="legal-links"><button type="button" data-doc="terms">이용약관</button><button type="button" class="strong" data-doc="privacy">개인정보 처리방침</button><button type="button" data-doc="policy">운영정책</button><button type="button" data-doc="safety">사기·유출 주의</button></div>
     </section>
 
     <!-- 대표님 -->
@@ -464,7 +467,8 @@
       <div class="card">
         <div class="me-card"><span class="av lg" id="meAv" style="background:#3182F6">대</span><div style="flex:1;min-width:0"><b id="meName">대표님</b><span id="meSub" style="display:block">업장 카드를 아직 만들지 않았어요</span></div><button type="button" class="btn btn-gray btn-sm" id="logoutTop" style="flex-shrink:0">로그아웃</button></div>
         <div class="biz-card" id="bizCard" hidden><small id="bizSector">업종</small><b id="bizName">업장 이름</b><p id="bizIntro"></p><div class="tags" id="bizTags"></div></div>
-        <button type="button" class="btn btn-light" style="margin-top:16px" id="editProfile">업장 카드 만들기</button>
+        <button type="button" class="btn btn-light" style="margin-top:16px" id="editProfile">업장 카드 고치기</button>
+        <div class="btn-row" id="authBtns" style="margin-top:16px"><button type="button" class="btn btn-blue" id="signupBtn">회원가입</button><button type="button" class="btn btn-gray" id="loginBtn">로그인</button></div>
       </div>
       <div class="card">
         <div class="stats3">
@@ -482,19 +486,19 @@
         <a class="row-item" href="https://open.kakao.com/o/gvjaS4Ri" target="_blank" rel="noopener noreferrer"><span class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="#4E5968" stroke-width="1.8" stroke-linejoin="round"><path d="M10 3C6 3 3 5.5 3 8.5c0 2 1.2 3.6 3 4.5L5.5 16l3-2h1.5c4 0 7-2.5 7-5.5S14 3 10 3z"/></svg></span><span class="tx"><b>워크밸리 단톡방</b><span class="sub">카카오톡 오픈채팅</span></span><span class="end"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 4 5 5-5 5"/></svg></span></a>
         <button type="button" class="row-item" id="installBtn"><span class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="#4E5968" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="10" height="16" rx="2"/><path d="M10 6v6M7.5 9.5 10 12l2.5-2.5"/></svg></span><span class="tx"><b>홈 화면에 앱 추가하기</b><span class="sub">앱처럼 바로 열 수 있어요</span></span><span class="end"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 4 5 5-5 5"/></svg></span></button>
         <a class="row-item" href="index.html"><span class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="#4E5968" stroke-width="1.8" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2 2 3 4.5 3 7s-1 5-3 7c-2-2-3-4.5-3-7s1-5 3-7z"/></svg></span><span class="tx"><b>워크밸리 홈페이지</b><span class="sub">운영 방향 · 활동 기록</span></span><span class="end"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 4 5 5-5 5"/></svg></span></a>
-        <button type="button" class="row-item" id="logoutBtn"><span class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="#4E5968" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3M12 6l4 4-4 4M16 10H8"/></svg></span><span class="tx"><b>로그아웃</b><span class="sub">이 휴대폰에서 내 정보를 지우고 나가요 · 회원 명단은 그대로</span></span></button>
+        <button type="button" class="row-item" id="logoutBtn"><span class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="#4E5968" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3M12 6l4 4-4 4M16 10H8"/></svg></span><span class="tx"><b>로그아웃</b><span class="sub">이 휴대폰에서 나가요 · 회원 명단은 그대로, 다시 로그인할 수 있어요</span></span></button>
         <button type="button" class="row-item" id="resetBtn"><span class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="#F04452" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h12M8 6V4h4v2M6 6l1 11h6l1-11"/></svg></span><span class="tx"><b style="color:#D22030">회원 탈퇴</b><span class="sub">가입 정보 · 관심 대표님 · 내 제안을 모두 지워요</span></span></button>
-      </div>
-      <div class="card menu-list">
-        <div class="card-h" style="margin-bottom:4px"><h2>약관 및 정책</h2></div>
-        <button type="button" class="row-item" data-doc="terms"><span class="tx"><b>이용약관</b></span><span class="end"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 4 5 5-5 5"/></svg></span></button>
-        <button type="button" class="row-item" data-doc="privacy"><span class="tx"><b>개인정보 처리방침</b></span><span class="end"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 4 5 5-5 5"/></svg></span></button>
-        <button type="button" class="row-item" data-doc="policy"><span class="tx"><b>커뮤니티 운영정책</b></span><span class="end"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 4 5 5-5 5"/></svg></span></button>
-        <button type="button" class="row-item" data-doc="safety"><span class="tx"><b>사기 · 개인정보 유출 주의 안내</b></span><span class="end"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 4 5 5-5 5"/></svg></span></button>
-        <div class="row-item" style="cursor:default"><span class="tx"><b>개인정보 보호책임자</b><span class="sub" id="officerLine" style="white-space:normal">워크밸리 운영진</span></span></div>
       </div>
       <p class="note" id="joinedLine">워크밸리 앱 · 가입 정보는 이 휴대폰에만 저장돼요</p>
     </section>
+
+    <!-- 맨 아래: 약관 · 정책 -->
+    <footer class="app-foot" id="appFoot">
+      <div class="legal-links"><button type="button" data-doc="terms">이용약관</button><button type="button" class="strong" data-doc="privacy">개인정보 처리방침</button><button type="button" data-doc="policy">운영정책</button><button type="button" data-doc="safety">사기 · 유출 주의</button></div>
+      <p id="officerLine">개인정보 보호책임자 · 워크밸리 운영진</p>
+      <p id="footOperator">워크밸리 비즈니스 커뮤니티</p>
+      <p id="footCopy">© 2026 Workvalley</p>
+    </footer>
   </div>
 
   <button type="button" class="fab" id="fab"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg>제안 쓰기</button>
@@ -622,7 +626,7 @@
   screens.forEach((s, i) => {
     const nx = screens[i + 1];
     if (nx) s.insertAdjacentHTML("beforeend", `<button type="button" class="next-sec" data-tab-go="next"><span>아래로 넘기면</span><b>${esc(nx.dataset.title)}</b><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m4 7 5 5 5-5"/></svg></button>`);
-    else s.insertAdjacentHTML("beforeend", `<div class="end-pad" aria-hidden="true"></div>`);
+    /* 마지막 화면 뒤에는 바닥글(약관)이 붙음 */
   });
   /* 화면에 들어오는 카드가 부드럽게 떠오름 */
   const revealIO = ("IntersectionObserver" in window && !reduce) ? new IntersectionObserver((es) => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); revealIO.unobserve(en.target); } }), { root: $("view"), rootMargin: "0px 0px -8% 0px", threshold: 0.08 }) : null;
@@ -871,6 +875,8 @@
       });
   }
   $("editProfile").addEventListener("click", openProfile);
+  $("signupBtn").addEventListener("click", () => openJoin());
+  $("loginBtn").addEventListener("click", () => openLogin());
   $("setupBtn").addEventListener("click", openProfile);
   $("statSaved").addEventListener("click", () => { $("savedList").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); });
   $("statPosts").addEventListener("click", () => { ptype = "전체"; renderTypeChips(); renderBoard(); goTab("board"); });
@@ -890,13 +896,12 @@
   function openLogout() {
     openSheet(`<h3>로그아웃할까요?</h3>
       <p class="lead">이 휴대폰에 저장된 업장 카드, 관심 대표님, 내 제안이 지워지고 가입 전 화면으로 돌아가요.${SHEET ? " 운영진 회원 명단에는 그대로 남아 있어요." : ""}</p>
-      <div class="safe-note"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M9 8v4M9 5.5v.5"/></svg><span>비밀번호 없이 쓰는 앱이라, 다시 들어올 때는 가입 창에 이름과 업장을 한 번 더 적어 주세요. 같은 휴대폰이면 같은 회원으로 이어져요. 회원 명단에서도 지우려면 「회원 탈퇴」를 눌러 주세요.</span></div>
+      <div class="safe-note"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M9 8v4M9 5.5v.5"/></svg><span>${SHEET ? "다시 들어올 때는 「로그인」에서 이름 · 업장 이름 · 간편 비밀번호를 입력하면 돼요." : "회원 명단이 연결되지 않은 상태라, 다시 들어오려면 회원가입을 새로 해야 해요."} 회원 명단에서도 지우려면 「회원 탈퇴」를 눌러 주세요.</span></div>
       <div class="btn-row"><button type="button" class="btn btn-gray" id="loNo">취소</button><button type="button" class="btn btn-blue" id="loYes">로그아웃</button></div>`,
       () => {
         $("loNo").addEventListener("click", closeSheet);
         $("loYes").addEventListener("click", () => {
-          const keepId = S.memberId;
-          S = { profile: null, agreed: null, saved: [], myPosts: [], going: false, seenBoard: allPostsBase(), shareOk: false, memberId: keepId };
+          S = { profile: null, agreed: null, saved: [], myPosts: [], going: false, seenBoard: allPostsBase(), shareOk: false };
           save(); closeSheet(); renderAll(); goTab("home"); toast("로그아웃했어요");
         });
       });
@@ -922,10 +927,17 @@
 
   /* 가입 정보를 운영진 구글 시트로 보내기 (join · update · withdraw) */
   const newId = () => "m_" + Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, "0")).join("");
+  /* 간편 비밀번호는 저장하지 않고, 회원번호와 섞은 SHA-256 값(인증 키)만 씀 */
+  async function makeKey(id, pin) {
+    const data = new TextEncoder().encode(id + ":" + pin);
+    const buf = await crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, "0")).join("");
+  }
+  const badPin = (pin) => !/^\d{4,6}$/.test(pin) ? "간편 비밀번호는 숫자 4~6자리로 정해 주세요." : (/^(\d)\1+$/.test(pin) || "0123456789".includes(pin) || "9876543210".includes(pin)) ? "1111, 1234처럼 쉬운 번호는 쓸 수 없어요." : "";
   function syncMember(action) {
     if (!SHEET) return Promise.resolve("local");
     const P = S.profile || {}, A = S.agreed || {};
-    const payload = { token: APP.sheetToken, action, id: S.memberId,
+    const payload = { token: APP.sheetToken, action, id: S.memberId, key: S.authKey || "",
       profile: action === "withdraw" ? {} : { name: P.name, biz: P.biz, sector: P.sector, region: P.region, intro: P.intro || "", offer: P.offer || "", want: P.want || "" },
       agreed: action === "withdraw" ? {} : { age: !!A.age, terms: !!A.terms, privacy: !!A.privacy, policy: !!A.policy, at: A.at, version: A.version } };
     const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 9000));
@@ -950,7 +962,7 @@
 
   function softJoin(msg) {
     if (isMember() || S.hideJoinTip) return "";
-    return `<div class="soft-join"><span>${esc(msg)}</span><button type="button" class="sj-go" data-join>가입</button><button type="button" class="sj-x" data-hide-tip aria-label="안내 닫기">×</button></div>`;
+    return `<div class="soft-join"><span>${esc(msg)}</span><button type="button" class="sj-go" data-join>가입</button><button type="button" class="sj-login" data-login>로그인</button><button type="button" class="sj-x" data-hide-tip aria-label="안내 닫기">×</button></div>`;
   }
   document.addEventListener("click", (e) => { if (e.target.closest("[data-hide-tip]")) { S.hideJoinTip = true; save(); renderPeople(); renderBoard(); } });
   function lockHtml(preview, title, desc) {
@@ -958,7 +970,7 @@
       <div class="lock-card"><span class="li"><svg viewBox="0 0 28 28" fill="none" stroke="#3182F6" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="12" width="16" height="12" rx="3"/><path d="M10 12V9a4 4 0 0 1 8 0v3M14 17v3"/></svg></span>
         <b>${esc(title)}</b><p>${esc(desc)}</p><button type="button" class="btn btn-blue" data-join>30초 만에 가입하기</button></div></div>`;
   }
-  document.addEventListener("click", (e) => { if (e.target.closest("[data-join]")) openJoin(); });
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-join]")) openJoin(); else if (e.target.closest("[data-login]")) openLogin(); });
 
   /* 약관 · 처리방침 본문 */
   const fill = (s) => `<span class="fill">${esc(s)}</span>`;
@@ -975,19 +987,19 @@
     privacy: { title: "개인정보 처리방침", html: () => `
       <p>${fill(APP.operator)}(이하 "운영진")은 「개인정보 보호법」 제30조에 따라 정보주체의 개인정보를 보호하고 관련 고충을 원활하게 처리하기 위해 다음과 같이 개인정보 처리방침을 정해 공개합니다.</p>
       <h4>1. 처리 목적</h4><p>회원 확인과 가입 의사 확인, 업장 카드 표시, 협업 제안 작성·공유 기능 제공에만 사용해요.</p>
-      <h4>2. 처리하는 개인정보 항목</h4><table><tr><th>필수</th><td>이름(호칭), 업장 이름, 업종, 지역</td></tr><tr><th>선택</th><td>한 줄 소개, 함께 드릴 수 있는 것, 찾는 것</td></tr><tr><th>자동 생성</th><td>회원 번호(무작위), 약관 동의 일시 · 버전${SHEET ? " (회원 명단에 저장)" : ""}<br>관심 대표님 목록, 작성한 제안 (휴대폰에만 저장)</td></tr></table><p>주민등록번호, 계좌번호, 휴대폰 번호 등은 받지 않으며, 글에 들어가면 저장되지 않도록 막고 있어요.</p>
+      <h4>2. 처리하는 개인정보 항목</h4><table><tr><th>필수</th><td>이름(호칭), 업장 이름, 업종, 지역${SHEET ? ", 간편 비밀번호(숫자, 일방향 암호화한 값만 저장)" : ""}</td></tr><tr><th>선택</th><td>한 줄 소개, 함께 드릴 수 있는 것, 찾는 것</td></tr><tr><th>자동 생성</th><td>회원 번호(무작위), 약관 동의 일시 · 버전${SHEET ? " (회원 명단에 저장)" : ""}<br>관심 대표님 목록, 작성한 제안 (휴대폰에만 저장)</td></tr></table><p>주민등록번호, 계좌번호, 휴대폰 번호 등은 받지 않으며, 글에 들어가면 저장되지 않도록 막고 있어요.</p>
       <h4>3. 보유 · 이용 기간</h4><p>회원 탈퇴 시까지 보관하며, 탈퇴하면 ${SHEET ? "운영진 회원 명단의 해당 행과 " : ""}휴대폰에 저장된 정보를 즉시 지워요.</p>
       <h4>4. 제3자 제공</h4><p>운영진은 회원의 개인정보를 제3자에게 제공하지 않아요. 다만 회원이 직접 「단톡방에 공유」를 누르면, 공유한 글은 카카오톡 오픈채팅 참여자에게 공개되고 카카오의 정책에 따라 처리돼요.</p>
       <h4>5. 처리 위탁 · 국외 이전</h4>${SHEET ? `<p>회원 명단 보관을 위해 아래와 같이 개인정보를 국외 클라우드에 저장해요.</p><table><tr><th>이전받는 자</th><td>Google LLC (Google 시트 · Apps Script)</td></tr><tr><th>이전 국가</th><td>미국 등 Google 데이터센터 소재국</td></tr><tr><th>이전 항목</th><td>이름(호칭), 업장 이름, 업종, 지역, 한 줄 소개 등 업장 카드 내용, 회원 번호, 동의 기록</td></tr><tr><th>이전 시기 · 방법</th><td>가입 · 수정 시 인터넷 암호화 통신(HTTPS)으로 전송</td></tr><tr><th>목적 · 기간</th><td>회원 명단 관리 · 회원 탈퇴 시까지</td></tr></table><p>국외 이전을 원하지 않으면 가입하지 않을 수 있으며, 이 경우 가입이 필요한 기능은 이용할 수 없어요. ` : `<p>운영진은 개인정보 처리를 위탁하지 않으며, 입력한 정보를 서버로 보내지 않아요. `}앱 화면 파일은 GitHub Pages(GitHub, Inc., 미국)에서 내려받으며, 이 과정에서 접속 기록(IP 주소 등)이 해당 서비스의 정책에 따라 처리될 수 있어요. 글꼴은 jsDelivr CDN에서 불러와요.</p>
       <h4>6. 파기 절차 · 방법</h4><p>탈퇴하면 ${SHEET ? "회원 명단에서 해당 행을 삭제하고, " : ""}휴대폰에 저장된 정보를 즉시 삭제해요. ${SHEET ? "운영진이 명단을 내려받아 따로 보관하지 않아요." : ""}</p>
       <h4>7. 정보주체의 권리</h4><p>회원은 언제든 앱에서 직접 개인정보를 열람·정정(업장 카드 고치기)·삭제(회원 탈퇴)할 수 있고, 처리 정지를 요구할 수 있어요.</p>
-      <h4>8. 안전성 확보 조치</h4><ul><li>${SHEET ? "회원 명단은 운영진 Google 계정에서만 열람 (공유 링크 사용 안 함, 2단계 인증 사용)" : "서버에 개인정보를 모으지 않고 회원의 휴대폰에만 저장"}</li><li>필요한 최소 정보만 수집 (연락처 · 계좌 · 주민등록번호 미수집)</li><li>글과 업장 카드에 휴대폰·계좌·주민등록번호가 들어가면 저장 차단</li><li>단톡방 공유 전 공개 범위 안내와 확인 절차</li></ul>
+      <h4>8. 안전성 확보 조치</h4><ul><li>${SHEET ? "회원 명단은 운영진 Google 계정에서만 열람 (공유 링크 사용 안 함, 2단계 인증 사용)" : "서버에 개인정보를 모으지 않고 회원의 휴대폰에만 저장"}</li><li>필요한 최소 정보만 수집 (연락처 · 계좌 · 주민등록번호 미수집)</li>${SHEET ? "<li>간편 비밀번호는 원래 숫자를 저장하지 않고 일방향 암호화(SHA-256)한 값만 보관 · 5회 틀리면 10분 잠금</li>" : ""}<li>글과 업장 카드에 휴대폰·계좌·주민등록번호가 들어가면 저장 차단</li><li>단톡방 공유 전 공개 범위 안내와 확인 절차</li></ul>
       <h4>9. 자동 수집 장치</h4><p>쿠키를 사용하지 않아요. 이용 편의를 위해 브라우저 저장소(localStorage)에 가입 정보를 함께 저장하며, 브라우저 설정에서 지울 수 있어요.</p>
       <h4>10. 개인정보 보호책임자</h4><table><tr><th>책임자</th><td>${fill(APP.privacyOfficer)}</td></tr><tr><th>문의</th><td>${fill(APP.privacyContact)}</td></tr></table>
       <h4>11. 권익 침해 구제</h4><ul><li>개인정보침해신고센터 (국번 없이) 118 · privacy.kisa.or.kr</li><li>개인정보분쟁조정위원회 1833-6972 · kopico.go.kr</li><li>대검찰청 (국번 없이) 1301</li><li>경찰청 (국번 없이) 182</li></ul>
       <h4>12. 시행일</h4><p>이 방침은 ${fill(APP.policyDate)}부터 적용돼요. 내용이 바뀌면 앱 공지로 알려요.</p>` },
     consent: { title: "개인정보 수집 · 이용 동의", html: () => `
-      <table><tr><th>수집 항목</th><td>(필수) 이름(호칭), 업장 이름, 업종, 지역<br>(선택) 한 줄 소개, 드릴 수 있는 것, 찾는 것</td></tr><tr><th>이용 목적</th><td>회원 확인, 업장 카드 표시, 협업 제안 기능 제공</td></tr><tr><th>보유 기간</th><td>회원 탈퇴 시 즉시 파기</td></tr><tr><th>저장 위치</th><td>${SHEET ? "워크밸리 운영진의 Google 시트 (Google LLC, 국외 저장) 및 이 휴대폰" : "이 휴대폰(브라우저)에만 저장"} · 제3자 제공 없음</td></tr></table>
+      <table><tr><th>수집 항목</th><td>(필수) 이름(호칭), 업장 이름, 업종, 지역${SHEET ? ", 간편 비밀번호(암호화 저장)" : ""}<br>(선택) 한 줄 소개, 드릴 수 있는 것, 찾는 것</td></tr><tr><th>이용 목적</th><td>회원 확인, 업장 카드 표시, 협업 제안 기능 제공</td></tr><tr><th>보유 기간</th><td>회원 탈퇴 시 즉시 파기</td></tr><tr><th>저장 위치</th><td>${SHEET ? "워크밸리 운영진의 Google 시트 (Google LLC, 국외 저장) 및 이 휴대폰" : "이 휴대폰(브라우저)에만 저장"} · 제3자 제공 없음</td></tr></table>
       <p>동의를 거부할 수 있으나, 거부하면 가입과 대표님 찾기 · 협업 제안 기능을 이용할 수 없어요.</p>` },
     policy: { title: "커뮤니티 운영정책", html: () => `
       <h4>이런 글은 삭제하고 이용을 제한해요</h4><ul><li>다단계 · 불법 방문판매, 회원 모집 수당, 하위 회원 모집 권유</li><li>원금 · 수익 보장 투자, 코인 · 리딩방, 대출 알선</li><li>선입금 · 예약금을 먼저 요구하는 거래</li><li>다른 사람의 이름 · 연락처 · 사진 등 개인정보 게시</li><li>같은 광고 반복, 욕설 · 비방 · 허위 사실, 불법 상품 판매</li></ul>
@@ -995,7 +1007,7 @@
       <p>운영진은 회원 사이의 거래를 중개하거나 보증하지 않아요.</p>` },
     safety: { title: "사기 · 개인정보 유출 주의", html: () => `
       <h4>이런 요청은 바로 의심하세요</h4><ul><li>"먼저 입금하면 자리를 잡아 줄게요" 같은 선입금 요구</li><li>"원금 보장", "월 ○% 수익" 같은 투자 권유</li><li>"회원 한 명 데려오면 수당" 같은 모집 보상</li><li>신분증 · 통장 · 사업자등록증 사진, 인증번호를 보내 달라는 요청</li><li>낯선 링크를 눌러 앱을 설치하라는 요청</li></ul>
-      <h4>개인정보는 이렇게 지켜요</h4><ul><li>휴대폰 · 계좌 · 주민등록번호를 단톡방이나 글에 올리지 마세요.</li><li>공용 휴대폰에서는 사용 후 「회원 탈퇴」로 정보를 지워 주세요.</li><li>워크밸리 운영진은 비밀번호나 인증번호를 절대 묻지 않아요.</li></ul>
+      <h4>개인정보는 이렇게 지켜요</h4><ul><li>휴대폰 · 계좌 · 주민등록번호를 단톡방이나 글에 올리지 마세요.</li><li>공용 휴대폰에서는 사용 후 「회원 탈퇴」로 정보를 지워 주세요.</li><li>워크밸리 운영진은 간편 비밀번호나 인증번호를 절대 묻지 않아요.</li><li>간편 비밀번호는 생일 · 전화번호 뒷자리처럼 남이 짐작하기 쉬운 숫자를 피해 주세요.</li></ul>
       <h4>피해가 생겼다면</h4><ul><li>경찰청 사이버범죄 신고 (국번 없이) 182 · ecrm.police.go.kr</li><li>개인정보침해신고센터 (국번 없이) 118</li><li>금융감독원 (국번 없이) 1332</li></ul>` }
   };
   function openDoc(key) {
@@ -1004,18 +1016,71 @@
   }
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-doc]"); if (b) openDoc(b.dataset.doc); });
 
+  /* 로그인 창: 이름 + 업장 이름 + 간편 비밀번호로 회원 명단에서 찾아 불러옴 */
+  function openLogin(then) {
+    if (!SHEET) {
+      openSheet(`<h3>로그인</h3><p class="lead">아직 회원 명단(구글 시트)이 연결되지 않아 로그인을 쓸 수 없어요. 이 휴대폰에서 회원가입을 해 주세요.</p><button type="button" class="btn btn-blue" data-join>회원가입</button>`);
+      return;
+    }
+    openSheet(`
+      <h3>로그인</h3>
+      <p class="lead">가입할 때 적은 이름 · 업장 이름과 간편 비밀번호를 입력해 주세요.</p>
+      <div class="field"><label for="lName">이름 (대표님 호칭)</label><input id="lName" maxlength="20" autocomplete="name" placeholder="예: 김민지 대표" /></div>
+      <div class="field"><label for="lBiz">업장 이름</label><input id="lBiz" maxlength="30" autocomplete="organization" placeholder="예: 온기정 솥밥" /></div>
+      <div class="field"><label for="lPin">간편 비밀번호</label><input id="lPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password" placeholder="숫자 4~6자리" /></div>
+      <p class="err" id="lErr"></p>
+      <button type="button" class="btn btn-blue" id="lGo">로그인</button>
+      <button type="button" class="next-sec" data-join style="padding:16px 0 4px"><span>처음이신가요?</span><b>회원가입</b></button>
+      <p class="note">간편 비밀번호를 잊으셨다면 운영진에게 문의해 주세요. 5번 틀리면 10분 동안 로그인할 수 없어요.</p>`,
+      () => {
+        setTimeout(() => $("lName").focus({ preventScroll: true }), 400);
+        $("lPin").addEventListener("keydown", (e) => { if (e.key === "Enter") $("lGo").click(); });
+        $("lGo").addEventListener("click", async () => {
+          const v = (id) => $(id).value.trim();
+          const errAt = (msg, id) => { $("lErr").textContent = msg; if (id) $(id).focus(); };
+          if (!v("lName")) return errAt("이름을 적어 주세요.", "lName");
+          if (!v("lBiz")) return errAt("업장 이름을 적어 주세요.", "lBiz");
+          if (!/^\d{4,6}$/.test(v("lPin"))) return errAt("간편 비밀번호 숫자 4~6자리를 입력해 주세요.", "lPin");
+          $("lGo").disabled = true; $("lGo").textContent = "확인하는 중…"; $("lErr").textContent = "";
+          let res = null;
+          try {
+            const r = await Promise.race([
+              fetch(APP.sheetUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ token: APP.sheetToken, action: "login", name: v("lName"), biz: v("lBiz"), pin: v("lPin") }) }),
+              new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 12000))]);
+            res = await r.json();
+          } catch (e) { res = { ok: false, error: "network" }; }
+          $("lGo").disabled = false; $("lGo").textContent = "로그인";
+          if (!res || !res.ok) {
+            const m = { notfound: "가입된 정보를 찾지 못했어요. 이름과 업장 이름을 가입할 때와 똑같이 적어 주세요.", wrong: "간편 비밀번호가 맞지 않아요.", locked: "5번 틀려서 10분 동안 로그인할 수 없어요. 잠시 후 다시 시도해 주세요.", nokey: "간편 비밀번호 없이 가입된 정보예요. 운영진에게 문의하거나 다시 가입해 주세요.", network: "인터넷 연결이 불안정해요. 잠시 후 다시 시도해 주세요." };
+            return errAt((res && m[res.error]) || "로그인하지 못했어요. 잠시 후 다시 시도해 주세요.", res && res.error === "wrong" ? "lPin" : null);
+          }
+          const p = res.profile || {};
+          S.memberId = res.id;
+          S.authKey = await makeKey(res.id, v("lPin"));
+          S.profile = { name: p.name, biz: p.biz, sector: p.sector || "기타", region: p.region || "", intro: p.intro || "", offer: p.offer || "", want: p.want || "", color: (S.profile && S.profile.color) || COLORS[Math.floor(Math.random() * COLORS.length)] };
+          S.agreed = { age: true, terms: true, privacy: true, policy: true, at: res.agreedAt || new Date().toISOString(), version: res.version || APP.policyDate };
+          S.pendingSync = null;
+          save(); closeSheet(); renderAll(); onScroll();
+          toast(`${S.profile.name}님, 다시 만나 반가워요`);
+          if (then) setTimeout(then, 450);
+        });
+      });
+  }
+
   /* 가입 창 */
   function openJoin(reason, then) {
     const P = S.profile || {};
     let sec = P.sector || "요식업";
     openSheet(`
-      <h3>워크밸리 가입하기</h3>
+      <h3>회원가입</h3>
       <p class="lead">${esc(reason || "가입하면 이런 걸 할 수 있어요")}</p>
       <ul class="benefits"><li><i>1</i>업종이 다른 대표님 찾기 · 업장 소개 보기</li><li><i>2</i>제휴 · 고객 소개 · 공동 마케팅 제안 쓰기</li><li><i>3</i>관심 대표님 담기 · 세미나 참석 표시</li></ul>
       <div class="field"><label for="jName">이름 (대표님 호칭)</label><input id="jName" maxlength="20" placeholder="예: 김민지 대표" value="${esc(P.name || "")}" autocomplete="name" /></div>
       <div class="field"><label for="jBiz">업장 이름</label><input id="jBiz" maxlength="30" placeholder="예: 온기정 솥밥" value="${esc(P.biz || "")}" autocomplete="organization" /></div>
       <div class="field"><label>업종</label><div class="seg" id="jSector">${SECTORS.map(s => `<button type="button" class="${s === sec ? "on" : ""}" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div></div>
       <div class="field"><label for="jRegion">지역</label><input id="jRegion" maxlength="20" placeholder="예: 서울 사당 (동 · 구 단위까지만)" value="${esc(P.region || "")}" /></div>
+      ${SHEET ? `<div class="field"><label for="jPin">간편 비밀번호 (숫자 4~6자리)</label><input id="jPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="new-password" placeholder="다른 휴대폰에서 로그인할 때 써요" /></div>
+      <div class="field"><label for="jPin2">간편 비밀번호 확인</label><input id="jPin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="new-password" placeholder="한 번 더 입력해 주세요" /></div>` : ""}
       <div class="field"><label for="jIntro">한 줄 소개 (선택)</label><input id="jIntro" maxlength="80" placeholder="예: 주문 받고 솥에 짓는 밥집입니다" value="${esc(P.intro || "")}" /></div>
       <div class="safe-note"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 2 3 4.5v4c0 4 2.6 6.6 6 7.5 3.4-.9 6-3.5 6-7.5v-4z"/><path d="m6.5 9 2 2 3-3.5"/></svg><span>${SHEET ? `입력한 정보는 <b>워크밸리 운영진의 Google 시트</b>에 회원 명단으로 저장되고, 제3자에게 제공하지 않아요.` : `입력한 정보는 <b>이 휴대폰에만 저장</b>되며, 제3자에게 제공하지 않아요.`} 휴대폰 번호 · 계좌번호는 받지 않아요.</span></div>
       <div class="consent" id="jConsent">
@@ -1031,6 +1096,7 @@
       <input type="text" id="jWeb" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
       <p class="err" id="jErr"></p>
       <button type="button" class="btn btn-blue" id="jGo" disabled>동의하고 가입하기</button>
+      <button type="button" class="next-sec" data-login style="padding:14px 0 4px"><span>이미 가입하셨나요?</span><b>로그인</b></button>
       <p class="note" style="padding-top:10px">만 ${APP.minAge}세 미만은 가입할 수 없어요 · <button type="button" data-doc-inline="privacy" style="border:none;background:none;color:var(--gray-600);font-weight:700;text-decoration:underline;font-size:inherit">개인정보 처리방침</button></p>`,
       () => {
         $("jSector").addEventListener("click", (e) => { const b = e.target.closest("[data-s]"); if (!b) return; sec = b.dataset.s; [...$("jSector").children].forEach(x => x.classList.toggle("on", x === b)); });
@@ -1049,10 +1115,17 @@
           if (!v("jRegion")) return errAt("지역을 적어 주세요.", "jRegion");
           const leak = findPII([v("jName"), v("jBiz"), v("jRegion"), v("jIntro")].join(" "));
           if (leak) return errAt(`${leak}로 보이는 내용은 넣을 수 없어요. 지우고 다시 시도해 주세요.`);
+          let pin = "";
+          if (SHEET) {
+            pin = v("jPin");
+            const bad = badPin(pin); if (bad) return errAt(bad, "jPin");
+            if (pin !== v("jPin2")) return errAt("간편 비밀번호가 서로 달라요. 다시 확인해 주세요.", "jPin2");
+          }
           if (!reqs.every(c => c.checked)) return errAt("필수 항목에 모두 동의해 주세요.");
           S.profile = Object.assign({}, S.profile || {}, { name: v("jName"), biz: v("jBiz"), sector: sec, region: v("jRegion"), intro: v("jIntro"), color: (S.profile && S.profile.color) || COLORS[Math.floor(Math.random() * COLORS.length)] });
           S.agreed = { age: true, terms: true, privacy: true, policy: true, at: new Date().toISOString(), version: APP.policyDate };
           if (!S.memberId) S.memberId = newId();
+          if (SHEET) S.authKey = await makeKey(S.memberId, pin);
           S.seenBoard = APP.posts.length - 2;
           save();
           $("jGo").disabled = true; $("jGo").textContent = "가입하는 중…";
@@ -1070,7 +1143,7 @@
     const P = S.profile;
     $("hello").innerHTML = `<small>함께 키우는 비즈니스</small>${isMember() ? `${esc(P.name)}님,<br>오늘도 함께해요` : "대표님, 반가워요"}`;
     $("setupCard").style.display = isMember() ? "none" : "";
-    $("setupBtn").querySelector("b").textContent = "가입하고 내 업장 카드 만들기";
+    $("setupBtn").querySelector("b").textContent = "회원가입하고 내 업장 카드 만들기";
     $("setupBtn").querySelector("span > span").textContent = "구경은 자유롭게, 제안 쓰기와 관심 표시는 가입 후에 할 수 있어요";
     $("homePeople").innerHTML = APP.members.map(m => `<button type="button" class="mini press" data-person="${m.id}">${avatar(m)}<b>${esc(m.biz)}</b><span>${esc(m.sector)} · ${esc(m.region.split(" ").pop())}</span></button>`).join("");
     const recent = allPosts().slice(0, 3);
@@ -1083,7 +1156,9 @@
     $("resetBtn").style.display = isMember() ? "" : "none";
     $("logoutBtn").style.display = isMember() ? "" : "none";
     $("logoutTop").style.display = isMember() ? "" : "none";
-    $("officerLine").textContent = `${APP.privacyOfficer} · ${APP.privacyContact}`;
+    $("officerLine").textContent = `개인정보 보호책임자 · ${APP.privacyOfficer} (${APP.privacyContact})`;
+    $("footOperator").textContent = APP.operator;
+    $("footCopy").textContent = `© ${new Date().getFullYear()} Workvalley · 약관 시행일 ${APP.policyDate}`;
     $("joinedLine").textContent = isMember() && S.agreed && S.agreed.at ? `${S.agreed.at.slice(0, 10)} 가입 · 약관 동의 · 가입 정보 저장 위치: ${STORE}` : `워크밸리 앱 · 가입 정보 저장 위치: ${STORE}`;
     $("meAv").textContent = P ? initials(P.biz) : "대";
     $("meAv").style.background = P ? P.color : "#3182F6";
@@ -1094,7 +1169,8 @@
       $("bizIntro").textContent = P.intro || "한 줄 소개를 적어 보세요";
       $("bizTags").innerHTML = [P.offer && "드려요 · " + P.offer, P.want && "찾아요 · " + P.want].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join("");
     }
-    $("editProfile").textContent = isMember() ? "업장 카드 고치기" : "가입하기 · 다시 로그인";
+    $("editProfile").style.display = isMember() ? "" : "none";
+    $("authBtns").style.display = isMember() ? "none" : "";
     $("cntSaved").textContent = S.saved.length;
     $("cntPosts").textContent = S.myPosts.length;
     const saved = S.saved.map(id => APP.members.find(m => m.id === id)).filter(Boolean);
