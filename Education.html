@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>새싹공부방 — 초등 국어 · 수학 · 영어 소수정예</title>
-
+<meta name="theme-color" content="#FFFFFF" />
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
 <style>
@@ -13,377 +13,692 @@
      ========================================================================== */
   :root {
     --white: #FFFFFF;
-    --cream: #FFF5E8;       /* 히어로 바탕 */
-    --sun: #FFB21E;         /* 노란 면 */
-    --tangerine: #F2661B;   /* 주 버튼 */
-    --plum: #7A3CE6;        /* 레벨테스트 · 기둥 카드 */
-    --berry: #E5306C;       /* 무료 체험 띠 */
-    --sky: #4CC3DD;
-    --ink: #211B17;
-    --soft: #6E655E;
-    --line: rgba(33, 27, 23, 0.1);
+    --gray-50: #F9FAFB;
+    --gray-100: #F2F4F6;
+    --gray-200: #E5E8EB;
+    --gray-300: #D1D6DB;
+    --gray-500: #8B95A1;
+    --gray-600: #6B7684;
+    --gray-700: #4E5968;
+    --gray-800: #333D4B;
+    --ink: #191F28;
+    --accent: #F26A1B;      /* 주 색상 (버튼 · 강조) */
+    --accent-deep: #D9550F;
+    --accent-soft: #FFF1E8;
+    --sun: #FFB21E;         /* 보조 색상 */
+    --sun-soft: #FFF6DF;
+    --line: rgba(0, 29, 58, 0.09);
+    --c-korean: #F26A1B; --c-math: #1FA3C4; --c-english: #7A3CE6; --c-etc: #E5A100;
 
     --font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
-    --max: 1160px;
+    --max: 1080px;
+    --ease: cubic-bezier(.22, 1, .36, 1);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 84px; background: var(--white); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
-  body { line-height: 1.7; word-break: keep-all; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; background: var(--white); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  body { line-height: 1.6; letter-spacing: -0.02em; word-break: keep-all; overflow-x: hidden; }
+  main { overflow-x: clip; }
   a { color: inherit; }
-  button, select, input { font-family: var(--font); }
-  :focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; border-radius: 10px; }
+  button, input, select, textarea { font-family: var(--font); letter-spacing: -0.02em; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .rv { opacity: 0; transform: translateY(48px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0s); }
+  .rv.in { opacity: 1; transform: none; }
 
   /* ---------- 상단 ---------- */
-  .site-header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  .header-inner { max-width: var(--max); margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .brand-lockup { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-  .brand-mark { width: 38px; height: 38px; border-radius: 12px 12px 12px 4px; background: var(--sun); display: grid; place-items: center; font-weight: 900; color: var(--ink); font-size: 1.05rem; }
-  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-  .brand-ko { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.04em; }
-  .brand-en { font-size: 0.76rem; color: var(--soft); font-weight: 500; }
-  .nav-links { display: flex; align-items: center; gap: 26px; }
-  .nav-links a { font-size: 0.97rem; font-weight: 700; text-decoration: none; color: var(--ink); }
-  .nav-links a:hover { color: var(--tangerine); }
-  .nav-links .header-cta { background: var(--tangerine); color: #fff; padding: 11px 20px; border-radius: 999px; }
-  .nav-links .header-cta:hover { background: #D9550F; color: #fff; }
+  .progress { position: fixed; left: 0; top: 0; z-index: 70; height: 3px; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(var(--pg, 0)); pointer-events: none; }
+  .nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.88); backdrop-filter: saturate(1.8) blur(16px); -webkit-backdrop-filter: saturate(1.8) blur(16px); transition: box-shadow .3s ease; }
+  .nav.scrolled { box-shadow: 0 1px 0 var(--line); }
+  .nav-in { max-width: 1180px; margin: 0 auto; padding: 0 24px; height: 62px; display: flex; align-items: center; gap: 18px; }
+  .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; flex-shrink: 0; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 10px 10px 10px 3px; background: var(--sun); display: grid; place-items: center; font-weight: 900; font-size: 0.95rem; color: var(--ink); }
+  .brand b { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.04em; }
+  .brand small { font-size: 0.8rem; color: var(--gray-500); font-weight: 600; margin-left: 2px; }
+  .menu { display: flex; gap: 2px; }
+  .menu a { padding: 8px 12px; border-radius: 10px; font-size: 0.94rem; font-weight: 600; color: var(--gray-700); text-decoration: none; white-space: nowrap; transition: background .2s ease, color .2s ease; }
+  .menu a:hover { background: var(--gray-100); color: var(--ink); }
+  .menu a.on { color: var(--ink); background: var(--gray-100); }
+  .nav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .status { display: flex; align-items: center; gap: 7px; font-size: 0.86rem; font-weight: 600; color: var(--gray-700); white-space: nowrap; }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: #15C47E; animation: ping 2s ease-out infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(21,196,126,0.5); } 70%, 100% { box-shadow: 0 0 0 7px rgba(21,196,126,0); } }
+  .nav-cta { background: var(--accent); color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 10px; font-weight: 700; font-size: 0.94rem; white-space: nowrap; transition: background .2s ease; }
+  .nav-cta:hover { background: var(--accent-deep); }
 
-  section { padding: 96px 0; }
+  /* ---------- 공통 ---------- */
+  section { padding: 150px 0; }
+  .eyebrow { font-size: 1.08rem; font-weight: 700; color: var(--accent); margin-bottom: 14px; }
+  .title { font-size: clamp(2rem, 4.6vw, 3.3rem); font-weight: 750; line-height: 1.3; letter-spacing: -0.045em; text-wrap: balance; }
+  .title .gray { color: var(--gray-500); }
+  .desc { font-size: clamp(1.04rem, 1.6vw, 1.2rem); color: var(--gray-700); line-height: 1.7; margin-top: 18px; }
+  .head { text-align: center; margin-bottom: 56px; }
+  .head .desc { max-width: 34em; margin-left: auto; margin-right: auto; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 26px; border-radius: 16px; font-size: 1.04rem; font-weight: 700; text-decoration: none; border: none; cursor: pointer; transition: transform .2s var(--ease), background .2s ease; }
+  .btn:active { transform: scale(0.96); }
+  .btn-main { background: var(--accent); color: #fff; }
+  .btn-main:hover { background: var(--accent-deep); }
+  .btn-gray { background: var(--gray-100); color: var(--gray-800); }
+  .btn-gray:hover { background: var(--gray-200); }
+  .gray-bg { background: var(--gray-50); }
 
-  /* ---------- 1. 히어로 ---------- */
-  .hero { position: relative; overflow: hidden; background: var(--cream); padding: 64px 0 80px; }
-  .hero .blob { position: absolute; border-radius: 48% 52% 44% 56% / 55% 45% 55% 45%; pointer-events: none; }
-  .hero .b1 { width: 110px; height: 110px; background: #F7C6D3; left: 3%; top: 12%; }
-  .hero .b2 { width: 74px; height: 74px; background: var(--sky); opacity: 0.55; left: 44%; bottom: 12%; }
-  .hero .b3 { width: 130px; height: 150px; background: #FFD95C; right: 6%; top: 10%; border-radius: 50% 50% 18px 18px; }
-  .hero-grid { position: relative; display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 48px; align-items: center; }
-  .hero-photo { position: relative; aspect-ratio: 1; max-width: 480px; width: 100%; justify-self: center; }
-  .hero-photo .frame { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50% 50% 46% 54% / 52% 48% 52% 48%; overflow: hidden; background: #FFE2B8; border: 8px solid var(--white); box-shadow: 0 30px 60px -30px rgba(242,102,27,0.45); }
-  .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .season-chip { display: inline-flex; align-items: center; gap: 8px; background: var(--white); border: 2px solid var(--ink); border-radius: 999px; padding: 6px 16px; font-size: 0.9rem; font-weight: 700; margin-bottom: 24px; }
-  .season-chip::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--tangerine); }
-  .hero-title { font-size: clamp(2.2rem, 4.8vw, 3.7rem); font-weight: 900; line-height: 1.18; letter-spacing: -0.055em; color: var(--tangerine); margin-bottom: 20px; }
-  .hero-desc { font-size: 1.06rem; color: var(--soft); max-width: 42ch; margin-bottom: 34px; }
-  .squiggle { display: block; width: 180px; height: 34px; margin: -6px 0 26px; color: var(--sun); }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  /* ---------- 1. 첫 화면 ---------- */
+  .hero { padding: 80px 0 0; text-align: center; }
+  .hero-chip { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-soft); color: var(--accent-deep); font-weight: 700; font-size: 0.94rem; padding: 7px 14px; border-radius: 999px; margin-bottom: 22px; }
+  .hero-chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .hero h1 { font-size: clamp(2.4rem, 6.2vw, 4.5rem); font-weight: 800; line-height: 1.24; letter-spacing: -0.055em; max-width: 12.5em; margin: 0 auto; text-wrap: balance; }
+  .hero h1 .w { display: inline-block; opacity: 0; transform: translateY(0.5em); filter: blur(8px); transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease); transition-delay: calc(var(--i) * 70ms + 150ms); }
+  .hero.ready h1 .w { opacity: 1; transform: none; filter: none; }
+  .hero h1 .w.hl { color: var(--accent); }
+  .hero .desc { max-width: 32em; margin: 22px auto 0; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 32px; }
+  .fade { opacity: 0; transform: translateY(20px); transition: opacity 1s var(--ease) .8s, transform 1s var(--ease) .8s; }
+  .hero.ready .fade { opacity: 1; transform: none; }
 
-  .btn-orange, .btn-ink-line, .btn-sun {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 16px 26px; border-radius: 999px; font-size: 0.98rem; font-weight: 800; text-decoration: none; cursor: pointer; border: 2px solid transparent;
-  }
-  .btn-orange { background: var(--tangerine); color: #fff; }
-  .btn-orange:hover { background: #D9550F; }
-  .btn-ink-line { background: var(--white); color: var(--ink); border-color: var(--ink); }
-  .btn-ink-line:hover { background: var(--ink); color: #fff; }
-  .btn-sun { background: var(--sun); color: var(--ink); }
-  .btn-sun:hover { background: #FFC54A; }
+  .stage { position: relative; margin-top: 70px; height: 150vh; }
+  .stage-sticky { position: sticky; top: 62px; height: calc(100vh - 62px); overflow: hidden; }
+  .photo { position: absolute; inset: 0; background: var(--gray-100); clip-path: inset(var(--ci, 10%) var(--cx, 22%) var(--ci, 10%) var(--cx, 22%) round var(--cr, 40px)); }
+  .photo .ph { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; }
+  .photo .ph.on { opacity: 1; }
+  .photo .ph img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(var(--ps, 1.15) + 0.06)); transition: transform 7s linear; }
+  .photo .ph.on img { transform: scale(var(--ps, 1.15)); }
+  .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(20,12,4,0.6) 100%); opacity: var(--po, 0); pointer-events: none; }
+  .photo-copy { position: absolute; left: 0; right: 0; bottom: 9%; z-index: 2; color: #fff; text-align: center; opacity: var(--po, 0); transform: translateY(calc((1 - var(--po, 0)) * 30px)); }
+  .photo-copy b { display: block; font-size: clamp(1.6rem, 3.4vw, 2.6rem); font-weight: 800; letter-spacing: -0.045em; }
+  .photo-copy span { font-size: 1.05rem; opacity: 0.92; }
+  .chip { position: absolute; background: #fff; border-radius: 22px; padding: 16px 20px; text-align: left; box-shadow: 0 24px 50px -24px rgba(0, 27, 55, 0.35); transform: translate3d(0, var(--fy, 0px), 0); opacity: calc(1 - var(--po, 0) * 1.4); }
+  .chip > div { animation: bob 6s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-10px); } }
+  .chip small { display: block; font-size: 0.8rem; font-weight: 600; color: var(--gray-500); }
+  .chip b { display: block; font-size: 1.1rem; font-weight: 800; letter-spacing: -0.04em; margin-top: 2px; }
+  .chip .ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 10px; font-size: 1.1rem; font-weight: 900; }
+  .chip.c1 { left: calc(50% - 490px); top: 16%; max-width: 240px; }
+  .chip.c2 { right: calc(50% - 480px); top: 40%; max-width: 230px; }
+  .chip.c3 { left: calc(50% - 440px); top: 66%; max-width: 240px; }
 
-  /* 떠 있는 레벨테스트 버튼 */
-  .level-float { position: fixed; right: 22px; bottom: 28px; z-index: 45; width: 128px; height: 128px; border-radius: 50%; background: var(--plum); color: #fff; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14px; box-shadow: 0 16px 30px -12px rgba(122,60,230,0.6); line-height: 1.25; }
-  .level-float small { font-size: 0.72rem; font-weight: 600; opacity: 0.9; margin-bottom: 4px; }
-  .level-float strong { font-size: 1.02rem; font-weight: 900; letter-spacing: -0.03em; }
-  .level-float:hover { background: #6427D0; }
+  /* ---------- 2. 채워지는 문장 ---------- */
+  .manifesto { padding: 0; height: 220vh; }
+  .mf-sticky { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; }
+  .mf-text { max-width: 900px; padding: 0 24px; text-align: center; font-size: clamp(1.7rem, 4.2vw, 3rem); font-weight: 750; line-height: 1.45; letter-spacing: -0.045em; }
+  .mf-text .mw { color: var(--gray-300); transition: color .25s ease; }
+  .mf-text .mw.on { color: var(--ink); }
+  .mf-small { display: block; font-size: 1.05rem; font-weight: 700; color: var(--accent); margin-bottom: 24px; letter-spacing: -0.02em; }
 
-  /* ---------- 2. 수업 찾기 ---------- */
-  .finder { padding: 72px 0 40px; }
-  .finder-row { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; }
-  .finder-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 900; line-height: 1.3; letter-spacing: -0.05em; }
-  .finder-form { display: flex; gap: 10px; flex-wrap: wrap; }
-  .finder-form select { flex: 1; min-width: 150px; appearance: none; -webkit-appearance: none; padding: 16px 44px 16px 22px; border-radius: 999px; border: 2px solid var(--sun); background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23F2661B' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 20px center; font-size: 0.98rem; font-weight: 700; color: var(--ink); cursor: pointer; }
-  .finder-form select:focus { outline: none; border-color: var(--tangerine); }
-  .finder-form button { width: 58px; height: 58px; border-radius: 50%; border: none; background: var(--tangerine); color: #fff; cursor: pointer; display: grid; place-items: center; flex-shrink: 0; }
-  .finder-form button:hover { background: #D9550F; }
+  /* ---------- 3. 숫자 ---------- */
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .stat { background: var(--gray-50); border-radius: 28px; padding: 30px 26px; }
+  .stat small { font-size: 0.95rem; font-weight: 600; color: var(--gray-600); }
+  .stat b { display: block; font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1.15; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .stat b em { font-style: normal; font-size: 0.5em; font-weight: 700; color: var(--gray-600); margin-left: 3px; }
+  .stat p { font-size: 0.9rem; color: var(--gray-500); margin-top: 6px; }
+  .stat-note { text-align: center; font-size: 0.86rem; color: var(--gray-500); margin-top: 18px; }
 
-  /* ---------- 3. 수업 목록 ---------- */
-  #programs { padding-top: 40px; }
-  .result-line { font-size: 0.95rem; color: var(--soft); margin-bottom: 22px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  /* ---------- 4. 수업 찾기 · 목록 ---------- */
+  .finder { background: var(--gray-50); border-radius: 32px; padding: 28px; margin-bottom: 26px; }
+  .f-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; align-items: center; }
+  .f-row + .f-row { margin-top: 14px; }
+  .f-row > span { font-weight: 700; color: var(--gray-700); font-size: 0.96rem; }
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .seg button { padding: 10px 16px; border-radius: 12px; border: none; background: #fff; color: var(--gray-700); font-size: 0.95rem; font-weight: 700; cursor: pointer; box-shadow: inset 0 0 0 1px var(--gray-200); transition: background .2s ease, color .2s ease, box-shadow .2s ease; }
+  .seg button:hover { box-shadow: inset 0 0 0 1px var(--gray-300); }
+  .seg button.on { background: var(--ink); color: #fff; box-shadow: none; }
+  .result-line { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; font-size: 0.98rem; color: var(--gray-600); }
   .result-line strong { color: var(--ink); }
-  .reset-btn { border: 1.5px solid var(--line); background: var(--white); border-radius: 999px; padding: 4px 14px; font-size: 0.86rem; font-weight: 600; cursor: pointer; color: var(--soft); }
-  .program-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .program-card { display: flex; flex-direction: column; background: var(--white); border: 2px solid var(--ink); border-radius: 26px; padding: 26px 24px 22px; position: relative; }
-  .program-card[data-cat="korean"] .subj { background: #FFE7D8; color: #B4470E; }
-  .program-card[data-cat="math"] .subj { background: #DDF3F8; color: #157389; }
-  .program-card[data-cat="english"] .subj { background: #EEE4FD; color: #5A23BD; }
-  .program-card[data-cat="etc"] .subj { background: #FFF1C9; color: #8A5B00; }
-  .subj { align-self: flex-start; font-size: 0.82rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 14px; }
-  .program-name { font-size: 1.24rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1.35; margin-bottom: 8px; }
-  .program-meta { font-size: 0.88rem; font-weight: 700; color: var(--tangerine); margin-bottom: 10px; }
-  .program-desc { font-size: 0.94rem; color: var(--soft); margin-bottom: 16px; }
-  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
-  .tag-row span { font-size: 0.78rem; font-weight: 600; color: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
-  .program-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 16px; border-top: 1.5px dashed var(--line); }
-  .program-fee { font-size: 1.12rem; font-weight: 900; letter-spacing: -0.03em; white-space: nowrap; }
-  .apply-btn { padding: 10px 16px; border-radius: 999px; border: none; background: var(--ink); color: #fff; font-size: 0.88rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
-  .apply-btn:hover { background: var(--tangerine); }
-  .empty-result { display: none; padding: 44px 24px; text-align: center; background: var(--cream); border-radius: 24px; color: var(--soft); }
+  .reset-btn { border: none; background: var(--gray-100); border-radius: 10px; padding: 8px 14px; font-size: 0.88rem; font-weight: 700; cursor: pointer; color: var(--gray-700); }
+  .program-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .program-card { display: flex; flex-direction: column; background: #fff; border-radius: 26px; padding: 26px 24px 22px; box-shadow: inset 0 0 0 1px var(--line); animation: up .6s var(--ease) both; animation-delay: var(--d, 0s); transition: transform .4s var(--ease), box-shadow .4s ease; }
+  .program-card:hover { transform: translateY(-6px); box-shadow: inset 0 0 0 1px var(--line), 0 24px 40px -28px rgba(0,27,55,0.4); }
+  @keyframes up { from { opacity: 0; transform: translateY(24px); } }
+  .subj { align-self: flex-start; font-size: 0.82rem; font-weight: 800; padding: 5px 11px; border-radius: 9px; margin-bottom: 14px; color: var(--cc); background: color-mix(in srgb, var(--cc) 12%, #fff); }
+  .program-name { font-size: 1.24rem; font-weight: 750; letter-spacing: -0.045em; line-height: 1.35; }
+  .program-meta { font-size: 0.9rem; font-weight: 700; color: var(--gray-600); margin-top: 6px; }
+  .program-desc { font-size: 0.95rem; color: var(--gray-700); margin-top: 10px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 14px; }
+  .tag-row span { font-size: 0.78rem; font-weight: 600; color: var(--gray-600); background: var(--gray-100); border-radius: 7px; padding: 3px 8px; }
+  .program-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 18px; }
+  .program-fee { font-size: 1.14rem; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .apply-btn { padding: 10px 14px; border-radius: 12px; border: none; background: var(--accent-soft); color: var(--accent-deep); font-size: 0.9rem; font-weight: 800; cursor: pointer; white-space: nowrap; transition: background .2s ease, color .2s ease; }
+  .apply-btn:hover { background: var(--accent); color: #fff; }
+  .empty-result { display: none; padding: 44px 24px; text-align: center; background: var(--gray-50); border-radius: 24px; color: var(--gray-600); }
 
-  /* ---------- 4. 학습 방식 (노란 면) ---------- */
-  #method { background: var(--sun); position: relative; overflow: hidden; }
-  #method::before { content: ""; position: absolute; width: 520px; height: 520px; border: 34px solid rgba(255,255,255,0.22); border-radius: 50%; left: -200px; top: -180px; pointer-events: none; }
-  .center-head { text-align: center; max-width: 720px; margin: 0 auto 48px; position: relative; }
-  .center-title { font-size: clamp(1.9rem, 4vw, 2.9rem); font-weight: 900; letter-spacing: -0.055em; line-height: 1.22; margin-bottom: 12px; }
-  .center-desc { font-size: 1.04rem; color: var(--soft); }
-  #method .center-title { color: #fff; }
-  #method .center-desc { color: rgba(33,27,23,0.75); }
-  .method-grid { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .method-card { text-align: center; }
-  .method-photo { aspect-ratio: 4 / 3; border-radius: 26px; overflow: hidden; background: rgba(255,255,255,0.4); border: 6px solid var(--ink); margin-bottom: 18px; display: grid; place-items: center; }
-  .method-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .hero-photo .ph, .pillar-photo .ph { font-size: 2rem; font-weight: 900; color: rgba(33,27,23,0.3); }
-  .method-photo .ph { font-size: 2.6rem; font-weight: 900; color: rgba(33,27,23,0.35); }
-  .method-label { font-size: 0.92rem; font-weight: 700; color: rgba(33,27,23,0.7); margin-bottom: 2px; }
-  .method-title { font-size: 1.28rem; font-weight: 900; letter-spacing: -0.04em; }
+  /* ---------- 5. 하루 학습 루틴 (휴대폰 화면) ---------- */
+  .routine { padding: 0; height: var(--rh, 420vh); background: var(--gray-50); }
+  .rt-sticky { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; overflow: hidden; }
+  .rt-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 60px; align-items: center; width: 100%; }
+  .rt-steps { position: relative; }
+  .rt-step { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(calc(-50% + 40px)); opacity: 0; transition: opacity .6s var(--ease), transform .7s var(--ease); pointer-events: none; }
+  .rt-step.on { opacity: 1; transform: translateY(-50%); pointer-events: auto; }
+  .rt-steps-box { position: relative; height: 340px; }
+  .rt-time { display: inline-block; font-size: 0.95rem; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 5px 12px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+  .rt-step h3 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1.3; margin-top: 16px; white-space: pre-line; }
+  .rt-step p { font-size: 1.08rem; color: var(--gray-700); margin-top: 14px; max-width: 26em; }
+  .rt-dots { display: flex; gap: 6px; margin-top: 26px; }
+  .rt-dots i { width: 8px; height: 8px; border-radius: 4px; background: var(--gray-300); transition: width .4s var(--ease), background .3s ease; }
+  .rt-dots i.on { width: 26px; background: var(--accent); }
+  .phone { justify-self: center; width: 300px; height: 610px; border-radius: 46px; background: #fff; box-shadow: 0 0 0 10px #191F28, 0 50px 80px -40px rgba(0,27,55,0.55); position: relative; overflow: hidden; }
+  .phone::before { content: ""; position: absolute; left: 50%; top: 10px; width: 90px; height: 24px; border-radius: 14px; background: #191F28; transform: translateX(-50%); z-index: 3; }
+  .ph-top { padding: 50px 20px 12px; }
+  .ph-top small { font-size: 0.78rem; color: var(--gray-500); font-weight: 600; }
+  .ph-top b { display: block; font-size: 1.18rem; font-weight: 800; letter-spacing: -0.04em; }
+  .ph-feed { padding: 4px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .note { background: var(--gray-50); border-radius: 18px; padding: 13px 14px; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; opacity: 0; transform: translateY(24px) scale(0.96); transition: opacity .5s var(--ease), transform .6s var(--ease); }
+  .note.on { opacity: 1; transform: none; }
+  .note.now { background: var(--accent-soft); }
+  .note i { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-style: normal; font-weight: 900; font-size: 0.9rem; color: #fff; background: var(--accent); }
+  .note b { display: block; font-size: 0.88rem; font-weight: 800; letter-spacing: -0.03em; }
+  .note span { display: block; font-size: 0.8rem; color: var(--gray-600); line-height: 1.45; }
+  .note em { font-style: normal; font-size: 0.72rem; color: var(--gray-500); }
+  .score { margin-top: 6px; height: 6px; border-radius: 3px; background: var(--gray-200); overflow: hidden; }
+  .score u { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 3px; transition: width 1.2s var(--ease) .3s; }
+  .note.on .score u { width: var(--v, 50%); }
 
-  /* ---------- 5. 두 기둥 ---------- */
-  .pill-head { display: inline-block; background: var(--plum); color: #fff; font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 900; padding: 10px 28px; border-radius: 999px; margin-bottom: 18px; }
-  .pill-head em { font-style: normal; color: var(--sun); }
-  .pillar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .pillar { border: 1.5px solid var(--line); border-radius: 26px; overflow: hidden; text-align: center; background: var(--white); }
-  .pillar-top { background: var(--plum); color: #fff; font-size: 1.24rem; font-weight: 900; padding: 16px; letter-spacing: -0.03em; }
-  .pillar-body { padding: 30px 30px 32px; }
-  .pillar-body h3 { font-size: 1.28rem; font-weight: 900; letter-spacing: -0.04em; margin-bottom: 6px; }
-  .pillar-body p { font-size: 0.97rem; color: var(--soft); margin-bottom: 22px; }
-  .pillar-photo { aspect-ratio: 2 / 1; border-radius: 16px; overflow: hidden; background: #F1EAFE; display: grid; place-items: center; }
-  .pillar-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* ---------- 6. 학습 방식 ---------- */
+  .method-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .method-card { background: var(--gray-50); border-radius: 28px; padding: 12px 12px 26px; transition: transform .5s var(--ease); }
+  .method-card:hover { transform: translateY(-6px); }
+  .method-photo { aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; background: var(--gray-100); margin-bottom: 18px; }
+  .method-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease); }
+  .method-card:hover .method-photo img { transform: scale(1.05); }
+  .method-label { font-size: 0.9rem; font-weight: 700; color: var(--accent); margin: 0 12px 4px; }
+  .method-title { font-size: 1.3rem; font-weight: 750; letter-spacing: -0.045em; margin: 0 12px; }
+  .ph-fallback { display: grid; place-items: center; width: 100%; height: 100%; font-size: 2rem; font-weight: 900; color: var(--gray-300); }
 
-  /* ---------- 6. 무료 체험 띠 ---------- */
-  .trial-band { padding: 0 0 96px; }
-  .trial-inner { background: var(--berry); color: #fff; border-radius: 40px; padding: 34px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-  .trial-inner small { display: block; font-size: 0.96rem; opacity: 0.9; margin-bottom: 2px; }
-  .trial-inner strong { font-size: clamp(1.3rem, 2.6vw, 1.8rem); font-weight: 900; letter-spacing: -0.04em; }
+  /* ---------- 7. 두 기둥 ---------- */
+  .pill-head { display: inline-block; background: var(--ink); color: #fff; font-size: 1rem; font-weight: 800; padding: 8px 18px; border-radius: 999px; margin-bottom: 18px; }
+  .pillar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pillar { position: relative; border-radius: 32px; overflow: hidden; min-height: 420px; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 34px; background: var(--ink); }
+  .pillar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 1.2s var(--ease); }
+  .pillar:hover img { transform: scale(1.12); }
+  .pillar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 25%, rgba(10,8,6,0.75)); }
+  .pillar > div { position: relative; z-index: 1; }
+  .pillar small { display: inline-block; font-size: 0.9rem; font-weight: 800; background: var(--sun); color: var(--ink); padding: 5px 12px; border-radius: 999px; }
+  .pillar h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 800; letter-spacing: -0.045em; margin-top: 14px; }
+  .pillar p { font-size: 1rem; opacity: 0.88; margin-top: 8px; max-width: 26em; }
 
-  /* ---------- 7. 상담 신청 + 안내 ---------- */
-  #consult { background: var(--cream); }
-  .consult-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: start; }
-  .consult-panel { background: var(--white); border-radius: 30px; padding: 36px 34px; border: 2px solid var(--ink); }
-  .consult-panel h3 { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.045em; margin-bottom: 6px; }
-  .consult-panel > p { font-size: 0.95rem; color: var(--soft); margin-bottom: 24px; }
+  /* ---------- 8. 선생님 ---------- */
+  .teacher-rail { display: grid; grid-template-columns: repeat(var(--tc, 3), minmax(0, 1fr)); gap: 14px; }
+  .teacher { background: #fff; border-radius: 28px; padding: 28px 26px; box-shadow: inset 0 0 0 1px var(--line); perspective: 900px; }
+  .avatar { width: 72px; height: 72px; border-radius: 24px; display: grid; place-items: center; font-size: 1.6rem; font-weight: 900; color: #fff; background: var(--cc, var(--accent)); transition: transform .6s cubic-bezier(.3,1.6,.5,1); }
+  .teacher:hover .avatar { transform: rotate(-8deg) scale(1.06); }
+  .teacher .t-subj { display: inline-block; font-size: 0.82rem; font-weight: 800; color: var(--cc, var(--accent)); margin-top: 18px; }
+  .teacher h3 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.04em; margin-top: 2px; }
+  .teacher ul { list-style: none; margin-top: 12px; display: grid; gap: 4px; }
+  .teacher li { font-size: 0.92rem; color: var(--gray-700); padding-left: 14px; position: relative; }
+  .teacher li::before { content: ""; position: absolute; left: 2px; top: 0.7em; width: 5px; height: 5px; border-radius: 50%; background: var(--gray-300); }
+  .teacher blockquote { margin-top: 16px; padding: 14px 16px; background: var(--gray-50); border-radius: 16px; font-size: 0.94rem; color: var(--gray-800); font-weight: 600; }
+
+  /* ---------- 9. 시간표 ---------- */
+  .tt-wrap { background: #fff; border-radius: 28px; box-shadow: inset 0 0 0 1px var(--line); padding: 10px; overflow-x: auto; }
+  .tt { width: 100%; min-width: 720px; border-collapse: separate; border-spacing: 6px; }
+  .tt th { font-size: 0.92rem; font-weight: 800; color: var(--gray-600); padding: 10px 6px; }
+  .tt th.today { color: var(--accent); }
+  .tt th.today::after { content: "오늘"; display: block; font-size: 0.7rem; font-weight: 800; color: #fff; background: var(--accent); border-radius: 999px; width: 34px; margin: 4px auto 0; }
+  .tt td.time { font-size: 0.86rem; font-weight: 700; color: var(--gray-500); white-space: nowrap; text-align: right; padding-right: 8px; font-variant-numeric: tabular-nums; }
+  .tt td.cell { height: 64px; border-radius: 14px; background: var(--gray-50); padding: 8px 10px; vertical-align: top; font-size: 0.84rem; font-weight: 700; line-height: 1.35; opacity: 0; transform: scale(0.9); transition: opacity .5s ease, transform .6s var(--ease); transition-delay: var(--d, 0s); }
+  .tt.in td.cell { opacity: 1; transform: none; }
+  .tt td.cell.has { background: color-mix(in srgb, var(--cc) 12%, #fff); color: color-mix(in srgb, var(--cc) 75%, #000); box-shadow: inset 3px 0 0 var(--cc); }
+  .tt td.cell.today { outline: 2px dashed color-mix(in srgb, var(--accent) 40%, transparent); outline-offset: -2px; }
+  .tt-legend { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 18px; font-size: 0.88rem; color: var(--gray-600); font-weight: 600; }
+  .tt-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--cc); margin-right: 6px; vertical-align: -1px; }
+  .tt-m { display: none; }
+  .tt-m .seg { justify-content: center; margin-bottom: 14px; }
+  .tt-m .seg button { min-width: 44px; }
+  .tt-list { display: grid; gap: 8px; }
+  .tt-item { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 12px; align-items: center; background: #fff; border-radius: 18px; padding: 14px 16px; box-shadow: inset 0 0 0 1px var(--line); animation: up .45s var(--ease) both; animation-delay: var(--d, 0s); }
+  .tt-item time { font-size: 0.9rem; font-weight: 800; color: var(--gray-500); font-variant-numeric: tabular-nums; }
+  .tt-item b { font-size: 0.98rem; font-weight: 800; letter-spacing: -0.03em; }
+  .tt-item small { display: block; font-size: 0.78rem; font-weight: 800; color: var(--cc); }
+  .tt-item.empty { box-shadow: none; background: var(--gray-50); color: var(--gray-500); }
+  .tt-note { text-align: center; font-size: 0.88rem; color: var(--gray-500); margin-top: 8px; }
+
+  /* ---------- 10. 교습비 ---------- */
+  .fee-box { background: #fff; border-radius: 28px; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .fee-table { width: 100%; border-collapse: collapse; }
+  .fee-table th, .fee-table td { padding: 18px 22px; text-align: left; font-size: 0.97rem; border-bottom: 1px solid var(--line); }
+  .fee-table thead th { background: var(--gray-50); font-size: 0.88rem; font-weight: 800; color: var(--gray-600); }
+  .fee-table td.num { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fee-table tbody tr { transition: background .2s ease; }
+  .fee-table tbody tr:hover { background: var(--gray-50); }
+  .fee-table tbody tr:last-child td { border-bottom: none; }
+  .fee-table .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--cc); margin-right: 8px; vertical-align: 1px; }
+  .fee-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+  .fee-card { background: var(--gray-50); border-radius: 24px; padding: 24px 26px; }
+  .fee-card h3 { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 10px; }
+  .fee-card ul { list-style: none; display: grid; gap: 8px; }
+  .fee-card li { font-size: 0.93rem; color: var(--gray-700); display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 6px; }
+  .fee-card li::before { content: "✓"; color: var(--accent); font-weight: 900; }
+  .fee-card.refund li::before { content: "·"; color: var(--gray-500); text-align: center; }
+  .fee-law { font-size: 0.84rem; color: var(--gray-500); margin-top: 12px; }
+
+  /* ---------- 11. 학사 일정 ---------- */
+  .cal { position: relative; display: grid; gap: 12px; max-width: 760px; margin: 0 auto; }
+  .cal::before { content: ""; position: absolute; left: 39px; top: 20px; bottom: 20px; width: 2px; background: var(--gray-200); }
+  .cal::after { content: ""; position: absolute; left: 39px; top: 20px; width: 2px; height: calc((100% - 40px) * var(--cp, 0)); background: var(--accent); transition: height .2s linear; }
+  .ev { position: relative; display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 16px; align-items: center; }
+  .ev-date { position: relative; z-index: 1; width: 80px; height: 80px; border-radius: 24px; background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 10px 20px -16px rgba(0,27,55,0.4); display: grid; place-items: center; text-align: center; line-height: 1.1; transition: background .4s ease, color .4s ease; }
+  .ev.past .ev-date, .ev.next .ev-date { background: var(--accent); color: #fff; box-shadow: none; }
+  .ev-date b { display: block; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.04em; }
+  .ev-date small { font-size: 0.78rem; font-weight: 700; opacity: .75; }
+  .ev-body { background: #fff; border-radius: 22px; padding: 18px 22px; box-shadow: inset 0 0 0 1px var(--line); }
+  .ev.next .ev-body { box-shadow: inset 0 0 0 2px var(--accent); }
+  .ev-body b { font-size: 1.08rem; font-weight: 800; letter-spacing: -0.04em; }
+  .ev-body b span { display: inline-block; white-space: nowrap; font-size: 0.74rem; font-weight: 800; color: #fff; background: var(--accent); border-radius: 999px; padding: 2px 8px; margin-left: 8px; vertical-align: 2px; }
+  .ev-body p { font-size: 0.93rem; color: var(--gray-600); margin-top: 2px; }
+
+  /* ---------- 12. 안전 · 관리 ---------- */
+  .safe-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .safe { background: var(--gray-50); border-radius: 26px; padding: 26px 24px; }
+  .safe .ic { width: 52px; height: 52px; border-radius: 16px; background: #fff; display: grid; place-items: center; box-shadow: 0 10px 20px -14px rgba(0,27,55,0.35); transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
+  .safe:hover .ic { transform: translateY(-6px) rotate(-6deg); }
+  .safe .ic svg { width: 28px; height: 28px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .safe h3 { font-size: 1.12rem; font-weight: 800; letter-spacing: -0.04em; margin-top: 18px; }
+  .safe p { font-size: 0.93rem; color: var(--gray-600); margin-top: 6px; }
+
+  /* ---------- 13. 자주 묻는 질문 ---------- */
+  .faq { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
+  .faq details { background: var(--gray-50); border-radius: 22px; overflow: hidden; transition: background .3s ease; }
+  .faq details[open] { background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 20px 40px -30px rgba(0,27,55,0.4); }
+  .faq summary { list-style: none; cursor: pointer; padding: 22px 24px; display: flex; justify-content: space-between; gap: 16px; align-items: center; font-size: 1.06rem; font-weight: 700; letter-spacing: -0.03em; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::before { content: "Q"; color: var(--accent); font-weight: 900; margin-right: -4px; }
+  .faq summary span { flex: 1; }
+  .faq summary i { width: 28px; height: 28px; border-radius: 50%; background: var(--gray-100); display: grid; place-items: center; flex-shrink: 0; transition: transform .4s var(--ease), background .3s ease; }
+  .faq summary i::before { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--gray-700); border-bottom: 2px solid var(--gray-700); transform: translateY(-2px) rotate(45deg); }
+  .faq details[open] summary i { transform: rotate(180deg); background: var(--accent-soft); }
+  .faq .ans { padding: 0 24px 22px 50px; color: var(--gray-700); font-size: 0.98rem; white-space: pre-line; animation: up .5s var(--ease); }
+
+  /* ---------- 14. 무료 체험 띠 ---------- */
+  .trial { padding: 0 0 120px; }
+  .trial-in { position: relative; overflow: hidden; background: var(--ink); color: #fff; border-radius: 36px; padding: 48px 50px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .trial-in::before { content: ""; position: absolute; right: -80px; top: -120px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(242,106,27,0.55), transparent 65%); animation: glow 6s ease-in-out infinite; }
+  @keyframes glow { 50% { transform: translate(-40px, 30px) scale(1.15); } }
+  .trial-in > * { position: relative; }
+  .trial-in small { display: block; font-size: 1rem; opacity: 0.75; font-weight: 600; }
+  .trial-in strong { display: block; font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.045em; margin-top: 4px; }
+  .trial-in .btn { background: var(--sun); color: var(--ink); }
+  .trial-in .btn:hover { background: #FFC54A; }
+
+  /* ---------- 15. 상담 · 안내 ---------- */
+  #consult { background: var(--gray-50); }
+  .consult-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 18px; align-items: start; }
+  .box { background: #fff; border-radius: 32px; padding: clamp(26px, 3.4vw, 40px); }
+  .box h3 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.045em; }
+  .box > p { font-size: 0.97rem; color: var(--gray-600); margin: 8px 0 22px; }
   .form-group { margin-bottom: 14px; }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .consult-panel label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 6px; }
-  .consult-panel input[type=text], .consult-panel input[type=tel], .consult-panel select {
-    width: 100%; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--line); background: var(--white); font-size: 0.97rem; color: var(--ink);
-  }
-  .consult-panel input:focus, .consult-panel select:focus { outline: none; border-color: var(--tangerine); }
-  .check-line { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 14px; background: #F3ECFE; font-size: 0.94rem; font-weight: 700; color: #4C1FA1; cursor: pointer; margin-bottom: 16px; }
-  .check-line input { width: 20px; height: 20px; accent-color: var(--plum); }
+  .form-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .box label { display: block; font-size: 0.88rem; font-weight: 700; color: var(--gray-800); margin-bottom: 6px; }
+  .box input[type=text], .box input[type=tel], .box select { width: 100%; padding: 14px 15px; background: var(--gray-100); border: 1.5px solid transparent; border-radius: 14px; font-size: 1rem; color: var(--ink); -webkit-appearance: none; appearance: none; transition: border-color .2s ease, background .2s ease; }
+  .box select { background: var(--gray-100) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238B95A1' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 15px center; padding-right: 38px; }
+  .box input:focus, .box select:focus { outline: none; border-color: var(--accent); background-color: #fff; }
+  .check-line { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 14px; background: var(--accent-soft); font-size: 0.95rem; font-weight: 700; color: var(--accent-deep); cursor: pointer; margin-bottom: 10px; }
+  .check-line input { width: 20px; height: 20px; accent-color: var(--accent); }
+  .agree { display: flex; gap: 10px; align-items: flex-start; font-size: 0.86rem; color: var(--gray-600); margin-bottom: 16px; }
+  .agree input { width: 18px; height: 18px; accent-color: var(--accent); margin-top: 2px; flex-shrink: 0; }
   .consult-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .consult-feedback { display: none; margin-top: 16px; padding: 16px 18px; border-radius: 14px; background: var(--cream); border-left: 5px solid var(--tangerine); font-size: 0.93rem; line-height: 1.65; }
-  .consult-feedback.error { background: #FDECF1; border-left-color: var(--berry); }
+  .consult-actions .btn { padding: 16px 12px; }
+  .consult-feedback { display: none; margin-top: 16px; padding: 16px 18px; border-radius: 16px; background: var(--accent-soft); font-size: 0.94rem; line-height: 1.65; animation: up .5s var(--ease); }
+  .consult-feedback.error { background: #FDECEC; color: #B4232C; }
   .flash { animation: flash 1.2s ease; }
-  @keyframes flash { 0%, 40% { border-color: var(--tangerine); background: #FFF0E4; } }
+  @keyframes flash { 0%, 40% { border-color: var(--accent); background-color: var(--accent-soft); } }
+  .info { display: grid; }
+  .info > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); font-size: 0.97rem; }
+  .info > div:first-child { border-top: none; }
+  .info dt { color: var(--gray-500); font-weight: 600; }
+  .info dd { font-weight: 600; color: var(--gray-800); }
+  .info dd a { color: var(--accent-deep); text-decoration: none; font-weight: 800; font-size: 1.1rem; }
+  .map-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+  .map-actions a { text-align: center; text-decoration: none; padding: 14px 10px; border-radius: 14px; background: var(--gray-100); font-weight: 700; font-size: 0.95rem; color: var(--gray-800); transition: background .2s ease; }
+  .map-actions a:hover { background: var(--gray-200); }
 
-  .info-card { background: var(--white); border-radius: 26px; padding: 10px 26px; }
-  .info-table { width: 100%; border-collapse: collapse; }
-  .info-table th, .info-table td { padding: 15px 0; text-align: left; vertical-align: top; font-size: 0.95rem; border-bottom: 1px solid var(--line); }
-  .info-table tr:last-child th, .info-table tr:last-child td { border-bottom: none; }
-  .info-table th { width: 96px; font-weight: 800; padding-right: 12px; white-space: nowrap; }
-  .info-table td { color: var(--soft); }
-  .map-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
-  .map-actions .btn-ink-line { padding: 13px 20px; font-size: 0.92rem; }
+  footer { background: var(--gray-50); border-top: 1px solid var(--line); }
+  .foot { max-width: var(--max); margin: 0 auto; padding: 44px 24px 60px; font-size: 0.88rem; color: var(--gray-500); display: grid; gap: 6px; }
+  .foot b { color: var(--gray-800); font-size: 1rem; }
 
-  footer { background: var(--ink); color: rgba(255,255,255,0.6); }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 30px; padding-bottom: 100px; font-size: 0.86rem; }
+  /* 떠 있는 레벨 진단 버튼 */
+  .level-float { position: fixed; right: 22px; bottom: 26px; z-index: 45; display: flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; text-decoration: none; padding: 12px 18px 12px 12px; border-radius: 999px; box-shadow: 0 16px 30px -12px rgba(0,0,0,0.45); opacity: 0; transform: translateY(30px); transition: opacity .5s ease, transform .6s cubic-bezier(.3,1.4,.5,1), background .2s ease; pointer-events: none; }
+  .level-float.show { opacity: 1; transform: none; pointer-events: auto; }
+  .level-float:hover { background: #000; }
+  .level-float i { width: 34px; height: 34px; border-radius: 50%; background: var(--sun); color: var(--ink); display: grid; place-items: center; font-style: normal; font-weight: 900; animation: wob 3s ease-in-out infinite; }
+  @keyframes wob { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-14deg); } 92% { transform: rotate(12deg); } }
+  .level-float span { font-weight: 800; font-size: 0.95rem; }
 
   .mobile-dock { display: none; }
 
-  @media (max-width: 960px) {
-    .nav-links a:not(.header-cta) { display: none; }
-    .hero-grid, .consult-grid, .finder-row { grid-template-columns: 1fr; }
-    .hero-photo { max-width: 360px; order: -1; }
-    .program-grid { grid-template-columns: 1fr 1fr; }
-    .method-grid { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; }
-    .finder-row { gap: 20px; }
+  @media (max-width: 1000px) {
+    .menu { display: none; }
+    .chip.c1 { left: 3%; } .chip.c2 { right: 3%; } .chip.c3 { display: none; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .program-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .safe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .teacher-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .consult-grid { grid-template-columns: minmax(0, 1fr); }
   }
-  @media (max-width: 640px) {
-    section { padding: 68px 0; }
-    .wrap, .header-inner { padding-left: 16px; padding-right: 16px; }
-    .brand-en { display: none; }
-    .hero { padding: 40px 0 56px; }
-    .hero .b3 { width: 80px; height: 90px; }
-    .hero-photo { max-width: 280px; }
-    .program-grid, .pillar-grid { grid-template-columns: 1fr; }
-    .finder-form select { min-width: 0; flex: 1 1 100%; }
-    .finder-form button { width: 100%; height: 54px; border-radius: 999px; }
-    .trial-inner { border-radius: 28px; padding: 28px 24px; }
-    .consult-panel { padding: 28px 20px; }
-    .form-row, .consult-actions { grid-template-columns: 1fr; }
-    .info-card { padding: 6px 18px; }
-    .level-float, .hero .b2 { display: none !important; }
-    .mobile-dock {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-      background: rgba(255,255,255,0.97); border-top: 1px solid var(--line);
-    }
-    .mobile-dock a { padding: 14px 10px; border-radius: 999px; text-align: center; font-weight: 800; text-decoration: none; font-size: 0.96rem; }
-    .mobile-dock a:first-child { background: var(--white); color: var(--ink); border: 2px solid var(--ink); }
-    .mobile-dock a:last-child { background: var(--tangerine); color: #fff; }
+  @media (max-width: 860px) {
+    .rt-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .rt-sticky { align-items: flex-start; padding-top: 80px; }
+    .phone { order: -1; width: 230px; height: 400px; border-radius: 36px; box-shadow: 0 0 0 8px #191F28, 0 40px 60px -30px rgba(0,27,55,0.5); }
+    .phone::before { width: 70px; height: 18px; top: 8px; }
+    .ph-top { padding: 36px 16px 8px; }
+    .ph-feed { gap: 7px; padding: 4px 10px; }
+    .note { padding: 9px 10px; border-radius: 14px; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; }
+    .note i { width: 28px; height: 28px; border-radius: 9px; font-size: 0.78rem; }
+    .note span { display: none; }
+    .rt-steps-box { height: 240px; }
+    .rt-step { text-align: center; }
+    .rt-step p { margin-left: auto; margin-right: auto; }
+    .rt-dots { justify-content: center; }
+    .method-grid { grid-template-columns: minmax(0, 1fr); max-width: 480px; margin: 0 auto; }
+    .pillar-grid { grid-template-columns: minmax(0, 1fr); }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .flash { animation: none; } }
+  @media (max-width: 720px) {
+    section { padding: 100px 0; }
+    .status, .brand small { display: none; }
+    .hero { padding-top: 56px; }
+    .stage { margin-top: 50px; height: 130vh; }
+    .chip { padding: 12px 14px; border-radius: 18px; }
+    .chip b { font-size: 0.95rem; }
+    .chip .ic { width: 30px; height: 30px; margin-bottom: 6px; font-size: 0.9rem; }
+    .chip.c1 { left: 12px; top: 10%; max-width: 180px; } .chip.c2 { right: 12px; top: 72%; max-width: 170px; }
+    .manifesto { height: 190vh; }
+    .stat { padding: 22px 20px; border-radius: 22px; }
+    .finder { padding: 20px; border-radius: 24px; }
+    .f-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .program-grid, .teacher-rail { grid-template-columns: minmax(0, 1fr); }
+    .tt-wrap { display: none; } .tt-m { display: block; }
+    .fee-table thead { display: none; }
+    .fee-table, .fee-table tbody, .fee-table tr, .fee-table td { display: block; width: 100%; }
+    .fee-table tr { padding: 16px 20px; border-bottom: 1px solid var(--line); }
+    .fee-table tbody tr:last-child { border-bottom: none; }
+    .fee-table td { border: none; padding: 2px 0; }
+    .fee-table td:first-child { font-weight: 800; font-size: 1.04rem; margin-bottom: 4px; }
+    .fee-table td[data-k]::before { content: attr(data-k) "  "; color: var(--gray-500); font-weight: 600; font-size: 0.86rem; }
+    .fee-side { grid-template-columns: minmax(0, 1fr); }
+    .cal::before, .cal::after { left: 31px; }
+    .ev { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+    .ev-date { width: 64px; height: 64px; border-radius: 20px; }
+    .ev-date b { font-size: 1.2rem; }
+    .safe-grid { grid-template-columns: minmax(0, 1fr); }
+    .trial-in { padding: 34px 26px; border-radius: 28px; }
+    .form-row, .consult-actions { grid-template-columns: minmax(0, 1fr); }
+    .info > div { grid-template-columns: 80px minmax(0, 1fr); }
+    .level-float { display: none; }
+    footer { padding-bottom: 80px; }
+    .mobile-dock { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.96); border-top: 1px solid var(--line); }
+    .mobile-dock a { padding: 14px 10px; border-radius: 14px; text-align: center; font-weight: 700; text-decoration: none; font-size: 0.98rem; }
+    .mobile-dock a:first-child { background: var(--gray-100); color: var(--gray-800); }
+    .mobile-dock a:last-child { background: var(--accent); color: #fff; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+    .rv, .hero h1 .w, .fade, .note, .tt td.cell { opacity: 1 !important; transform: none !important; filter: none !important; }
+    .stage { height: auto; } .stage-sticky { position: relative; top: 0; height: 70vh; }
+    .manifesto { height: auto; } .mf-sticky { position: static; height: auto; padding: 120px 0; }
+    .mf-text .mw { color: var(--ink); }
+    .routine { height: auto !important; } .rt-sticky { position: static; height: auto; padding: 100px 0; }
+    .rt-steps-box { height: auto; } .rt-step { position: static; opacity: 1; transform: none; margin-bottom: 30px; }
+  }
 </style>
 </head>
 <body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="#" class="brand-lockup">
-        <span class="brand-mark" id="brandMark" aria-hidden="true">새</span>
-        <span class="brand-text">
-          <span class="brand-ko" id="navBrandKo">새싹공부방</span>
-          <span class="brand-en" id="navBrandEn">초등 소수정예 학습관</span>
-        </span>
-      </a>
-      <nav class="nav-links" aria-label="주요 메뉴">
+  <nav class="nav" id="topNav" aria-label="주요 메뉴">
+    <div class="nav-in">
+      <a href="#" class="brand"><span class="brand-mark" id="brandMark" aria-hidden="true">새</span><b id="navBrandKo">새싹공부방</b><small id="navBrandEn">초등 소수정예 학습관</small></a>
+      <div class="menu" id="menu">
         <a href="#programs">수업 안내</a>
-        <a href="#method" id="navMethod">학습 방식</a>
+        <a href="#routine" id="navRoutine">학습 관리</a>
+        <a href="#teachers" id="navTeachers">선생님</a>
+        <a href="#timetable" id="navTimetable">시간표</a>
+        <a href="#tuition">교습비</a>
         <a href="#consult">상담 · 오시는 길</a>
-        <a href="#consult" class="header-cta">상담 신청</a>
-      </nav>
+      </div>
+      <div class="nav-right">
+        <span class="status"><i></i><span id="statusText">2027 신학기 상담 접수 중</span></span>
+        <a href="#consult" class="nav-cta">상담 신청</a>
+      </div>
     </div>
-  </header>
+  </nav>
 
   <main>
-    <!-- 1. 히어로 -->
-    <section class="hero">
-      <span class="blob b1" aria-hidden="true"></span>
-      <span class="blob b2" aria-hidden="true"></span>
-      <span class="blob b3" aria-hidden="true"></span>
-      <div class="wrap hero-grid">
-        <div class="hero-photo">
-          <div class="frame">
-            <img id="heroImg" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80" alt="책을 읽으며 공부하는 아이들" />
-          </div>
-        </div>
-        <div>
-          <span class="season-chip" id="statusText">2027 신학기 상담 접수 중</span>
-          <h1 class="hero-title" id="heroTitle">공부의 시작, 제대로 이해하는 힘에서부터</h1>
-          <svg class="squiggle" viewBox="0 -6 180 34" fill="none" aria-hidden="true"><path d="M4 18c14-22 28-22 42 0s28 22 42 0 28-22 42 0 28 22 42 0" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
-          <p class="hero-desc" id="heroDesc">한 반 6명까지만 받습니다. 아이가 어디서 막히는지 선생님이 직접 보고, 이해할 때까지 함께 풀어 갑니다.</p>
-          <div class="hero-actions">
-            <a href="#consult" class="btn-orange">무료 상담 신청</a>
-            <a href="#programs" class="btn-ink-line">수업 · 수강료 보기</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. 수업 찾기 -->
-    <section class="finder" id="finder">
-      <div class="wrap finder-row">
-        <h2 class="finder-title">우리 아이에게 맞는<br />수업을 찾아보세요</h2>
-        <form class="finder-form" id="finderForm">
-          <select id="fAge" aria-label="학년 선택"></select>
-          <select id="fSubject" aria-label="과목 선택"></select>
-          <select id="fLevel" aria-label="아이 현재 수준"></select>
-          <button type="submit" aria-label="수업 찾기">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          </button>
-        </form>
-      </div>
-    </section>
-
-    <!-- 3. 수업 목록 -->
-    <section id="programs">
+    <!-- 1. 첫 화면 -->
+    <section class="hero" id="hero">
       <div class="wrap">
+        <span class="hero-chip fade" style="transition-delay:.05s" id="heroChip">2027 신학기 상담 접수 중</span>
+        <h1 id="heroTitle">공부의 시작, 제대로 이해하는 힘에서부터</h1>
+        <p class="desc fade" id="heroLead">한 반 6명까지만 받습니다.</p>
+        <div class="hero-btns fade">
+          <a href="#consult" class="btn btn-main">무료 상담 신청</a>
+          <a href="#programs" class="btn btn-gray">수업 · 교습비 보기</a>
+        </div>
+      </div>
+      <div class="stage fade" id="stage">
+        <div class="stage-sticky">
+          <div class="photo" id="photo">
+            <div id="slides"></div>
+            <div class="photo-copy"><b id="photoTitle">새싹공부방</b><span id="photoSub"></span></div>
+          </div>
+          <div class="chip c1" data-speed="-0.14"><div><span class="ic" style="background:#FFF1E8;color:#F26A1B">6</span><small id="chipA1">반 정원</small><b id="chipA2">한 반 최대 6명</b></div></div>
+          <div class="chip c2" data-speed="-0.22"><div style="animation-delay:-2s"><span class="ic" style="background:#FFF6DF;color:#B07D10">✓</span><small id="chipB1">처음이라면</small><b id="chipB2">무료 레벨 진단</b></div></div>
+          <div class="chip c3" data-speed="-0.08"><div style="animation-delay:-4s"><span class="ic" style="background:#E8F3FF;color:#3182F6">▤</span><small id="chipC1">매일 저녁</small><b id="chipC2">학습 리포트 문자</b></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 채워지는 문장 -->
+    <section class="manifesto" id="manifesto" aria-label="공부방 소개">
+      <div class="mf-sticky"><p class="mf-text" id="heroDesc">한 반 6명까지만 받습니다.</p></div>
+    </section>
+
+    <!-- 3. 숫자 -->
+    <section id="numbers" style="padding-top:60px">
+      <div class="wrap">
+        <div class="head rv">
+          <p class="eyebrow">In numbers</p>
+          <h2 class="title" id="statsTitle">숫자로 보는 우리 공부방</h2>
+        </div>
+        <div class="stats" id="stats"></div>
+        <p class="stat-note" id="statsNote"></p>
+      </div>
+    </section>
+
+    <!-- 4. 수업 찾기 · 목록 -->
+    <section id="programs" class="gray-bg">
+      <div class="wrap">
+        <div class="head rv">
+          <p class="eyebrow">Classes</p>
+          <h2 class="title">우리 아이에게 맞는<br>수업을 찾아보세요</h2>
+          <p class="desc" id="programsNote">학년과 과목, 지금 수준을 고르면 맞는 반만 보여 드려요.</p>
+        </div>
+        <div class="finder rv" id="finder" style="background:#fff">
+          <div class="f-row" id="fAgeRow"><span>학년</span><div class="seg" id="fAge"></div></div>
+          <div class="f-row" id="fSubjectRow"><span>과목</span><div class="seg" id="fSubject"></div></div>
+          <div class="f-row" id="fLevelRow"><span>지금 수준</span><div class="seg" id="fLevel"></div></div>
+        </div>
         <div class="result-line" id="resultLine"></div>
         <div class="program-grid" id="programGrid"></div>
         <div class="empty-result" id="emptyResult">고른 조건에 맞는 수업이 아직 없습니다. 상담을 남겨 주시면 아이에게 맞는 반을 따로 안내해 드립니다.</div>
       </div>
     </section>
 
-    <!-- 4. 학습 방식 -->
+    <!-- 5. 하루 학습 루틴 -->
+    <section class="routine" id="routine">
+      <div class="rt-sticky">
+        <div class="wrap rt-grid">
+          <div>
+            <p class="eyebrow" id="routineEyebrow">하루 학습 관리</p>
+            <div class="rt-steps-box" id="rtSteps"></div>
+            <div class="rt-dots" id="rtDots"></div>
+          </div>
+          <div class="phone" aria-hidden="true">
+            <div class="ph-top"><small id="phDate">오늘</small><b id="phTitle">우리 아이 학습 알림</b></div>
+            <div class="ph-feed" id="phFeed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 학습 방식 -->
     <section id="method">
       <div class="wrap">
-        <div class="center-head">
-          <h2 class="center-title" id="methodTitle">아이마다 다른 속도를 위해</h2>
-          <p class="center-desc" id="methodDesc">교재, 교구, 태블릿 학습을 아이의 수준에 맞춰 섞어서 씁니다.</p>
+        <div class="head rv">
+          <p class="eyebrow">How we teach</p>
+          <h2 class="title" id="methodTitle">아이마다 다른 속도를 위해</h2>
+          <p class="desc" id="methodDesc">교재, 교구, 태블릿 학습을 아이의 수준에 맞춰 섞어서 씁니다.</p>
         </div>
-        <div class="method-grid" id="methodGrid"></div>
+        <div class="method-grid rv" id="methodGrid"></div>
       </div>
     </section>
 
-    <!-- 5. 두 기둥 -->
-    <section id="pillars">
+    <!-- 7. 두 기둥 -->
+    <section id="pillars" style="padding-top:0">
       <div class="wrap">
-        <div class="center-head">
+        <div class="head rv">
           <span class="pill-head" id="pillarBadge">문해력과 사고력</span>
-          <h2 class="center-title" id="pillarTitle">모든 과목의 기초 체력을 만듭니다</h2>
-          <p class="center-desc" id="pillarDesc">글의 뜻을 정확히 읽는 힘과, '왜 그럴까?' 묻고 스스로 답을 찾는 힘을 모든 수업의 중심에 둡니다.</p>
+          <h2 class="title" id="pillarTitle">모든 과목의 기초 체력을 만듭니다</h2>
+          <p class="desc" id="pillarDesc"></p>
         </div>
-        <div class="pillar-grid" id="pillarGrid"></div>
+        <div class="pillar-grid rv" id="pillarGrid"></div>
       </div>
     </section>
 
-    <!-- 6. 무료 체험 띠 -->
-    <div class="trial-band" id="trialBand">
+    <!-- 8. 선생님 -->
+    <section id="teachers" class="gray-bg">
       <div class="wrap">
-        <div class="trial-inner">
-          <div>
-            <small id="trialSmall">처음이라면 먼저 경험해 보세요</small>
-            <strong id="trialTitle">1회 무료 체험 수업 + 레벨 진단</strong>
-          </div>
-          <a href="#consult" class="btn-sun" id="trialBtn">무료 체험 신청</a>
+        <div class="head rv">
+          <p class="eyebrow">Teachers</p>
+          <h2 class="title" id="teachersTitle">아이 이름을 먼저 외우는<br>선생님들</h2>
+          <p class="desc" id="teachersDesc">한 선생님이 같은 아이를 오래 맡아, 지난달보다 나아진 점을 정확히 압니다.</p>
+        </div>
+        <div class="teacher-rail rv" id="teacherRail"></div>
+      </div>
+    </section>
+
+    <!-- 9. 시간표 -->
+    <section id="timetable">
+      <div class="wrap">
+        <div class="head rv">
+          <p class="eyebrow">Timetable</p>
+          <h2 class="title" id="ttTitle">주간 시간표</h2>
+          <p class="desc" id="ttDesc">학교 하교 시간에 맞춰 반을 나눴어요. 오늘 요일은 따로 표시됩니다.</p>
+        </div>
+        <div class="tt-wrap rv"><table class="tt" id="tt"></table></div>
+        <div class="tt-m rv"><div class="seg" id="ttDays" role="tablist" aria-label="요일 고르기"></div><div class="tt-list" id="ttList"></div></div>
+        <div class="tt-legend" id="ttLegend"></div>
+        <p class="tt-note" id="ttNote"></p>
+      </div>
+    </section>
+
+    <!-- 10. 교습비 -->
+    <section id="tuition" class="gray-bg">
+      <div class="wrap">
+        <div class="head rv">
+          <p class="eyebrow">Tuition</p>
+          <h2 class="title">교습비를 투명하게<br>먼저 알려 드려요</h2>
+          <p class="desc" id="tuitionNote">교육청에 신고한 금액 그대로이며, 표에 없는 비용은 받지 않습니다.</p>
+        </div>
+        <div class="fee-box rv">
+          <table class="fee-table">
+            <thead><tr><th>과정</th><th>수업</th><th>교습비 (월)</th><th>기타 경비</th></tr></thead>
+            <tbody id="feeBody"></tbody>
+          </table>
+        </div>
+        <div class="fee-side">
+          <div class="fee-card rv"><h3 id="benefitTitle">할인 · 혜택</h3><ul id="feeBenefits"></ul></div>
+          <div class="fee-card refund rv" style="--d:.1s"><h3>교습비 반환 기준</h3><ul id="feeRefund"></ul></div>
+        </div>
+        <p class="fee-law" id="feeLaw"></p>
+      </div>
+    </section>
+
+    <!-- 11. 학사 일정 -->
+    <section id="calendar">
+      <div class="wrap">
+        <div class="head rv">
+          <p class="eyebrow">Calendar</p>
+          <h2 class="title" id="calTitle">놓치면 아쉬운<br>학사 일정</h2>
+        </div>
+        <div class="cal" id="cal"></div>
+      </div>
+    </section>
+
+    <!-- 12. 안전 · 관리 -->
+    <section id="safety" class="gray-bg">
+      <div class="wrap">
+        <div class="head rv">
+          <p class="eyebrow">Safety</p>
+          <h2 class="title" id="safetyTitle">공부만큼<br>안전도 꼼꼼하게</h2>
+        </div>
+        <div class="safe-grid rv" id="safeGrid"></div>
+      </div>
+    </section>
+
+    <!-- 13. 자주 묻는 질문 -->
+    <section id="faqSec">
+      <div class="wrap">
+        <div class="head rv">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="title">학부모님이<br>자주 묻는 질문</h2>
+        </div>
+        <div class="faq rv" id="faq"></div>
+      </div>
+    </section>
+
+    <!-- 14. 무료 체험 띠 -->
+    <div class="trial" id="trialBand">
+      <div class="wrap">
+        <div class="trial-in rv">
+          <div><small id="trialSmall">처음이라면 먼저 경험해 보세요</small><strong id="trialTitle">1회 무료 체험 수업 + 레벨 진단</strong></div>
+          <a href="#consult" class="btn">무료 체험 신청</a>
         </div>
       </div>
     </div>
 
-    <!-- 7. 상담 + 안내 -->
+    <!-- 15. 상담 · 안내 -->
     <section id="consult">
-      <div class="wrap consult-grid">
-        <div class="consult-panel">
-          <h3>입학 · 체험 상담 신청</h3>
-          <p>남겨 주신 내용을 보고 수업이 끝난 뒤 원장이 직접 연락드립니다.</p>
-          <form id="consultForm" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="cGrade">아이 학년</label>
-                <select id="cGrade"></select>
-              </div>
-              <div class="form-group">
-                <label for="cProgram">관심 수업</label>
-                <input type="text" id="cProgram" placeholder="예: 초등 수학 개념반" />
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="cName">보호자 성함</label>
-                <input type="text" id="cName" placeholder="예: 이수진" />
-              </div>
-              <div class="form-group">
-                <label for="cPhone">연락처</label>
-                <input type="tel" id="cPhone" placeholder="010-0000-0000" />
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="cTime">통화 편한 시간 · 궁금한 점 (선택)</label>
-              <input type="text" id="cTime" placeholder="예: 평일 저녁 7시 이후, 분수를 어려워해요" />
-            </div>
-            <label class="check-line" id="levelCheckLine"><input type="checkbox" id="cLevel" checked /> <span id="levelCheckText">레벨 진단도 함께 받을게요 (무료)</span></label>
-            <div class="consult-actions">
-              <button type="submit" class="btn-orange">상담 내용 복사하기</button>
-              <a href="sms:031-555-0707" class="btn-ink-line" id="smsBtn">문자로 보내기</a>
-            </div>
-          </form>
-          <div class="consult-feedback" id="consultFeedback" role="status"></div>
+      <div class="wrap">
+        <div class="head rv">
+          <h2 class="title">상담 신청과 오시는 길</h2>
+          <p class="desc" id="consultNote">남겨 주신 내용을 보고 수업이 끝난 뒤 원장이 직접 연락드립니다.</p>
         </div>
-
-        <div>
-          <div class="info-card">
-            <table class="info-table">
-              <tbody>
-                <tr><th>수업 시간</th><td id="infoHours">평일 14:00 - 20:00 · 토요일 10:00 - 13:00</td></tr>
-                <tr><th>반 인원</th><td id="infoClass">한 반 최대 6명 (학년·수준별 편성)</td></tr>
-                <tr><th>차량 안내</th><td id="infoShuttle">인근 3개 초등학교 하원 차량 운행</td></tr>
-                <tr><th>상담 전화</th><td><a id="infoPhoneLink" href="tel:031-555-0707" style="color:var(--ink); font-weight:800;">031-555-0707</a></td></tr>
-                <tr><th>오시는 길</th><td id="infoAddress">경기도 수원시 영통구 매탄로 112, 3층</td></tr>
-              </tbody>
-            </table>
+        <div class="consult-grid">
+          <div class="box rv">
+            <h3>입학 · 체험 상담 신청</h3>
+            <p>아이 학년과 연락처만 남겨 주셔도 됩니다.</p>
+            <form id="consultForm" novalidate>
+              <div class="form-row">
+                <div class="form-group"><label for="cGrade">아이 학년</label><select id="cGrade"></select></div>
+                <div class="form-group"><label for="cProgram">관심 수업</label><input type="text" id="cProgram" placeholder="예: 초등 수학 개념반" /></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label for="cName">보호자 성함</label><input type="text" id="cName" placeholder="예: 이수진" /></div>
+                <div class="form-group"><label for="cPhone">연락처</label><input type="tel" id="cPhone" placeholder="010-0000-0000" /></div>
+              </div>
+              <div class="form-group"><label for="cTime">통화 편한 시간 · 궁금한 점 (선택)</label><input type="text" id="cTime" placeholder="예: 평일 저녁 7시 이후, 분수를 어려워해요" /></div>
+              <label class="check-line" id="levelCheckLine"><input type="checkbox" id="cLevel" checked /> <span id="levelCheckText">레벨 진단도 함께 받을게요 (무료)</span></label>
+              <label class="agree"><input type="checkbox" id="cAgree" /><span>상담을 위한 보호자 성함 · 연락처 수집 · 이용에 동의합니다. 상담 목적 외에는 쓰지 않으며 상담이 끝나면 파기합니다.</span></label>
+              <div class="consult-actions">
+                <button type="submit" class="btn btn-main">상담 내용 복사하기</button>
+                <a href="sms:031-555-0707" class="btn btn-gray" id="smsBtn">문자로 보내기</a>
+              </div>
+            </form>
+            <div class="consult-feedback" id="consultFeedback" role="status"></div>
           </div>
-          <div class="map-actions">
-            <a id="naverBtn" href="https://map.naver.com" target="_blank" rel="noopener noreferrer" class="btn-ink-line">네이버 지도</a>
-            <a id="kakaoBtn" href="https://map.kakao.com" target="_blank" rel="noopener noreferrer" class="btn-ink-line">카카오맵</a>
+          <div class="box rv" style="--d:.1s">
+            <h3>공부방 안내</h3>
+            <p>수업 시간과 오시는 길을 확인하세요.</p>
+            <dl class="info">
+              <div><dt>수업 시간</dt><dd id="infoHours"></dd></div>
+              <div><dt>반 인원</dt><dd id="infoClass"></dd></div>
+              <div><dt>차량 안내</dt><dd id="infoShuttle"></dd></div>
+              <div><dt>상담 전화</dt><dd><a id="infoPhoneLink" href="tel:031-555-0707">031-555-0707</a></dd></div>
+              <div><dt>오시는 길</dt><dd id="infoAddress"></dd></div>
+            </dl>
+            <div class="map-actions">
+              <a id="naverBtn" href="https://map.naver.com" target="_blank" rel="noopener noreferrer">네이버 지도</a>
+              <a id="kakaoBtn" href="https://map.kakao.com" target="_blank" rel="noopener noreferrer">카카오맵</a>
+            </div>
           </div>
         </div>
       </div>
@@ -391,16 +706,14 @@
   </main>
 
   <footer>
-    <div class="wrap">
-      <span id="footerBizInfo">새싹공부방 · 원장 김하늘 · 교습소 등록번호 제2026-12호 · 사업자등록번호 135-24-68013</span>
-      <span>© 2026 Saessak Study. All rights reserved.</span>
+    <div class="foot">
+      <b id="footBrand">새싹공부방</b>
+      <span id="footerBizInfo"></span>
+      <span id="copyText">© 2026</span>
     </div>
   </footer>
 
-  <a href="#consult" class="level-float" id="levelFloat">
-    <small>수준 확인하고 상담까지</small>
-    <strong id="levelFloatText">무료 레벨<br />진단 받기</strong>
-  </a>
+  <a href="#consult" class="level-float" id="levelFloat"><i>✓</i><span id="levelFloatText">무료 레벨 진단 받기</span></a>
 
   <div class="mobile-dock">
     <a id="mobileCallBtn" href="tel:031-555-0707">전화 상담</a>
@@ -412,6 +725,7 @@
      [공부방 · 학원 원장님 전용 커스터마이징 구역]
      아래 따옴표("") 안의 텍스트와 수강료, 링크만 바꾸면 전체 페이지가 자동 변경됩니다.
      (공부방, 보습·입시학원, 영어·독서 교습소, 피아노·미술 학원 모두 항목명만 고쳐 활용 가능)
+     구역이 필요 없으면 목록을 [] 로 비우면 그 구역이 숨겨집니다.
      ========================================================================== */
   const EDU_CONFIG = {
     brandKo: "새싹공부방",
@@ -420,10 +734,28 @@
 
     heroTitle: "공부의 시작, 제대로 이해하는 힘에서부터",
     heroDesc: "한 반 6명까지만 받습니다. 아이가 어디서 막히는지 선생님이 직접 보고, 이해할 때까지 함께 풀어 갑니다.",
-    heroImageUrl: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80",
+    heroImageUrl: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1800&q=80",
+    // 첫 화면 큰 사진 안에서 바뀌는 사진들 (비우면 heroImageUrl 한 장)
+    heroImages: [
+      "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1800&q=80",
+      "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1800&q=80",
+      "https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=1800&q=80"
+    ],
+    // 첫 화면 사진 위에 떠 있는 카드 3장 [작은 글씨, 큰 글씨]
+    heroChips: [["반 정원", "한 반 최대 6명"], ["처음이라면", "무료 레벨 진단"], ["매일 저녁", "학습 리포트 문자"]],
 
-    // 떠 있는 동그란 버튼 문구 (비우면 버튼이 사라집니다)
+    // 떠 있는 버튼 문구 (비우면 버튼이 사라집니다)
     levelTestText: "무료 레벨 진단 받기",
+
+    // 숫자로 보는 공부방 (value 는 숫자만, 비우면 숨겨집니다)
+    statsTitle: "숫자로 보는 우리 공부방",
+    stats: [
+      { label: "한 반 정원", value: 6, unit: "명", note: "학년 · 수준별로 나눠요" },
+      { label: "평균 재원 기간", value: 26, unit: "개월", note: "한 번 오면 오래 다녀요" },
+      { label: "매달 학습 리포트", value: 4, unit: "회", note: "주 1회 문자로 보내요" },
+      { label: "운영", value: 9, unit: "년째", note: "같은 자리에서" }
+    ],
+    statsNote: "",
 
     // 수업 찾기 선택 목록 — key는 영어, label은 화면에 보이는 이름
     grades: [
@@ -438,14 +770,26 @@
     ],
 
     // 수업 목록 (category: "korean" 국어·독서 | "math" 수학 | "english" 영어 | "etc" 기타)
-    // grades·levels에 위 key를 넣으면 수업 찾기에서 걸러집니다. 비우면 모든 조건에 보여요.
+    // grades·levels에 위 key를 넣으면 수업 찾기에서 걸러집니다. material 은 교재비 등 기타 경비
     programs: [
-      { category: "korean", name: "그림책 문해력 첫걸음", schedule: "주 2회 · 회당 50분", desc: "그림책을 함께 읽고 말로 설명하며 낱말과 문장 감각을 키웁니다.", fee: "월 140,000원", grades: ["pre", "low"], levels: ["basic"] },
-      { category: "korean", name: "교과 독서 · 논술반", schedule: "주 2회 · 회당 70분", desc: "학년 교과서와 연계된 책을 읽고 한 편의 글로 생각을 정리합니다.", fee: "월 180,000원", grades: ["high"], levels: ["normal", "advanced"] },
-      { category: "math", name: "개념이 보이는 연산반", schedule: "주 3회 · 회당 50분", desc: "교구로 수의 원리를 먼저 보고 연산으로 넘어가 실수를 줄입니다.", fee: "월 160,000원", grades: ["pre", "low"], levels: ["basic", "normal"] },
-      { category: "math", name: "초등 수학 교과 · 서술형반", schedule: "주 3회 · 회당 80분", desc: "학교 진도에 맞춰 개념을 정리하고 풀이 과정을 말과 글로 설명하게 합니다.", fee: "월 220,000원", grades: ["high"], levels: ["normal"] },
-      { category: "math", name: "사고력 · 경시 심화반", schedule: "주 2회 · 회당 90분", desc: "한 문제를 여러 방법으로 풀어 보며 끝까지 생각하는 힘을 기릅니다.", fee: "월 240,000원", grades: ["high"], levels: ["advanced"] },
-      { category: "english", name: "파닉스 · 스토리 영어", schedule: "주 3회 · 회당 50분", desc: "소리와 글자를 연결해 읽고, 짧은 이야기를 직접 소리 내어 읽습니다.", fee: "월 170,000원", grades: ["pre", "low"], levels: ["basic", "normal"] }
+      { category: "korean", name: "그림책 문해력 첫걸음", schedule: "주 2회 · 회당 50분", desc: "그림책을 함께 읽고 말로 설명하며 낱말과 문장 감각을 키웁니다.", fee: "월 140,000원", material: "교재비 월 10,000원", grades: ["pre", "low"], levels: ["basic"] },
+      { category: "korean", name: "교과 독서 · 논술반", schedule: "주 2회 · 회당 70분", desc: "학년 교과서와 연계된 책을 읽고 한 편의 글로 생각을 정리합니다.", fee: "월 180,000원", material: "도서 · 교재비 월 15,000원", grades: ["high"], levels: ["normal", "advanced"] },
+      { category: "math", name: "개념이 보이는 연산반", schedule: "주 3회 · 회당 50분", desc: "교구로 수의 원리를 먼저 보고 연산으로 넘어가 실수를 줄입니다.", fee: "월 160,000원", material: "교재비 월 12,000원", grades: ["pre", "low"], levels: ["basic", "normal"] },
+      { category: "math", name: "초등 수학 교과 · 서술형반", schedule: "주 3회 · 회당 80분", desc: "학교 진도에 맞춰 개념을 정리하고 풀이 과정을 말과 글로 설명하게 합니다.", fee: "월 220,000원", material: "교재비 월 15,000원", grades: ["high"], levels: ["normal"] },
+      { category: "math", name: "사고력 · 경시 심화반", schedule: "주 2회 · 회당 90분", desc: "한 문제를 여러 방법으로 풀어 보며 끝까지 생각하는 힘을 기릅니다.", fee: "월 240,000원", material: "교재비 월 18,000원", grades: ["high"], levels: ["advanced"] },
+      { category: "english", name: "파닉스 · 스토리 영어", schedule: "주 3회 · 회당 50분", desc: "소리와 글자를 연결해 읽고, 짧은 이야기를 직접 소리 내어 읽습니다.", fee: "월 170,000원", material: "교재비 월 12,000원", grades: ["pre", "low"], levels: ["basic", "normal"] },
+      { category: "english", name: "리딩 · 문법 기초반", schedule: "주 3회 · 회당 60분", desc: "짧은 글을 정확히 읽고, 문장 구조를 그림으로 그려 보며 문법을 익힙니다.", fee: "월 190,000원", material: "교재비 월 15,000원", grades: ["high"], levels: ["normal", "advanced"] },
+      { category: "etc", name: "방학 특강 · 한 학기 미리보기", schedule: "방학 중 주 4회 · 회당 90분", desc: "다음 학기 국어 · 수학 핵심 단원을 4주 동안 미리 정리합니다.", fee: "4주 200,000원", material: "교재비 별도 없음", grades: ["low", "high"], levels: [] }
+    ],
+
+    // 하루 학습 관리: 스크롤하면 휴대폰 알림이 하나씩 쌓입니다 (title 의 \n 은 줄바꿈)
+    routineTitle: "우리 아이 학습 알림",
+    routine: [
+      { time: "15:02", title: "도착하면\n바로 알려 드려요", desc: "출입 태그를 찍는 순간 보호자 휴대폰으로 도착 문자가 갑니다.", notice: "서윤이가 도착했어요", noticeSub: "오늘 수업: 초등 수학 교과 · 서술형반", icon: "도" },
+      { time: "15:10", title: "어제 틀린 문제부터\n다시 풀어요", desc: "수업 시작 10분은 지난 시간 오답을 다시 풀며 머릿속을 정리합니다.", notice: "오답 다시 풀기 5문제 중 4문제 정답", noticeSub: "분수의 나눗셈 · 2번은 내일 한 번 더", icon: "오", score: 80 },
+      { time: "16:00", title: "이해했는지\n말로 설명해 봐요", desc: "선생님 앞에서 풀이를 소리 내어 설명해야 다음 단계로 넘어갑니다.", notice: "오늘의 개념 설명 통과", noticeSub: "'나누는 수를 뒤집어 곱하는 이유'를 설명했어요", icon: "설" },
+      { time: "16:30", title: "집에 가기 전\n숙제를 함께 정해요", desc: "아이와 함께 오늘 분량을 정하니 집에서 숙제로 다투지 않아요.", notice: "오늘 숙제", noticeSub: "익힘책 42–43쪽 · 15분이면 충분해요", icon: "숙" },
+      { time: "20:00", title: "저녁엔 한 줄 리포트로\n하루를 정리해요", desc: "무엇을 배웠고 어디서 막혔는지, 선생님이 직접 쓴 리포트가 갑니다.", notice: "오늘의 한 줄 리포트", noticeSub: "끝까지 스스로 풀려는 모습이 좋았어요. 통분은 한 번 더 볼게요.", icon: "리", score: 92 }
     ],
 
     methodTitle: "아이마다 다른 속도를 위해",
@@ -464,8 +808,70 @@
       { head: "사고력", title: "스스로 정답을 찾는 힘", desc: "'왜?'를 묻는 탐구형 수업으로 논리적으로 생각하는 힘을 기릅니다.", image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80" }
     ],
 
+    // 선생님 소개 (subject: korean · math · english · etc 로 색이 정해집니다)
+    teachersTitle: "아이 이름을 먼저 외우는|선생님들",
+    teachersDesc: "한 선생님이 같은 아이를 오래 맡아, 지난달보다 나아진 점을 정확히 압니다.",
+    teachers: [
+      { name: "김하늘 원장", subject: "math", subjectLabel: "수학 · 사고력", careers: ["초등 수학 지도 12년", "교구 수학 지도사 자격"], quote: "답보다 '어떻게 생각했는지'를 먼저 물어봅니다." },
+      { name: "박지민 선생님", subject: "korean", subjectLabel: "국어 · 독서 논술", careers: ["독서 논술 지도 8년", "어린이 도서관 독서 프로그램 진행"], quote: "한 권을 끝까지 읽은 경험이 모든 공부의 시작이에요." },
+      { name: "이수아 선생님", subject: "english", subjectLabel: "영어 · 파닉스", careers: ["초등 영어 지도 6년", "TESOL 과정 수료"], quote: "틀려도 소리 내어 읽는 아이가 가장 빨리 늡니다." }
+    ],
+
+    // 주간 시간표: 줄마다 「시간 / 월 / 화 / 수 / 목 / 금 / 토」 · 칸은 「과목:반 이름」, 빈칸은 -
+    // 과목은 국어 · 수학 · 영어 · 기타 중 하나
+    ttTitle: "주간 시간표",
+    ttDesc: "학교 하교 시간에 맞춰 반을 나눴어요. 오늘 요일은 따로 표시됩니다.",
+    timetableDays: ["월", "화", "수", "목", "금", "토"],
+    timetable: [
+      "14:00 / 수학:연산반 (1–3) / 국어:그림책 문해력 / 수학:연산반 (1–3) / 국어:그림책 문해력 / 수학:연산반 (1–3) / 기타:보충 · 클리닉",
+      "15:00 / 영어:파닉스 · 스토리 / 수학:교과 · 서술형 (4–6) / 영어:파닉스 · 스토리 / 수학:교과 · 서술형 (4–6) / 영어:파닉스 · 스토리 / 수학:사고력 심화",
+      "16:30 / 수학:교과 · 서술형 (4–6) / 영어:리딩 · 문법 / 국어:독서 · 논술 / 영어:리딩 · 문법 / 국어:독서 · 논술 / 국어:독서 · 논술",
+      "18:00 / 수학:사고력 심화 / - / 영어:리딩 · 문법 / - / 수학:사고력 심화 / -"
+    ],
+    ttNote: "시간표는 학기마다 조금씩 바뀔 수 있어요. 정확한 반 배정은 레벨 진단 후 안내해 드립니다.",
+
+    // 교습비 안내 (수업 목록의 이름 · 시간 · 교습비 · 기타 경비로 표가 자동으로 만들어집니다)
+    tuitionNote: "교육청에 신고한 금액 그대로이며, 표에 없는 비용은 받지 않습니다.",
+    benefits: ["형제 · 자매가 함께 다니면 둘째부터 교습비 10% 할인", "두 과목 이상 들으면 교재비 50% 할인", "결석한 수업은 같은 달 안에 보충 수업", "첫 달은 무료 레벨 진단과 상담 후 시작"],
+    refundRules: [
+      "교습 시작 전: 이미 낸 교습비 전액 반환",
+      "총 교습 시간의 1/3이 지나기 전: 이미 낸 교습비의 2/3 반환",
+      "총 교습 시간의 1/2이 지나기 전: 이미 낸 교습비의 1/2 반환",
+      "총 교습 시간의 1/2이 지난 뒤: 반환하지 않음"
+    ],
+    feeLaw: "「학원의 설립 · 운영 및 과외교습에 관한 법률」에 따라 교습비 등을 게시하며, 반환 기준은 같은 법 시행령을 따릅니다.",
+
+    // 학사 일정 (date 는 「월.일」, 오늘 다음에 오는 일정이 강조됩니다)
+    calTitle: "놓치면 아쉬운|학사 일정",
+    calendar: [
+      { date: "12.14", title: "겨울방학 특강 신청 시작", desc: "한 학기 미리보기 · 4주 과정, 반마다 6명까지" },
+      { date: "12.21", title: "학부모 상담 주간", desc: "2학기 학습 리포트를 함께 보며 15분씩 상담해요" },
+      { date: "01.05", title: "겨울방학 특강 개강", desc: "방학 중 주 4회 · 회당 90분" },
+      { date: "02.20", title: "2027 신학기 설명회", desc: "새 학년 교과 변화와 반 편성 안내 · 토요일 오전 11시" },
+      { date: "03.03", title: "신학기 개강", desc: "새 시간표로 수업을 시작합니다" }
+    ],
+
+    // 안전 · 관리 (icon: bus · cctv · bell · shield · heart · book)
+    safetyTitle: "공부만큼|안전도 꼼꼼하게",
+    safety: [
+      { icon: "bus", title: "하원 차량 동승 보호자", desc: "어린이 통학버스로 신고된 차량에 보호자가 함께 탑니다." },
+      { icon: "bell", title: "도착 · 하원 알림", desc: "출입 태그를 찍으면 보호자 휴대폰으로 바로 문자가 갑니다." },
+      { icon: "cctv", title: "교실 CCTV", desc: "모든 교실과 복도에 설치해 법에 따라 안전하게 관리합니다." },
+      { icon: "shield", title: "배상책임보험 가입", desc: "학원 안 사고에 대비해 배상책임보험에 가입되어 있습니다." }
+    ],
+
+    // 자주 묻는 질문
+    faqs: [
+      { q: "처음 상담은 어떻게 진행되나요?", a: "전화나 문자로 상담을 남겨 주시면 원장이 연락드려 방문 날짜를 잡습니다.\n방문하시면 20분 정도 레벨 진단을 보고, 결과지를 함께 보며 맞는 반을 안내해 드려요." },
+      { q: "중간에 들어가도 따라갈 수 있을까요?", a: "레벨 진단으로 지금 위치를 확인한 뒤, 첫 2주는 보충 시간을 따로 잡아 반 진도에 맞춰 드립니다." },
+      { q: "결석하면 보충 수업이 있나요?", a: "같은 달 안에 보충 수업을 잡아 드립니다. 미리 알려 주시면 그날 배울 내용을 숙제로도 챙겨 드려요." },
+      { q: "숙제는 얼마나 나오나요?", a: "학년에 따라 하루 15–30분 분량입니다. 수업 끝에 아이와 함께 양을 정해서, 집에서 무리하지 않도록 합니다." },
+      { q: "교습비는 언제, 어떻게 내나요?", a: "매달 1일에 한 달 교습비를 계좌 이체나 카드로 내시면 됩니다. 현금영수증과 교육비 공제 서류도 발급해 드려요." }
+    ],
+
     trialSmall: "처음이라면 먼저 경험해 보세요",
     trialTitle: "1회 무료 체험 수업 + 레벨 진단",
+    consultNote: "남겨 주신 내용을 보고 수업이 끝난 뒤 원장이 직접 연락드립니다.",
 
     hours: "평일 14:00 - 20:00 · 토요일 10:00 - 13:00",
     classSize: "한 반 최대 6명 (학년·수준별 편성)",
@@ -482,142 +888,259 @@
      ========================================================================== */
   const E = EDU_CONFIG;
   const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const hideIf = (el, cond) => { if (el) el.style.display = cond ? "none" : ""; };
+  const pick = (v, def) => v === undefined ? def : v;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const U = (id, w = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
   const SUBJECT = { korean: "국어 · 독서", math: "수학", english: "영어", etc: "기타 · 예체능" };
-  const imgFallback = (root) => root.querySelectorAll("img").forEach(img => img.addEventListener("error", () => {
-    const s = document.createElement("span"); s.className = "ph"; s.textContent = (img.alt || "").slice(0, 2); img.replaceWith(s);
+  const SUBJ_KO = { 국어: "korean", 수학: "math", 영어: "english", 기타: "etc" };
+  const CC = (k) => `var(--c-${SUBJECT[k] ? k : "etc"})`;
+  const split2 = (s) => { const [a, b] = String(s || "").split("|"); return b ? `${esc(a)}<br>${esc(b)}` : esc(a); };
+  const noImg = (root) => root.querySelectorAll("img").forEach(img => img.addEventListener("error", () => {
+    const s = document.createElement("span"); s.className = "ph-fallback"; s.textContent = (img.alt || "").slice(0, 2); img.replaceWith(s);
   }, { once: true }));
+  const programs = (E.programs || []).filter(p => p && p.name);
 
+  /* ---------- 기본 정보 ---------- */
   document.title = `${E.brandKo} — 상담 · 수업 안내`;
   $("navBrandKo").textContent = E.brandKo;
-  $("brandMark").textContent = E.brandKo.slice(0, 1);
-  $("navBrandEn").textContent = E.brandEn;
-  hideIf($("navBrandEn"), !E.brandEn);
-  $("statusText").textContent = E.statusMessage;
-  hideIf($("statusText"), !E.statusMessage);
+  $("brandMark").textContent = String(E.brandKo || "").slice(0, 1);
+  $("navBrandEn").textContent = E.brandEn || ""; hideIf($("navBrandEn"), !E.brandEn);
+  $("statusText").textContent = E.statusMessage || ""; hideIf($("statusText").parentElement, !E.statusMessage);
+  $("heroChip").textContent = E.statusMessage || ""; hideIf($("heroChip"), !E.statusMessage);
+  $("footBrand").textContent = E.brandKo;
+  $("copyText").textContent = `© ${new Date().getFullYear()} ${E.brandKo}`;
 
-  $("heroTitle").textContent = E.heroTitle;
-  $("heroDesc").textContent = E.heroDesc;
-  $("heroImg").src = E.heroImageUrl;
-  imgFallback(document.querySelector(".hero-photo"));
+  $("heroTitle").textContent = E.heroTitle || "";
+  const lead = String(E.heroDesc || "").split(/(?<=[.!?])\s/)[0];
+  $("heroLead").textContent = lead; hideIf($("heroLead"), !lead);
+  $("photoTitle").textContent = E.brandKo;
+  $("photoSub").textContent = E.classSize || "";
+  $("heroDesc").textContent = E.heroDesc || "";
+  hideIf($("manifesto"), !E.heroDesc);
+  const chips = pick(E.heroChips, []) || [];
+  [["chipA1", "chipA2"], ["chipB1", "chipB2"], ["chipC1", "chipC2"]].forEach(([a, b], i) => {
+    const c = chips[i]; const el = $(a).closest(".chip");
+    if (!c || !c[1]) { el.style.display = "none"; return; }
+    $(a).textContent = c[0] || ""; $(b).textContent = c[1];
+  });
 
+  /* 첫 화면 사진 */
+  const heroList = ((E.heroImages && E.heroImages.length) ? E.heroImages : [E.heroImageUrl]).filter(Boolean);
+  $("slides").innerHTML = heroList.map((src, i) => `<div class="ph${i ? "" : " on"}"><img src="${esc(src)}" alt="${esc(E.brandKo)} 사진 ${i + 1}" ${i ? 'loading="lazy"' : ""} /></div>`).join("");
+  noImg($("slides"));
+  const phs = [...$("slides").children]; let cur = 0;
+  if (!reduce && phs.length > 1) setInterval(() => { cur = (cur + 1) % phs.length; phs.forEach((p, i) => p.classList.toggle("on", i === cur)); }, 4800);
+
+  /* 떠 있는 버튼 */
   if (E.levelTestText) $("levelFloatText").textContent = E.levelTestText;
   hideIf($("levelFloat"), !E.levelTestText);
   hideIf($("levelCheckLine"), !E.levelTestText);
   if (!E.levelTestText) $("cLevel").checked = false;
 
+  /* ---------- 숫자 ---------- */
+  const stats = (pick(E.stats, []) || []).filter(s => s && s.label);
+  $("statsTitle").textContent = E.statsTitle || "숫자로 보는 우리 공부방";
+  $("stats").innerHTML = stats.map((s, i) => `<div class="stat rv" style="--d:${(i * 0.08).toFixed(2)}s"><small>${esc(s.label)}</small><b><span class="cnt" data-to="${esc(String(s.value).replace(/[^0-9.]/g, ""))}">0</span><em>${esc(s.unit || "")}</em></b>${s.note ? `<p>${esc(s.note)}</p>` : ""}</div>`).join("");
+  if (stats.length && stats.length < 4 && innerWidth > 1000) $("stats").style.gridTemplateColumns = `repeat(${stats.length}, minmax(0, 1fr))`;
+  $("statsNote").textContent = E.statsNote || ""; hideIf($("statsNote"), !E.statsNote);
+  hideIf($("numbers"), !stats.length);
+
   /* ---------- 수업 찾기 ---------- */
   const grades = E.grades || [], levels = E.levels || [];
-  const usedSubjects = Object.keys(SUBJECT).filter(k => E.programs.some(p => p.category === k));
-  const useGrades = grades.length && E.programs.some(p => (p.grades || []).length);
-  const useLevels = levels.length && E.programs.some(p => (p.levels || []).length);
+  const usedSubjects = Object.keys(SUBJECT).filter(k => programs.some(p => p.category === k));
+  const useGrades = grades.length && programs.some(p => (p.grades || []).length);
+  const useLevels = levels.length && programs.some(p => (p.levels || []).length);
   const labelOf = (list, key) => (list.find(x => x.key === key) || {}).label || key;
-
-  $("fAge").innerHTML = `<option value="">학년 선택</option>` + grades.map(g => `<option value="${esc(g.key)}">${esc(g.label)}</option>`).join("");
-  $("fSubject").innerHTML = `<option value="">과목 선택</option>` + usedSubjects.map(k => `<option value="${k}">${SUBJECT[k]}</option>`).join("");
-  $("fLevel").innerHTML = `<option value="">아이 현재 수준</option>` + levels.map(l => `<option value="${esc(l.key)}">${esc(l.label)}</option>`).join("");
-  hideIf($("fAge"), !useGrades);
-  hideIf($("fLevel"), !useLevels);
-  hideIf($("fSubject"), usedSubjects.length < 2);
+  const pickState = { g: "", s: "", l: "" };
+  const segHtml = (key, list) => `<button type="button" class="on" data-k="${key}" data-v="">전체</button>` + list.map(([v, t]) => `<button type="button" data-k="${key}" data-v="${esc(v)}">${esc(t)}</button>`).join("");
+  $("fAge").innerHTML = segHtml("g", grades.map(g => [g.key, g.label]));
+  $("fSubject").innerHTML = segHtml("s", usedSubjects.map(k => [k, SUBJECT[k]]));
+  $("fLevel").innerHTML = segHtml("l", levels.map(l => [l.key, l.label]));
+  hideIf($("fAgeRow"), !useGrades); hideIf($("fLevelRow"), !useLevels); hideIf($("fSubjectRow"), usedSubjects.length < 2);
   hideIf($("finder"), !useGrades && !useLevels && usedSubjects.length < 2);
-
-  $("cGrade").innerHTML = (grades.length ? grades.map(g => `<option>${esc(g.label)}</option>`).join("") : "") + `<option>기타 (상담 시 말씀드릴게요)</option>`;
+  $("finder").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-k]"); if (!b) return;
+    pickState[b.dataset.k] = b.dataset.v;
+    b.parentElement.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    renderPrograms();
+  });
+  $("cGrade").innerHTML = grades.map(g => `<option>${esc(g.label)}</option>`).join("") + `<option>기타 (상담 시 말씀드릴게요)</option>`;
 
   function renderPrograms() {
-    const g = $("fAge").value, s = $("fSubject").value, l = $("fLevel").value;
-    const list = E.programs.filter(p =>
-      (!s || p.category === s) &&
-      (!g || !(p.grades || []).length || p.grades.includes(g)) &&
-      (!l || !(p.levels || []).length || p.levels.includes(l))
-    );
-    $("programGrid").innerHTML = list.map(p => `
-      <article class="program-card" data-cat="${esc(p.category)}">
+    const { g, s, l } = pickState;
+    const list = programs.filter(p => (!s || p.category === s) && (!g || !(p.grades || []).length || p.grades.includes(g)) && (!l || !(p.levels || []).length || p.levels.includes(l)));
+    $("programGrid").innerHTML = list.map((p, k) => `
+      <article class="program-card" style="--cc:${CC(p.category)};--d:${(k * 0.05).toFixed(2)}s">
         <span class="subj">${SUBJECT[p.category] || "수업"}</span>
         <h3 class="program-name">${esc(p.name)}</h3>
         ${p.schedule ? `<p class="program-meta">${esc(p.schedule)}</p>` : ""}
         ${p.desc ? `<p class="program-desc">${esc(p.desc)}</p>` : ""}
         ${(useGrades || useLevels) && ((p.grades || []).length || (p.levels || []).length) ? `<div class="tag-row">${(p.grades || []).map(k => `<span>${esc(labelOf(grades, k))}</span>`).join("")}${(p.levels || []).map(k => `<span>${esc(labelOf(levels, k))}</span>`).join("")}</div>` : ""}
-        <div class="program-foot">
-          <span class="program-fee">${esc(p.fee)}</span>
-          <button type="button" class="apply-btn" data-name="${esc(p.name)}">이 수업 상담</button>
-        </div>
+        <div class="program-foot"><span class="program-fee">${esc(p.fee || "")}</span><button type="button" class="apply-btn" data-name="${esc(p.name)}">이 수업 상담</button></div>
       </article>`).join("");
     $("emptyResult").style.display = list.length ? "none" : "block";
     const picked = [g && labelOf(grades, g), s && SUBJECT[s], l && labelOf(levels, l)].filter(Boolean);
-    $("resultLine").innerHTML = (picked.length ? `<span><strong>${esc(picked.join(" · "))}</strong>에 맞는 수업 ${list.length}개</span><button type="button" class="reset-btn" id="resetFinder">전체 수업 보기</button>` : `<span><strong>전체 수업</strong> ${list.length}개</span>`);
+    $("resultLine").innerHTML = picked.length ? `<span><strong>${esc(picked.join(" · "))}</strong>에 맞는 수업 ${list.length}개</span><button type="button" class="reset-btn" id="resetFinder">전체 수업 보기</button>` : `<span><strong>전체 수업</strong> ${list.length}개</span>`;
   }
-
-  $("finderForm").addEventListener("submit", (e) => { e.preventDefault(); renderPrograms(); $("programs").scrollIntoView({ behavior: "smooth" }); });
-  ["fAge", "fSubject", "fLevel"].forEach(id => $(id).addEventListener("change", renderPrograms));
-
   document.addEventListener("click", (e) => {
-    if (e.target.id === "resetFinder") { ["fAge", "fSubject", "fLevel"].forEach(id => $(id).value = ""); renderPrograms(); return; }
-    const btn = e.target.closest(".apply-btn");
-    if (btn) {
-      const input = $("cProgram");
-      input.value = btn.dataset.name;
-      input.classList.remove("flash"); void input.offsetWidth; input.classList.add("flash");
-      $("consult").scrollIntoView({ behavior: "smooth" });
-      setTimeout(() => $("cName").focus(), 450);
-    }
+    if (e.target.id === "resetFinder") { pickState.g = pickState.s = pickState.l = ""; document.querySelectorAll("#finder .seg").forEach(sg => sg.querySelectorAll("button").forEach((x, i) => x.classList.toggle("on", i === 0))); renderPrograms(); return; }
+    const btn = e.target.closest(".apply-btn"); if (btn) selectProgram(btn.dataset.name);
   });
+  function selectProgram(name) {
+    const input = $("cProgram");
+    input.value = name;
+    input.classList.remove("flash"); void input.offsetWidth; input.classList.add("flash");
+    $("consult").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    setTimeout(() => $("cName").focus({ preventScroll: true }), 700);
+  }
+  hideIf($("programs"), !programs.length);
+  renderPrograms();
+
+  /* ---------- 하루 학습 관리 ---------- */
+  const steps = (pick(E.routine, []) || []).filter(r => r && r.title);
+  $("phTitle").textContent = E.routineTitle || "우리 아이 학습 알림";
+  const today = new Date();
+  $("phDate").textContent = `${today.getMonth() + 1}월 ${today.getDate()}일 ${"일월화수목금토"[today.getDay()]}요일`;
+  $("rtSteps").innerHTML = steps.map((r, i) => `<div class="rt-step${i ? "" : " on"}">${r.time ? `<span class="rt-time">${esc(r.time)}</span>` : ""}<h3>${esc(r.title)}</h3>${r.desc ? `<p>${esc(r.desc)}</p>` : ""}</div>`).join("");
+  $("rtDots").innerHTML = steps.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("");
+  $("phFeed").innerHTML = steps.map((r, i) => `<div class="note${i ? "" : " on now"}"><i>${esc(String(r.icon || r.title).slice(0, 1))}</i><div><b>${esc(r.notice || r.title.split("\n")[0])}</b>${r.noticeSub ? `<span>${esc(r.noticeSub)}</span>` : ""}${r.score ? `<div class="score"><u style="--v:${Math.min(100, +r.score)}%"></u></div>` : ""}<em>${esc(r.time || "")}</em></div></div>`).join("");
+  hideIf($("routine"), !steps.length); hideIf($("navRoutine"), !steps.length);
+  const rtSteps = [...$("rtSteps").children], rtDots = [...$("rtDots").children], notes = [...$("phFeed").children];
+  let rtCur = 0;
+  function setStep(n) {
+    if (n === rtCur) return; rtCur = n;
+    rtSteps.forEach((s, i) => s.classList.toggle("on", i === n));
+    rtDots.forEach((d, i) => d.classList.toggle("on", i === n));
+    notes.forEach((nt, i) => { nt.classList.toggle("on", i <= n); nt.classList.toggle("now", i === n); });
+    /* 알림이 넘치면 위로 밀어 올립니다 */
+    const feed = $("phFeed"), last = notes[n];
+    if (last) { const over = last.offsetTop + last.offsetHeight - (feed.parentElement.clientHeight - 16); feed.style.transform = `translateY(${-Math.max(0, over)}px)`; feed.style.transition = "transform .6s var(--ease)"; }
+  }
+  if (reduce) notes.forEach(nt => nt.classList.add("on"));
+  $("routine").style.setProperty("--rh", `${100 + steps.length * 65}vh`);
 
   /* ---------- 학습 방식 · 두 기둥 ---------- */
-  const methods = (E.methods || []).filter(m => m.title);
-  $("methodTitle").textContent = E.methodTitle;
-  $("methodDesc").textContent = E.methodDesc;
-  $("methodGrid").innerHTML = methods.map(m => `
-    <div class="method-card">
-      <div class="method-photo">${m.image ? `<img src="${esc(m.image)}" alt="${esc(m.label || m.title)}" loading="lazy" />` : `<span class="ph">${esc(m.title.slice(0, 2))}</span>`}</div>
-      ${m.label ? `<p class="method-label">${esc(m.label)}</p>` : ""}
-      <h3 class="method-title">${esc(m.title)}</h3>
-    </div>`).join("");
-  imgFallback($("methodGrid"));
+  const methods = (E.methods || []).filter(m => m && m.title);
+  $("methodTitle").textContent = E.methodTitle || ""; $("methodDesc").textContent = E.methodDesc || ""; hideIf($("methodDesc"), !E.methodDesc);
+  $("methodGrid").innerHTML = methods.map(m => `<div class="method-card"><div class="method-photo">${m.image ? `<img src="${esc(m.image)}" alt="${esc(m.label || m.title)}" loading="lazy" />` : `<span class="ph-fallback">${esc(m.title.slice(0, 2))}</span>`}</div>${m.label ? `<p class="method-label">${esc(m.label)}</p>` : ""}<h3 class="method-title">${esc(m.title)}</h3></div>`).join("");
+  noImg($("methodGrid"));
   hideIf($("method"), !methods.length);
-  hideIf($("navMethod"), !methods.length);
-
-  const pillars = (E.pillars || []).filter(p => p.title);
-  $("pillarBadge").textContent = E.pillarBadge || "";
-  hideIf($("pillarBadge"), !E.pillarBadge);
-  $("pillarTitle").textContent = E.pillarTitle;
-  $("pillarDesc").textContent = E.pillarDesc;
-  $("pillarGrid").innerHTML = pillars.map(p => `
-    <article class="pillar">
-      <div class="pillar-top">${esc(p.head || "")}</div>
-      <div class="pillar-body">
-        <h3>${esc(p.title)}</h3>
-        ${p.desc ? `<p>${esc(p.desc)}</p>` : ""}
-        ${p.image ? `<div class="pillar-photo"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" /></div>` : ""}
-      </div>
-    </article>`).join("");
-  imgFallback($("pillarGrid"));
+  const pillars = (E.pillars || []).filter(p => p && p.title);
+  $("pillarBadge").textContent = E.pillarBadge || ""; hideIf($("pillarBadge"), !E.pillarBadge);
+  $("pillarTitle").textContent = E.pillarTitle || "";
+  $("pillarDesc").textContent = E.pillarDesc || ""; hideIf($("pillarDesc"), !E.pillarDesc);
+  $("pillarGrid").innerHTML = pillars.map(p => `<article class="pillar">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" />` : ""}<div>${p.head ? `<small>${esc(p.head)}</small>` : ""}<h3>${esc(p.title)}</h3>${p.desc ? `<p>${esc(p.desc)}</p>` : ""}</div></article>`).join("");
+  noImg($("pillarGrid"));
+  if (pillars.length === 1) $("pillarGrid").style.gridTemplateColumns = "minmax(0, 1fr)";
   hideIf($("pillars"), !pillars.length);
+  if (!methods.length) $("pillars").style.paddingTop = "";
 
-  $("trialSmall").textContent = E.trialSmall;
-  $("trialTitle").textContent = E.trialTitle;
-  hideIf($("trialBand"), !E.trialTitle);
-  hideIf($("trialSmall"), !E.trialSmall);
+  /* ---------- 선생님 ---------- */
+  const teachers = (pick(E.teachers, []) || []).filter(t => t && t.name);
+  $("teachersTitle").innerHTML = split2(E.teachersTitle || "선생님 소개");
+  $("teachersDesc").textContent = E.teachersDesc || ""; hideIf($("teachersDesc"), !E.teachersDesc);
+  $("teacherRail").style.setProperty("--tc", Math.min(Math.max(teachers.length, 1), 3));
+  $("teacherRail").innerHTML = teachers.map(t => `<article class="teacher" style="--cc:${CC(t.subject)}"><span class="avatar">${esc(String(t.name).slice(0, 1))}</span>
+    ${t.subjectLabel || SUBJECT[t.subject] ? `<span class="t-subj">${esc(t.subjectLabel || SUBJECT[t.subject])}</span>` : ""}<h3>${esc(t.name)}</h3>
+    ${(t.careers || []).filter(Boolean).length ? `<ul>${t.careers.filter(Boolean).map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
+    ${t.quote ? `<blockquote>${esc(t.quote)}</blockquote>` : ""}</article>`).join("");
+  hideIf($("teachers"), !teachers.length); hideIf($("navTeachers"), !teachers.length);
 
-  /* ---------- 안내 ---------- */
-  [["infoHours", "hours"], ["infoClass", "classSize"], ["infoShuttle", "shuttle"], ["infoAddress", "address"]].forEach(([id, k]) => {
-    $(id).textContent = E[k] || ""; hideIf($(id).parentElement, !E[k]);
-  });
-  $("infoPhoneLink").textContent = E.phone;
-  $("infoPhoneLink").href = `tel:${E.phone}`;
+  /* ---------- 시간표 ---------- */
+  const days = (E.timetableDays || ["월", "화", "수", "목", "금", "토"]).filter(Boolean);
+  const rows = (pick(E.timetable, []) || []).filter(Boolean).map(line => String(line).split("/").map(s => s.trim()));
+  const todayKo = "일월화수목금토"[today.getDay()];
+  const tIdx = days.indexOf(todayKo);
+  $("ttTitle").textContent = E.ttTitle || "주간 시간표";
+  $("ttDesc").textContent = E.ttDesc || ""; hideIf($("ttDesc"), !E.ttDesc);
+  const usedCats = new Set();
+  $("tt").innerHTML = `<thead><tr><th></th>${days.map((d, i) => `<th class="${i === tIdx ? "today" : ""}">${esc(d)}</th>`).join("")}</tr></thead><tbody>` +
+    rows.map((r, ri) => `<tr><td class="time">${esc(r[0])}</td>${days.map((_, di) => {
+      const raw = r[di + 1] || ""; if (!raw || raw === "-") return `<td class="cell${di === tIdx ? " today" : ""}" style="--d:${((ri + di) * 0.04).toFixed(2)}s"></td>`;
+      const m = raw.match(/^(국어|수학|영어|기타)\s*[:：]\s*(.*)$/); const cat = m ? SUBJ_KO[m[1]] : "etc"; usedCats.add(cat);
+      return `<td class="cell has${di === tIdx ? " today" : ""}" style="--cc:${CC(cat)};--d:${((ri + di) * 0.04).toFixed(2)}s">${esc(m ? m[2] : raw)}</td>`;
+    }).join("")}</tr>`).join("") + `</tbody>`;
+  /* 휴대폰: 요일을 골라 그날 수업만 보기 */
+  const ttDay = (di) => {
+    [...$("ttDays").children].forEach((b, i) => b.classList.toggle("on", i === di));
+    const items = rows.map(r => [r[0], r[di + 1] || ""]).filter(([, v]) => v && v !== "-");
+    $("ttList").innerHTML = items.length ? items.map(([t, raw], k) => { const m = raw.match(/^(국어|수학|영어|기타)\s*[:：]\s*(.*)$/); const cat = m ? SUBJ_KO[m[1]] : "etc";
+      return `<div class="tt-item" style="--cc:${CC(cat)};--d:${(k * 0.05).toFixed(2)}s"><time>${esc(t)}</time><div><small>${SUBJECT[cat]}</small><b>${esc(m ? m[2] : raw)}</b></div></div>`; }).join("")
+      : `<div class="tt-item empty"><time>-</time><div>이날은 수업이 없어요</div></div>`;
+  };
+  $("ttDays").innerHTML = days.map((d, i) => `<button type="button" role="tab">${esc(d)}${i === tIdx ? " ·오늘" : ""}</button>`).join("");
+  $("ttDays").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) ttDay([...$("ttDays").children].indexOf(b)); });
+  if (rows.length) ttDay(tIdx >= 0 ? tIdx : 0);
+  $("ttLegend").innerHTML = [...usedCats].map(c => `<span style="--cc:${CC(c)}">${SUBJECT[c]}</span>`).join("");
+  $("ttNote").textContent = E.ttNote || ""; hideIf($("ttNote"), !E.ttNote);
+  hideIf($("timetable"), !rows.length); hideIf($("navTimetable"), !rows.length);
+
+  /* ---------- 교습비 ---------- */
+  $("tuitionNote").textContent = E.tuitionNote || ""; hideIf($("tuitionNote"), !E.tuitionNote);
+  $("feeBody").innerHTML = programs.map(p => `<tr><td><span class="dot" style="--cc:${CC(p.category)}"></span>${esc(p.name)}</td><td data-k="수업">${esc(p.schedule || "-")}</td><td class="num" data-k="교습비">${esc(p.fee || "-")}</td><td data-k="기타 경비">${esc(p.material || "없음")}</td></tr>`).join("");
+  const bens = (pick(E.benefits, []) || []).filter(Boolean), refunds = (pick(E.refundRules, []) || []).filter(Boolean);
+  $("feeBenefits").innerHTML = bens.map(b => `<li>${esc(b)}</li>`).join(""); hideIf($("feeBenefits").parentElement, !bens.length);
+  $("feeRefund").innerHTML = refunds.map(b => `<li>${esc(b)}</li>`).join(""); hideIf($("feeRefund").parentElement, !refunds.length);
+  if (bens.length + refunds.length && (!bens.length || !refunds.length)) document.querySelector(".fee-side").style.gridTemplateColumns = "minmax(0, 1fr)";
+  $("feeLaw").textContent = E.feeLaw || ""; hideIf($("feeLaw"), !E.feeLaw);
+  hideIf($("tuition"), !programs.length);
+
+  /* ---------- 학사 일정 ---------- */
+  const cal = (pick(E.calendar, []) || []).filter(c => c && c.title);
+  $("calTitle").innerHTML = split2(E.calTitle || "학사 일정");
+  const nowKey = (today.getMonth() + 1) * 100 + today.getDate();
+  /* 올해 12월 → 다음 해 1월처럼 넘어가는 일정도 순서대로 */
+  let prev = -1, wrap = 0;
+  const keyed = cal.map(c => { const [m, d] = String(c.date || "").split(".").map(Number); let k = (m || 0) * 100 + (d || 0); if (prev >= 0 && k < prev) wrap += 1300; prev = k; return k + wrap; });
+  const nowAdj = keyed.length && keyed[0] > 1200 - 100 && nowKey < 200 ? nowKey + 1300 : nowKey;
+  const nextIdx = keyed.findIndex(k => k >= nowAdj);
+  $("cal").innerHTML = cal.map((c, i) => { const [m, d] = String(c.date || "").split("."); const st = nextIdx < 0 ? "past" : i < nextIdx ? "past" : i === nextIdx ? "next" : "";
+    return `<div class="ev rv ${st}" style="--d:${(i * 0.06).toFixed(2)}s"><div class="ev-date">${d ? `<div><b>${esc(+d)}</b><small>${esc(+m)}월</small></div>` : `<b>${esc(c.date || "")}</b>`}</div><div class="ev-body"><b>${esc(c.title)}${st === "next" ? "<span>다가오는 일정</span>" : ""}</b>${c.desc ? `<p>${esc(c.desc)}</p>` : ""}</div></div>`; }).join("");
+  hideIf($("calendar"), !cal.length);
+
+  /* ---------- 안전 · 관리 ---------- */
+  const SAFE_IC = {
+    bus: '<rect x="4" y="4" width="20" height="17" rx="3"/><path d="M4 13h20M8 21v3M20 21v3"/><circle cx="9" cy="17" r="1"/><circle cx="19" cy="17" r="1"/>',
+    cctv: '<path d="M3 9l15-5 3 7-15 5z"/><path d="M8 15l2 5h-6M21 9l3-1"/>',
+    bell: '<path d="M14 4a7 7 0 0 0-7 7v5l-2 3h18l-2-3v-5a7 7 0 0 0-7-7z"/><path d="M11 22a3 3 0 0 0 6 0"/>',
+    shield: '<path d="M14 3 5 7v6c0 6 4 10 9 12 5-2 9-6 9-12V7z"/><path d="m10 14 3 3 5-6"/>',
+    heart: '<path d="M14 24S4 18 4 11a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 7-10 13-10 13z"/>',
+    book: '<path d="M4 6c4-2 7-2 10 1 3-3 6-3 10-1v16c-4-2-7-2-10 1-3-3-6-3-10-1z"/><path d="M14 7v16"/>'
+  };
+  const safety = (pick(E.safety, []) || []).filter(s => s && s.title);
+  $("safetyTitle").innerHTML = split2(E.safetyTitle || "안전 · 관리");
+  $("safeGrid").innerHTML = safety.map(s => `<div class="safe"><span class="ic"><svg viewBox="0 0 28 28">${SAFE_IC[s.icon] || SAFE_IC.shield}</svg></span><h3>${esc(s.title)}</h3>${s.desc ? `<p>${esc(s.desc)}</p>` : ""}</div>`).join("");
+  if (safety.length && safety.length < 4 && innerWidth > 1000) $("safeGrid").style.gridTemplateColumns = `repeat(${safety.length}, minmax(0, 1fr))`;
+  hideIf($("safety"), !safety.length);
+
+  /* ---------- 자주 묻는 질문 ---------- */
+  const faqs = (pick(E.faqs, []) || []).filter(f => f && f.q);
+  $("faq").innerHTML = faqs.map((f, i) => `<details${i ? "" : " open"}><summary><span>${esc(f.q)}</span><i aria-hidden="true"></i></summary><div class="ans">${esc(f.a || "")}</div></details>`).join("");
+  hideIf($("faqSec"), !faqs.length);
+
+  /* ---------- 무료 체험 · 안내 ---------- */
+  $("trialSmall").textContent = E.trialSmall || ""; hideIf($("trialSmall"), !E.trialSmall);
+  $("trialTitle").textContent = E.trialTitle || ""; hideIf($("trialBand"), !E.trialTitle);
+  $("consultNote").textContent = E.consultNote || ""; hideIf($("consultNote"), !E.consultNote);
+  [["infoHours", "hours"], ["infoClass", "classSize"], ["infoShuttle", "shuttle"], ["infoAddress", "address"]].forEach(([id, k]) => { $(id).textContent = E[k] || ""; hideIf($(id).parentElement, !E[k]); });
+  $("infoPhoneLink").textContent = E.phone; $("infoPhoneLink").href = `tel:${E.phone}`;
   $("mobileCallBtn").href = `tel:${E.phone}`;
-  $("naverBtn").href = E.naverMapUrl;
-  $("kakaoBtn").href = E.kakaoMapUrl;
-  $("footerBizInfo").textContent = E.footerText;
+  $("naverBtn").href = E.naverMapUrl || ("https://map.naver.com/p/search/" + encodeURIComponent(E.address || ""));
+  $("kakaoBtn").href = E.kakaoMapUrl || ("https://map.kakao.com/?q=" + encodeURIComponent(E.address || ""));
+  $("footerBizInfo").textContent = E.footerText || E.brandKo;
 
   /* ---------- 상담 신청 ---------- */
   function consultText() {
-    return `[${E.brandKo} 상담 신청]\n- 아이 학년: ${$("cGrade").value}\n- 관심 수업: ${$("cProgram").value || "상담 후 결정"}\n- 보호자: ${$("cName").value} (${$("cPhone").value})\n- 레벨 진단: ${$("cLevel").checked ? "함께 신청" : "신청 안 함"}\n- 통화 시간 · 문의: ${$("cTime").value || "없음"}`;
+    return `[${E.brandKo} 상담 신청]\n- 아이 학년: ${$("cGrade").value}\n- 관심 수업: ${$("cProgram").value || "상담 후 결정"}\n- 보호자: ${$("cName").value} (${$("cPhone").value})\n- 레벨 진단: ${$("cLevel").checked ? "함께 신청" : "신청 안 함"}\n- 통화 시간 · 문의: ${$("cTime").value || "없음"}\n- 개인정보 수집 · 이용 동의: 예`;
   }
   function validate() {
     const fb = $("consultFeedback");
-    const miss = [["cName", "보호자 성함을"], ["cPhone", "연락처를"]].find(([id]) => !$(id).value.trim());
-    if (miss) { fb.className = "consult-feedback error"; fb.style.display = "block"; fb.textContent = `${miss[1]} 입력해 주세요.`; $(miss[0]).focus(); return false; }
+    const miss = [["cName", "보호자 성함을 입력해 주세요."], ["cPhone", "연락처를 입력해 주세요."]].find(([id]) => !$(id).value.trim());
+    const msg = miss ? miss[1] : (!$("cAgree").checked ? "개인정보 수집 · 이용에 동의해 주세요." : "");
+    if (msg) { fb.className = "consult-feedback error"; fb.style.display = "block"; fb.textContent = msg; (miss ? $(miss[0]) : $("cAgree")).focus(); return false; }
     return true;
   }
   $("consultForm").addEventListener("submit", (e) => {
@@ -630,10 +1153,86 @@
   });
   $("smsBtn").addEventListener("click", (e) => {
     if (!validate()) { e.preventDefault(); return; }
-    e.currentTarget.href = `sms:${E.phone}?body=${encodeURIComponent(consultText())}`;
+    e.currentTarget.href = `sms:${E.phone}${/iPhone|iPad|Mac/.test(navigator.userAgent) ? "&" : "?"}body=${encodeURIComponent(consultText())}`;
   });
 
-  renderPrograms();
+  /* ---------- 첫 화면 제목 · 채워지는 문장 ---------- */
+  const splitWords = (el, cls) => { el.innerHTML = el.textContent.trim().split(/\s+/).map((w, i, a) => `<span class="${cls}${cls === "w" && i >= a.length - Math.min(2, Math.ceil(a.length / 3)) ? " hl" : ""}" style="--i:${i}">${esc(w)}</span>`).join(" "); return [...el.querySelectorAll("." + cls)]; };
+  splitWords($("heroTitle"), "w");
+  requestAnimationFrame(() => requestAnimationFrame(() => $("hero").classList.add("ready")));
+  const mfWords = E.heroDesc ? splitWords($("heroDesc"), "mw") : [];
+  $("heroDesc").insertAdjacentHTML("afterbegin", `<span class="mf-small">${esc(E.brandKo)}는요</span>`);
+  if (reduce) mfWords.forEach(s => s.classList.add("on"));
+
+  /* ---------- 화면에 들어오면 한 번 ---------- */
+  function countUp(el) {
+    const to = +el.dataset.to || 0, dec = String(el.dataset.to).includes(".") ? 1 : 0;
+    const fmt = (v) => dec ? v.toFixed(1) : Math.round(v).toLocaleString("ko-KR");
+    if (reduce) { el.textContent = fmt(to); return; }
+    const t0 = performance.now(), dur = 1500;
+    const step = (t) => { const p = clamp((t - t0) / dur); el.textContent = fmt(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  const once = (el, fn) => {
+    if (!el) return;
+    if (reduce || !("IntersectionObserver" in window)) { el.classList.add("in"); fn && fn(); return; }
+    const o = new IntersectionObserver((es) => { if (es[0].isIntersecting) { el.classList.add("in"); fn && fn(); o.disconnect(); } }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+    o.observe(el);
+  };
+  document.querySelectorAll(".rv").forEach(el => once(el));
+  once($("stats"), () => document.querySelectorAll(".cnt").forEach(countUp));
+  once($("tt"));
+
+  /* ---------- 스크롤에 맞춰 움직이는 장면들 ---------- */
+  const nav = $("topNav"), stage = $("stage"), photo = $("photo"), chipEls = [...document.querySelectorAll(".chip")];
+  const manifesto = $("manifesto"), routine = $("routine"), calEl = $("cal");
+  const menuLinks = [...document.querySelectorAll("#menu a")];
+  const menuTargets = menuLinks.map(a => $(a.getAttribute("href").slice(1)));
+  let ticking = false;
+  function tick() {
+    ticking = false;
+    const vh = innerHeight, y = scrollY;
+    nav.classList.toggle("scrolled", y > 8);
+    $("progress").style.setProperty("--pg", clamp(y / Math.max(1, document.documentElement.scrollHeight - vh)).toFixed(4));
+    $("levelFloat").classList.toggle("show", y > vh * 0.8);
+    let mc = -1;
+    menuTargets.forEach((t, i) => { if (t && t.offsetParent !== null && t.getBoundingClientRect().top < vh * 0.4) mc = i; });
+    menuLinks.forEach((a, i) => a.classList.toggle("on", i === mc));
+
+    /* 학습 관리: 스크롤한 만큼 단계가 넘어갑니다 */
+    if (steps.length && routine.offsetParent !== null && !reduce) {
+      const r = routine.getBoundingClientRect();
+      const p = clamp(-r.top / Math.max(1, r.height - vh));
+      setStep(Math.min(steps.length - 1, Math.floor(p * steps.length * 0.999)));
+    }
+    /* 학사 일정 줄이 차오릅니다 */
+    if (cal.length) { const c = calEl.getBoundingClientRect(); calEl.style.setProperty("--cp", clamp((vh * 0.6 - c.top) / Math.max(1, c.height)).toFixed(3)); }
+    if (reduce) { photo.style.cssText = "--ci:0%;--cx:0%;--cr:0px;--po:1;--ps:1"; return; }
+
+    /* 큰 사진: 작은 둥근 창에서 화면 가득 넓어짐 */
+    const r = stage.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < vh) {
+      const p = clamp((vh * 0.7 - r.top) / (r.height - vh * 0.5));
+      const e = 1 - Math.pow(1 - p, 2), narrow = innerWidth <= 720;
+      photo.style.setProperty("--ci", ((1 - e) * (narrow ? 14 : 10)).toFixed(2) + "%");
+      photo.style.setProperty("--cx", ((1 - e) * (narrow ? 8 : 22)).toFixed(2) + "%");
+      photo.style.setProperty("--cr", ((1 - e) * 40).toFixed(1) + "px");
+      photo.style.setProperty("--ps", (1.15 - e * 0.15).toFixed(3));
+      const po = clamp((p - 0.55) / 0.35).toFixed(3);
+      photo.style.setProperty("--po", po);
+      chipEls.forEach(c => { c.style.setProperty("--fy", (r.top * (+c.dataset.speed || 0)).toFixed(1) + "px"); c.style.setProperty("--po", po); });
+    }
+    /* 문장이 왼쪽부터 채워짐 */
+    if (mfWords.length && manifesto.offsetParent !== null) {
+      const m = manifesto.getBoundingClientRect();
+      const p = clamp((-m.top + vh * 0.15) / (m.height - vh * 1.1));
+      const n = Math.round(p * mfWords.length);
+      mfWords.forEach((s, i) => s.classList.toggle("on", i < n));
+    }
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }, { passive: true });
+  addEventListener("resize", tick);
+  tick();
 </script>
 </body>
 </html>
