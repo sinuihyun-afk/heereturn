@@ -17,6 +17,10 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://sinuihyun-afk.github.io/heereturn/og-app.png" />
 <meta name="theme-color" content="#FFFFFF" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="icon" href="icon-512.png" sizes="512x512" type="image/png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="워크밸리" />
@@ -421,7 +425,7 @@
           <button type="button" class="ip press" id="appIntroPlay" aria-label="소개 영상 재생 (52초, 소리 있음)"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></i><span>0:52 · 소리를 켜고 보세요</span></button>
           <div class="ie"><p>우리 가게 홈페이지를 골라 보세요</p><div class="r"><a href="index.html#samples">샘플 보기</a><button type="button" id="appIntroReplay">다시 보기</button></div></div>
         </div>
-        <p class="intro-sum">업종별 홈페이지를 비용 없이 쓰는 법부터 세미나까지, 워크밸리를 52초로 정리했어요.</p>
+        <p class="intro-sum">업종별 홈페이지를 비용 없이 쓰는 법부터 세미나까지, 워크밸리를 1분 안에 정리했어요.</p>
       </div>
 
       <div class="card">
@@ -1313,7 +1317,7 @@
       a: "워크밸리는 희망리턴패키지에서 만난 대표님들이 함께 시작한 소상공인 협업 커뮤니티예요.\n\n친목에서 멈추지 않고 <b>업종 간 고객 소개 · 현장 탐방 · 공동 마케팅</b>으로 서로 실제 기회를 만들어 가요.",
       acts: [{ label: "1분 소개 영상 보기", ask: "video" }, { label: "앱에서 뭘 할 수 있어요?", ask: "app" }, { label: "가입하고 싶어요", ask: "signup" }] },
     { id: "video", q: "소개 영상 보여줘", keys: ["영상", "동영상", "소개영상", "비디오", "유튜브", "1분"],
-      a: "워크밸리가 무엇을 하는지 <b>52초 영상</b>으로 정리해 두었어요. 홈 화면에서 바로 볼 수 있어요. 소리를 켜고 보시면 더 잘 들어와요.",
+      a: "워크밸리가 무엇을 하는지 <b>1분 안쪽의 짧은 영상</b>으로 정리해 두었어요. 홈 화면에서 바로 볼 수 있어요. 소리를 켜고 보시면 더 잘 들어와요.",
       acts: [{ label: "영상 재생하기", tab: "home", click: "#appIntroPlay" }, { label: "어떤 업종 샘플이 있어요?", ask: "samples" }] },
     { id: "app", q: "앱에서 뭘 할 수 있어요?", keys: ["앱", "기능", "사용법", "어떻게써", "뭘할수"],
       a: "아래 탭에서 이렇게 쓰시면 돼요.\n\n<b>대표님</b> 업종 · 지역으로 다른 대표님 찾기\n<b>세미나</b> 다음 세미나 일정과 참석 신청\n<b>협업</b> 협업 제안 글 쓰고 답하기\n<b>내 정보</b> 가입 · 내 업장 소개 · 저장한 대표님",
@@ -1478,6 +1482,9 @@
 (() => {
   const box = document.getElementById("appIntro"), v = document.getElementById("appIntroVideo");
   if (!box || !v) return;
+  /* 세미나(2027.01.14)가 끝나면 날짜 없는 상시용 영상으로 자동 교체 — 다음 세미나 영상이 생기면 아래 두 줄만 바꾸세요 */
+  const INTRO_SWITCH = new Date("2027-01-14T21:00:00+09:00");
+  if (Date.now() > INTRO_SWITCH.getTime()) { v.src = "intro-always.mp4"; const m = box.querySelector(".ip span"); if (m) m.textContent = "0:47 · 소리를 켜고 보세요"; const pb = box.querySelector(".ip"); if (pb) pb.setAttribute("aria-label", "소개 영상 재생 (47초, 소리 있음)"); }
   const play = () => { box.classList.remove("ended"); box.classList.add("playing"); v.controls = true; if (v.ended) v.currentTime = 0; box.scrollIntoView({ block: "center", behavior: "smooth" }); const p = v.play(); if (p && p.catch) p.catch(() => {}); };
   document.getElementById("appIntroPlay").addEventListener("click", play);
   document.getElementById("appIntroReplay").addEventListener("click", () => { v.currentTime = 0; play(); });
