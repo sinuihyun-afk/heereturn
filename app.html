@@ -350,6 +350,23 @@
     .rv { opacity: 1; transform: none; } .big-title { transform: none; opacity: 1; } .view { scroll-snap-type: none; }
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   }
+
+  /* 1분 소개 영상 */
+  .intro-v { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #E9E4DC; }
+  .intro-v video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; display: block; }
+  .intro-v .ip { position: absolute; inset: 0; border: 0; padding: 0; background: rgba(25,31,40,.18); display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; cursor: pointer; font-family: var(--font); }
+  .intro-v .ip i { width: 58px; height: 58px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; box-shadow: 0 10px 24px rgba(49,130,246,.45); }
+  .intro-v .ip i svg { width: 22px; height: 22px; margin-left: 4px; fill: #fff; }
+  .intro-v .ip span { padding: 5px 11px; border-radius: 99px; background: rgba(25,31,40,.78); color: #fff; font-size: .78rem; font-weight: 700; }
+  .intro-v .ie { position: absolute; inset: 0; display: none; flex-direction: column; gap: 10px; align-items: center; justify-content: center; background: rgba(25,31,40,.62); }
+  .intro-v .ie p { color: #fff; font-size: .9rem; font-weight: 700; }
+  .intro-v .ie .r { display: flex; gap: 8px; }
+  .intro-v .ie a, .intro-v .ie button { border: 0; border-radius: 10px; padding: 9px 14px; font: 700 .85rem var(--font); text-decoration: none; cursor: pointer; }
+  .intro-v .ie a { background: var(--blue); color: #fff; }
+  .intro-v .ie button { background: #fff; color: var(--ink); }
+  .intro-v.playing .ip { display: none; }
+  .intro-v.ended .ie { display: flex; }
+  .intro-sum { margin-top: 12px; font-size: .9rem; color: #6B7684; line-height: 1.55; }
 </style>
 </head>
 <body>
@@ -395,6 +412,16 @@
           <a class="q" href="index.html#samples"><i style="background:#FFF1E2"><svg viewBox="0 0 28 28" fill="none" stroke="#F28C1B" stroke-width="2" stroke-linejoin="round"><rect x="4" y="5" width="20" height="18" rx="3"/><path d="M4 10h20M8 14h7M8 18h4"/></svg></i>홈페이지</a>
           <a class="q" href="https://open.kakao.com/o/gvjaS4Ri" target="_blank" rel="noopener noreferrer"><i style="background:#FFF8D6"><svg viewBox="0 0 28 28" fill="#E0B400"><path d="M14 5C8.5 5 4 8.5 4 13c0 2.8 1.8 5.3 4.6 6.7L7.5 24l4.8-3.2c.6.1 1.1.1 1.7.1 5.5 0 10-3.5 10-8S19.5 5 14 5z"/></svg></i>단톡방</a>
         </div>
+      </div>
+
+      <div class="card" id="introCard">
+        <div class="card-h"><h2>1분 소개 영상</h2></div>
+        <div class="intro-v" id="appIntro">
+          <video id="appIntroVideo" src="intro.mp4" poster="intro-poster.jpg" preload="none" playsinline aria-label="워크밸리 1분 소개 영상"></video>
+          <button type="button" class="ip press" id="appIntroPlay" aria-label="소개 영상 재생 (52초, 소리 있음)"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></i><span>0:52 · 소리를 켜고 보세요</span></button>
+          <div class="ie"><p>우리 가게 홈페이지를 골라 보세요</p><div class="r"><a href="index.html#samples">샘플 보기</a><button type="button" id="appIntroReplay">다시 보기</button></div></div>
+        </div>
+        <p class="intro-sum">업종별 홈페이지를 비용 없이 쓰는 법부터 세미나까지, 워크밸리를 52초로 정리했어요.</p>
       </div>
 
       <div class="card">
@@ -1284,7 +1311,10 @@
   const BOT_ANSWERS = [
     { id: "about", q: "워크밸리가 뭐예요?", keys: ["워크밸리", "뭐하는", "뭐예요", "무엇", "소개", "어떤곳", "커뮤니티", "모임이"],
       a: "워크밸리는 희망리턴패키지에서 만난 대표님들이 함께 시작한 소상공인 협업 커뮤니티예요.\n\n친목에서 멈추지 않고 <b>업종 간 고객 소개 · 현장 탐방 · 공동 마케팅</b>으로 서로 실제 기회를 만들어 가요.",
-      acts: [{ label: "앱에서 뭘 할 수 있어요?", ask: "app" }, { label: "가입하고 싶어요", ask: "signup" }] },
+      acts: [{ label: "1분 소개 영상 보기", ask: "video" }, { label: "앱에서 뭘 할 수 있어요?", ask: "app" }, { label: "가입하고 싶어요", ask: "signup" }] },
+    { id: "video", q: "소개 영상 보여줘", keys: ["영상", "동영상", "소개영상", "비디오", "유튜브", "1분"],
+      a: "워크밸리가 무엇을 하는지 <b>52초 영상</b>으로 정리해 두었어요. 홈 화면에서 바로 볼 수 있어요. 소리를 켜고 보시면 더 잘 들어와요.",
+      acts: [{ label: "영상 재생하기", tab: "home", click: "#appIntroPlay" }, { label: "어떤 업종 샘플이 있어요?", ask: "samples" }] },
     { id: "app", q: "앱에서 뭘 할 수 있어요?", keys: ["앱", "기능", "사용법", "어떻게써", "뭘할수"],
       a: "아래 탭에서 이렇게 쓰시면 돼요.\n\n<b>대표님</b> 업종 · 지역으로 다른 대표님 찾기\n<b>세미나</b> 다음 세미나 일정과 참석 신청\n<b>협업</b> 협업 제안 글 쓰고 답하기\n<b>내 정보</b> 가입 · 내 업장 소개 · 저장한 대표님",
       acts: [{ label: "대표님 찾기", tab: "people" }, { label: "협업 제안 쓰기", ask: "propose" }, { label: "홈 화면에 앱 추가", ask: "install" }] },
@@ -1443,5 +1473,18 @@
 })();
 </script>
 
+
+<script>
+(() => {
+  const box = document.getElementById("appIntro"), v = document.getElementById("appIntroVideo");
+  if (!box || !v) return;
+  const play = () => { box.classList.remove("ended"); box.classList.add("playing"); v.controls = true; if (v.ended) v.currentTime = 0; box.scrollIntoView({ block: "center", behavior: "smooth" }); const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  document.getElementById("appIntroPlay").addEventListener("click", play);
+  document.getElementById("appIntroReplay").addEventListener("click", () => { v.currentTime = 0; play(); });
+  v.addEventListener("play", () => box.classList.add("playing"));
+  v.addEventListener("ended", () => box.classList.add("ended"));
+  document.querySelectorAll(".tabbar [data-tab]").forEach(t => t.addEventListener("click", () => { if (!v.paused) v.pause(); }));
+})();
+</script>
 </body>
 </html>
