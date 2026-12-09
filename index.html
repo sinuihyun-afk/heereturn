@@ -458,6 +458,39 @@
     .intro-end p { font-size: .95rem; }
     .intro-end .btn { padding: 10px 16px; font-size: .9rem; min-height: 0; }
   }
+
+  /* 소상공인 소식판 */
+  #news { padding: 120px 0; background: var(--paper); }
+  #news[hidden], .nav-links a[hidden], .news-more[hidden] { display: none !important; }
+  .news-wrap { max-width: 880px; margin: 0 auto; }
+  .news-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  .news-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .news-chips button { border: 0; border-radius: 99px; padding: 9px 16px; background: #fff; color: var(--ink-soft); font: 700 .95rem var(--font); cursor: pointer; transition: background .2s ease, color .2s ease; }
+  .news-chips button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .news-chips button:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+  .news-upd { font-size: .9rem; color: var(--ink-soft); }
+  .news-list { list-style: none; margin: 0; padding: 0; background: #fff; border-radius: var(--r-lg); overflow: hidden; }
+  .news-list li + li { border-top: 1px solid var(--line); }
+  .news-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 24px 28px; color: inherit; text-decoration: none; transition: background .2s ease; }
+  .news-item:hover { background: #F9FAFB; }
+  .news-item:focus-visible { outline: 3px solid var(--cobalt); outline-offset: -3px; }
+  .news-cat { display: inline-block; font-size: .82rem; font-weight: 700; padding: 3px 9px; border-radius: 7px; margin-bottom: 8px; background: var(--mist); color: var(--cobalt-deep); }
+  .news-cat.policy { background: #FFF3E6; color: #C2570C; }
+  .news-cat.notice { background: #E9F8F1; color: #0A8754; }
+  .news-item h3 { font-size: 1.12rem; font-weight: 700; line-height: 1.45; letter-spacing: -0.02em; }
+  .news-item p { margin-top: 6px; font-size: .97rem; color: var(--ink-soft); line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .news-meta { margin-top: 10px; font-size: .86rem; color: #8B95A1; }
+  .news-dday { min-width: 64px; text-align: center; font-weight: 800; font-size: .95rem; padding: 8px 10px; border-radius: 12px; background: var(--paper); color: var(--ink); }
+  .news-dday.soon { background: #FFEBEE; color: #E42939; }
+  .news-dday.always { font-weight: 700; font-size: .85rem; color: var(--ink-soft); }
+  .news-empty { padding: 48px 28px; text-align: center; color: var(--ink-soft); }
+  .news-more { display: block; margin: 18px auto 0; }
+  .news-note { margin-top: 16px; font-size: .85rem; color: #8B95A1; text-align: center; }
+  @media (max-width: 640px) {
+    #news { padding: 84px 0; }
+    .news-item { padding: 20px; gap: 12px; }
+    .news-dday { min-width: 54px; font-size: .85rem; padding: 6px 8px; }
+  }
 </style>
 </head>
 <body>
@@ -468,6 +501,7 @@
       <div class="nav-links">
         <a href="#vision">운영 방향</a>
         <a href="#samples" class="nav-sample">업종별 샘플</a>
+        <a href="#news" class="nav-news" hidden>소식</a>
         <a href="#seminar">정기 세미나</a>
         <a href="#records">활동 기록</a>
         <a href="#join" class="nav-cta">단톡방 입장</a>
@@ -681,6 +715,31 @@
         </div>
 
         <div class="tpl-grid" id="templateGrid"></div>
+      </div>
+    </section>
+
+    <!-- 6-1. 소상공인 소식판 (구글 시트에서 불러옴) -->
+    <section id="news" hidden aria-labelledby="newsTitle">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <p class="eyebrow">오늘의 소상공인 소식</p>
+          <h2 class="sec-title" id="newsTitle">놓치면 아까운 지원사업과<br>바뀌는 제도를 모아 드려요</h2>
+          <p class="sec-desc">평일 아침마다 정부·지자체 공고와 정책 소식을 정리해 올려요. 제목을 누르면 원문으로 이동해요.</p>
+        </div>
+        <div class="news-wrap rv">
+          <div class="news-bar">
+            <div class="news-chips" id="newsChips" role="group" aria-label="소식 분류">
+              <button type="button" data-cat="" aria-pressed="true">전체</button>
+              <button type="button" data-cat="지원사업" aria-pressed="false">지원사업</button>
+              <button type="button" data-cat="정책·제도" aria-pressed="false">정책·제도</button>
+              <button type="button" data-cat="워크밸리 공지" aria-pressed="false">워크밸리 공지</button>
+            </div>
+            <span class="news-upd" id="newsUpd"></span>
+          </div>
+          <ul class="news-list" id="newsList" aria-live="polite"></ul>
+          <button type="button" class="btn btn-gray news-more" id="newsMore" hidden>소식 더 보기</button>
+          <p class="news-note">지원 자격과 마감일은 바뀔 수 있어요. 신청 전에 원문 공고를 꼭 확인해 주세요.</p>
+        </div>
       </div>
     </section>
 
@@ -4217,6 +4276,9 @@
     { id: "about", q: "워크밸리가 뭐예요?", keys: ["워크밸리", "뭐하는", "뭐예요", "무엇", "소개", "어떤곳", "어떤 곳", "커뮤니티", "모임이"],
       a: "워크밸리는 희망리턴패키지에서 만난 대표님들이 함께 시작한 소상공인 협업 커뮤니티예요.\n\n친목에서 멈추지 않고 <b>업종 간 고객 소개 · 현장 탐방 · 공동 마케팅</b>으로 서로 실제 기회를 만들어 가요.",
       acts: [{ label: "1분 소개 영상 보기", ask: "video" }, { label: "협업은 어떻게 해요?", ask: "collab" }, { label: "커뮤니티 참여하기", ask: "join" }] },
+    { id: "news", q: "소상공인 지원사업 소식 있어요?", keys: ["지원사업", "지원금", "공고", "정책", "소식", "뉴스", "보조금", "정부지원"],
+      a: "인덱스의 <b>오늘의 소상공인 소식</b>에 평일 아침마다 정부·지자체 지원사업 공고와 정책 소식을 모아 올려요. 마감이 가까운 공고는 빨간색으로 표시돼요.",
+      acts: [{ label: "소식 보러 가기", go: "#news" }] },
     { id: "video", q: "소개 영상 보여줘", keys: ["영상", "동영상", "소개영상", "비디오", "유튜브", "1분"],
       a: "워크밸리가 무엇을 하는지 <b>1분 안쪽의 짧은 영상</b>으로 정리해 두었어요. 소리를 켜고 보시면 더 잘 들어와요.",
       acts: [{ label: "영상 보러 가기", go: "#intro" }, { label: "업종 샘플 보기", go: "#samples" }] },
@@ -4428,6 +4490,83 @@
   v.addEventListener("play", () => box.classList.add("playing"));
   v.addEventListener("ended", () => box.classList.add("ended"));
   document.querySelectorAll('a[href="#intro"]').forEach(a => a.addEventListener("click", () => setTimeout(() => document.getElementById("introPlay").focus({ preventScroll: true }), 700)));
+})();
+</script>
+
+<script>
+/* ==========================================================================
+   [소상공인 소식판] 구글 시트 '웹에 게시(CSV)' 주소를 아래에 넣으면 켜집니다.
+   시트 열 순서: 날짜 | 분류 | 제목 | 요약 | 기관 | 링크 | 마감일 | 노출
+   - 분류: 지원사업 / 정책·제도 / 워크밸리 공지
+   - 마감일: 2026-12-31 형식, 상시 모집이면 '상시', 없으면 비워 두기
+   - 노출: N 이면 숨김 (비워 두면 보임)
+   ========================================================================== */
+(() => {
+  const NEWS_CSV = "";
+  /* 시트를 연결하기 전이나 시트를 못 불러올 때 보여 줄 소식 (열 순서는 시트와 같음) */
+  const NEWS_FALLBACK = [
+    ["2026-12-09", "지원사업", "소상공인 경영안정 바우처, 12월 18일 오후 6시 신청 마감", "2025년 연 매출 1억 400만 원 미만 소상공인에게 전기·가스요금, 4대 보험료, 차량 연료비 등 고정비로 쓰는 25만 원을 지원해요. 받은 바우처는 12월 31일까지 써야 하고 남은 금액은 회수돼요. 예산이 먼저 소진되면 일찍 마감될 수 있어요.", "중소벤처기업부 · 소상공인시장진흥공단", "https://m.korea.kr/multi/visualNewsView.do?newsId=148959666", "2026-12-18", ""],
+    ["2026-12-09", "지원사업", "2026년 우리동네 크라우드펀딩 지원사업 참여 소상공인 모집", "정상 영업 중인 소상공인이 크라우드펀딩으로 자금을 모으고 고객을 만날 수 있도록 지원하는 사업이에요. 접수 마감은 12월 31일이에요.", "소상공인시장진흥공단", "https://thevc.kr/grants/23563780f7aea4c7977ca499", "2026-12-31", ""],
+    ["2026-12-09", "정책·제도", "2027년 최저임금 시간당 1만 700원, 1월 1일부터 적용", "올해보다 380원(3.7%) 오른 금액으로, 주 40시간 기준 월 223만 6,300원이에요. 업종과 규모에 관계없이 모든 사업장에 똑같이 적용되니 근로계약과 급여를 미리 점검해 두세요.", "고용노동부", "https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19659", "", ""],
+    ["2026-12-09", "정책·제도", "2027년 소상공인 사회안전망 예산안: 건강검진 지원·산재보험료 지원 신설", "건강검진을 받는 동안의 휴업비용·대체인력 인건비 지원과 사업주 산재보험료 지원 신설, 자영업자 고용보험료 지원 등이 예산안에 담겼어요. 국회 심의에서 금액과 대상이 바뀔 수 있어 최종 공고를 확인해야 해요.", "중소벤처기업부", "https://www.korea.kr/multi/visualNewsView.do?newsId=148975666", "", ""],
+    ["2026-12-09", "워크밸리 공지", "제1회 신년 상생 비즈니스 세미나 참석 신청 받는 중", "2027년 1월 14일(목) 오후 6시 30분, 여의도 충무빌딩 1층에서 열려요. 선착순 30명이고, 초대장에서 바로 신청할 수 있어요.", "워크밸리", "https://kaleidoscopic-shortbread-10b3cb.netlify.app", "2027-01-14", ""]
+  ];
+  const PAGE = 6;
+  const sec = document.getElementById("news"); if (!sec) return;
+  const list = document.getElementById("newsList"), more = document.getElementById("newsMore"), upd = document.getElementById("newsUpd");
+  const esc = (x) => String(x == null ? "" : x).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const parseCSV = (t) => { const rows = []; let row = [], cur = "", q = false;
+    for (let i = 0; i < t.length; i++) { const c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+      else if (c === '"') q = true; else if (c === ",") { row.push(cur); cur = ""; }
+      else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(cur); rows.push(row); row = []; cur = ""; }
+      else cur += c; }
+    if (cur || row.length) { row.push(cur); rows.push(row); } return rows; };
+  const toDate = (v) => { const m = String(v || "").trim().match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const safeUrl = (u) => /^https?:\/\//i.test(String(u).trim()) ? String(u).trim() : "";
+  const catCls = (c) => c.indexOf("정책") >= 0 ? "policy" : c.indexOf("공지") >= 0 ? "notice" : "";
+  let items = [], cat = "", shown = PAGE;
+
+  function draw() {
+    const rows = items.filter(x => !cat || x.cat === cat);
+    if (!rows.length) { list.innerHTML = '<li class="news-empty">이 분류에는 아직 올라온 소식이 없어요.</li>'; more.hidden = true; return; }
+    list.innerHTML = rows.slice(0, shown).map(x => {
+      let dd = "";
+      if (x.always) dd = '<span class="news-dday always">상시</span>';
+      else if (x.due) { const n = Math.round((x.due - today) / 864e5); dd = `<span class="news-dday${n <= 7 ? " soon" : ""}">${n === 0 ? "오늘 마감" : "D-" + n}</span>`; }
+      const meta = [x.org, x.date ? `${x.date.getMonth() + 1}월 ${x.date.getDate()}일` : ""].filter(Boolean).join(" · ");
+      const inner = `<div><span class="news-cat ${catCls(x.cat)}">${esc(x.cat || "소식")}</span><h3>${esc(x.title)}</h3>${x.sum ? `<p>${esc(x.sum)}</p>` : ""}${meta ? `<div class="news-meta">${esc(meta)}</div>` : ""}</div>${dd}`;
+      return x.url ? `<li><a class="news-item" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${inner}</a></li>` : `<li><div class="news-item">${inner}</div></li>`;
+    }).join("");
+    more.hidden = rows.length <= shown;
+  }
+  document.getElementById("newsChips").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    cat = b.dataset.cat; shown = PAGE;
+    document.querySelectorAll("#newsChips button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    draw();
+  });
+  more.addEventListener("click", () => { shown += PAGE; draw(); });
+
+  function show(rows) {
+    items = rows.map(r => {
+      const due = String(r[6] || "").trim();
+      return { date: toDate(r[0]), cat: String(r[1] || "").trim(), title: String(r[2] || "").trim(), sum: String(r[3] || "").trim(), org: String(r[4] || "").trim(), url: safeUrl(r[5] || ""), always: due === "상시", due: toDate(due), hide: /^n/i.test(String(r[7] || "").trim()) };
+    }).filter(x => x.title && !x.hide && !(x.due && x.due < today))
+      .sort((a, b) => (b.date || 0) - (a.date || 0));
+    if (!items.length) return;
+    const last = items.find(x => x.date); if (last) upd.textContent = `${last.date.getMonth() + 1}월 ${last.date.getDate()}일 업데이트`;
+    sec.hidden = false; document.querySelectorAll(".nav-news").forEach(a => a.hidden = false);
+    draw();
+    if (window.WV_MEASURE) try { window.WV_MEASURE(); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+  if (!NEWS_CSV) { show(NEWS_FALLBACK); return; }
+  const bust = Math.floor(Date.now() / 6e5);
+  fetch(NEWS_CSV + (NEWS_CSV.indexOf("?") >= 0 ? "&" : "?") + "t=" + bust).then(r => { if (!r.ok) throw 0; return r.text(); })
+    .then(t => { const rows = parseCSV(t.replace(/^\uFEFF/, "")).slice(1).filter(r => r.join("").trim()); if (rows.length) show(rows); else show(NEWS_FALLBACK); })
+    .catch(() => show(NEWS_FALLBACK));
 })();
 </script>
 </body>
