@@ -4322,6 +4322,16 @@
     }
   });
 
+  /* 앱에서 「내 정보로 만들기」를 누르고 오면(주소 끝 #build-업종) 그 업종 만들기 창을 바로 엽니다 */
+  function openFromHash() {
+    const m = location.hash.match(/^#build-([a-z]+)$/); if (!m) return;
+    const i = tpls.findIndex(t => t.kind === m[1]); if (i < 0) return;
+    const sec = document.getElementById("samples"); if (sec) sec.scrollIntoView({ behavior: "auto", block: "start" });
+    setTimeout(() => { const allTab = document.querySelector('.tab[data-group="all"]'); if (allTab && !allTab.classList.contains("active")) allTab.click(); const btn = document.querySelector(`.tpl-build[data-index="${i}"]`); if (btn) btn.click(); }, 400);
+  }
+  if (document.readyState === "complete") openFromHash(); else addEventListener("load", openFromHash);
+  addEventListener("hashchange", openFromHash);
+
   /* 처음 오신 분께 한 번만 말풍선으로 알려 드려요 */
   if (!store.get("wvHintSeen")) setTimeout(() => { if (!root.classList.contains("wv-open")) { hint.classList.add("show"); setTimeout(() => hint.classList.remove("show"), 9000); } }, 4000);
 })();

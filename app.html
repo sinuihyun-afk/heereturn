@@ -1198,5 +1198,250 @@
   { const start = (location.hash || "#home").slice(1); setCurrent("home"); if (start !== "home") requestAnimationFrame(() => goTab(start, "instant")); onScroll(); }
   setTimeout(() => $("splash").classList.add("hide"), reduce ? 0 : 1300);
 </script>
+
+<!-- ==========================================================================
+     워크밸리 도우미 (앱용 · 서버 없이 동작 · 정해 둔 질문에 답합니다)
+     답변을 바꾸려면 아래 script 의 BOT_ANSWERS 안 글자만 고치면 됩니다.
+     ========================================================================== -->
+<style>
+  .wv-dot { position: relative; }
+  .wv-dot::after { content: ""; position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: #F04452; box-shadow: 0 0 0 2px #fff; }
+  .wv-tip { position: absolute; z-index: 44; top: 58px; right: 52px; background: #191F28; color: #fff; font-size: 0.86rem; font-weight: 700; padding: 9px 12px; border-radius: 12px; letter-spacing: -0.02em; white-space: nowrap; opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .35s ease, transform .45s cubic-bezier(.22,1,.36,1); }
+  .wv-tip::before { content: ""; position: absolute; top: -5px; right: 16px; width: 10px; height: 10px; background: #191F28; transform: rotate(45deg); border-radius: 2px; }
+  .wv-tip.show { opacity: 1; transform: none; pointer-events: auto; }
+  .wv-bg { position: absolute; inset: 0; z-index: 45; background: rgba(0,0,0,0.4); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+  .wv-open .wv-bg { opacity: 1; pointer-events: auto; }
+  .wv-panel { position: absolute; z-index: 46; left: 0; right: 0; bottom: 0; height: 88%; margin: 0; padding: 0; box-sizing: border-box; background: #fff; border-radius: 26px 26px 0 0; display: flex; flex-direction: column; overflow: hidden; transform: translateY(105%); visibility: hidden; transition: transform .45s cubic-bezier(.22,1,.36,1), visibility 0s linear .45s; letter-spacing: -0.02em; }
+  .wv-open .wv-panel { transform: none; visibility: visible; transition-delay: 0s; }
+  .wv-grab { width: 40px; height: 5px; border-radius: 3px; background: #E5E8EB; margin: 10px auto 0; flex-shrink: 0; }
+  .wv-head { display: flex; align-items: center; gap: 12px; padding: 10px 14px 14px 18px; border-bottom: 1px solid #F2F4F6; }
+  .wv-av { width: 40px; height: 40px; border-radius: 14px; background: #3182F6; display: grid; place-items: center; flex-shrink: 0; }
+  .wv-av svg { width: 22px; height: 22px; }
+  .wv-head b { display: block; font-size: 1.02rem; font-weight: 800; color: #191F28; }
+  .wv-head small { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: #6B7684; font-weight: 600; }
+  .wv-head small::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #15C47E; }
+  .wv-head .tools { margin-left: auto; display: flex; gap: 2px; }
+  .wv-head .tools button { width: 38px; height: 38px; border-radius: 10px; border: none; background: none; color: #6B7684; display: grid; place-items: center; cursor: pointer; }
+  .wv-head .tools button:active { background: #F2F4F6; }
+  .wv-head .tools svg { width: 19px; height: 19px; }
+  .wv-log { flex: 1; overflow-y: auto; padding: 18px 16px 8px; display: flex; flex-direction: column; gap: 10px; overscroll-behavior: contain; scroll-behavior: smooth; }
+  .wv-msg { max-width: 86%; padding: 11px 14px; border-radius: 18px; font-size: 0.95rem; line-height: 1.6; white-space: pre-line; word-break: keep-all; overflow-wrap: anywhere; animation: wvIn .4s cubic-bezier(.22,1,.36,1) both; }
+  .wv-msg.bot { background: #F2F4F6; color: #191F28; border-bottom-left-radius: 6px; align-self: flex-start; }
+  .wv-msg.me { background: #3182F6; color: #fff; border-bottom-right-radius: 6px; align-self: flex-end; }
+  .wv-msg b { font-weight: 800; }
+  @keyframes wvIn { from { opacity: 0; transform: translateY(10px); } }
+  .wv-acts { display: flex; flex-wrap: wrap; gap: 6px; align-self: flex-start; max-width: 100%; animation: wvIn .45s cubic-bezier(.22,1,.36,1) .08s both; }
+  .wv-acts a, .wv-acts button { display: inline-flex; align-items: center; gap: 4px; padding: 9px 13px; border-radius: 999px; border: 1.5px solid #D1D6DB; background: #fff; color: #333D4B; font: inherit; font-size: 0.88rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .wv-acts a:active, .wv-acts button:active { background: #F4F9FF; border-color: #3182F6; }
+  .wv-acts .main { background: #3182F6; border-color: #3182F6; color: #fff; }
+  .wv-typing { align-self: flex-start; background: #F2F4F6; border-radius: 18px; border-bottom-left-radius: 6px; padding: 14px 16px; display: flex; gap: 5px; }
+  .wv-typing i { width: 7px; height: 7px; border-radius: 50%; background: #8B95A1; animation: wvDot 1s ease-in-out infinite; }
+  .wv-typing i:nth-child(2) { animation-delay: .15s; } .wv-typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes wvDot { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-5px); opacity: 1; } }
+  .wv-form { display: flex; gap: 8px; padding: 10px 12px 8px; border-top: 1px solid #F2F4F6; }
+  .wv-form input { flex: 1; min-width: 0; padding: 12px 14px; border-radius: 14px; border: 1.5px solid transparent; background: #F2F4F6; font: inherit; font-size: 16px; color: #191F28; -webkit-appearance: none; appearance: none; }
+  .wv-form input:focus { outline: none; border-color: #3182F6; background: #fff; }
+  .wv-form button { width: 46px; border-radius: 14px; border: none; background: #3182F6; color: #fff; display: grid; place-items: center; flex-shrink: 0; cursor: pointer; }
+  .wv-form button:disabled { opacity: .4; }
+  .wv-form button svg { width: 20px; height: 20px; }
+  .wv-note { font-size: 0.72rem; color: #8B95A1; text-align: center; padding: 0 12px calc(10px + var(--bot, env(safe-area-inset-bottom))); margin: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .wv-typing i { animation: none; }
+    .wv-panel, .wv-tip, .wv-msg, .wv-acts, .wv-bg { transition: none !important; animation: none !important; }
+    .wv-log { scroll-behavior: auto; }
+  }
+</style>
+
+<div class="wv-tip" id="wvTip" role="status">궁금한 건 여기서 물어보세요</div>
+<div class="wv-bg" id="wvBg"></div>
+<div class="wv-panel" id="wvPanel" role="dialog" aria-modal="true" aria-labelledby="wvTitle">
+  <div class="wv-grab" aria-hidden="true"></div>
+  <header class="wv-head">
+    <span class="wv-av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01" stroke-width="2.8"/></svg></span>
+    <div><b id="wvTitle">워크밸리 도우미</b><small>자주 묻는 질문에 바로 답해 드려요</small></div>
+    <div class="tools">
+      <button type="button" id="wvReset" aria-label="처음부터 다시"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6"/><path d="M4 4v4.6h4.6"/></svg></button>
+      <button type="button" id="wvClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </header>
+  <div class="wv-log" id="wvLog" aria-live="polite"></div>
+  <form class="wv-form" id="wvForm" autocomplete="off">
+    <label for="wvInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">질문 입력</label>
+    <input id="wvInput" type="text" maxlength="200" placeholder="예: 세미나는 언제예요?" />
+    <button type="submit" id="wvSend" aria-label="보내기" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+  <p class="wv-note">정해 둔 안내로 답하는 도우미예요. 입력한 내용은 저장되지 않아요.</p>
+</div>
+
+<script>
+(function () {
+  /* ------------------------------------------------------------------------
+     [답변 고치는 곳] keys 는 이 단어가 질문에 있으면 이 답을 보여 줍니다.
+     acts 버튼 종류: tab(앱 아래 탭으로 이동) · click(앱 안 버튼 누르기) · href(링크) · ask(다른 질문) · sample(업종)
+     ------------------------------------------------------------------------ */
+  const JOIN_URL = (typeof APP !== "undefined" && APP.kakaoUrl) || "https://open.kakao.com/o/gvjaS4Ri";
+  const SITE = "index.html";
+  const BOT_ANSWERS = [
+    { id: "about", q: "워크밸리가 뭐예요?", keys: ["워크밸리", "뭐하는", "뭐예요", "무엇", "소개", "어떤곳", "커뮤니티", "모임이"],
+      a: "워크밸리는 희망리턴패키지에서 만난 대표님들이 함께 시작한 소상공인 협업 커뮤니티예요.\n\n친목에서 멈추지 않고 <b>업종 간 고객 소개 · 현장 탐방 · 공동 마케팅</b>으로 서로 실제 기회를 만들어 가요.",
+      acts: [{ label: "앱에서 뭘 할 수 있어요?", ask: "app" }, { label: "가입하고 싶어요", ask: "signup" }] },
+    { id: "app", q: "앱에서 뭘 할 수 있어요?", keys: ["앱", "기능", "사용법", "어떻게써", "뭘할수"],
+      a: "아래 탭에서 이렇게 쓰시면 돼요.\n\n<b>대표님</b> 업종 · 지역으로 다른 대표님 찾기\n<b>세미나</b> 다음 세미나 일정과 참석 신청\n<b>협업</b> 협업 제안 글 쓰고 답하기\n<b>내 정보</b> 가입 · 내 업장 소개 · 저장한 대표님",
+      acts: [{ label: "대표님 찾기", tab: "people" }, { label: "협업 제안 쓰기", ask: "propose" }, { label: "홈 화면에 앱 추가", ask: "install" }] },
+    { id: "signup", q: "가입하고 싶어요", keys: ["가입", "회원", "로그인", "계정", "등록"],
+      a: "「내 정보」 탭에서 <b>회원가입</b>을 누르고 업장 정보를 적어 주시면 돼요. 가입하면 다른 대표님께 내 업장이 소개되고 협업 제안을 주고받을 수 있어요.",
+      acts: [{ label: "회원가입 하러 가기", click: "#signupBtn", tab: "me", main: true }, { label: "단톡방도 들어갈래요", ask: "join" }] },
+    { id: "people", q: "다른 대표님을 찾고 싶어요", keys: ["대표님찾", "찾기", "검색", "사람찾", "업체찾", "명단"],
+      a: "「대표님」 탭에서 업종 · 지역으로 찾아보실 수 있어요. 마음에 드는 대표님은 저장해 두고 협업을 제안해 보세요.",
+      acts: [{ label: "대표님 찾기", tab: "people", main: true }] },
+    { id: "propose", q: "협업 제안은 어떻게 해요?", keys: ["협업", "제휴", "제안", "글쓰기", "글써", "공동마케팅", "탐방"],
+      a: "「협업」 탭에서 <b>제안 쓰기</b>를 누르고 함께하고 싶은 내용을 적으면 돼요. 예를 들어 「단체 손님을 서로 소개해요」, 「연말 공동 행사 같이 해요」처럼요.",
+      acts: [{ label: "협업 탭 보기", tab: "board", main: true }] },
+    { id: "seminar", q: "다음 세미나는 언제예요?", keys: ["세미나", "행사", "일정", "언제", "참석", "신청", "초대"], dynamic: "seminar" },
+    { id: "build", q: "홈페이지는 어떻게 만들어요?", keys: ["홈페이지", "만들", "샘플", "템플릿", "다운", "제작", "사이트"],
+      a: "워크밸리 홈페이지에서 <b>업종별 샘플 15개</b>를 무료로 쓰실 수 있어요.\n\n내 업종 샘플에서 「내 정보로 만들기」를 누르고 가게 이름 · 연락처만 고치면 내 홈페이지 파일(.html)로 바로 받을 수 있어요.",
+      acts: [{ label: "내 업종 고르기", ask: "samples", main: true }, { label: "샘플 전체 보기", href: SITE + "#samples", self: true }] },
+    { id: "samples", q: "어떤 업종 샘플이 있어요?", keys: ["업종", "종류", "어떤홈페이지"], dynamic: "samples" },
+    { id: "free", q: "무료예요?", keys: ["무료", "비용", "돈", "가격", "유료", "얼마", "공짜", "결제"],
+      a: "앱과 업종별 홈페이지 샘플, 「내 정보로 만들기」는 무료로 쓰실 수 있어요.\n\n세미나 참가 관련 내용은 초대장이나 단톡방에서 확인해 주세요.",
+      acts: [{ label: "홈페이지 만들기", ask: "build" }, { label: "다음 세미나", ask: "seminar" }] },
+    { id: "install", q: "홈 화면에 앱을 추가하려면?", keys: ["설치", "홈화면", "바로가기", "앱추가", "다운로드앱"],
+      a: "「내 정보」 탭의 <b>홈 화면에 앱 추가하기</b>를 누르면 안내가 나와요. 추가해 두면 앱처럼 바로 열 수 있어요.",
+      acts: [{ label: "추가하러 가기", click: "#installBtn", tab: "me", main: true }] },
+    { id: "join", q: "단톡방에 들어가고 싶어요", keys: ["단톡", "오픈채팅", "카톡", "카카오", "입장", "채팅방"],
+      a: "카카오톡 오픈채팅으로 들어오시면 돼요. 새로 오신 대표님도 편하게 업장 소개를 남겨 주세요.",
+      acts: [{ label: "단톡방 입장하기", href: JOIN_URL, main: true }] },
+    { id: "human", q: "운영진에게 직접 물어보고 싶어요", keys: ["상담", "사람", "운영진", "문의", "연락", "전화", "직접", "방장"],
+      a: "운영진에게는 카카오톡 단톡방에서 바로 물어보실 수 있어요.",
+      acts: [{ label: "단톡방 입장하기", href: JOIN_URL, main: true }] }
+  ];
+  const GREETING = "안녕하세요, 워크밸리 도우미예요.\n무엇이 궁금하세요? 아래 버튼을 누르거나 직접 적어 주세요.";
+  const START_ASKS = ["app", "seminar", "build", "signup"];
+  const FALLBACK = "아직 그 질문에는 답을 준비하지 못했어요. 아래에서 골라 보시거나, 운영진에게 직접 물어봐 주세요.";
+  /* 업종별 샘플 (홈페이지의 업종 목록과 같은 순서) */
+  const SECTORS = [
+    ["insure", "보험 · 재무설계", ["보험", "설계사", "재무"]], ["fnb", "요식업 · F&B", ["식당", "음식", "카페", "요식", "밥집", "맛집", "레스토랑", "술집", "빵집"]],
+    ["wine", "주류 · 와인 보틀숍", ["와인", "주류", "보틀"]], ["agri", "농수산 · 산지직송", ["농업", "농가", "농산물", "과일", "산지", "직거래", "농장", "수산"]],
+    ["salon", "뷰티 · 헤어 · 에스테틱", ["미용", "헤어", "네일", "뷰티", "살롱"]], ["edu", "교육 · 공부방 · 학원", ["학원", "교육", "과외", "공부방"]],
+    ["apparel", "패션 · 쇼룸", ["옷", "패션", "의류", "쇼룸", "편집숍"]], ["mfg", "제조 · 정밀가공", ["제조", "공장", "부품", "가공", "공방"]],
+    ["facility", "설비 · 엔지니어링", ["설비", "냉난방", "배관", "보일러", "에어컨"]], ["stay", "숙박 · 스테이", ["숙박", "펜션", "민박", "스테이", "호텔", "게스트하우스", "한옥"]],
+    ["leisure", "레저 · 아웃도어", ["레저", "캠핑", "카약", "체험", "글램핑", "서핑", "아웃도어"]], ["arch", "건축 · 공간설계", ["건축", "건축사", "설계사무소"]],
+    ["const", "건설 · 책임시공", ["건설", "시공", "인테리어", "리모델링", "공사"]], ["consult", "경영컨설팅 · 자문", ["컨설팅", "경영", "자문"]],
+    ["aimkt", "AX · ERP · AI 마케팅", ["마케팅", "광고", "erp"]]
+  ];
+
+  /* ------------------------------------------------------------------------ */
+  const app = document.getElementById("app") || document.body;
+  ["wvTip", "wvBg", "wvPanel"].forEach(id => app.appendChild(document.getElementById(id)));
+  const log = document.getElementById("wvLog"), input = document.getElementById("wvInput"), tip = document.getElementById("wvTip");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const escH = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const rich = (s) => escH(s).replace(/&lt;b&gt;/g, "<b>").replace(/&lt;\/b&gt;/g, "</b>");
+  const byId = (id) => BOT_ANSWERS.find(x => x.id === id);
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  let started = false, busy = false;
+
+  /* 위쪽 머리말에 도우미 버튼을 넣습니다 (단톡방 버튼 왼쪽) */
+  const top = document.getElementById("top"), chatBtn = document.getElementById("chatBtn");
+  const botBtn = document.createElement("button");
+  botBtn.type = "button"; botBtn.className = "icon-btn"; botBtn.id = "botBtn"; botBtn.setAttribute("aria-label", "워크밸리 도우미 열기"); botBtn.setAttribute("aria-haspopup", "dialog");
+  botBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5M12 16.5h.01" stroke-width="2.2"/></svg>';
+  if (top) top.insertBefore(botBtn, chatBtn || null);
+  if (!store.get("wvSeen")) botBtn.classList.add("wv-dot");
+
+  function scrollDown() { requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; }); }
+  function addMsg(text, who) { const d = document.createElement("div"); d.className = "wv-msg " + who; d.innerHTML = who === "bot" ? rich(text) : escH(text); log.appendChild(d); scrollDown(); }
+  function addActs(acts) {
+    if (!acts || !acts.length) return;
+    const box = document.createElement("div"); box.className = "wv-acts";
+    acts.forEach(a => {
+      const cls = a.main ? ' class="main"' : "";
+      if (a.href) box.insertAdjacentHTML("beforeend", a.self ? `<a${cls} href="${escH(a.href)}">${escH(a.label)}</a>` : `<a${cls} href="${escH(a.href)}" target="_blank" rel="noopener noreferrer">${escH(a.label)} ↗</a>`);
+      else box.insertAdjacentHTML("beforeend", `<button type="button"${cls} data-ask="${escH(a.ask || "")}" data-tab="${escH(a.tab || "")}" data-click="${escH(a.click || "")}" data-sample="${a.sample != null ? escH(a.sample) : ""}">${escH(a.label)}</button>`);
+    });
+    log.appendChild(box); scrollDown();
+  }
+  function botSay(text, acts) {
+    if (reduce) { addMsg(text, "bot"); addActs(acts); return Promise.resolve(); }
+    busy = true;
+    const t = document.createElement("div"); t.className = "wv-typing"; t.innerHTML = "<i></i><i></i><i></i>"; log.appendChild(t); scrollDown();
+    return new Promise(res => setTimeout(() => { t.remove(); addMsg(text, "bot"); addActs(acts); busy = false; res(); }, Math.min(1100, 380 + text.length * 6)));
+  }
+
+  function seminarAnswer() {
+    const scr = document.querySelector('[data-screen="seminar"]');
+    if (!scr) return { a: "세미나 일정은 단톡방에서 안내하고 있어요.", acts: [{ label: "단톡방 입장하기", href: JOIN_URL, main: true }] };
+    const title = (scr.querySelector(".seminar-card h3") || {}).textContent || "다음 세미나";
+    const dd = (document.getElementById("semDday") || {}).textContent || "";
+    const rows = [...scr.querySelectorAll(".info-list > div")].map(d => `<b>${(d.querySelector("dt") || {}).textContent || ""}</b> ${(d.querySelector("dd") || {}).textContent || ""}`);
+    const link = scr.querySelector(".seminar-card a[href^='http']");
+    const acts = []; if (link) acts.push({ label: "참석 신청하기", href: link.href, main: true });
+    acts.push({ label: "세미나 탭 보기", tab: "seminar" });
+    return { a: `${title}${dd ? ` (${dd})` : ""}\n\n${rows.join("\n")}\n\n세미나는 분기마다 강릉 · 서울 · 원주를 돌아가며 열려요.`, acts };
+  }
+  function samplesAnswer() {
+    return { a: `지금 <b>${SECTORS.length}개 업종</b> 샘플이 있어요. 내 업종을 눌러 보세요.`, acts: SECTORS.map((s, i) => ({ label: s[1].split(" · ")[0], sample: String(i) })) };
+  }
+  function sectorAnswer(i) {
+    const s = SECTORS[i];
+    return { a: `<b>${s[1]}</b> 샘플이 있어요.\n「내 정보로 만들기」를 누르면 워크밸리 홈페이지에서 만들기 창이 바로 열려요.`,
+      acts: [{ label: "내 정보로 만들기", href: `${SITE}#build-${s[0]}`, self: true, main: true }, { label: "다른 업종 보기", ask: "samples" }] };
+  }
+  function answerOf(item) {
+    if (item.dynamic === "seminar") return seminarAnswer();
+    if (item.dynamic === "samples") return samplesAnswer();
+    return { a: item.a, acts: item.acts };
+  }
+  function match(text) {
+    const n = text.toLowerCase().replace(/\s+/g, "");
+    if (!n) return null;
+    if (!/공동마케팅/.test(n)) { const si = SECTORS.findIndex(s => s[2].some(k => n.includes(k))); if (si >= 0) return { sector: si }; }
+    let best = null, score = 0;
+    BOT_ANSWERS.forEach(item => { const sc = item.keys.reduce((acc, k) => acc + (n.includes(k.toLowerCase().replace(/\s+/g, "")) ? k.length : 0), 0); if (sc > score) { score = sc; best = item; } });
+    return best ? { item: best } : null;
+  }
+  async function handleUser(text) {
+    if (busy) return;
+    const clean = String(text || "").trim().slice(0, 200); if (!clean) return;
+    addMsg(clean, "me");
+    const m = match(clean);
+    if (m && m.sector != null) { const r = sectorAnswer(m.sector); await botSay(r.a, r.acts); return; }
+    if (m && m.item) { const r = answerOf(m.item); await botSay(r.a, r.acts); return; }
+    await botSay(FALLBACK, [...START_ASKS.map(id => ({ label: byId(id).q, ask: id })), { label: "운영진에게 물어보기", href: JOIN_URL }]);
+  }
+  async function ask(id) { if (busy) return; const item = byId(id); if (!item) return; addMsg(item.q, "me"); const r = answerOf(item); await botSay(r.a, r.acts); }
+  function start() { log.innerHTML = ""; started = true; botSay(GREETING, START_ASKS.map(id => ({ label: byId(id).q, ask: id }))); }
+
+  function openBot() {
+    app.classList.add("wv-open"); tip.classList.remove("show"); botBtn.classList.remove("wv-dot"); store.set("wvSeen", "1");
+    if (!started) start();
+  }
+  function closeBot() { app.classList.remove("wv-open"); }
+  botBtn.addEventListener("click", openBot);
+  document.getElementById("wvClose").addEventListener("click", () => { closeBot(); botBtn.focus(); });
+  document.getElementById("wvBg").addEventListener("click", closeBot);
+  document.getElementById("wvReset").addEventListener("click", () => { if (!busy) start(); });
+  tip.addEventListener("click", openBot);
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && app.classList.contains("wv-open")) { closeBot(); botBtn.focus(); } });
+  const send = document.getElementById("wvSend");
+  input.addEventListener("input", () => { send.disabled = !input.value.trim(); });
+  document.getElementById("wvForm").addEventListener("submit", (e) => { e.preventDefault(); const v = input.value; input.value = ""; send.disabled = true; input.blur(); handleUser(v); });
+
+  log.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.ask) { ask(b.dataset.ask); return; }
+    if (b.dataset.sample) { const i = +b.dataset.sample; addMsg(SECTORS[i][1], "me"); const r = sectorAnswer(i); botSay(r.a, r.acts); return; }
+    if (b.dataset.tab || b.dataset.click) {
+      closeBot();
+      if (b.dataset.tab) { const t = document.querySelector(`.tabbar [data-tab="${b.dataset.tab}"]`); if (t) t.click(); }
+      if (b.dataset.click) setTimeout(() => { const el = document.querySelector(b.dataset.click); if (el && el.offsetParent !== null) el.click(); }, 450);
+    }
+  });
+
+  /* 처음 오신 분께 한 번만 말풍선으로 알려 드려요 */
+  if (!store.get("wvSeen")) setTimeout(() => { if (!app.classList.contains("wv-open")) { tip.classList.add("show"); setTimeout(() => tip.classList.remove("show"), 7000); } }, 3500);
+})();
+</script>
+
 </body>
 </html>
