@@ -396,8 +396,8 @@
         <h3>2027년 1월 14일 (목) 오후 6:30</h3>
         <p>여의도 충무빌딩 1층 · 선착순 30명</p>
         <div class="row">
-          <button type="button" class="s-glass" id="homeGoing">참석 예정</button>
-          <button type="button" class="s-white" data-tab-go="seminar">자세히 보기</button>
+          <a class="s-white" id="homeGoing" href="https://kaleidoscopic-shortbread-10b3cb.netlify.app" target="_blank" rel="noopener noreferrer">초대장에서 참석 신청</a>
+          <button type="button" class="s-glass" data-tab-go="seminar">자세히 보기</button>
         </div>
       </div>
 
@@ -457,8 +457,7 @@
         <h3>신년 상생 비즈니스 세미나</h3>
         <p id="semCountdown">개최까지 38일 남았어요</p>
         <div class="row">
-          <button type="button" class="s-glass" id="semGoing">참석 예정</button>
-          <a class="s-white" href="https://kaleidoscopic-shortbread-10b3cb.netlify.app" target="_blank" rel="noopener noreferrer">초대장 · 참석 신청</a>
+          <a class="s-white" id="semGoing" href="https://kaleidoscopic-shortbread-10b3cb.netlify.app" target="_blank" rel="noopener noreferrer" style="flex:1">초대장에서 참석 신청</a>
         </div>
       </div>
       <div class="card">
@@ -734,15 +733,8 @@
     if (ms > 0) { const d = Math.floor(ms / 86400000), h = Math.floor(ms % 86400000 / 3600000), m = Math.floor(ms % 3600000 / 60000); $("semCountdown").textContent = `개최까지 ${d}일 ${h}시간 ${m}분 남았어요`; }
     else $("semCountdown").textContent = "세미나가 끝났어요. 기록은 홈페이지에서 볼 수 있어요.";
   }
-  function renderGoing() {
-    ["homeGoing", "semGoing"].forEach(id => { const b = $(id); b.classList.toggle("on", S.going); b.textContent = S.going ? "✓ 참석 예정" : "참석 예정"; b.setAttribute("aria-pressed", S.going ? "true" : "false"); });
-    $("cntGoing").textContent = S.going ? "참석" : "-";
-  }
-  ["homeGoing", "semGoing"].forEach(id => $(id).addEventListener("click", (e) => {
-    e.stopPropagation();
-    S.going = !S.going; save(); renderGoing();
-    toast(S.going ? "참석 예정으로 표시했어요. 신청은 초대장에서 해 주세요" : "참석 예정 표시를 지웠어요");
-  }));
+  function renderGoing() { const d = $("homeDday"); $("cntGoing").textContent = d && /^D/.test(d.textContent) ? d.textContent : "-"; }
+  ["homeGoing", "semGoing"].forEach(id => $(id).addEventListener("click", (e) => e.stopPropagation()));
   $("homeSeminar").addEventListener("click", (e) => { if (!e.target.closest("button")) goTab("seminar"); });
 
   /* ---------- 대표님 ---------- */
