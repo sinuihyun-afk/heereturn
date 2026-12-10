@@ -1557,6 +1557,65 @@
         <button type="submit" class="btn btn-ink" style="width:100%;">우리 업체 홈페이지 파일(.html) 내려받기</button>
       </form>
 
+      <form id="gfForm" hidden novalidate>
+        <fieldset class="fb-group">
+          <legend>1. 아카데미 기본 정보</legend>
+          <div class="fb-row">
+            <div class="field"><label for="gfName">아카데미 이름</label><input type="text" id="gfName" placeholder="예: 그린온 골프 아카데미" /></div>
+            <div class="field"><label for="gfCoord">영문 한 줄 표기 (선택)</label><input type="text" id="gfCoord" placeholder="예: LESSON · RANGE · FIELD" /></div>
+          </div>
+          <div class="field"><label for="gfTitle">대표 문구</label><input type="text" id="gfTitle" placeholder="예: 내 스윙을 데이터로 보는 동네 골프 아카데미" />
+            <p class="hint">손님이 맨 처음 보는 큰 제목입니다.</p></div>
+          <div class="field"><label for="gfDesc">아카데미 소개</label><textarea id="gfDesc" rows="3" placeholder="어떤 레슨을 하고, 가르칠 때 무엇을 가장 신경 쓰는지 두세 문장으로 적어 주세요."></textarea></div>
+          <div class="fb-row">
+            <div class="field"><label for="gfPhone">전화번호</label><input type="tel" id="gfPhone" placeholder="031-123-4567" /></div>
+            <div class="field"><label for="gfHours">상담 시간</label><input type="text" id="gfHours" placeholder="예: 매일 06:00 - 24:00" /></div>
+          </div>
+          <div class="field"><label for="gfAddress">주소</label><input type="text" id="gfAddress" placeholder="예: 경기도 고양시 일산동구 중앙로 1180 B1" /></div>
+        </fieldset>
+
+        <fieldset class="fb-group">
+          <legend>2. 안심 포인트 3가지 (선택)</legend>
+          <div class="fb-row">
+            <div class="field"><label for="gfPro">프로 레슨</label><input type="text" id="gfPro" placeholder="예: 프로 1:1 전담 레슨" /></div>
+            <div class="field"><label for="gfData">스윙 분석</label><input type="text" id="gfData" placeholder="예: 스윙 촬영 · 런치 모니터 분석" /></div>
+          </div>
+          <div class="field"><label for="gfBook">앱 예약</label><input type="text" id="gfBook" placeholder="예: 앱으로 타석 · 레슨 예약 변경" /></div>
+        </fieldset>
+
+        <fieldset class="fb-group">
+          <legend>3. 레슨과 이용권 가격</legend>
+          <p class="hint" style="margin:-4px 0 12px;">줄마다 「상품 이름 / 가격 / 설명」 순서로 적고 사이에 / 를 넣어 주세요. 하지 않는 분야는 칸을 비워 두세요.<br>
+            더 넣고 싶으면 뒤에 이어 적으세요. <b>시간 25 MIN</b>, <b>추천 처음 시작하는 분</b>, <b>포함 스윙 영상</b>, <b>가격안내 유효기간 3개월</b>, <b>표시 가장 많이 찾는</b>.</p>
+          <div class="field"><label for="gfLesson">레슨 · 클리닉</label>
+            <textarea id="gfLesson" rows="2" placeholder="1:1 프로 레슨 10회 / 550,000원 / 타석 이용 포함"></textarea></div>
+          <div class="field"><label for="gfRange">타석 · 스크린</label>
+            <textarea id="gfRange" rows="2" placeholder="타석 자유 이용 1개월 / 180,000원 / 하루 90분"></textarea></div>
+          <div class="field"><label for="gfField">필드 · 그룹</label>
+            <textarea id="gfField" rows="2" placeholder="필드 동반 레슨 9홀 / 350,000원 / 코스 공략법"></textarea></div>
+        </fieldset>
+
+        <details class="fb-more">
+          <summary>더 넣고 싶다면 (모두 선택 사항)</summary>
+          <div class="field"><label for="gfPrep">준비물</label><input type="text" id="gfPrep" placeholder="예: 편한 운동복, 실내 운동화" /></div>
+          <div class="field"><label for="gfFacility">시설</label><input type="text" id="gfFacility" placeholder="예: 실내 타석 24석, 스크린룸 4곳, 주차 무료" /></div>
+          <div class="field"><label for="gfBooking">예약 변경 안내 한 줄</label><input type="text" id="gfBooking" placeholder="예: 레슨 3시간 전까지 변경 · 취소 무료" /></div>
+          <div class="field"><label for="gfNote">레슨 · 가격 공통 안내 한 줄</label><input type="text" id="gfNote" placeholder="예: 모든 가격은 부가세 포함입니다." /></div>
+          <div class="field"><label for="gfGroups">신청서 실력 선택 (한 줄에 하나)</label><textarea id="gfGroups" rows="3" placeholder="완전 처음이에요&#10;100타 이상&#10;90타대"></textarea>
+            <p class="hint">비워 두면 기본 목록이 들어갑니다.</p></div>
+          <div class="field"><label for="gfPhoto">대표 사진 주소</label><input type="url" id="gfPhoto" placeholder="https:// 로 시작하는 사진 주소 (비워 두면 예시 사진)" /></div>
+          <div class="field"><label for="gfBiz">하단 사업자 정보</label><input type="text" id="gfBiz" placeholder="예: 아카데미 이름 | 대표 홍길동 | 사업자등록번호 000-00-00000 | 사업자등록번호 000-00-00000" /></div>
+        </details>
+        <details class="fb-more" id="gfTextsBox">
+          <summary>숫자 · 연습 공간 · 레슨 순서 · 단체 레슨 · 이용 규정 · 질문 고치기</summary>
+          <p class="hint" style="margin:-4px 0 14px;">샘플 내용이 미리 들어 있어요. 제목 칸을 비우면 그 카드가 빠지고, 한 구역을 통째로 비우면 그 구역이 숨겨집니다. 사진은 아래 「사진 바꾸기」에서 바꿔 주세요.</p>
+          <div id="gfTexts"></div>
+        </details>
+
+        <div class="fb-error" id="gfError" role="alert"></div>
+        <button type="submit" class="btn btn-ink" style="width:100%;">우리 아카데미 홈페이지 파일(.html) 내려받기</button>
+      </form>
+
       <form id="stForm" hidden novalidate>
         <fieldset class="fb-group">
           <legend>1. 숙소 기본 정보</legend>
@@ -2091,6 +2150,9 @@
     { group: "lifestyle", sector: "웨딩 · 스튜디오 · 드레스", title: "웨딩 촬영 · 드레스 · 플래너 · 스몰웨딩",
       desc: "넓어지는 첫 화면 사진, 옆으로 흐르는 촬영 · 드레스 · 플래닝 장면, 포함 내용과 추가 옵션 가격이 보이는 상품표, 상담부터 본식 당일까지 준비 순서와 계약 · 취소 규정, 예식일을 받는 상담 신청서를 담았습니다.",
       colors: ["#FFFFFF", "#9C6B5E", "#2D2224"], file: "Wedding.html", kind: "wedding" },
+    { group: "lifestyle", sector: "골프 · 레슨 · 연습장", title: "골프 아카데미 · 실내 연습장 · 스크린 · 필드 레슨",
+      desc: "넓어지는 첫 화면 사진, 옆으로 흐르는 레슨 · 타석 · 필드 장면, 레슨 시간과 포함 내용이 보이는 레슨 · 이용권 가격표, 레벨 테스트부터 필드까지 레슨 순서와 레슨권 환불 규정, 레벨 테스트 신청서를 담았습니다.",
+      colors: ["#FFFFFF", "#1D6B45", "#10291D"], file: "Golf.html", kind: "golf" },
     { group: "lifestyle", sector: "교육 · 공부방 · 학원", title: "공부방 · 보습학원 · 영어 · 독서 교습소",
       desc: "학년·과목·수준으로 고르는 수업 찾기, 수업별 시간·수강료 카드, 무료 체험·레벨 진단 상담 신청을 담았습니다.",
       colors: ["#FFF5E8", "#F2661B", "#7A3CE6"], file: "Education.html", kind: "edu" },
@@ -2150,6 +2212,7 @@
     "Interior.html": U("photo-1618221195710-dd6b41faaea6"),            /* 밝은 톤으로 고친 거실 */
     "RealEstate.html": U("photo-1612637968894-660373e23b03"),          /* 나무가 있는 아파트 단지 */
     "Wedding.html": U("photo-1781269119690-8fa19aafe13d"),             /* 드레스가 걸린 웨딩 부티크 */
+    "Golf.html": U("photo-1670254626993-aa642e1d1736"),                /* 연습장 타석에서 스윙하는 골퍼 */
     "Education.html": U("flagged/photo-1551887373-6edba6dacbb1"),      /* 책 읽는 아이 */
     "Apparel.html": U("photo-1441984904996-e0b6ba687e04"),             /* 옷이 걸린 편집숍 */
     "Manufacturing.html": U("photo-1787039467622-ddec5c24320c"),       /* CNC 가공 공장 */
@@ -2243,6 +2306,7 @@
     else if (t.kind === "interior") openIrBuilder(t.sector);
     else if (t.kind === "realty") openReBuilder(t.sector);
     else if (t.kind === "wedding") openWdBuilder(t.sector);
+    else if (t.kind === "golf") openGfBuilder(t.sector);
     else if (t.kind === "agri") openAgBuilder(t.sector);
     else if (t.kind === "edu") openEdBuilder(t.sector);
     else if (t.kind === "wine") openWnBuilder(t.sector);
@@ -2282,6 +2346,7 @@
   const irForm = document.getElementById("irForm");
   const reForm = document.getElementById("reForm");
   const wdForm = document.getElementById("wdForm");
+  const gfForm = document.getElementById("gfForm");
   const stForm = document.getElementById("stForm");
   const fcForm = document.getElementById("fcForm");
   const mfForm = document.getElementById("mfForm");
@@ -2292,6 +2357,15 @@
   const wnForm = document.getElementById("wnForm");
   const isForm = document.getElementById("isForm");
   function showForm(kind) {
+    gfForm.hidden = kind !== "golf";
+    if (kind === "golf") {
+      modal.querySelectorAll("form").forEach(f => { if (f !== gfForm) f.hidden = true; });
+      document.getElementById("modalBox").classList.add("wide");
+      document.getElementById("modalTitle").textContent = "우리 아카데미 홈페이지 만들기";
+      document.getElementById("modalIntro").textContent = "샘플과 똑같은 디자인에 우리 아카데미 정보가 들어간 홈페이지 파일(.html)이 바로 내려받아집니다. 선택이라고 적힌 칸은 비워도 됩니다.";
+      document.getElementById("modalNote").textContent = "내려받은 파일을 더블클릭하면 바로 열립니다. 메모장이나 VS Code로 열어 파일 아래쪽 GOLF_CONFIG 부분에서 글자, 가격, 레슨을 언제든 고칠 수 있어요.";
+      return;
+    }
     wdForm.hidden = kind !== "wedding";
     if (kind === "wedding") {
       modal.querySelectorAll("form").forEach(f => { if (f !== wdForm) f.hidden = true; });
@@ -2837,7 +2911,7 @@
      ========================================================================== */
   const PHOTO_TPL = { fbForm: () => fnbTemplate(), mkForm: () => mkTemplate(), csForm: () => csTemplate(), ctForm: () => ctTemplate(),
     arForm: () => arTemplate(), lsForm: () => lsTemplate(), stForm: () => stTemplate(), fcForm: () => fcTemplate(), mfForm: () => mfTemplate(),
-    apForm: () => apTemplate(), hsForm: () => hsTemplate(), agForm: () => agTemplate(), edForm: () => edTemplate(), wnForm: () => wnTemplate(), isForm: () => isTemplate(), btForm: () => btTemplate(), ftForm: () => ftTemplate(), peForm: () => peTemplate(), irForm: () => irTemplate(), reForm: () => reTemplate(), wdForm: () => wdTemplate() };
+    apForm: () => apTemplate(), hsForm: () => hsTemplate(), agForm: () => agTemplate(), edForm: () => edTemplate(), wnForm: () => wnTemplate(), isForm: () => isTemplate(), btForm: () => btTemplate(), ftForm: () => ftTemplate(), peForm: () => peTemplate(), irForm: () => irTemplate(), reForm: () => reTemplate(), wdForm: () => wdTemplate(), gfForm: () => gfTemplate() };
   const PHOTO_ID_RE = /photo-\d+-[0-9a-f]+/g;
   const activeForm = () => modal.querySelector("form:not([hidden])");
 
@@ -4217,6 +4291,140 @@
 
 
   /* ==========================================================================
+     골프(레슨 · 타석 · 필드): 실제 샘플(Golf.html)을 그대로 쓰고
+     GOLF_CONFIG 설정값만 입력한 내용으로 바꿔서 내려받게 합니다.
+     ========================================================================== */
+  const gfTemplate = () => window.wvTplSrc("Golf.html");
+  const GF_PHOTOS = {
+    lesson: "https://images.unsplash.com/photo-1775326420892-a233ed95ec58?auto=format&fit=crop&w=900&q=80",
+    range: "https://images.unsplash.com/photo-1775144581077-ef2b00f156e7?auto=format&fit=crop&w=900&q=80",
+    field: "https://images.unsplash.com/photo-1773338404997-52592c012771?auto=format&fit=crop&w=900&q=80"
+  };
+  function gfBase() {
+    const t = gfTemplate(), a = t.indexOf("const GOLF_CONFIG = {"), z = t.indexOf("\n  };", a);
+    return new Function(t.slice(a, z + 5).replace("const GOLF_CONFIG =", "return"))();
+  }
+  const GF_KEYS = { "시간": "duration", "추천": "recommend", "포함": "includes", "가격안내": "priceSub", "표시": "badge" };
+  function gfParse(text, category) {
+    const base = (() => { try { return gfBase().programs || []; } catch (e) { return []; } })();
+    return text.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
+      const [title, price = "", ...rest] = line.split(/\s\/\s|(?<=\S)\/(?=\S)/).map(s => s.trim());
+      /* 샘플에 있던 레슨이면 사진 · 시간 · 포함 내용을 이어받습니다 */
+      const old = base.find(c => c.title === title && c.category === category) || {};
+      const c = { category, badge: old.badge || "", title, duration: old.duration || "", desc: "", recommend: old.recommend || "", includes: old.includes || "",
+        price: /^[0-9,]+$/.test(price) ? Number(price.replace(/,/g, "")).toLocaleString("ko-KR") + "원" : price, priceSub: old.priceSub || "", imageUrl: old.imageUrl || GF_PHOTOS[category] };
+      const notes = [];
+      rest.forEach(seg => { const m = seg.match(/^(시간|추천|포함|가격안내|표시)\s*[:：]?\s*(.*)$/); if (m) c[GF_KEYS[m[1]]] = m[2]; else if (seg) notes.push(seg); });
+      c.desc = notes.join(" / ") || (old.title ? old.desc : "");
+      return c;
+    }).filter(c => c.title);
+  }
+  function gfLine(c) {
+    return [c.title, c.price, c.desc, c.duration ? "시간 " + c.duration : "", c.recommend ? "추천 " + c.recommend : "", c.includes ? "포함 " + c.includes : "",
+      c.priceSub ? "가격안내 " + c.priceSub : "", c.badge ? "표시 " + c.badge : ""].filter(Boolean).join(" / ");
+  }
+  function gfTextSpec(b) {
+    const S = [["@첫 화면"], ["statusMessage", "제목 위 오늘 안내", "t", "비우면 숨겨집니다."], ["heroCaptionLeft", "사진 위 큰 글씨", "t"], ["heroCaptionRight", "사진 위 작은 글씨", "t"], ["marqueeWords", "흐르는 큰 글자 (한 줄에 하나)", "lines"]];
+    S.push(["@숫자로 보는 아카데미"]);
+    (b.stats || []).forEach((x, i) => S.push([`stats.${i}.0`, `숫자 ${i + 1}`, "t", i === 0 ? "숫자를 비우면 그 칸이 빠집니다." : ""], [`stats.${i}.1`, `숫자 ${i + 1} · 단위`, "t"], [`stats.${i}.2`, `숫자 ${i + 1} · 설명`, "t"]));
+    S.push(["@연습 공간 (가로로 흐르는 장면)"], ["fieldsTitle", "구역 제목", "t"]);
+    Object.keys(b.categoryBanners || {}).forEach(c => { const n = { lesson: "레슨", range: "타석", field: "필드" }[c] || c;
+      S.push([`categoryBanners.${c}.word`, `${n} · 큰 영문 글자`, "t"]);
+      ((b.categoryBanners[c] || {}).gallery || []).forEach((g, i) => S.push([`categoryBanners.${c}.gallery.${i}.label`, `${n} · 사진 ${i + 1} 설명`, "t"])); });
+    S.push(["@레슨 · 가격 구역"], ["programTitle", "구역 제목", "t"]);
+    S.push(["@레슨 순서 (스크롤 장면)"], ["stepsTitle", "구역 제목", "t"]);
+    (b.lessonSteps || []).forEach((x, i) => S.push([`lessonSteps.${i}.title`, `단계 ${i + 1} · 제목`, "t", i === 0 ? "제목을 비우면 그 단계가 빠집니다." : ""], [`lessonSteps.${i}.desc`, `단계 ${i + 1} · 설명`, "a"]));
+    S.push(["@단체 레슨"], ["groupTitle", "제목 (| 뒤는 다음 줄 · 비우면 구역이 숨겨집니다)", "t"], ["groupText", "설명", "a"], ["groupPoints", "체크 항목 (한 줄에 하나)", "lines"]);
+    S.push(["@레슨권 · 예약 규정"], ["policyRules", "규정 (줄마다 「상황 / 처리」)", "pairs"], ["rulesNote", "아래 안내", "a"]);
+    S.push(["@자주 묻는 질문"]);
+    (b.faqs || []).forEach((x, i) => S.push([`faqs.${i}.q`, `질문 ${i + 1}`, "t", i === 0 ? "질문을 비우면 그 항목이 빠집니다." : ""], [`faqs.${i}.a`, `답변 ${i + 1}`, "a"]));
+    S.push(["@그 밖의 문구"], ["visitNote", "오시는 길 위 문구", "a"]);
+    return S;
+  }
+  function fillGfForm() {
+    if (gfForm.dataset.filled) return;
+    const b = gfBase(), set = (id, v) => { const el = document.getElementById(id); if (el && v != null && !el.value) el.value = v; };
+    set("gfName", b.brandKo); set("gfCoord", b.brandCoord); set("gfTitle", b.heroTitle); set("gfDesc", b.heroDesc); set("gfPhone", b.phone); set("gfHours", b.hours); set("gfAddress", b.address);
+    set("gfPro", b.specPro); set("gfData", b.specData); set("gfBook", b.specBook);
+    set("gfPrep", b.prep); set("gfFacility", b.facility); set("gfBooking", b.booking); set("gfNote", b.programNote); set("gfGroups", (b.groupOptions || []).join("\n")); set("gfBiz", b.footerText);
+    [["gfLesson", "lesson"], ["gfRange", "range"], ["gfField", "field"]].forEach(([id, c]) => { const el = document.getElementById(id); if (el && !el.value) { el.value = (b.programs || []).filter(x => x.category === c).map(gfLine).join("\n"); el.rows = Math.max(2, Math.min(6, el.value.split("\n").length + 1)); } });
+    renderTextEditor(document.getElementById("gfTexts"), gfTextSpec(b), b, "gfT");
+    gfForm.dataset.filled = "1";
+  }
+  function openGfBuilder(sector) {
+    showForm("golf");
+    document.getElementById("modalSectorLabel").textContent = `${sector} 샘플 기반 생성`;
+    document.getElementById("gfError").style.display = "none";
+    try { fillGfForm(); } catch (ex) { console.error(ex); }
+    modal.classList.add("open"); modal.scrollTop = 0;
+    document.getElementById("gfName").focus();
+  }
+
+  gfForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const err = document.getElementById("gfError");
+    const fail = (msg, id) => { err.textContent = msg; err.style.display = "block"; document.getElementById(id).focus(); };
+
+    const name = fbVal("gfName"), title = fbVal("gfTitle"), desc = fbVal("gfDesc"), phone = fbVal("gfPhone"), address = fbVal("gfAddress");
+    if (!name) return fail("아카데미 이름을 입력해 주세요.", "gfName");
+    if (!title) return fail("대표 문구를 입력해 주세요.", "gfTitle");
+    if (!desc) return fail("아카데미 소개를 입력해 주세요.", "gfDesc");
+    if (!phone) return fail("전화번호를 입력해 주세요.", "gfPhone");
+    if (!address) return fail("주소를 입력해 주세요.", "gfAddress");
+
+    const programs = [...gfParse(fbVal("gfLesson"), "lesson"), ...gfParse(fbVal("gfRange"), "range"), ...gfParse(fbVal("gfField"), "field")];
+    if (!programs.length) return fail("레슨을 한 줄 이상 입력해 주세요. 예: 1:1 프로 레슨 10회 / 550,000원 / 설명", "gfLesson");
+    if (programs.some(c => !c.price)) return fail("가격이 빠진 레슨이 있어요. 「이름 / 가격 / 설명」 순서로 적어 주세요.", "gfLesson");
+
+    const photo = fbVal("gfPhoto");
+    if (photo && !/^https?:\/\//i.test(photo)) return fail("사진 주소는 https:// 로 시작해야 합니다.", "gfPhoto");
+
+    const groups = fbVal("gfGroups").split("\n").map(s => s.trim()).filter(Boolean);
+    const base = gfBase();
+    const config = Object.assign(base, {
+      brandKo: name,
+      brandCoord: fbVal("gfCoord"),
+      isOpenToday: true,
+      heroTitle: title,
+      heroDesc: desc,
+      specPro: fbVal("gfPro"),
+      specData: fbVal("gfData"),
+      specBook: fbVal("gfBook"),
+      heroImageUrl: photo || base.heroImageUrl,
+      programNote: fbVal("gfNote"),
+      hours: fbVal("gfHours"),
+      prep: fbVal("gfPrep"),
+      facility: fbVal("gfFacility"),
+      booking: fbVal("gfBooking"),
+      phone,
+      address,
+      naverPlaceUrl: "https://map.naver.com/p/search/" + encodeURIComponent(address),
+      kakaoMapUrl: "https://map.kakao.com/?q=" + encodeURIComponent(address),
+      footerText: fbVal("gfBiz") || name,
+      groupOptions: groups.length ? groups : ["처음이에요", "100타 이상", "90타대", "단체 레슨"],
+      programs
+    });
+    if (photo) config.heroImages = [photo];
+    applyTextEditor(document.getElementById("gfTexts"), config);
+
+    const json = JSON.stringify(config, null, 2)
+      .replace(/</g, "\\u003c")
+      .replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029")
+      .split("\n").map(l => "  " + l).join("\n").trimStart();
+
+    let html = gfTemplate();
+    const start = html.indexOf("const GOLF_CONFIG = {");
+    const end = html.indexOf("\n  };", start);
+    if (start < 0 || end < 0) return fail("샘플 양식을 읽지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.", "gfName");
+    html = html.slice(0, start) + "const GOLF_CONFIG = " + json + ";" + html.slice(end + 5);
+    html = html.replace(/<title>[^<]*<\/title>/, "<title>" + esc(name) + "</title>");
+
+    downloadHtml(html, name);
+    closeModal();
+  });
+
+
+  /* ==========================================================================
      숙박: 실제 샘플(Accommodation.html)을 그대로 쓰고
      STAY_CONFIG 설정값만 입력한 내용으로 바꿔서 내려받게 합니다.
      ========================================================================== */
@@ -5570,6 +5778,7 @@
   /* 업종 이름으로 물으면 그 업종 샘플을 바로 알려 줍니다 */
   const SECTOR_KEYS = {
     pet: ["반려", "애견", "강아지", "고양이", "펫", "애완", "펫호텔", "유치원"], /* "강아지 미용실"이 헤어 살롱보다 먼저 잡히도록 맨 앞에 둡니다 */
+    golf: ["골프", "스크린골프", "연습장", "타석", "필드", "라운드"],
     wedding: ["웨딩", "결혼", "드레스", "스드메", "본식", "스냅", "예식", "턱시도"],
     realty: ["부동산", "공인중개", "중개사", "중개업", "매물", "전세", "월세", "분양"],
     interior: ["인테리어", "리모델링", "도배", "욕실", "주방", "싱크대", "타일", "집수리"], /* "인테리어 공사"가 건설보다 먼저 잡히도록 */
