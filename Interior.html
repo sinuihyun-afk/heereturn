@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>온결 인테리어 — 아파트 리모델링 · 부분 시공 · 상가 인테리어</title>
+<meta name="theme-color" content="#FFFFFF" />
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+<style>
+  /* ==========================================================================
+     색상: 아래 값만 바꾸면 전체 분위기가 바뀝니다.
+     ========================================================================== */
+  :root {
+    --white: #FFFFFF;
+    --gray-50: #F9FAFB;
+    --gray-100: #F2F4F6;
+    --gray-200: #E5E8EB;
+    --gray-300: #D1D6DB;
+    --gray-500: #8B95A1;
+    --gray-600: #6B7684;
+    --gray-700: #4E5968;
+    --gray-800: #333D4B;
+    --ink: #191F28;
+    --accent: #7C5B3C;       /* 포인트 (월넛 브라운) */
+    --accent-soft: #F4EEE7;
+    --forest: #2B2520;       /* 어두운 구역 (짙은 목재색) */
+    --line: rgba(0, 29, 58, 0.09);
+
+    --font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --max: 1180px;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; background: var(--white); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  body { line-height: 1.6; letter-spacing: -0.02em; word-break: keep-all; overflow-x: hidden; }
+  body.lock { overflow: hidden; }
+  main { overflow-x: clip; }
+  a { color: inherit; }
+  button, input, select { font-family: var(--font); letter-spacing: -0.02em; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .rv { opacity: 0; transform: translateY(48px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0s); }
+  .rv.in { opacity: 1; transform: none; }
+
+  /* ---------- 상단 ---------- */
+  .progress { position: fixed; left: 0; top: 0; z-index: 70; height: 3px; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(var(--pg, 0)); pointer-events: none; }
+  .nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.9); backdrop-filter: saturate(1.8) blur(16px); -webkit-backdrop-filter: saturate(1.8) blur(16px); transition: box-shadow .3s ease, transform .4s var(--ease); }
+  .nav.scrolled { box-shadow: 0 1px 0 var(--line); }
+  .nav.hide { transform: translateY(-100%); }
+  .nav-in { max-width: 1240px; margin: 0 auto; padding: 0 24px; height: 62px; display: flex; align-items: center; gap: 18px; }
+  .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; flex-shrink: 0; }
+  .brand svg { width: 30px; height: 30px; }
+  .brand b { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.04em; }
+  .brand small { font-size: 0.76rem; color: var(--gray-500); font-weight: 700; }
+  .menu { display: flex; gap: 2px; }
+  .menu a { padding: 8px 12px; border-radius: 10px; font-size: 0.94rem; font-weight: 600; color: var(--gray-700); text-decoration: none; white-space: nowrap; transition: background .2s ease, color .2s ease; }
+  .menu a:hover, .menu a.on { background: var(--gray-100); color: var(--ink); }
+  .nav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .status { display: flex; align-items: center; gap: 7px; font-size: 0.86rem; font-weight: 600; color: var(--gray-700); white-space: nowrap; }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: #15C47E; animation: ping 2s ease-out infinite; }
+  .status i.bad { background: #C9A27C; animation: none; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(21,196,126,0.5); } 70%, 100% { box-shadow: 0 0 0 7px rgba(21,196,126,0); } }
+  .nav-cta { background: var(--accent); color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 10px; font-weight: 700; font-size: 0.94rem; white-space: nowrap; transition: opacity .2s ease; }
+  .nav-cta:hover { opacity: .86; }
+
+  /* ---------- 공통 ---------- */
+  section { padding: 150px 0; }
+  .eyebrow { font-size: 1.04rem; font-weight: 700; color: var(--accent); margin-bottom: 14px; }
+  .title { font-size: clamp(2rem, 4.6vw, 3.3rem); font-weight: 750; line-height: 1.3; letter-spacing: -0.045em; text-wrap: balance; }
+  .desc { font-size: clamp(1.04rem, 1.6vw, 1.18rem); color: var(--gray-700); line-height: 1.7; margin-top: 18px; }
+  .head { text-align: center; margin-bottom: 56px; }
+  .head .desc { max-width: 34em; margin-left: auto; margin-right: auto; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 26px; border-radius: 16px; font-size: 1.02rem; font-weight: 700; text-decoration: none; border: none; cursor: pointer; transition: transform .2s var(--ease), background .2s ease, opacity .2s ease; }
+  .btn:active { transform: scale(0.96); }
+  .btn-main { background: var(--accent); color: #fff; }
+  .btn-main:hover { opacity: .88; }
+  .btn-gray { background: var(--gray-100); color: var(--gray-800); }
+  .btn-gray:hover { background: var(--gray-200); }
+  .btn-white { background: #fff; color: var(--ink); }
+  .gray-bg { background: var(--gray-50); }
+
+  /* ---------- 1. 첫 화면 ---------- */
+  .hero { padding: 80px 0 0; text-align: center; }
+  .hero-chip { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 0.94rem; padding: 7px 14px; border-radius: 999px; margin-bottom: 22px; }
+  .hero-chip i { width: 8px; height: 8px; border-radius: 50%; background: #15C47E; }
+  .hero-chip i.bad { background: #C9A27C; }
+  .hero h1 { font-size: clamp(2.3rem, 5.8vw, 4.3rem); font-weight: 800; line-height: 1.22; letter-spacing: -0.055em; max-width: 13em; margin: 0 auto; text-wrap: balance; }
+  .hero h1 .w { display: inline-block; opacity: 0; transform: translateY(0.6em) rotate(4deg); filter: blur(8px); transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease); transition-delay: calc(var(--i) * 70ms + 150ms); }
+  .hero.ready h1 .w { opacity: 1; transform: none; filter: none; }
+  .hero h1 .w.hl { color: var(--accent); }
+  .hero .desc { max-width: 32em; margin: 22px auto 0; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 32px; }
+  .fade { opacity: 0; transform: translateY(20px); transition: opacity 1s var(--ease) .8s, transform 1s var(--ease) .8s; }
+  .hero.ready .fade { opacity: 1; transform: none; }
+  .stage { position: relative; margin-top: 70px; height: 150vh; }
+  .stage-sticky { position: sticky; top: 62px; height: calc(100vh - 62px); height: calc(100svh - 62px); overflow: hidden; }
+  .photo { position: absolute; inset: 0; background: var(--gray-100); overflow: hidden; border-radius: var(--cr, 40px); transform: scale(var(--sc, 0.62)); will-change: transform; backface-visibility: hidden; }
+  .photo .ph { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; }
+  .photo .ph.on { opacity: 1; }
+  .photo .ph img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 7s linear; }
+  .photo .ph.on img { transform: scale(1); }
+  .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%); opacity: var(--po, 0); pointer-events: none; }
+  .photo-copy { position: absolute; left: 0; right: 0; bottom: 9%; z-index: 2; color: #fff; text-align: center; opacity: var(--po, 0); transform: translateY(calc((1 - var(--po, 0)) * 30px)); padding: 0 20px; }
+  .photo-copy b { display: block; font-size: clamp(1.6rem, 3.4vw, 2.6rem); font-weight: 800; letter-spacing: -0.045em; }
+  .photo-copy span { font-size: 1.04rem; opacity: 0.92; }
+  .dots { display: flex; gap: 6px; justify-content: center; margin-top: 16px; }
+  .dots i { width: 8px; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.5); transition: width .4s var(--ease), background .3s ease; }
+  .dots i.on { width: 24px; background: #fff; }
+  .chip { will-change: transform, opacity; position: absolute; background: #fff; border-radius: 22px; padding: 16px 20px; text-align: left; box-shadow: 0 24px 50px -24px rgba(0, 27, 55, 0.35); }
+  .chip > div { animation: bob 6s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-10px); } }
+  .chip small { display: block; font-size: 0.8rem; font-weight: 600; color: var(--gray-500); }
+  .chip b { display: block; font-size: 1.08rem; font-weight: 800; letter-spacing: -0.04em; margin-top: 2px; }
+  .chip .ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 10px; background: var(--accent-soft); }
+  .chip .ic svg { width: 22px; height: 22px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .chip.c1 { left: calc(50% - 510px); top: 16%; max-width: 240px; }
+  .chip.c2 { right: calc(50% - 500px); top: 40%; max-width: 230px; }
+  .chip.c3 { left: calc(50% - 460px); top: 66%; max-width: 240px; }
+
+  /* ---------- 흐르는 큰 글자 ---------- */
+  .marquee { padding: 90px 0 40px; overflow: hidden; }
+  .mq-row { display: flex; gap: 40px; white-space: nowrap; will-change: transform; transform: translate3d(var(--mx, 0px), 0, 0); }
+  .mq-row span { font-size: clamp(3.4rem, 9vw, 7.4rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1.1; }
+  .mq-row span.o { color: transparent; -webkit-text-stroke: 2px var(--ink); }
+  .mq-row span.a { color: var(--accent); }
+  .mq-row + .mq-row { margin-top: 6px; }
+
+  /* ---------- 숫자 ---------- */
+  .stats { padding: 80px 0 0; }
+  .stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .stat { background: var(--gray-50); border-radius: 26px; padding: 28px 24px; transition: transform .5s var(--ease); }
+  .stat:hover { transform: translateY(-6px); }
+  .stat b { display: block; font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .stat b em { font-style: normal; font-size: 0.5em; margin-left: 2px; color: var(--gray-600); }
+  .stat > span { display: block; font-size: 0.96rem; color: var(--gray-600); margin-top: 8px; font-weight: 600; }
+
+  /* ---------- 채워지는 문장 ---------- */
+  .manifesto { padding: 0; height: 220vh; }
+  .mf-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; place-items: center; }
+  .mf-text { max-width: 900px; padding: 0 24px; text-align: center; font-size: clamp(1.7rem, 4.2vw, 3rem); font-weight: 750; line-height: 1.45; letter-spacing: -0.045em; }
+  .mf-text .mw { color: var(--gray-300); transition: color .25s ease; }
+  .mf-text .mw.on { color: var(--ink); }
+  .mf-small { display: block; font-size: 1.05rem; font-weight: 700; color: var(--accent); margin-bottom: 24px; letter-spacing: -0.02em; }
+
+  .px { overflow: hidden; position: relative; background: var(--gray-100); }
+  .px img { position: absolute; left: 0; top: -9%; width: 100%; height: 118%; object-fit: cover; display: block; transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
+
+  /* ---------- 분야: 가로로 흐르는 장면 ---------- */
+  .hz { padding: 0; background: var(--forest); color: #fff; }
+  .hz-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+  .hz-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 28px; }
+  .hz-head .title { font-size: clamp(1.7rem, 3.4vw, 2.6rem); }
+  .hz-count { font-size: 1rem; font-weight: 700; color: rgba(255,255,255,0.6); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hz-track { display: flex; gap: 20px; padding: 0 max(24px, calc((100vw - var(--max)) / 2 + 24px)); will-change: transform; transform: translate3d(var(--hx, 0px), 0, 0); }
+  .panel { position: relative; flex: 0 0 min(980px, 84vw); height: min(62vh, 560px); height: min(62svh, 560px); border-radius: 32px; overflow: hidden; background: #0F2C20; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .panel-main { position: relative; overflow: hidden; }
+  .panel-main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(var(--ps, 1.12)); transition: transform .2s linear; }
+  .panel-main::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.6), rgba(0,0,0,0) 60%); }
+  .panel-word { position: absolute; z-index: 1; left: 30px; bottom: 26px; right: 30px; }
+  .panel-word b { display: block; font-size: clamp(2.8rem, 6vw, 5.2rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
+  .panel-word span { display: block; font-size: 1.04rem; font-weight: 600; opacity: .9; margin-top: 10px; }
+  .panel-side { padding: 22px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr auto; gap: 10px; }
+  .panel-side figure { position: relative; border-radius: 18px; overflow: hidden; background: #224A39; margin: 0; }
+  .panel-side img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+  .panel-side figure:hover img { transform: scale(1.08); }
+  .panel-side figcaption { position: absolute; left: 10px; right: 10px; bottom: 8px; z-index: 1; font-size: 0.84rem; font-weight: 700; text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
+  .panel-side .btn { grid-column: 1 / -1; padding: 14px; }
+  .hz-bar { max-width: var(--max); margin: 30px auto 0; padding: 0 24px; }
+  .hz-bar div { height: 3px; border-radius: 2px; background: rgba(255,255,255,0.18); overflow: hidden; }
+  .hz-bar i { display: block; height: 3px; background: #fff; transform-origin: left; transform: scaleX(var(--hp, 0)); }
+
+  /* ---------- 프로그램 ---------- */
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px; background: var(--gray-100); border-radius: 14px; width: fit-content; margin: 0 auto 30px; }
+  .seg button { padding: 9px 16px; border-radius: 11px; border: none; background: transparent; color: var(--gray-700); font-size: 0.94rem; font-weight: 700; cursor: pointer; transition: background .25s ease, color .25s ease, box-shadow .25s ease; }
+  .seg button.on { background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .course-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; perspective: 1200px; }
+  .course { background: #fff; border-radius: 28px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; animation: up .6s var(--ease) both; animation-delay: var(--d, 0s); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .4s var(--ease), box-shadow .5s var(--ease); }
+  .course:hover { box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -36px rgba(0,27,55,0.4); }
+  @keyframes up { from { opacity: 0; transform: translateY(24px); } }
+  .course .px { aspect-ratio: 4 / 3.2; }
+  .c-badge { position: absolute; z-index: 1; top: 14px; left: 14px; background: #fff; color: var(--accent); padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
+  .c-time { position: absolute; z-index: 1; bottom: 14px; right: 14px; background: rgba(25,31,40,0.82); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .c-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+  .c-title { font-size: 1.12rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1.4; }
+  .c-meta { font-size: 0.88rem; color: var(--gray-500); font-weight: 600; margin-top: 4px; }
+  .c-desc { font-size: 0.92rem; color: var(--gray-700); margin-top: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .c-foot { display: flex; align-items: end; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 18px; }
+  .c-price { font-size: 1.28rem; font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; line-height: 1.25; }
+  .c-price small { display: block; font-size: 0.8rem; font-weight: 600; color: var(--gray-500); letter-spacing: -0.02em; }
+  .c-btns { display: flex; gap: 6px; flex-shrink: 0; }
+  .c-btns button { padding: 10px 13px; border-radius: 12px; border: none; font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: background .2s ease, opacity .2s ease; }
+  .c-btns .more { background: var(--gray-100); color: var(--gray-800); }
+  .c-btns .more:hover { background: var(--gray-200); }
+  .c-btns .book { background: var(--accent); color: #fff; }
+  .c-btns .book:hover { opacity: .88; }
+
+  /* 프로그램 자세히 */
+  .sheet-bg { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,0.45); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+  .sheet-bg.open { opacity: 1; pointer-events: auto; }
+  .sheet { position: fixed; z-index: 91; left: 50%; bottom: 0; width: min(720px, 100%); max-height: 90vh; max-height: 90svh; overflow-y: auto; background: #fff; border-radius: 28px 28px 0 0; transform: translate(-50%, 100%); transition: transform .5s var(--ease); overscroll-behavior: contain; }
+  .sheet.open { transform: translate(-50%, 0); }
+  .sheet-img { aspect-ratio: 16 / 9; background: var(--gray-100); }
+  .sheet-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sheet-close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(255,255,255,0.95); cursor: pointer; display: grid; place-items: center; font-size: 1.1rem; font-weight: 700; }
+  .sheet-body { padding: 26px 28px calc(28px + env(safe-area-inset-bottom)); }
+  .sheet-body small { color: var(--accent); font-weight: 700; font-size: 0.9rem; }
+  .sheet-body h3 { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.045em; margin-top: 4px; }
+  .sheet-body > p { color: var(--gray-700); margin-top: 12px; }
+  .sheet-info { margin-top: 18px; display: grid; }
+  .sheet-info div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
+  .sheet-info dt { color: var(--gray-500); font-weight: 600; }
+  .sheet-info dd { font-weight: 600; }
+  .sheet .btn { width: 100%; margin-top: 22px; }
+
+  /* ---------- 안심 포인트 ---------- */
+  .ben-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .ben { border-radius: 30px; padding: 30px 28px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; color: var(--ink); overflow: hidden; position: relative; transition: transform .5s var(--ease); }
+  .ben:hover { transform: translateY(-8px) rotate(-1deg); }
+  .ben:nth-child(1) { background: #EADFD3; }
+  .ben:nth-child(2) { background: #F1E6D8; }
+  .ben:nth-child(3) { background: #D6ECF5; }
+  .ben svg { width: 84px; height: 84px; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: float 5s ease-in-out infinite; animation-delay: var(--fd, 0s); }
+  @keyframes float { 50% { transform: translateY(-12px) rotate(-6deg); } }
+  .ben b { display: block; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.045em; }
+  .ben span { display: block; font-size: 1rem; color: var(--gray-700); margin-top: 4px; font-weight: 600; }
+
+  /* ---------- 안전 순서 (스크롤 장면) ---------- */
+  .safe { padding: 0; height: var(--sh, 340vh); background: var(--ink); color: #fff; }
+  .safe-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; overflow: hidden; }
+  .safe-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 60px; align-items: center; width: 100%; }
+  .safe-photos { position: relative; aspect-ratio: 4 / 4.4; max-height: 74vh; border-radius: 32px; overflow: hidden; background: #222; }
+  .safe-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.1) rotate(1.5deg); transition: opacity 1s var(--ease), transform 1.6s var(--ease); }
+  .safe-photos img.on { opacity: 1; transform: none; }
+  .safe-num { position: absolute; left: 20px; top: 20px; z-index: 2; width: 64px; height: 64px; border-radius: 20px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 1.8rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .safe-steps { position: relative; height: 300px; }
+  .safe-step { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; opacity: 0; transform: translateY(40px); transition: opacity .6s var(--ease), transform .7s var(--ease); pointer-events: none; }
+  .safe-step.on { opacity: 1; transform: none; pointer-events: auto; }
+  .safe-step small { font-size: 1.05rem; font-weight: 700; color: #D9BFA3; }
+  .safe-step h3 { font-size: clamp(1.9rem, 3.8vw, 2.8rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1.25; margin-top: 8px; }
+  .safe-step p { font-size: 1.04rem; color: rgba(255,255,255,0.75); margin-top: 14px; max-width: 28em; }
+  .safe-dots { display: flex; gap: 6px; margin-top: 24px; }
+  .safe-dots i { width: 8px; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.3); transition: width .4s var(--ease), background .3s ease; }
+  .safe-dots i.on { width: 26px; background: #fff; }
+
+  /* ---------- 입주 일정 ---------- */
+  .group-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--accent-soft); border-radius: 36px; overflow: hidden; }
+  .group-card .px { min-height: 460px; }
+  .group-copy { padding: clamp(32px, 4vw, 56px); display: flex; flex-direction: column; justify-content: center; }
+  .group-copy h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1.3; }
+  .group-copy > p { color: var(--gray-700); margin-top: 14px; }
+  .group-copy ul { list-style: none; display: grid; gap: 10px; margin: 22px 0 26px; }
+  .group-copy li { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; color: var(--gray-800); }
+  .group-copy li svg { width: 22px; height: 22px; flex-shrink: 0; margin-top: 1px; fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .group-copy .btn { align-self: flex-start; }
+
+  /* ---------- 계약 · A/S 규정 ---------- */
+  .rules { max-width: 760px; margin: 0 auto; background: #fff; border-radius: 28px; padding: 10px 28px; box-shadow: inset 0 0 0 1px var(--line); }
+  .rules div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; padding: 18px 0; border-top: 1px solid var(--line); align-items: center; }
+  .rules div:first-child { border-top: none; }
+  .rules dt { font-weight: 600; color: var(--gray-800); }
+  .rules dd { font-weight: 800; text-align: right; }
+  .rules dd.zero { color: var(--gray-500); }
+  .rules-note { max-width: 760px; margin: 14px auto 0; font-size: 0.86rem; color: var(--gray-500); text-align: center; white-space: pre-line; }
+
+  /* ---------- 자주 묻는 질문 ---------- */
+  .faq { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
+  .faq details { background: var(--gray-50); border-radius: 22px; overflow: hidden; transition: background .3s ease; }
+  .faq details[open] { background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 20px 40px -30px rgba(0,27,55,0.4); }
+  .faq summary { list-style: none; cursor: pointer; padding: 22px 24px; display: flex; gap: 14px; align-items: center; font-size: 1.04rem; font-weight: 700; letter-spacing: -0.03em; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::before { content: "Q"; color: var(--accent); font-weight: 900; }
+  .faq summary span { flex: 1; }
+  .faq summary i { width: 28px; height: 28px; border-radius: 50%; background: var(--gray-100); display: grid; place-items: center; flex-shrink: 0; transition: transform .4s var(--ease), background .3s ease; }
+  .faq summary i::before { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--gray-700); border-bottom: 2px solid var(--gray-700); transform: translateY(-2px) rotate(45deg); }
+  .faq details[open] summary i { transform: rotate(180deg); background: var(--accent-soft); }
+  .faq .ans { padding: 0 24px 22px 48px; color: var(--gray-700); font-size: 0.97rem; white-space: pre-line; animation: up .5s var(--ease); }
+
+  /* ---------- 쇼룸 · 견적 상담 ---------- */
+  #visit { background: var(--gray-50); }
+  .visit-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 18px; align-items: start; }
+  .box { background: #fff; border-radius: 32px; padding: clamp(26px, 3.4vw, 40px); }
+  .box h3 { font-size: 1.42rem; font-weight: 800; letter-spacing: -0.045em; }
+  .box > p { font-size: 0.96rem; color: var(--gray-600); margin: 8px 0 22px; }
+  .info { display: grid; }
+  .info > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); font-size: 0.96rem; }
+  .info > div:first-child { border-top: none; }
+  .info dt { color: var(--gray-500); font-weight: 600; }
+  .info dd { font-weight: 600; color: var(--gray-800); }
+  .info dd a { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.1rem; }
+  .map-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+  .map-actions a { text-align: center; text-decoration: none; padding: 14px 10px; border-radius: 14px; background: var(--gray-100); font-weight: 700; font-size: 0.95rem; color: var(--gray-800); transition: background .2s ease; }
+  .map-actions a:hover { background: var(--gray-200); }
+  .form-group { margin-bottom: 14px; }
+  .form-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .box label { display: block; font-size: 0.88rem; font-weight: 700; color: var(--gray-800); margin-bottom: 6px; }
+  .box input[type=text], .box input[type=tel], .box select { width: 100%; min-width: 0; padding: 14px 15px; background: var(--gray-100); border: 1.5px solid transparent; border-radius: 14px; font-size: 1rem; color: var(--ink); -webkit-appearance: none; appearance: none; transition: border-color .2s ease, background .2s ease; }
+  .box select { background: var(--gray-100) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238B95A1' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 15px center; padding-right: 38px; }
+  .box input:focus, .box select:focus { outline: none; border-color: var(--accent); background-color: #fff; }
+  .agree { display: flex; gap: 10px; align-items: flex-start; font-size: 0.86rem; color: var(--gray-600); margin: 4px 0 16px; }
+  .agree input { width: 18px; height: 18px; accent-color: var(--accent); margin-top: 2px; flex-shrink: 0; }
+  .box .btn { width: 100%; }
+  .feedback { display: none; margin-top: 16px; padding: 16px 18px; border-radius: 16px; background: var(--accent-soft); font-size: 0.94rem; line-height: 1.65; animation: up .5s var(--ease); }
+  .feedback.error { background: #FDECEC; color: #B4232C; }
+  .flash { animation: flash 1.2s ease; }
+  @keyframes flash { 0%, 40% { border-color: var(--accent); background-color: #fff; box-shadow: 0 0 0 4px rgba(124,91,60,0.14); } }
+
+  footer { background: var(--gray-50); border-top: 1px solid var(--line); }
+  .foot { max-width: var(--max); margin: 0 auto; padding: 44px 24px 60px; font-size: 0.88rem; color: var(--gray-500); display: grid; gap: 6px; }
+  .foot b { color: var(--gray-800); font-size: 1rem; }
+
+  .mobile-dock { display: none; }
+
+  @media (max-width: 1000px) {
+    .menu { display: none; }
+    .chip.c1 { left: 3%; } .chip.c2 { right: 3%; } .chip.c3 { display: none; }
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .group-card, .visit-grid { grid-template-columns: minmax(0, 1fr); }
+    .group-card .px { min-height: 300px; }
+  }
+  @media (max-width: 860px) {
+    .panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+    .panel-side { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 74px auto; padding: 12px; gap: 8px; }
+    .panel-side figcaption { display: none; }
+    .ben-grid { grid-template-columns: minmax(0, 1fr); }
+    .ben { min-height: 0; flex-direction: row; align-items: center; gap: 20px; justify-content: flex-start; padding: 22px; }
+    .ben svg { width: 60px; height: 60px; flex-shrink: 0; }
+    .safe-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .safe-sticky { align-items: flex-start; padding-top: 76px; }
+    .safe-photos { aspect-ratio: 16 / 11; max-height: 40vh; max-height: 40svh; border-radius: 24px; }
+    .safe-num { width: 48px; height: 48px; border-radius: 14px; font-size: 1.3rem; }
+    .safe-steps { height: 240px; }
+    .safe-step h3 { font-size: 1.6rem; }
+    .safe-step p { font-size: 0.96rem; margin-top: 8px; }
+  }
+  @media (max-width: 720px) {
+    section { padding: 100px 0; }
+    .status, .brand small { display: none; }
+    .nav { background: rgba(255,255,255,0.97); backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .hero { padding-top: 56px; }
+    .stage { margin-top: 50px; height: 130vh; }
+    .chip { padding: 12px 14px; border-radius: 18px; }
+    .chip b { font-size: 0.95rem; }
+    .chip .ic { width: 30px; height: 30px; margin-bottom: 6px; }
+    .chip .ic svg { width: 18px; height: 18px; }
+    .chip.c1 { left: 12px; top: 10%; max-width: 180px; } .chip.c2 { right: 12px; top: 72%; max-width: 170px; }
+    .marquee { padding: 70px 0 20px; }
+    .mq-row span.o { -webkit-text-stroke-width: 1.5px; }
+    .stat-grid { gap: 10px; }
+    .stat { padding: 20px 18px; border-radius: 20px; }
+    .manifesto { height: 190vh; }
+    .hz-head { flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 18px; }
+    .panel { flex-basis: 86vw; border-radius: 24px; height: min(66vh, 560px); height: min(66svh, 560px); }
+    .panel-word { left: 20px; bottom: 18px; }
+    .seg { margin-left: 0; }
+    .course-grid { grid-template-columns: minmax(0, 1fr); }
+    .course { border-radius: 24px; transform: none !important; }
+    .group-card { border-radius: 26px; }
+    .rules { padding: 4px 18px; border-radius: 22px; }
+    .form-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .info > div { grid-template-columns: 80px minmax(0, 1fr); }
+    .sheet-body { padding: 22px 20px calc(24px + env(safe-area-inset-bottom)); }
+    footer { padding-bottom: 80px; }
+    .mobile-dock { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.97); border-top: 1px solid var(--line); }
+    .mobile-dock a { padding: 14px 10px; border-radius: 14px; text-align: center; font-weight: 700; text-decoration: none; font-size: 0.96rem; }
+    .mobile-dock a:first-child { background: var(--gray-100); color: var(--gray-800); }
+    .mobile-dock a:last-child { background: var(--accent); color: #fff; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+    .rv, .hero h1 .w, .fade { opacity: 1 !important; transform: none !important; filter: none !important; }
+    .stage { height: auto; } .stage-sticky { position: relative; top: 0; height: 70vh; }
+    .manifesto { height: auto; } .mf-sticky { position: static; height: auto; padding: 120px 0; }
+    .mf-text .mw { color: var(--ink); }
+    .hz { height: auto !important; } .hz-sticky { position: static; height: auto; padding: 100px 0; }
+    .hz-track { transform: none !important; overflow-x: auto; }
+    .safe { height: auto !important; } .safe-sticky { position: static; height: auto; padding: 100px 0; }
+    .safe-steps { height: auto; } .safe-step { position: static; opacity: 1; transform: none; margin-bottom: 40px; }
+    .mq-row { transform: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <nav class="nav" id="topNav" aria-label="주요 메뉴">
+    <div class="nav-in">
+      <a href="#" class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#8B6B4A"/><path d="M9 25V15.5L17 9l8 6.5V25z" fill="#fff"/><path d="M14.5 25v-5.5h5V25" fill="#8B6B4A"/></svg><b id="navBrandKo">온결 인테리어</b><small id="navBrandCoord">HOME · KITCHEN &amp; BATH · SPACE</small></a>
+      <div class="menu" id="menu">
+        <a href="#fields" id="navFields">시공 분야</a>
+        <a href="#courses">시공 상품</a>
+        <a href="#safety" id="navSafe">진행 순서</a>
+        <a href="#group" id="navGroup">입주 일정</a>
+        <a href="#rulesSec" id="navRules">계약 · A/S</a>
+        <a href="#visit">쇼룸 · 상담</a>
+      </div>
+      <div class="nav-right">
+        <span class="status"><i id="statusDot"></i><span id="statusText">상담 가능</span></span>
+        <a href="#reserve" class="nav-cta">무료 견적 상담</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 1. 첫 화면 -->
+    <section class="hero" id="hero">
+      <div class="wrap">
+        <span class="hero-chip fade" style="transition-delay:.05s" id="heroChip"><i id="heroDot"></i><span id="heroStatus"></span></span>
+        <h1 id="heroTitle">견적서 한 줄까지 설명드리는, 우리 동네 집 고치는 인테리어</h1>
+        <p class="desc fade" id="heroLead"></p>
+        <div class="hero-btns fade">
+          <a href="#reserve" class="btn btn-main">무료 실측 · 견적 상담</a>
+          <a href="#courses" class="btn btn-gray">시공 상품 · 가격 보기</a>
+        </div>
+      </div>
+      <div class="stage fade" id="stage">
+        <div class="stage-sticky">
+          <div class="photo" id="photo">
+            <div id="slides"></div>
+            <div class="photo-copy"><b id="photoTitle"></b><span id="photoSub"></span><div class="dots" id="dots"></div></div>
+          </div>
+          <div class="chip c1" data-speed="-0.14"><div><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c4 3 6 6.5 6 10.5a6 6 0 0 1-12 0C6 9.5 8 6 12 3z"/><path d="M12 13v8"/></svg></span><small id="chipA1">상세 견적서</small><b id="chipA2">공정별 자재 · 수량 표기</b></div></div>
+          <div class="chip c2" data-speed="-0.22"><div style="animation-delay:-2s"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><small id="chipB1">공정표 공유</small><b id="chipB2">매일 현장 사진 전송</b></div></div>
+          <div class="chip c3" data-speed="-0.08"><div style="animation-delay:-4s"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><small id="chipC1">하자 보수</small><b id="chipC2">준공 후 1년 무상</b></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 흐르는 큰 글자 -->
+    <section class="marquee" id="marquee" aria-hidden="true">
+      <div class="mq-row" id="mq1"></div>
+      <div class="mq-row" id="mq2"></div>
+    </section>
+
+    <!-- 숫자 -->
+    <section class="stats" id="stats" aria-label="숫자로 보는 회사">
+      <div class="wrap"><div class="stat-grid" id="statGrid"></div></div>
+    </section>
+
+    <!-- 채워지는 문장 -->
+    <section class="manifesto" id="manifesto" aria-label="회사 소개">
+      <div class="mf-sticky"><p class="mf-text" id="heroDesc"></p></div>
+    </section>
+
+    <!-- 분야: 가로로 흐르는 장면 -->
+    <section class="hz" id="fields">
+      <div class="hz-sticky">
+        <div class="wrap hz-head"><div><p class="eyebrow" style="color:#D9BFA3">Fields</p><h2 class="title" id="fieldsTitle">어디를 고치고 싶으세요</h2></div><span class="hz-count" id="hzCount"></span></div>
+        <div class="hz-track" id="hzTrack"></div>
+        <div class="hz-bar"><div><i id="hzBar"></i></div></div>
+      </div>
+    </section>
+
+    <!-- 프로그램 -->
+    <section id="courses">
+      <div class="wrap">
+        <div class="head rv"><p class="eyebrow">Packages</p><h2 class="title" id="coursesTitle">시공 상품과 가격</h2><p class="desc" id="courseNote"></p></div>
+        <div class="seg" id="filterBar" role="tablist" aria-label="시공 분류"></div>
+        <div class="course-grid" id="courseGrid"></div>
+      </div>
+    </section>
+
+    <!-- 안심 포인트 -->
+    <section id="benefits" class="gray-bg">
+      <div class="wrap">
+        <div class="head rv"><p class="eyebrow">Honest build</p><h2 class="title" id="benTitle">공사가 처음이어도<br>안심하고 맡기세요</h2></div>
+        <div class="ben-grid">
+          <div class="ben rv"><svg viewBox="0 0 64 64"><path d="M32 6c9 7 14 15 14 25a14 14 0 0 1-28 0c0-10 5-18 14-25z"/><path d="M32 30v28M24 58h16"/></svg><div><b>상세 견적서</b><span id="specEstimate"></span></div></div>
+          <div class="ben rv" style="--d:.1s;--fd:-1.6s"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24"/><path d="M32 18v14l9 6"/></svg><div><b>공정표 · 현장 사진</b><span id="specSchedule"></span></div></div>
+          <div class="ben rv" style="--d:.2s;--fd:-3.2s"><svg viewBox="0 0 64 64"><path d="M32 6 10 14v16c0 14 9 22 22 26 13-4 22-12 22-26V14z"/><path d="m22 32 7 7 13-14"/></svg><div><b>1년 무상 A/S</b><span id="specWarranty"></span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 진행 순서 -->
+    <section class="safe" id="safety">
+      <div class="safe-sticky">
+        <div class="wrap safe-grid">
+          <div class="safe-photos" id="safePhotos"><span class="safe-num" id="safeNum">1</span></div>
+          <div>
+            <p class="eyebrow" style="color:rgba(255,255,255,0.6)" id="safeTitle">이렇게 진행해요</p>
+            <div class="safe-steps" id="safeSteps"></div>
+            <div class="safe-dots" id="safeDots"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 입주 일정 -->
+    <section id="group">
+      <div class="wrap">
+        <div class="group-card rv">
+          <div class="px"><img id="groupImg" alt="" loading="lazy" /></div>
+          <div class="group-copy">
+            <p class="eyebrow">Move-in schedule</p>
+            <h2 id="groupTitle">입주 · 이사 날짜에<br>맞춰 끝내 드려요</h2>
+            <p id="groupText"></p>
+            <ul id="groupPoints"></ul>
+            <a href="#reserve" class="btn btn-main" id="groupBtn">이사 일정 맞춰 상담</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 계약 · A/S 규정 -->
+    <section id="rulesSec" class="gray-bg">
+      <div class="wrap">
+        <div class="head rv"><p class="eyebrow">Contract &amp; Warranty</p><h2 class="title">계약 · 대금 · A/S 규정</h2></div>
+        <dl class="rules rv" id="rules"></dl>
+        <p class="rules-note" id="rulesNote"></p>
+      </div>
+    </section>
+
+    <!-- 자주 묻는 질문 -->
+    <section id="faqSec">
+      <div class="wrap">
+        <div class="head rv"><p class="eyebrow">FAQ</p><h2 class="title">자주 묻는 질문</h2></div>
+        <div class="faq rv" id="faq"></div>
+      </div>
+    </section>
+
+    <!-- 쇼룸 · 견적 상담 -->
+    <section id="visit">
+      <div class="wrap">
+        <div class="head rv"><h2 class="title">쇼룸 안내와 무료 견적 상담</h2><p class="desc" id="visitNote"></p></div>
+        <div class="visit-grid">
+          <div class="box rv">
+            <h3>쇼룸 안내</h3>
+            <p>오시기 전에 확인해 주세요.</p>
+            <dl class="info">
+              <div><dt>운영시간</dt><dd id="infoHours"></dd></div>
+              <div><dt>준비하면 좋은 것</dt><dd id="infoGear"></dd></div>
+              <div><dt>쇼룸</dt><dd id="infoFacility"></dd></div>
+              <div><dt>계약 조건</dt><dd id="infoWeather"></dd></div>
+              <div><dt>상담 전화</dt><dd><a id="infoPhoneLink" href="tel:"></a></dd></div>
+              <div><dt>주소</dt><dd id="infoAddress"></dd></div>
+            </dl>
+            <div class="map-actions">
+              <a id="naverPlaceBtn" href="https://map.naver.com" target="_blank" rel="noopener noreferrer">네이버 예약 · 지도</a>
+              <a id="kakaoMapBtn" href="https://map.kakao.com" target="_blank" rel="noopener noreferrer">카카오맵 길찾기</a>
+            </div>
+          </div>
+          <div class="box rv" id="reserve" style="--d:.1s">
+            <h3>무료 실측 · 견적 상담 신청</h3>
+            <p>공사할 곳과 희망 일정을 남겨 주시면 담당 실장이 실측 방문 날짜를 잡아 문자로 안내드려요.</p>
+            <form id="interiorForm" novalidate>
+              <div class="form-row">
+                <div class="form-group"><label for="visitDate">희망 공사 시기</label><input type="text" id="visitDate" placeholder="예: 3월 말 이사 전까지" /></div>
+                <div class="form-group"><label for="partySize">공사할 곳 · 평형</label><input type="text" id="partySize" placeholder="예: 영통 ○○아파트 32평" /></div>
+              </div>
+              <div class="form-group"><label for="selectedCourse">관심 있는 시공</label><input type="text" id="selectedCourse" placeholder="예: 욕실 리모델링 2칸" /></div>
+              <div class="form-row">
+                <div class="form-group"><label for="bookerName">성함</label><input type="text" id="bookerName" placeholder="예: 김도윤" /></div>
+                <div class="form-group"><label for="bookerPhone">연락처</label><input type="tel" id="bookerPhone" placeholder="010-0000-0000" /></div>
+              </div>
+              <div class="form-group"><label for="groupOption">공사 종류</label><select id="groupOption"></select></div>
+              <label class="agree"><input type="checkbox" id="fAgree" /><span>예약 안내를 위한 성함 · 연락처 수집 · 이용에 동의합니다. 상담 안내 외에는 쓰지 않으며 상담이 끝나면 파기합니다.</span></label>
+              <button type="submit" class="btn btn-main">상담 신청 내용 복사하기</button>
+            </form>
+            <div class="feedback" id="interiorFeedback" role="status"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <b id="footBrand">온결 인테리어</b>
+      <span id="footerBizInfo"></span>
+      <span id="copyText"></span>
+    </div>
+  </footer>
+
+  <div class="mobile-dock">
+    <a id="mobileCallBtn" href="tel:">전화 상담</a>
+    <a href="#reserve">무료 견적 상담</a>
+  </div>
+
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetName"></div>
+
+<script>
+  /* ==========================================================================
+     [인테리어 · 리모델링 대표님 전용 커스터마이징 구역]
+     아래 따옴표("") 안의 글자, 시공 상품, 가격만 바꾸면 전체 페이지가 자동 반영됩니다.
+     (아파트 · 주택 리모델링, 부분 시공(욕실 · 주방 · 도배), 상가 · 사무실 인테리어에 모두 쓸 수 있어요)
+     구역이 필요 없으면 목록을 [] 로 비우면 그 구역이 숨겨집니다.
+     ========================================================================== */
+  const INTERIOR_CONFIG = {
+    brandKo: "온결 인테리어",
+    brandCoord: "HOME · KITCHEN & BATH · SPACE",
+    isOpenToday: true,
+    statusMessage: "이번 달 실측 상담 가능 · 2월 착공 2팀 남음 · 견적 무료",
+
+    heroTitle: "견적서 한 줄까지 설명드리는, 우리 동네 집 고치는 인테리어",
+    heroDesc: "현장 실측부터 자재 선택, 공정표, 마감 점검까지 한 명의 실장이 처음부터 끝까지 맡아요. 견적서에는 공정별 자재와 수량을 모두 적고, 공사 중에는 매일 현장 사진을 보내 드립니다.",
+    specEstimate: "공정별 자재 · 수량 상세 견적서",
+    specSchedule: "공정표 공유 · 매일 현장 사진",
+    specWarranty: "준공 후 1년 무상 하자 보수",
+
+    heroImageUrl: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2000&q=80",
+    // 첫 화면 큰 사진 안에서 바뀌는 사진들 (비우면 대표 사진 + 시공 사진)
+    heroImages: [
+      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2000&q=80",
+      "https://images.unsplash.com/photo-1771372125074-5c7c4332095f?auto=format&fit=crop&w=2000&q=80",
+      "https://images.unsplash.com/photo-1781344334901-cfd593c38145?auto=format&fit=crop&w=2000&q=80"
+    ],
+    heroCaptionLeft: "아파트 리모델링 · 욕실 · 주방",
+    heroCaptionRight: "실측 · 견적 상담 무료",
+
+    // 흐르는 큰 글자 두 줄 (영문 · 한글 모두 가능)
+    marqueeWords: ["RENOVATE", "KITCHEN", "BATH", "SPACE", "DETAIL"],
+
+    // 숫자로 보는 회사 [숫자, 단위, 설명] (숫자는 올라가며 나타납니다)
+    stats: [["1", "명", "처음부터 끝까지 전담 실장"], ["14", "공정", "견적서에 나누어 적는 공정"], ["1", "년", "무상 하자 보수"], ["0", "원", "실측 · 견적 상담"]],
+
+    // 분야별 큰 사진 · 큰 글자 · 사진 모음 4장 (가로로 흐르는 장면에 쓰입니다)
+    fieldsTitle: "어디를 고치고 싶으세요",
+    categoryBanners: {
+      home: {
+        word: "HOME", image: "https://images.unsplash.com/photo-1786051376076-9ff627bcdcba?auto=format&fit=crop&w=2000&q=80",
+        gallery: [
+          { image: "https://images.unsplash.com/photo-1631679706909-1844bbd07221?auto=format&fit=crop&w=900&q=80", label: "밝은 톤 거실" },
+          { image: "https://images.unsplash.com/photo-1664711942326-2c3351e215e6?auto=format&fit=crop&w=900&q=80", label: "간접 조명 천장" },
+          { image: "https://images.unsplash.com/photo-1562438668-bcf0ca6578f0?auto=format&fit=crop&w=900&q=80", label: "차분한 침실" },
+          { image: "https://images.unsplash.com/photo-1774935285453-7f23730d3125?auto=format&fit=crop&w=900&q=80", label: "확장 거실 마감" }
+        ]
+      },
+      partial: {
+        word: "KITCHEN & BATH", image: "https://images.unsplash.com/photo-1601760561441-16420502c7e0?auto=format&fit=crop&w=2000&q=80",
+        gallery: [
+          { image: "https://images.unsplash.com/photo-1772016127953-19bb88908950?auto=format&fit=crop&w=900&q=80", label: "아일랜드 주방" },
+          { image: "https://images.unsplash.com/photo-1781344334947-60c704bafd51?auto=format&fit=crop&w=900&q=80", label: "건식 욕실 · 욕조" },
+          { image: "https://images.unsplash.com/photo-1782805134503-384d4308f49e?auto=format&fit=crop&w=900&q=80", label: "대형 타일 마감" },
+          { image: "https://images.unsplash.com/photo-1703868669362-562283170216?auto=format&fit=crop&w=900&q=80", label: "주방 벽 타일" }
+        ]
+      },
+      space: {
+        word: "SPACE", image: "https://images.unsplash.com/photo-1778085256733-41ffea6f8898?auto=format&fit=crop&w=2000&q=80",
+        gallery: [
+          { image: "https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=900&q=80", label: "카페 바 · 조명" },
+          { image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=80", label: "사무실 회의실" },
+          { image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80", label: "유리 파티션 복도" },
+          { image: "https://images.unsplash.com/photo-1758448500688-3ababa93fd67?auto=format&fit=crop&w=900&q=80", label: "로비 · 안내 데스크" }
+        ]
+      }
+    },
+
+    packageTitle: "시공 상품과 가격",
+    packageNote: "가격은 자재 등급과 현장 상태에 따라 달라져요. 실측 후 공정별 상세 견적서로 최종 금액을 알려 드리고, 계약 후 추가 비용은 미리 합의한 것만 받습니다.",
+
+    // 공사 순서: 스크롤하면 단계별로 사진과 설명이 바뀝니다
+    stepsTitle: "이렇게 진행해요",
+    buildSteps: [
+      { title: "방문 실측 · 상담", desc: "집에 직접 가서 치수를 재고 배관 · 전기 · 누수 상태를 확인해요. 가족 생활 습관과 예산을 듣고 꼭 필요한 공사부터 정리해 드려요.", image: "https://images.unsplash.com/photo-1786204697642-328c597b6f05?auto=format&fit=crop&w=1400&q=80" },
+      { title: "디자인 · 자재 선택", desc: "도면과 이미지로 완성 모습을 보여 드리고, 타일 · 마루 · 도배지 샘플을 직접 만져 보며 골라요. 공정별 상세 견적서를 함께 드려요.", image: "https://images.unsplash.com/photo-1781888699751-15f2b304693c?auto=format&fit=crop&w=1400&q=80" },
+      { title: "공정표대로 시공", desc: "철거부터 마감까지 날짜별 공정표를 공유하고, 매일 저녁 현장 사진을 보내 드려요. 관리사무소 신고와 이웃 동의서도 저희가 챙겨요.", image: "https://images.unsplash.com/photo-1731168273756-e02cae42265b?auto=format&fit=crop&w=1400&q=80" },
+      { title: "준공 점검 · 1년 A/S", desc: "입주 전 함께 집을 돌며 하자를 점검하고 바로 고쳐요. 준공 후 1년 동안 생기는 하자는 무상으로 보수해 드립니다.", image: "https://images.unsplash.com/photo-1774935285453-7f23730d3125?auto=format&fit=crop&w=1400&q=80" }
+    ],
+
+    // 입주 · 이사 일정 (비우면 이 구역이 숨겨집니다)
+    groupTitle: "입주 · 이사 날짜에|맞춰 끝내 드려요",
+    groupText: "이사 날짜를 알려 주시면 그날에서 거꾸로 공정을 짜요. 짐 보관 · 이사 업체 일정까지 함께 맞춰, 공사가 끝난 날 바로 들어가 사실 수 있게 준비해 드립니다.",
+    groupPoints: ["이사일 기준 역산 공정표", "관리사무소 신고 · 이웃 동의 대행", "입주 청소 업체 연결"],
+    groupImageUrl: "https://images.unsplash.com/photo-1608303588026-884930af2559?auto=format&fit=crop&w=1400&q=80",
+
+    // 계약 · A/S 규정 [상황, 처리]
+    policyRules: [["계약 시", "계약금 10%"], ["착공일", "중도금 40%"], ["목공 · 타일 마감 후", "중도금 40%"], ["준공 점검 완료 후", "잔금 10%"], ["착공 전 고객 사정으로 해지", "실측 · 설계 비용 공제 후 계약금 환불"], ["준공 후 1년 안 하자", "무상 보수"]],
+    rulesNote: "공사 중 자재나 범위를 바꾸면 금액을 먼저 문자로 합의한 뒤 진행해요.\n1,500만 원 이상 공사는 실내건축공사업 등록 업체만 계약할 수 있어요. 등록증을 함께 보여 드립니다.",
+
+    // 자주 묻는 질문
+    faqs: [
+      { q: "견적은 무료인가요?", a: "네, 방문 실측과 상세 견적서는 무료예요.\n견적서에는 공정별 자재 · 수량 · 단가를 모두 적어 드려서 다른 곳과 비교하기 쉬워요." },
+      { q: "살면서 공사할 수 있나요?", a: "도배 · 장판 · 부분 욕실 공사는 살면서도 가능해요. 철거가 많은 전체 리모델링은 먼지와 소음 때문에 비워 두고 하시는 것을 권해요." },
+      { q: "32평 전체 리모델링은 얼마나 걸리나요?", a: "보통 4~6주 정도예요. 확장 · 샷시 교체 여부와 자재 도착 일정에 따라 달라지고, 계약할 때 공정표로 날짜를 정확히 알려 드려요." },
+      { q: "공사 중 소음 민원은 어떻게 하나요?", a: "착공 전에 관리사무소 신고와 이웃 동의서를 받고, 소음이 큰 철거 공정은 정해진 시간에만 해요. 엘리베이터 보양도 저희가 합니다." }
+    ],
+
+    visitNote: "실측 상담은 예약제로 진행해요. 평면도나 원하시는 사진이 있으면 미리 보내 주시면 더 정확한 상담이 가능해요.",
+    hours: "평일 09:00 - 18:00 · 토요일 10:00 - 16:00 (실측 방문은 주말도 가능)",
+    prep: "평면도 (아파트는 단지명 · 평형만 알려 주셔도 돼요), 원하시는 분위기 사진",
+    facility: "자재 샘플 쇼룸 (타일 · 마루 · 도배지 · 조명), 상담실, 건물 주차 2대",
+    contract: "계약금 10% · 공정별 중도금 · 잔금 10% · 1년 무상 A/S",
+    phone: "031-8017-5530",
+    address: "경기도 수원시 영통구 광교중앙로 140 1층 (광교중앙역 1번 출구 도보 6분)",
+    naverPlaceUrl: "https://map.naver.com",
+    kakaoMapUrl: "https://map.kakao.com",
+    footerText: "온결 인테리어 · 대표 정우진 · 사업자등록번호 135-81-23456 · 실내건축공사업 등록 제2026-수원-112호",
+
+    // 상담 신청서 "공사 종류" 선택 목록
+    groupOptions: [
+      "아파트 · 주택 전체 리모델링",
+      "부분 시공 (욕실 · 주방 · 도배 · 바닥)",
+      "상가 · 사무실 인테리어"
+    ],
+
+    // 시공 상품 목록 (category: "home" | "partial" | "space")
+    packages: [
+      {
+        category: "home",
+        badge: "가장 많이 찾는",
+        title: "32평 아파트 전체 리모델링",
+        duration: "4~6 WEEKS",
+        desc: "철거부터 목공, 전기, 욕실 2곳, 주방, 도배 · 마루, 조명까지 집 전체를 새로 고쳐요. 공정별 상세 견적서와 공정표를 함께 드려요.",
+        recommend: "입주 전 · 오래된 아파트 매매 후",
+        includes: "철거 · 목공 · 전기 · 욕실 2 · 주방 · 도배 · 마루 · 조명",
+        price: "평당 180만 원부터",
+        priceSub: "확장 · 샷시 교체는 별도 견적",
+        imageUrl: "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        category: "home",
+        badge: "",
+        title: "도배 · 바닥 새로 하기",
+        duration: "3~4 DAYS",
+        desc: "벽지와 바닥재만 바꿔도 집 분위기가 크게 달라져요. 짐 이동과 폐기물 처리까지 함께 해 드려요.",
+        recommend: "전세 입주 · 살면서 분위기 바꾸기",
+        includes: "실크 도배 · 강마루 또는 장판 · 걸레받이",
+        price: "32평 기준 650만 원부터",
+        priceSub: "합지 도배 · 장판 선택 시 낮아져요",
+        imageUrl: "https://images.unsplash.com/photo-1630699144867-37acec97df5a?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        category: "partial",
+        badge: "살면서 가능",
+        title: "욕실 리모델링 (1칸)",
+        duration: "4~5 DAYS",
+        desc: "기존 타일을 철거하고 방수부터 다시 해요. 위생도기 · 수전 · 욕실장 · 천장까지 바꾸고, 방수 후 하루 동안 물을 채워 새는 곳이 없는지 확인해요.",
+        recommend: "누수 · 곰팡이 · 오래된 타일",
+        includes: "철거 · 방수 · 타일 · 도기 · 수전 · 천장 · 조명",
+        price: "380만 원부터",
+        priceSub: "욕조 설치 · 대형 타일은 추가",
+        imageUrl: "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        category: "partial",
+        badge: "",
+        title: "주방 리모델링 (싱크대 교체 포함)",
+        duration: "3~5 DAYS",
+        desc: "동선에 맞춰 상하부장과 아일랜드를 다시 짜고, 상판 · 벽 타일 · 후드 · 조명을 한 번에 바꿔요.",
+        recommend: "수납이 부족하고 낡은 주방",
+        includes: "싱크대 · 상판 · 벽 타일 · 후드 · 조명",
+        price: "450만 원부터",
+        priceSub: "세라믹 상판 · 아일랜드 추가는 별도",
+        imageUrl: "https://images.unsplash.com/photo-1565183928294-7063f23ce0f8?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        category: "space",
+        badge: "",
+        title: "카페 · 식당 인테리어",
+        duration: "3~5 WEEKS",
+        desc: "메뉴와 손님 동선을 먼저 보고 주방 · 바 · 좌석 배치를 설계해요. 영업 신고에 필요한 설비 기준도 함께 확인해 드려요.",
+        recommend: "창업 · 매장 리뉴얼",
+        includes: "설계 · 철거 · 목공 · 전기 · 설비 · 조명 · 간판 연결",
+        price: "평당 150만 원부터",
+        priceSub: "주방 설비 · 가구는 별도 견적",
+        imageUrl: "https://images.unsplash.com/photo-1511081692775-05d0f180a065?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        category: "space",
+        badge: "",
+        title: "사무실 인테리어",
+        duration: "2~4 WEEKS",
+        desc: "인원과 업무 방식에 맞춰 회의실 · 집중 공간 · 휴게 공간을 나누고, 유리 파티션과 조명으로 밝게 마감해요. 주말 공사로 업무 공백을 줄일 수 있어요.",
+        recommend: "이전 · 확장 · 리뉴얼",
+        includes: "설계 · 파티션 · 바닥 · 천장 · 조명 · 전기 · 네트워크 배선",
+        price: "평당 120만 원부터",
+        priceSub: "가구 · 사인물은 별도",
+        imageUrl: "https://images.unsplash.com/photo-1606857521015-7f9fcf423740?auto=format&fit=crop&w=900&q=80"
+      }
+    ]
+  };
+
+  /* ==========================================================================
+     화면 자동 반영 스크립트 (수정 불필요)
+     ========================================================================== */
+  const L = INTERIOR_CONFIG;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const hideIf = (el, cond) => { if (el) el.style.display = cond ? "none" : ""; };
+  const pick = (v, def) => v === undefined ? def : v;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const split2 = (s) => { const [a, b] = String(s || "").split("|"); return b ? `${esc(a)}<br>${esc(b)}` : esc(a); };
+  const noImg = (root) => root.querySelectorAll("img").forEach(img => img.addEventListener("error", () => { img.style.visibility = "hidden"; }, { once: true }));
+  const num = (s) => Number(String(s || "").replace(/[^0-9.]/g, "")) || 0;
+  const U = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80`;
+  /* 사진 모음을 넣지 않은 분야는 아래 기본 사진을 씁니다 */
+  const CAT = {
+    home: { label: "집 리모델링 · 아파트 · 주택", word: "HOME", gallery: [
+      { image: U("photo-1631679706909-1844bbd07221"), label: "거실" }, { image: U("photo-1664711942326-2c3351e215e6"), label: "간접 조명" },
+      { image: U("photo-1562438668-bcf0ca6578f0"), label: "침실" }, { image: U("photo-1774935285453-7f23730d3125"), label: "확장 거실" }] },
+    partial: { label: "부분 시공 · 주방 · 욕실", word: "KITCHEN & BATH", gallery: [
+      { image: U("photo-1772016127953-19bb88908950"), label: "주방" }, { image: U("photo-1781344334947-60c704bafd51"), label: "욕실" },
+      { image: U("photo-1782805134503-384d4308f49e"), label: "타일" }, { image: U("photo-1703868669362-562283170216"), label: "주방 벽" }] },
+    space: { label: "상가 인테리어 · 사무실", word: "SPACE", gallery: [
+      { image: U("photo-1453614512568-c4024d13c247"), label: "카페" }, { image: U("photo-1497366811353-6870744d04b2"), label: "회의실" },
+      { image: U("photo-1497366754035-f200968a6e72"), label: "복도" }, { image: U("photo-1758448500688-3ababa93fd67"), label: "로비" }] }
+  };
+  const courses = (L.packages || []).filter(c => c && c.title);
+  const usedCats = Object.keys(CAT).filter(c => courses.some(x => x.category === c));
+
+  /* ---------- 기본 정보 ---------- */
+  document.title = `${L.brandKo} — 시공 상품 · 견적 상담`;
+  $("navBrandKo").textContent = L.brandKo;
+  $("navBrandCoord").textContent = L.brandCoord || ""; hideIf($("navBrandCoord"), !L.brandCoord);
+  $("footBrand").textContent = L.brandKo;
+  $("copyText").textContent = `© ${new Date().getFullYear()} ${L.brandKo}`;
+  const statusShort = String(L.statusMessage || "").split("·")[0].trim();
+  if (!L.isOpenToday) { $("statusDot").classList.add("bad"); $("heroDot").classList.add("bad"); }
+  $("statusText").textContent = statusShort || (L.isOpenToday ? "상담 가능" : "상담 마감");
+  $("heroStatus").textContent = L.statusMessage || ""; hideIf($("heroChip"), !L.statusMessage);
+
+  $("heroTitle").textContent = L.heroTitle || "";
+  const lead = String(L.heroDesc || "").split(/(?<=[.!?])\s/)[0];
+  $("heroLead").textContent = lead; hideIf($("heroLead"), !lead);
+  $("heroDesc").textContent = L.heroDesc || ""; hideIf($("manifesto"), !L.heroDesc);
+  $("photoTitle").textContent = L.heroCaptionLeft || L.brandKo;
+  $("photoSub").textContent = L.heroCaptionRight || "";
+  [["chipA1", "chipA2", "상세 견적서", "specEstimate"], ["chipB1", "chipB2", "공정표 공유", "specSchedule"], ["chipC1", "chipC2", "하자 보수", "specWarranty"]].forEach(([a, b, t, k]) => {
+    const el = $(a).closest(".chip");
+    if (!L[k]) { el.style.display = "none"; return; }
+    $(a).textContent = t; $(b).textContent = L[k];
+  });
+
+  /* 첫 화면 사진 */
+  const heroList = ((L.heroImages && L.heroImages.length) ? L.heroImages : [L.heroImageUrl, ...courses.map(c => c.imageUrl)]).filter(Boolean).slice(0, 6);
+  $("slides").innerHTML = heroList.map((src, i) => `<div class="ph${i ? "" : " on"}"><img src="${esc(src)}" alt="${esc(L.brandKo)} 사진 ${i + 1}" ${i ? 'loading="lazy"' : ""} /></div>`).join("");
+  $("dots").innerHTML = heroList.length > 1 ? heroList.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("") : "";
+  noImg($("slides"));
+  const phs = [...$("slides").children], dotEls = [...$("dots").children]; let cur = 0;
+  if (!reduce && phs.length > 1) setInterval(() => { cur = (cur + 1) % phs.length; phs.forEach((p, i) => p.classList.toggle("on", i === cur)); dotEls.forEach((d, i) => d.classList.toggle("on", i === cur)); }, 4800);
+
+  /* ---------- 흐르는 큰 글자 ---------- */
+  const words = (pick(L.marqueeWords, []) || []).filter(Boolean);
+  const mqHTML = (shift) => { let out = []; for (let r = 0; r < 4; r++) words.forEach((w, i) => { const k = (i + shift + r) % 3; out.push(`<span class="${k === 0 ? "o" : k === 1 ? "a" : ""}">${esc(w)}</span>`); }); return out.join(""); };
+  $("mq1").innerHTML = mqHTML(0); $("mq2").innerHTML = mqHTML(1);
+  hideIf($("marquee"), !words.length);
+
+  /* ---------- 숫자 ---------- */
+  const stats = (pick(L.stats, []) || []).filter(s => s && s[0] !== undefined && s[0] !== "");
+  $("statGrid").innerHTML = stats.map((s, i) => `<div class="stat rv" style="--d:${(i * 0.08).toFixed(2)}s"><b><span class="cnt" data-to="${esc(s[0])}">${esc(s[0])}</span><em>${esc(s[1] || "")}</em></b><span>${esc(s[2] || "")}</span></div>`).join("");
+  hideIf($("stats"), !stats.length);
+  if (stats.length && stats.length < 4 && innerWidth > 1000) $("statGrid").style.gridTemplateColumns = `repeat(${stats.length}, minmax(0, 1fr))`;
+
+  /* ---------- 분야: 가로로 흐르는 장면 ---------- */
+  const bannerOf = (c) => {
+    const b = (L.categoryBanners || {})[c] || {};
+    const first = courses.find(x => x.category === c && x.imageUrl) || {};
+    return { word: b.word || CAT[c].word, image: b.image || first.imageUrl || L.heroImageUrl, gallery: ((b.gallery && b.gallery.length) ? b.gallery : CAT[c].gallery).filter(g => g && g.image).slice(0, 4) };
+  };
+  $("fieldsTitle").textContent = L.fieldsTitle || "시공 분야";
+  $("hzTrack").innerHTML = usedCats.map((c, i) => { const b = bannerOf(c), n = courses.filter(x => x.category === c).length; return `
+    <article class="panel">
+      <div class="panel-main"><img src="${esc(b.image)}" alt="" ${i ? 'loading="lazy"' : ""} /><div class="panel-word"><b>${esc(b.word)}</b><span>${esc(CAT[c].label)} · 상품 ${n}개</span></div></div>
+      <div class="panel-side">${b.gallery.map(g => `<figure><img src="${esc(g.image)}" alt="${esc(g.label || "")}" loading="lazy" />${g.label ? `<figcaption>${esc(g.label)}</figcaption>` : ""}</figure>`).join("")}<button type="button" class="btn btn-white" data-cat="${c}">${esc(CAT[c].label.split(" · ")[0])} 상품 보기</button></div>
+    </article>`; }).join("");
+  noImg($("hzTrack"));
+  hideIf($("fields"), !usedCats.length); hideIf($("navFields"), !usedCats.length);
+  $("hzTrack").addEventListener("click", (e) => { const b = e.target.closest("[data-cat]"); if (!b) return; setFilter(b.dataset.cat); $("courses").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
+  const panels = [...$("hzTrack").children];
+
+  /* ---------- 프로그램 ---------- */
+  const courseGrid = $("courseGrid");
+  $("coursesTitle").textContent = L.packageTitle || "시공 상품";
+  $("courseNote").textContent = L.packageNote || ""; hideIf($("courseNote"), !L.packageNote);
+  $("filterBar").innerHTML = `<button type="button" class="on" data-c="all">전체 ${courses.length}</button>` + usedCats.map(c => `<button type="button" data-c="${c}">${CAT[c].label.split(" · ")[0]}</button>`).join("");
+  hideIf($("filterBar"), usedCats.length < 2);
+  let pxImgs = [];
+  function renderCourses(filter = "all") {
+    const list = filter === "all" ? courses : courses.filter(c => c.category === filter);
+    courseGrid.innerHTML = list.map((c, k) => `
+      <article class="course" style="--d:${(k * 0.06).toFixed(2)}s">
+        <div class="px"><img src="${esc(c.imageUrl || L.heroImageUrl)}" alt="${esc(c.title)}" loading="lazy" />${c.badge ? `<span class="c-badge">${esc(c.badge)}</span>` : ""}${c.duration ? `<span class="c-time">${esc(c.duration)}</span>` : ""}</div>
+        <div class="c-body">
+          <h3 class="c-title">${esc(c.title)}</h3>
+          ${c.recommend ? `<span class="c-meta">${esc(c.recommend)}</span>` : ""}
+          ${c.desc ? `<p class="c-desc">${esc(c.desc)}</p>` : ""}
+          <div class="c-foot">
+            <div class="c-price">${esc(c.price || "")}${c.priceSub ? `<small>${esc(c.priceSub)}</small>` : ""}</div>
+            <div class="c-btns"><button type="button" class="more" data-more="${esc(c.title)}">자세히</button><button type="button" class="book" data-title="${esc(c.title)}">상담</button></div>
+          </div>
+        </div>
+      </article>`).join("");
+    noImg(courseGrid);
+    pxImgs = [...document.querySelectorAll(".px img")];
+    if (typeof measure === "function" && scrollReady) { measure(); tick(); }
+  }
+  let scrollReady = false;
+  function setFilter(c) { [...$("filterBar").children].forEach(x => x.classList.toggle("on", x.dataset.c === c)); renderCourses(c); }
+  $("filterBar").addEventListener("click", (e) => { const b = e.target.closest("button[data-c]"); if (b) setFilter(b.dataset.c); });
+  courseGrid.addEventListener("click", (e) => {
+    const m = e.target.closest("[data-more]"); if (m) { openSheet(m.dataset.more); return; }
+    const b = e.target.closest("[data-title]"); if (b) selectCourse(b.dataset.title);
+  });
+  /* 카드가 마우스 쪽으로 살짝 기울어집니다 */
+  if (finePointer && !reduce) {
+    courseGrid.addEventListener("pointermove", (e) => {
+      const card = e.target.closest(".course"); if (!card) return;
+      const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.setProperty("--ry", (x * 8).toFixed(2) + "deg"); card.style.setProperty("--rx", (-y * 8).toFixed(2) + "deg");
+    });
+    courseGrid.addEventListener("pointerout", (e) => { const card = e.target.closest(".course"); if (card && !card.contains(e.relatedTarget)) { card.style.setProperty("--ry", "0deg"); card.style.setProperty("--rx", "0deg"); } });
+  }
+  hideIf($("courses"), !courses.length);
+
+  /* 프로그램 자세히 */
+  const sheet = $("sheet"), sheetBg = $("sheetBg"); let lastFocus = null;
+  function openSheet(title) {
+    const c = courses.find(x => x.title === title); if (!c) return;
+    lastFocus = document.activeElement;
+    sheet.innerHTML = `<div class="sheet-img"><img src="${esc(c.imageUrl || L.heroImageUrl)}" alt="${esc(c.title)}" /></div><button type="button" class="sheet-close" id="sheetClose" aria-label="닫기">✕</button>
+      <div class="sheet-body">${c.badge ? `<small>${esc(c.badge)}</small>` : ""}<h3 id="sheetName">${esc(c.title)}</h3>${c.desc ? `<p>${esc(c.desc)}</p>` : ""}
+        <dl class="sheet-info">${[["공사 기간", c.duration], ["추천", c.recommend], ["포함 공정", c.includes], ["요금", [c.price, c.priceSub].filter(Boolean).join(" · ")]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>
+        <button type="button" class="btn btn-main" data-title="${esc(c.title)}">이 시공 견적 상담</button></div>`;
+    noImg(sheet);
+    sheet.classList.add("open"); sheetBg.classList.add("open"); document.body.classList.add("lock");
+    sheet.scrollTop = 0; setTimeout(() => $("sheetClose").focus(), 50);
+  }
+  function closeSheet() { sheet.classList.remove("open"); sheetBg.classList.remove("open"); document.body.classList.remove("lock"); if (lastFocus) lastFocus.focus({ preventScroll: true }); }
+  sheetBg.addEventListener("click", closeSheet);
+  sheet.addEventListener("click", (e) => { if (e.target.closest("#sheetClose")) closeSheet(); const b = e.target.closest("[data-title]"); if (b) { closeSheet(); selectCourse(b.dataset.title); } });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && sheet.classList.contains("open")) closeSheet(); });
+
+  /* ---------- 안심 포인트 ---------- */
+  ["specEstimate", "specSchedule", "specWarranty"].forEach(id => { $(id).textContent = L[id] || ""; hideIf($(id).closest(".ben"), !L[id]); });
+  hideIf($("benefits"), !L.specEstimate && !L.specSchedule && !L.specWarranty);
+
+  /* ---------- 진행 순서 ---------- */
+  const steps = (pick(L.buildSteps, []) || []).filter(s => s && s.title);
+  $("safeTitle").textContent = L.stepsTitle || "공사 순서";
+  $("safePhotos").insertAdjacentHTML("afterbegin", steps.map((s, i) => `<img class="${i ? "" : "on"}" src="${esc(s.image || L.heroImageUrl)}" alt="${esc(s.title)}" ${i ? 'loading="lazy"' : ""} />`).join(""));
+  $("safeSteps").innerHTML = steps.map((s, i) => `<div class="safe-step${i ? "" : " on"}"><small>STEP ${i + 1}</small><h3>${esc(s.title)}</h3>${s.desc ? `<p>${esc(s.desc)}</p>` : ""}</div>`).join("");
+  $("safeDots").innerHTML = steps.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("");
+  noImg($("safePhotos"));
+  hideIf($("safety"), !steps.length); hideIf($("navSafe"), !steps.length);
+  $("safety").style.setProperty("--sh", `${100 + steps.length * 60}vh`);
+  const safeImgs = [...$("safePhotos").querySelectorAll("img")], safeEls = [...$("safeSteps").children], safeDots = [...$("safeDots").children];
+  let safeCur = -1;
+  function setSafe(n) {
+    if (n === safeCur) return; safeCur = n;
+    safeImgs.forEach((im, i) => im.classList.toggle("on", i === n));
+    safeEls.forEach((s, i) => s.classList.toggle("on", i === n));
+    safeDots.forEach((d, i) => d.classList.toggle("on", i === n));
+    $("safeNum").textContent = n + 1;
+  }
+  if (steps.length) setSafe(0);
+
+  /* ---------- 입주 일정 ---------- */
+  const gPoints = (pick(L.groupPoints, []) || []).filter(Boolean);
+  $("groupTitle").innerHTML = split2(L.groupTitle || "");
+  $("groupText").textContent = L.groupText || ""; hideIf($("groupText"), !L.groupText);
+  $("groupPoints").innerHTML = gPoints.map(t => `<li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>${esc(t)}</li>`).join(""); hideIf($("groupPoints"), !gPoints.length);
+  $("groupImg").src = L.groupImageUrl || L.heroImageUrl; noImg($("group"));
+  hideIf($("group"), !L.groupTitle); hideIf($("navGroup"), !L.groupTitle);
+  $("groupBtn").addEventListener("click", () => { const s = $("groupOption"); const o = [...s.options].find(x => /전체/.test(x.value)); if (o) s.value = o.value; });
+
+  /* ---------- 계약 · A/S 규정 ---------- */
+  const rules = (pick(L.policyRules, []) || []).filter(r => r && r[0]);
+  $("rules").innerHTML = rules.map(r => `<div><dt>${esc(r[0])}</dt><dd class="${/불가|0%/.test(r[1] || "") ? "zero" : ""}">${esc(r[1] || "")}</dd></div>`).join("");
+  $("rulesNote").textContent = L.rulesNote || ""; hideIf($("rulesNote"), !L.rulesNote);
+  hideIf($("rulesSec"), !rules.length); hideIf($("navRules"), !rules.length);
+
+  /* ---------- 자주 묻는 질문 ---------- */
+  const faqs = (pick(L.faqs, []) || []).filter(f => f && f.q);
+  $("faq").innerHTML = faqs.map((f, i) => `<details${i ? "" : " open"}><summary><span>${esc(f.q)}</span><i aria-hidden="true"></i></summary><div class="ans">${esc(f.a || "")}</div></details>`).join("");
+  hideIf($("faqSec"), !faqs.length);
+
+  /* ---------- 쇼룸 · 견적 상담 ---------- */
+  $("visitNote").textContent = L.visitNote || ""; hideIf($("visitNote"), !L.visitNote);
+  [["infoHours", "hours"], ["infoGear", "prep"], ["infoFacility", "facility"], ["infoWeather", "contract"], ["infoAddress", "address"]].forEach(([id, k]) => { $(id).textContent = L[k] || ""; hideIf($(id).parentElement, !L[k]); });
+  $("infoPhoneLink").textContent = L.phone; $("infoPhoneLink").href = `tel:${L.phone}`;
+  $("mobileCallBtn").href = `tel:${L.phone}`;
+  $("naverPlaceBtn").href = L.naverPlaceUrl || ("https://map.naver.com/p/search/" + encodeURIComponent(L.address || ""));
+  $("kakaoMapBtn").href = L.kakaoMapUrl || ("https://map.kakao.com/?q=" + encodeURIComponent(L.address || ""));
+  $("footerBizInfo").textContent = L.footerText || L.brandKo;
+  const groups = (L.groupOptions && L.groupOptions.length) ? L.groupOptions : ["전체 리모델링", "부분 시공", "상가 · 사무실"];
+  $("groupOption").innerHTML = groups.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+
+  function selectCourse(title) {
+    const input = $("selectedCourse");
+    input.value = title;
+    input.classList.remove("flash"); void input.offsetWidth; input.classList.add("flash");
+    $("reserve").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    setTimeout(() => $("visitDate").focus({ preventScroll: true }), 700);
+  }
+  $("interiorForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const fb = $("interiorFeedback");
+    const miss = [["partySize", "공사할 곳과 평형을 적어 주세요."], ["bookerName", "성함을 입력해 주세요."], ["bookerPhone", "연락처를 입력해 주세요."]].find(([id]) => !$(id).value.trim());
+    const err = miss ? miss[1] : (!$("fAgree").checked ? "개인정보 수집 · 이용에 동의해 주세요." : "");
+    if (err) { fb.className = "feedback error"; fb.style.display = "block"; fb.textContent = err; (miss ? $(miss[0]) : $("fAgree")).focus(); return; }
+    const msg = `[${L.brandKo} 견적 상담 신청]\n- 공사할 곳: ${$("partySize").value}\n- 공사 종류: ${$("groupOption").value}\n- 관심 시공: ${$("selectedCourse").value || "상담 후 결정"}\n- 희망 시기: ${$("visitDate").value || "상담 때 말씀드릴게요"}\n- 성함/연락처: ${$("bookerName").value} (${$("bookerPhone").value})\n- 개인정보 수집 · 이용 동의: 예`;
+    if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
+    fb.className = "feedback"; fb.style.display = "block";
+    fb.innerHTML = `<strong>상담 신청 내용을 복사해 두었어요.</strong><br/>상담 번호(${esc(L.phone)})로 문자에 붙여넣어 보내 주시거나 전화 주시면 실측 방문 날짜를 잡아 드려요.`;
+  });
+
+  /* ---------- 첫 화면 제목 · 채워지는 문장 ---------- */
+  const splitWords = (el, cls) => { el.innerHTML = el.textContent.trim().split(/\s+/).map((w, i, a) => `<span class="${cls}${cls === "w" && i >= a.length - Math.min(2, Math.ceil(a.length / 3)) ? " hl" : ""}" style="--i:${i}">${esc(w)}</span>`).join(" "); return [...el.querySelectorAll("." + cls)]; };
+  splitWords($("heroTitle"), "w");
+  requestAnimationFrame(() => requestAnimationFrame(() => $("hero").classList.add("ready")));
+  const mfWords = L.heroDesc ? splitWords($("heroDesc"), "mw") : [];
+  $("heroDesc").insertAdjacentHTML("afterbegin", `<span class="mf-small">${esc(L.brandKo)}에서는요</span>`);
+  if (reduce) mfWords.forEach(s => s.classList.add("on"));
+
+  /* ---------- 화면에 들어오면 한 번 ---------- */
+  const countUp = (el) => {
+    const raw = String(el.dataset.to), to = num(raw);
+    if (reduce || !to || !/^[0-9.,]+$/.test(raw)) return;
+    const t0 = performance.now(), dec = (raw.split(".")[1] || "").length;
+    const step = (t) => { const p = clamp((t - t0) / 1200), v = to * (1 - Math.pow(1 - p, 3)); el.textContent = dec ? v.toFixed(dec) : Math.round(v).toLocaleString("ko-KR"); if (p < 1) requestAnimationFrame(step); };
+    el.textContent = "0"; requestAnimationFrame(step);
+  };
+  const once = (el) => {
+    if (reduce || !("IntersectionObserver" in window)) { el.classList.add("in"); return; }
+    const o = new IntersectionObserver((es) => { if (es[0].isIntersecting) { el.classList.add("in"); el.querySelectorAll(".cnt").forEach(countUp); o.disconnect(); } }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+    o.observe(el);
+  };
+  document.querySelectorAll(".rv").forEach(once);
+
+  /* ---------- 스크롤에 맞춰 움직이는 장면들 ----------
+     위치는 미리 재 두고, 스크롤 중에는 숫자 계산과 transform 만 바꿔서 끊김 없이 움직입니다. */
+  const nav = $("topNav"), stage = $("stage"), photo = $("photo"), chipEls = [...document.querySelectorAll(".chip")];
+  const manifesto = $("manifesto"), hzSec = $("fields"), hzTrack = $("hzTrack"), safeSec = $("safety"), mq = $("marquee"), mq1 = $("mq1"), mq2 = $("mq2");
+  const menuLinks = [...document.querySelectorAll("#menu a")];
+  const menuTargets = menuLinks.map(a => $(a.getAttribute("href").slice(1)));
+  const absTop = (el) => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
+  let B = { menu: [], px: [] }, vh = innerHeight, docH = 1, hzTravel = 0, mqW = 0;
+  function measure() {
+    vh = innerHeight;
+    hzTravel = Math.max(0, hzTrack.scrollWidth - innerWidth);
+    if (!reduce) { const h = Math.round(hzTravel + vh * 1.2); if (hzSec.offsetHeight !== h) hzSec.style.height = h + "px"; }
+    docH = Math.max(1, document.documentElement.scrollHeight - vh);
+    mqW = Math.max(0, mq1.scrollWidth - innerWidth);
+    const box = (el) => el && el.offsetParent !== null ? { top: absTop(el), h: el.offsetHeight } : null;
+    B = { stage: box(stage), mf: box(manifesto), hz: box(hzSec), safe: box(safeSec), mq: box(mq), menu: menuTargets.map(box), px: pxImgs.map(im => box(im.parentElement)) };
+  }
+  let lastN = -1, lastMc = -2, lastY = scrollY, ticking = false, lastHz = -1;
+  function tick() {
+    ticking = false;
+    const y = scrollY;
+    nav.classList.toggle("scrolled", y > 8);
+    const inPin = (b) => b && y > b.top - 10 && y < b.top + b.h;
+    nav.classList.toggle("hide", y > lastY + 2 && y > 600 && !inPin(B.safe) && !inPin(B.hz));
+    if (y < lastY - 2) nav.classList.remove("hide");
+    lastY = y;
+    $("progress").style.setProperty("--pg", clamp(y / docH).toFixed(3));
+    let mc = -1;
+    B.menu.forEach((m, i) => { if (m && m.top - y < vh * 0.4) mc = i; });
+    if (mc !== lastMc) { lastMc = mc; menuLinks.forEach((a, i) => a.classList.toggle("on", i === mc)); }
+
+    if (steps.length && B.safe && !reduce) {
+      const p = clamp((y - B.safe.top) / Math.max(1, B.safe.h - vh));
+      setSafe(Math.min(steps.length - 1, Math.floor(p * steps.length * 0.999)));
+    }
+    if (reduce) { photo.style.cssText = "--sc:1;--cr:0px;--po:1"; return; }
+
+    if (B.stage) {
+      const top = B.stage.top - y;
+      if (top + B.stage.h > 0 && top < vh) {
+        const p = clamp((vh * 0.7 - top) / (B.stage.h - vh * 0.5));
+        const e = 1 - Math.pow(1 - p, 2), s0 = innerWidth <= 720 ? 0.82 : 0.6, sc = s0 + (1 - s0) * e;
+        photo.style.setProperty("--sc", sc.toFixed(4));
+        photo.style.setProperty("--cr", Math.round((1 - e) * 40 / sc) + "px");
+        const po = clamp((p - 0.55) / 0.35);
+        photo.style.setProperty("--po", po.toFixed(2));
+        chipEls.forEach(c => { c.style.transform = `translate3d(0, ${(top * (+c.dataset.speed || 0)).toFixed(1)}px, 0)`; c.style.opacity = (1 - po * 1.4).toFixed(2); });
+      }
+    }
+    /* 큰 글자 두 줄이 서로 반대로 흐릅니다 */
+    if (B.mq) {
+      const t = B.mq.top - y;
+      if (t < vh && t + B.mq.h > 0) {
+        const p = clamp((vh - t) / (vh + B.mq.h));
+        mq1.style.setProperty("--mx", (-p * mqW * 0.6).toFixed(1) + "px");
+        mq2.style.setProperty("--mx", (-(1 - p) * mqW * 0.6).toFixed(1) + "px");
+      }
+    }
+    if (mfWords.length && B.mf) {
+      const p = clamp((y - B.mf.top + vh * 0.15) / (B.mf.h - vh * 1.1));
+      const n = Math.round(p * mfWords.length);
+      if (n !== lastN) { lastN = n; mfWords.forEach((sp, i) => sp.classList.toggle("on", i < n)); }
+    }
+    /* 분야 장면: 세로로 내리면 가로로 흘러갑니다 */
+    if (B.hz && panels.length) {
+      const p = clamp((y - B.hz.top) / Math.max(1, B.hz.h - vh));
+      hzTrack.style.setProperty("--hx", (-p * hzTravel).toFixed(1) + "px");
+      $("hzBar").style.setProperty("--hp", p.toFixed(3));
+      const idx = Math.min(panels.length - 1, Math.round(p * (panels.length - 1)));
+      if (idx !== lastHz) { lastHz = idx; $("hzCount").textContent = `${idx + 1} / ${panels.length}`; }
+      panels.forEach((pn, i) => { const d = Math.abs(p * (panels.length - 1) - i); pn.querySelector(".panel-main img").style.setProperty("--ps", (1 + Math.min(d, 1) * 0.14).toFixed(3)); });
+    }
+    /* 사진이 천천히 위아래로 */
+    B.px.forEach((b, i) => { if (!b || !pxImgs[i]) return; const t = b.top - y; if (t < vh && t + b.h > 0) pxImgs[i].style.setProperty("--py", (((t + b.h / 2) / vh - 0.5) * -b.h * 0.12).toFixed(1) + "px"); });
+  }
+  renderCourses("all");
+  scrollReady = true;
+  measure();
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }, { passive: true });
+  let rT; addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { measure(); tick(); }, 120); });
+  addEventListener("load", () => { measure(); tick(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); tick(); });
+  if ("ResizeObserver" in window) new ResizeObserver(() => measure()).observe(document.body);
+  tick();
+</script>
+</body>
+</html>
