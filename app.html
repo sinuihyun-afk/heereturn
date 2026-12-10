@@ -1622,7 +1622,7 @@
   if (SHEET && isMember() && (S.pendingSync || !S.memberId)) { if (!S.memberId) { S.memberId = newId(); save(); } syncMember(S.pendingSync || "join").catch(() => {}); }
   renderAll(); loadCards(true);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) loadCards(false); });
-  { const start = (location.hash || "#home").slice(1); setCurrent("home"); if (start !== "home") requestAnimationFrame(() => goTab(start, "instant")); onScroll(); }
+  { const start = (location.hash || "#home").slice(1); setCurrent("home"); if (start === "quick") requestAnimationFrame(() => { goTab("people", "instant"); setTimeout(openQuick, 350); }); else if (start !== "home") requestAnimationFrame(() => goTab(start, "instant")); onScroll(); }
   setTimeout(() => $("splash").classList.add("hide"), reduce ? 0 : 1300);
 </script>
 
