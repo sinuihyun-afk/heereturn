@@ -486,6 +486,9 @@
   .news-empty { padding: 48px 28px; text-align: center; color: var(--ink-soft); }
   .news-more { display: block; margin: 18px auto 0; }
   .news-note { margin-top: 16px; font-size: .85rem; color: #8B95A1; text-align: center; }
+  .news-share-row { text-align: center; margin-top: 14px; }
+  .news-share { display: inline-flex; align-items: center; gap: 7px; padding: 12px 18px; border-radius: 14px; background: #FEE500; color: #191919; font-weight: 700; font-size: .95rem; text-decoration: none; }
+  .news-share svg { width: 18px; height: 18px; }
   @media (max-width: 640px) {
     #news { padding: 84px 0; }
     .news-item { padding: 20px; gap: 12px; }
@@ -889,6 +892,7 @@
           <ul class="news-list" id="newsList" aria-live="polite"></ul>
           <button type="button" class="btn btn-gray news-more" id="newsMore" hidden>소식 더 보기</button>
           <p class="news-note">지원 자격과 마감일은 바뀔 수 있어요. 신청 전에 원문 공고를 꼭 확인해 주세요.</p>
+          <p class="news-share-row"><a class="news-share" href="news.html" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 3C5.6 3 2 5.8 2 9.2c0 2.2 1.5 4.1 3.7 5.2l-.8 2.9c-.1.3.2.5.4.3l3.4-2.3c.4 0 .9.1 1.3.1 4.4 0 8-2.8 8-6.2S14.4 3 10 3z"/></svg>소식판만 따로 열어 카톡으로 공유하기</a></p>
         </div>
       </div>
     </section>

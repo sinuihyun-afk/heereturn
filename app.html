@@ -403,6 +403,8 @@
 
   /* 소상공인 소식 */
   #newsCard[hidden] { display: none; }
+  .nw-share { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 12px; padding: 12px; border-radius: 12px; background: #FEE500; color: #191919; font-weight: 700; font-size: .92rem; }
+  .nw-share svg { width: 18px; height: 18px; }
   .nw-list { list-style: none; margin: 0; padding: 0; }
   .nw-list li + li { border-top: 1px solid var(--gray-100); }
   .nw-item { display: flex; gap: 12px; align-items: center; padding: 13px 0; color: inherit; text-decoration: none; }
@@ -477,6 +479,7 @@
         <div class="card-h"><h2>오늘의 소상공인 소식</h2><button type="button" class="more" id="newsToggle" hidden>전체<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 3 4 4-4 4"/></svg></button></div>
         <ul class="nw-list" id="newsList" aria-live="polite"></ul>
         <p class="nw-note">평일 아침마다 지원사업·정책 소식을 모아 올려요. 신청 전에 원문을 꼭 확인해 주세요.</p>
+        <a class="nw-share" href="news.html" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 3C5.6 3 2 5.8 2 9.2c0 2.2 1.5 4.1 3.7 5.2l-.8 2.9c-.1.3.2.5.4.3l3.4-2.3c.4 0 .9.1 1.3.1 4.4 0 8-2.8 8-6.2S14.4 3 10 3z"/></svg>소식판만 따로 열어 카톡으로 공유하기</a>
       </div>
 
       <div class="card">

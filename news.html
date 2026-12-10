@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>오늘의 소상공인 소식 — 워크밸리</title>
+<meta name="description" content="평일 아침마다 정부 · 지자체 지원사업 공고와 바뀌는 제도를 모아 드려요." />
+<!-- 카카오톡 공유 미리보기 -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://sinuihyun-afk.github.io/heereturn/news.html" />
+<meta property="og:title" content="오늘의 소상공인 소식 | 워크밸리" />
+<meta property="og:description" content="평일 아침마다 지원사업 공고와 바뀌는 제도를 모아 드려요. 마감일까지 남은 날도 한눈에." />
+<meta property="og:image" content="https://sinuihyun-afk.github.io/heereturn/og-news.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:site_name" content="워크밸리" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://sinuihyun-afk.github.io/heereturn/og-news.png" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="theme-color" content="#F2F4F6" />
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root { --paper: #F2F4F6; --ink: #191F28; --ink-2: #333D4B; --ink-soft: #4E5968; --mute: #8B95A1; --blue: #3182F6; --blue-deep: #1B64DA; --mist: #E8F3FF; --line: rgba(0,29,58,.09);
+    --font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; --ease: cubic-bezier(.22,1,.36,1); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font); background: var(--paper); color: var(--ink); letter-spacing: -0.02em; line-height: 1.5; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+  header { position: sticky; top: 0; z-index: 10; background: rgba(242,244,246,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  header .wrap { display: flex; align-items: center; gap: 10px; height: 60px; padding-top: env(safe-area-inset-top); }
+  .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.08rem; letter-spacing: -0.04em; }
+  .logo i { width: 26px; height: 26px; border-radius: 8px; background: var(--blue); position: relative; display: inline-block; }
+  .logo i::after { content: ""; position: absolute; left: 6px; top: 6px; width: 12px; height: 12px; border-radius: 50%; border: 3px solid #fff; border-right-color: transparent; transform: rotate(-45deg); }
+  .sp { flex: 1; }
+  .share-top { border: none; background: #fff; color: var(--ink-2); font-weight: 700; font-size: .9rem; padding: 9px 13px; border-radius: 11px; display: inline-flex; align-items: center; gap: 6px; }
+  .share-top svg { width: 16px; height: 16px; }
+  .hero { padding: 26px 0 18px; }
+  .hero p.eb { color: var(--blue); font-weight: 700; font-size: .95rem; }
+  .hero h1 { font-size: clamp(1.7rem, 6vw, 2.3rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1.3; margin-top: 6px; }
+  .hero .desc { color: var(--ink-soft); margin-top: 10px; font-size: 1rem; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips button { border: 0; border-radius: 99px; padding: 9px 15px; background: #fff; color: var(--ink-soft); font-weight: 700; font-size: .93rem; transition: background .2s ease, color .2s ease; }
+  .chips button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .upd { font-size: .88rem; color: var(--ink-soft); }
+  .list { list-style: none; background: #fff; border-radius: 24px; overflow: hidden; }
+  .list li + li { border-top: 1px solid var(--line); }
+  .item { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 14px; align-items: start; padding: 22px 22px; transition: background .2s ease; }
+  a.item:active, a.item:hover { background: #F9FAFB; }
+  .cat { display: inline-block; font-size: .8rem; font-weight: 700; padding: 3px 9px; border-radius: 7px; margin-bottom: 8px; background: var(--mist); color: var(--blue-deep); }
+  .cat.policy { background: #FFF3E6; color: #C2570C; }
+  .cat.notice { background: #E9F8F1; color: #0A8754; }
+  .item h2 { font-size: 1.1rem; font-weight: 700; line-height: 1.45; letter-spacing: -0.025em; }
+  .item p { margin-top: 7px; font-size: .96rem; color: var(--ink-soft); line-height: 1.6; }
+  .meta { margin-top: 10px; font-size: .85rem; color: var(--mute); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+  .meta .go { color: var(--blue); font-weight: 700; }
+  .dday { min-width: 58px; text-align: center; font-weight: 800; font-size: .9rem; padding: 7px 9px; border-radius: 12px; background: var(--paper); color: var(--ink); margin-top: 2px; }
+  .dday.soon { background: #FFEBEE; color: #E42939; }
+  .dday.always { font-weight: 700; font-size: .82rem; color: var(--ink-soft); }
+  .empty { padding: 48px 22px; text-align: center; color: var(--ink-soft); }
+  .more[hidden] { display: none; }
+  .more { display: block; margin: 16px auto 0; border: none; background: #fff; color: var(--ink-2); font-weight: 700; padding: 13px 20px; border-radius: 14px; }
+  .note { margin: 14px 4px 0; font-size: .84rem; color: var(--mute); text-align: center; line-height: 1.6; }
+  .share-box { margin: 26px 0 0; background: #fff; border-radius: 24px; padding: 22px; text-align: center; }
+  .share-box h3 { font-size: 1.08rem; font-weight: 800; letter-spacing: -0.03em; }
+  .share-box p { color: var(--ink-soft); font-size: .93rem; margin-top: 6px; }
+  .share-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+  .btn { border: none; border-radius: 14px; padding: 13px 18px; font-weight: 700; font-size: .97rem; display: inline-flex; align-items: center; gap: 7px; }
+  .btn-kakao { background: #FEE500; color: #191919; }
+  .btn-gray { background: var(--paper); color: var(--ink-2); }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn svg { width: 18px; height: 18px; }
+  .app-cta { margin: 14px 0 0; display: flex; align-items: center; gap: 14px; background: linear-gradient(135deg, #3182F6, #1B64DA); color: #fff; border-radius: 24px; padding: 20px 20px; }
+  .app-cta b { font-size: 1.04rem; letter-spacing: -0.03em; display: block; }
+  .app-cta small { opacity: .88; font-size: .88rem; display: block; margin-top: 3px; }
+  .app-cta .go { margin-left: auto; background: #fff; color: var(--blue-deep); font-weight: 800; font-size: .9rem; padding: 9px 14px; border-radius: 11px; white-space: nowrap; }
+  footer { padding: 26px 0 calc(32px + env(safe-area-inset-bottom)); text-align: center; color: var(--mute); font-size: .82rem; }
+  .toast { position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 12px; font-weight: 650; font-size: .93rem; opacity: 0; transition: opacity .3s ease, transform .3s var(--ease); pointer-events: none; z-index: 30; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  @media (max-width: 480px) { .item { padding: 20px 18px; gap: 10px; } .dday { min-width: 52px; font-size: .84rem; padding: 6px 7px; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="./" aria-label="워크밸리 홈"><i aria-hidden="true"></i>워크밸리</a>
+  <span class="sp"></span>
+  <button type="button" class="share-top" data-share><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M6 7l4-4 4 4M4 12v4h12v-4"/></svg>공유</button>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <p class="eb">오늘의 소상공인 소식</p>
+    <h1>놓치면 아까운 지원사업과<br>바뀌는 제도를 모아 드려요</h1>
+    <p class="desc">평일 아침마다 정부 · 지자체 공고와 정책 소식을 정리해 올려요. 소식을 누르면 원문으로 이동해요.</p>
+  </section>
+  <div class="bar">
+    <div class="chips" id="chips" role="group" aria-label="소식 분류">
+      <button type="button" data-cat="" aria-pressed="true">전체</button>
+      <button type="button" data-cat="지원사업" aria-pressed="false">지원사업</button>
+      <button type="button" data-cat="정책·제도" aria-pressed="false">정책·제도</button>
+      <button type="button" data-cat="워크밸리 공지" aria-pressed="false">워크밸리 공지</button>
+    </div>
+    <span class="upd" id="upd"></span>
+  </div>
+  <ul class="list" id="list" aria-live="polite"><li class="empty">소식을 불러오는 중이에요…</li></ul>
+  <button type="button" class="more" id="more" hidden>소식 더 보기</button>
+  <p class="note">지원 자격과 마감일은 바뀔 수 있어요. 신청 전에 원문 공고를 꼭 확인해 주세요.</p>
+
+  <section class="share-box" aria-labelledby="shareT">
+    <h3 id="shareT">주변 대표님께도 알려 주세요</h3>
+    <p>이 주소는 항상 최신 소식을 보여 줘요. 한 번 공유해 두면 계속 쓸 수 있어요.</p>
+    <div class="share-row">
+      <button type="button" class="btn btn-kakao" data-share><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 3C5.6 3 2 5.8 2 9.2c0 2.2 1.5 4.1 3.7 5.2l-.8 2.9c-.1.3.2.5.4.3l3.4-2.3c.4 0 .9.1 1.3.1 4.4 0 8-2.8 8-6.2S14.4 3 10 3z"/></svg>카카오톡으로 공유</button>
+      <button type="button" class="btn btn-gray" id="copyLink"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5l-1 1"/><path d="M11.5 8.5a3.5 3.5 0 0 0-5 0L4 11a3.5 3.5 0 0 0 5 5l1-1"/></svg>링크 복사</button>
+    </div>
+  </section>
+  <a class="app-cta" href="app.html#people">
+    <span><b>워크밸리 앱에서 대표님들과 연결돼요</b><small>가입 없이 상호 · 지역만 넣으면 지도에 내 가게가 떠요</small></span>
+    <span class="go">앱 열기</span>
+  </a>
+</main>
+<footer>워크밸리 · 소상공인 상생 비즈니스 커뮤니티 · <a href="./">홈페이지</a></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  const NEWS_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSEP_esDrAXrWSBLw7qf1YfCYE6zdGApD6PC0Q5taBewpZIN1UbI8ynvqAgfuaCHWPlchusw-2FCQ56/pub?gid=0&single=true&output=csv";
+  const SHARE_URL = "https://sinuihyun-afk.github.io/heereturn/news.html";
+  const NEWS_FALLBACK = [
+    ["2026-12-09", "지원사업", "소상공인 경영안정 바우처, 12월 18일 오후 6시 신청 마감", "2025년 연 매출 1억 400만 원 미만 소상공인에게 전기·가스요금, 4대 보험료, 차량 연료비 등 고정비로 쓰는 25만 원을 지원해요. 받은 바우처는 12월 31일까지 써야 하고 남은 금액은 회수돼요. 예산이 먼저 소진되면 일찍 마감될 수 있어요.", "중소벤처기업부 · 소상공인시장진흥공단", "https://m.korea.kr/multi/visualNewsView.do?newsId=148959666", "2026-12-18", ""],
+    ["2026-12-09", "지원사업", "2026년 우리동네 크라우드펀딩 지원사업 참여 소상공인 모집", "정상 영업 중인 소상공인이 크라우드펀딩으로 자금을 모으고 고객을 만날 수 있도록 지원하는 사업이에요. 접수 마감은 12월 31일이에요.", "소상공인시장진흥공단", "https://thevc.kr/grants/23563780f7aea4c7977ca499", "2026-12-31", ""],
+    ["2026-12-09", "정책·제도", "2027년 최저임금 시간당 1만 700원, 1월 1일부터 적용", "올해보다 380원(3.7%) 오른 금액으로, 주 40시간 기준 월 223만 6,300원이에요. 업종과 규모에 관계없이 모든 사업장에 똑같이 적용되니 근로계약과 급여를 미리 점검해 두세요.", "고용노동부", "https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19659", "", ""],
+    ["2026-12-09", "정책·제도", "2027년 소상공인 사회안전망 예산안: 건강검진 지원·산재보험료 지원 신설", "건강검진을 받는 동안의 휴업비용·대체인력 인건비 지원과 사업주 산재보험료 지원 신설, 자영업자 고용보험료 지원 등이 예산안에 담겼어요. 국회 심의에서 금액과 대상이 바뀔 수 있어 최종 공고를 확인해야 해요.", "중소벤처기업부", "https://www.korea.kr/multi/visualNewsView.do?newsId=148975666", "", ""],
+    ["2026-12-09", "워크밸리 공지", "제1회 신년 상생 비즈니스 세미나 참석 신청 받는 중", "2027년 1월 14일(목) 오후 6시 30분, 여의도 충무빌딩 1층에서 열려요. 선착순 30명이고, 초대장에서 바로 신청할 수 있어요.", "워크밸리", "https://kaleidoscopic-shortbread-10b3cb.netlify.app", "2027-01-14", ""]
+  ];
+  const PAGE = 10;
+  const $ = (id) => document.getElementById(id);
+  const list = $("list"), more = $("more"), upd = $("upd");
+  const esc = (x) => String(x == null ? "" : x).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const parseCSV = (t) => { const rows = []; let row = [], cur = "", q = false;
+    for (let i = 0; i < t.length; i++) { const c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+      else if (c === '"') q = true; else if (c === ",") { row.push(cur); cur = ""; }
+      else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(cur); rows.push(row); row = []; cur = ""; }
+      else cur += c; }
+    if (cur || row.length) { row.push(cur); rows.push(row); } return rows; };
+  const toDate = (v) => { const m = String(v || "").trim().match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const safeUrl = (u) => /^https?:\/\//i.test(String(u).trim()) ? String(u).trim() : "";
+  const catCls = (c) => c.indexOf("정책") >= 0 ? "policy" : c.indexOf("공지") >= 0 ? "notice" : "";
+  const params = new URLSearchParams(location.search);
+  let items = [], cat = params.get("cat") || "", shown = PAGE;
+
+  function draw() {
+    document.querySelectorAll("#chips button").forEach(x => x.setAttribute("aria-pressed", x.dataset.cat === cat ? "true" : "false"));
+    const rows = items.filter(x => !cat || x.cat === cat);
+    if (!rows.length) { list.innerHTML = '<li class="empty">이 분류에는 아직 올라온 소식이 없어요.</li>'; more.hidden = true; return; }
+    list.innerHTML = rows.slice(0, shown).map(x => {
+      let dd = "";
+      if (x.always) dd = '<span class="dday always">상시</span>';
+      else if (x.due) { const n = Math.round((x.due - today) / 864e5); dd = `<span class="dday${n <= 7 ? " soon" : ""}">${n === 0 ? "오늘 마감" : "D-" + n}</span>`; }
+      const meta = [x.org, x.date ? `${x.date.getMonth() + 1}월 ${x.date.getDate()}일` : ""].filter(Boolean).map(esc).join(" · ");
+      const inner = `<div><span class="cat ${catCls(x.cat)}">${esc(x.cat || "소식")}</span><h2>${esc(x.title)}</h2>${x.sum ? `<p>${esc(x.sum)}</p>` : ""}<div class="meta"><span>${meta}</span>${x.url ? '<span class="go">원문 보기 ›</span>' : ""}</div></div>${dd}`;
+      return x.url ? `<li><a class="item" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${inner}</a></li>` : `<li><div class="item">${inner}</div></li>`;
+    }).join("");
+    more.hidden = rows.length <= shown;
+  }
+  $("chips").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    cat = b.dataset.cat; shown = PAGE; draw();
+    try { history.replaceState(null, "", cat ? "?cat=" + encodeURIComponent(cat) : location.pathname); } catch (err) {}
+  });
+  more.addEventListener("click", () => { shown += PAGE; draw(); });
+
+  function show(rows) {
+    items = rows.map(r => {
+      const due = String(r[6] || "").trim();
+      return { date: toDate(r[0]), cat: String(r[1] || "").trim(), title: String(r[2] || "").trim(), sum: String(r[3] || "").trim(), org: String(r[4] || "").trim(), url: safeUrl(r[5] || ""), always: due === "상시", due: toDate(due), hide: /^n/i.test(String(r[7] || "").trim()) };
+    }).filter(x => x.title && !x.hide && !(x.due && x.due < today)).sort((a, b) => (b.date || 0) - (a.date || 0));
+    const last = items.find(x => x.date); if (last) upd.textContent = `${last.date.getMonth() + 1}월 ${last.date.getDate()}일 업데이트`;
+    if (!items.length) { list.innerHTML = '<li class="empty">지금 올라온 소식이 없어요. 내일 아침에 다시 확인해 주세요.</li>'; return; }
+    draw();
+  }
+  const bust = Math.floor(Date.now() / 6e5);
+  fetch(NEWS_CSV + "&t=" + bust).then(r => { if (!r.ok) throw 0; return r.text(); })
+    .then(t => { const rows = parseCSV(t.replace(/^﻿/, "")).slice(1).filter(r => r.join("").trim()); show(rows.length ? rows : NEWS_FALLBACK); })
+    .catch(() => show(NEWS_FALLBACK));
+
+  /* 공유: 휴대폰은 공유 창(카카오톡 선택), 컴퓨터는 링크 복사 */
+  function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2000); }
+  function copy(text) {
+    const done = () => toast("링크를 복사했어요. 카카오톡 대화창에 붙여 넣어 주세요");
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => fallback(text, done));
+    else fallback(text, done);
+  }
+  function fallback(text, done) { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e) { toast(text); } ta.remove(); }
+  document.querySelectorAll("[data-share]").forEach(b => b.addEventListener("click", async () => {
+    const data = { title: "오늘의 소상공인 소식 | 워크밸리", text: "놓치면 아까운 지원사업과 바뀌는 제도를 모아 봤어요.", url: SHARE_URL };
+    if (navigator.share) { try { await navigator.share(data); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+    copy(SHARE_URL);
+  }));
+  $("copyLink").addEventListener("click", () => copy(SHARE_URL));
+})();
+</script>
+</body>
+</html>
