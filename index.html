@@ -1498,6 +1498,65 @@
         <button type="submit" class="btn btn-ink" style="width:100%;">우리 사무소 홈페이지 파일(.html) 내려받기</button>
       </form>
 
+      <form id="wdForm" hidden novalidate>
+        <fieldset class="fb-group">
+          <legend>1. 업체 기본 정보</legend>
+          <div class="fb-row">
+            <div class="field"><label for="wdName">업체 이름</label><input type="text" id="wdName" placeholder="예: 하루결 웨딩" /></div>
+            <div class="field"><label for="wdCoord">영문 한 줄 표기 (선택)</label><input type="text" id="wdCoord" placeholder="예: STUDIO · DRESS · PLANNING" /></div>
+          </div>
+          <div class="field"><label for="wdTitle">대표 문구</label><input type="text" id="wdTitle" placeholder="예: 추가금 없이 처음 말씀드린 그대로, 두 분만의 결혼 준비" />
+            <p class="hint">손님이 맨 처음 보는 큰 제목입니다.</p></div>
+          <div class="field"><label for="wdDesc">업체 소개</label><textarea id="wdDesc" rows="3" placeholder="어떤 웨딩 서비스를 하고, 무엇을 가장 신경 쓰는지 두세 문장으로 적어 주세요."></textarea></div>
+          <div class="fb-row">
+            <div class="field"><label for="wdPhone">전화번호</label><input type="tel" id="wdPhone" placeholder="02-123-4567" /></div>
+            <div class="field"><label for="wdHours">상담 시간</label><input type="text" id="wdHours" placeholder="예: 화 - 금 11:00 - 20:00 · 월요일 휴무" /></div>
+          </div>
+          <div class="field"><label for="wdAddress">쇼룸 주소</label><input type="text" id="wdAddress" placeholder="예: 서울특별시 강남구 도산대로 318 4층" /></div>
+        </fieldset>
+
+        <fieldset class="fb-group">
+          <legend>2. 안심 포인트 3가지 (선택)</legend>
+          <div class="fb-row">
+            <div class="field"><label for="wdClear">정찰 견적</label><input type="text" id="wdClear" placeholder="예: 정찰 견적 · 현장 추가금 없음" /></div>
+            <div class="field"><label for="wdOne">1:1 전담 플래너</label><input type="text" id="wdOne" placeholder="예: 1:1 전담 플래너 끝까지 동행" /></div>
+          </div>
+          <div class="field"><label for="wdRaw">원본 제공</label><input type="text" id="wdRaw" placeholder="예: 촬영 원본 전체 제공" /></div>
+        </fieldset>
+
+        <fieldset class="fb-group">
+          <legend>3. 상품과 가격</legend>
+          <p class="hint" style="margin:-4px 0 12px;">줄마다 「상품 이름 / 가격 / 설명」 순서로 적고 사이에 / 를 넣어 주세요. 하지 않는 분야는 칸을 비워 두세요.<br>
+            더 넣고 싶으면 뒤에 이어 적으세요. <b>시간 6 HOURS</b>, <b>추천 한 번에 끝내고 싶은 커플</b>, <b>포함 원본 전체</b>, <b>가격안내 보정 추가 1장 2만 원</b>, <b>표시 가장 많이 찾는</b>.</p>
+          <div class="field"><label for="wdStudio">웨딩 촬영 · 본식 스냅</label>
+            <textarea id="wdStudio" rows="2" placeholder="스튜디오 + 야외 웨딩 촬영 / 1,600,000원 / 원본 전체와 보정 30장"></textarea></div>
+          <div class="field"><label for="wdDress">드레스 · 턱시도</label>
+            <textarea id="wdDress" rows="2" placeholder="촬영 + 본식 드레스 대여 / 1,800,000원 / 피팅 2회"></textarea></div>
+          <div class="field"><label for="wdPlan">스몰웨딩 · 플래닝</label>
+            <textarea id="wdPlan" rows="2" placeholder="스몰 · 하우스웨딩 플래닝 / 2,500,000원부터 / 장소 섭외부터 진행까지"></textarea></div>
+        </fieldset>
+
+        <details class="fb-more">
+          <summary>더 넣고 싶다면 (모두 선택 사항)</summary>
+          <div class="field"><label for="wdPrep">준비물</label><input type="text" id="wdPrep" placeholder="예: 예식 희망 날짜 · 예상 하객 수" /></div>
+          <div class="field"><label for="wdFacility">쇼룸 · 시설</label><input type="text" id="wdFacility" placeholder="예: 피팅룸 2곳, 촬영 스튜디오, 주차 3시간" /></div>
+          <div class="field"><label for="wdDeposit">결제 안내 한 줄</label><input type="text" id="wdDeposit" placeholder="예: 계약금 10% · 중도금 40% · 잔금 50%" /></div>
+          <div class="field"><label for="wdNote">상품 공통 안내 한 줄</label><input type="text" id="wdNote" placeholder="예: 모든 가격은 부가세 포함입니다." /></div>
+          <div class="field"><label for="wdGroups">상담 신청서 관심 분야 (한 줄에 하나)</label><textarea id="wdGroups" rows="3" placeholder="촬영 · 드레스 패키지&#10;웨딩 촬영만&#10;스몰웨딩"></textarea>
+            <p class="hint">비워 두면 기본 목록이 들어갑니다.</p></div>
+          <div class="field"><label for="wdPhoto">대표 사진 주소</label><input type="url" id="wdPhoto" placeholder="https:// 로 시작하는 사진 주소 (비워 두면 예시 사진)" /></div>
+          <div class="field"><label for="wdBiz">하단 사업자 정보</label><input type="text" id="wdBiz" placeholder="예: 업체 이름 | 대표 홍길동 | 사업자등록번호 000-00-00000 | 사업자등록번호 000-00-00000" /></div>
+        </details>
+        <details class="fb-more" id="wdTextsBox">
+          <summary>숫자 · 준비 항목 · 준비 순서 · 혼주 · 계약 규정 · 질문 고치기</summary>
+          <p class="hint" style="margin:-4px 0 14px;">샘플 내용이 미리 들어 있어요. 제목 칸을 비우면 그 카드가 빠지고, 한 구역을 통째로 비우면 그 구역이 숨겨집니다. 사진은 아래 「사진 바꾸기」에서 바꿔 주세요.</p>
+          <div id="wdTexts"></div>
+        </details>
+
+        <div class="fb-error" id="wdError" role="alert"></div>
+        <button type="submit" class="btn btn-ink" style="width:100%;">우리 업체 홈페이지 파일(.html) 내려받기</button>
+      </form>
+
       <form id="stForm" hidden novalidate>
         <fieldset class="fb-group">
           <legend>1. 숙소 기본 정보</legend>
@@ -2029,6 +2088,9 @@
     { group: "local", sector: "부동산 · 공인중개사", title: "공인중개사무소 · 아파트 · 전월세 · 상가 중개",
       desc: "넓어지는 첫 화면 사진, 옆으로 흐르는 아파트 · 전월세 · 상가 장면, 면적 · 층 · 구조가 보이는 매물 카드와 자세히 보기 창, 서류 확인부터 입주까지 거래 순서와 중개보수 요율표, 찾는 조건 상담 신청서를 담았습니다.",
       colors: ["#FFFFFF", "#1F5FAD", "#13263F"], file: "RealEstate.html", kind: "realty" },
+    { group: "lifestyle", sector: "웨딩 · 스튜디오 · 드레스", title: "웨딩 촬영 · 드레스 · 플래너 · 스몰웨딩",
+      desc: "넓어지는 첫 화면 사진, 옆으로 흐르는 촬영 · 드레스 · 플래닝 장면, 포함 내용과 추가 옵션 가격이 보이는 상품표, 상담부터 본식 당일까지 준비 순서와 계약 · 취소 규정, 예식일을 받는 상담 신청서를 담았습니다.",
+      colors: ["#FFFFFF", "#9C6B5E", "#2D2224"], file: "Wedding.html", kind: "wedding" },
     { group: "lifestyle", sector: "교육 · 공부방 · 학원", title: "공부방 · 보습학원 · 영어 · 독서 교습소",
       desc: "학년·과목·수준으로 고르는 수업 찾기, 수업별 시간·수강료 카드, 무료 체험·레벨 진단 상담 신청을 담았습니다.",
       colors: ["#FFF5E8", "#F2661B", "#7A3CE6"], file: "Education.html", kind: "edu" },
@@ -2087,6 +2149,7 @@
     "Pet.html": U("photo-1719464454959-9cf304ef4774"),                 /* 가위 컷을 받는 흰 강아지 */
     "Interior.html": U("photo-1618221195710-dd6b41faaea6"),            /* 밝은 톤으로 고친 거실 */
     "RealEstate.html": U("photo-1612637968894-660373e23b03"),          /* 나무가 있는 아파트 단지 */
+    "Wedding.html": U("photo-1781269119690-8fa19aafe13d"),             /* 드레스가 걸린 웨딩 부티크 */
     "Education.html": U("flagged/photo-1551887373-6edba6dacbb1"),      /* 책 읽는 아이 */
     "Apparel.html": U("photo-1441984904996-e0b6ba687e04"),             /* 옷이 걸린 편집숍 */
     "Manufacturing.html": U("photo-1787039467622-ddec5c24320c"),       /* CNC 가공 공장 */
@@ -2179,6 +2242,7 @@
     else if (t.kind === "pet") openPeBuilder(t.sector);
     else if (t.kind === "interior") openIrBuilder(t.sector);
     else if (t.kind === "realty") openReBuilder(t.sector);
+    else if (t.kind === "wedding") openWdBuilder(t.sector);
     else if (t.kind === "agri") openAgBuilder(t.sector);
     else if (t.kind === "edu") openEdBuilder(t.sector);
     else if (t.kind === "wine") openWnBuilder(t.sector);
@@ -2217,6 +2281,7 @@
   const peForm = document.getElementById("peForm");
   const irForm = document.getElementById("irForm");
   const reForm = document.getElementById("reForm");
+  const wdForm = document.getElementById("wdForm");
   const stForm = document.getElementById("stForm");
   const fcForm = document.getElementById("fcForm");
   const mfForm = document.getElementById("mfForm");
@@ -2227,6 +2292,15 @@
   const wnForm = document.getElementById("wnForm");
   const isForm = document.getElementById("isForm");
   function showForm(kind) {
+    wdForm.hidden = kind !== "wedding";
+    if (kind === "wedding") {
+      modal.querySelectorAll("form").forEach(f => { if (f !== wdForm) f.hidden = true; });
+      document.getElementById("modalBox").classList.add("wide");
+      document.getElementById("modalTitle").textContent = "우리 웨딩 홈페이지 만들기";
+      document.getElementById("modalIntro").textContent = "샘플과 똑같은 디자인에 우리 업체 정보가 들어간 홈페이지 파일(.html)이 바로 내려받아집니다. 선택이라고 적힌 칸은 비워도 됩니다.";
+      document.getElementById("modalNote").textContent = "내려받은 파일을 더블클릭하면 바로 열립니다. 메모장이나 VS Code로 열어 파일 아래쪽 WEDDING_CONFIG 부분에서 글자, 가격, 상품을 언제든 고칠 수 있어요.";
+      return;
+    }
     reForm.hidden = kind !== "realty";
     if (kind === "realty") {
       modal.querySelectorAll("form").forEach(f => { if (f !== reForm) f.hidden = true; });
@@ -2763,7 +2837,7 @@
      ========================================================================== */
   const PHOTO_TPL = { fbForm: () => fnbTemplate(), mkForm: () => mkTemplate(), csForm: () => csTemplate(), ctForm: () => ctTemplate(),
     arForm: () => arTemplate(), lsForm: () => lsTemplate(), stForm: () => stTemplate(), fcForm: () => fcTemplate(), mfForm: () => mfTemplate(),
-    apForm: () => apTemplate(), hsForm: () => hsTemplate(), agForm: () => agTemplate(), edForm: () => edTemplate(), wnForm: () => wnTemplate(), isForm: () => isTemplate(), btForm: () => btTemplate(), ftForm: () => ftTemplate(), peForm: () => peTemplate(), irForm: () => irTemplate(), reForm: () => reTemplate() };
+    apForm: () => apTemplate(), hsForm: () => hsTemplate(), agForm: () => agTemplate(), edForm: () => edTemplate(), wnForm: () => wnTemplate(), isForm: () => isTemplate(), btForm: () => btTemplate(), ftForm: () => ftTemplate(), peForm: () => peTemplate(), irForm: () => irTemplate(), reForm: () => reTemplate(), wdForm: () => wdTemplate() };
   const PHOTO_ID_RE = /photo-\d+-[0-9a-f]+/g;
   const activeForm = () => modal.querySelector("form:not([hidden])");
 
@@ -4001,6 +4075,140 @@
     const end = html.indexOf("\n  };", start);
     if (start < 0 || end < 0) return fail("샘플 양식을 읽지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.", "reName");
     html = html.slice(0, start) + "const REALTY_CONFIG = " + json + ";" + html.slice(end + 5);
+    html = html.replace(/<title>[^<]*<\/title>/, "<title>" + esc(name) + "</title>");
+
+    downloadHtml(html, name);
+    closeModal();
+  });
+
+
+  /* ==========================================================================
+     웨딩(촬영 · 드레스 · 플래닝): 실제 샘플(Wedding.html)을 그대로 쓰고
+     WEDDING_CONFIG 설정값만 입력한 내용으로 바꿔서 내려받게 합니다.
+     ========================================================================== */
+  const wdTemplate = () => window.wvTplSrc("Wedding.html");
+  const WD_PHOTOS = {
+    studio: "https://images.unsplash.com/photo-1621621667797-e06afc217fb0?auto=format&fit=crop&w=900&q=80",
+    dress: "https://images.unsplash.com/photo-1622277430358-f4d134452e2e?auto=format&fit=crop&w=900&q=80",
+    plan: "https://images.unsplash.com/photo-1767050241759-a35754ea2471?auto=format&fit=crop&w=900&q=80"
+  };
+  function wdBase() {
+    const t = wdTemplate(), a = t.indexOf("const WEDDING_CONFIG = {"), z = t.indexOf("\n  };", a);
+    return new Function(t.slice(a, z + 5).replace("const WEDDING_CONFIG =", "return"))();
+  }
+  const WD_KEYS = { "시간": "duration", "추천": "recommend", "포함": "includes", "가격안내": "priceSub", "표시": "badge" };
+  function wdParse(text, category) {
+    const base = (() => { try { return wdBase().plans || []; } catch (e) { return []; } })();
+    return text.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
+      const [title, price = "", ...rest] = line.split(/\s\/\s|(?<=\S)\/(?=\S)/).map(s => s.trim());
+      /* 샘플에 있던 상품이면 사진 · 시간 · 포함 내용을 이어받습니다 */
+      const old = base.find(c => c.title === title && c.category === category) || {};
+      const c = { category, badge: old.badge || "", title, duration: old.duration || "", desc: "", recommend: old.recommend || "", includes: old.includes || "",
+        price: /^[0-9,]+$/.test(price) ? Number(price.replace(/,/g, "")).toLocaleString("ko-KR") + "원" : price, priceSub: old.priceSub || "", imageUrl: old.imageUrl || WD_PHOTOS[category] };
+      const notes = [];
+      rest.forEach(seg => { const m = seg.match(/^(시간|추천|포함|가격안내|표시)\s*[:：]?\s*(.*)$/); if (m) c[WD_KEYS[m[1]]] = m[2]; else if (seg) notes.push(seg); });
+      c.desc = notes.join(" / ") || (old.title ? old.desc : "");
+      return c;
+    }).filter(c => c.title);
+  }
+  function wdLine(c) {
+    return [c.title, c.price, c.desc, c.duration ? "시간 " + c.duration : "", c.recommend ? "추천 " + c.recommend : "", c.includes ? "포함 " + c.includes : "",
+      c.priceSub ? "가격안내 " + c.priceSub : "", c.badge ? "표시 " + c.badge : ""].filter(Boolean).join(" / ");
+  }
+  function wdTextSpec(b) {
+    const S = [["@첫 화면"], ["statusMessage", "제목 위 오늘 안내", "t", "비우면 숨겨집니다."], ["heroCaptionLeft", "사진 위 큰 글씨", "t"], ["heroCaptionRight", "사진 위 작은 글씨", "t"], ["marqueeWords", "흐르는 큰 글자 (한 줄에 하나)", "lines"]];
+    S.push(["@숫자로 보는 웨딩"]);
+    (b.stats || []).forEach((x, i) => S.push([`stats.${i}.0`, `숫자 ${i + 1}`, "t", i === 0 ? "숫자를 비우면 그 칸이 빠집니다." : ""], [`stats.${i}.1`, `숫자 ${i + 1} · 단위`, "t"], [`stats.${i}.2`, `숫자 ${i + 1} · 설명`, "t"]));
+    S.push(["@준비 항목 (가로로 흐르는 장면)"], ["fieldsTitle", "구역 제목", "t"]);
+    Object.keys(b.categoryBanners || {}).forEach(c => { const n = { studio: "촬영", dress: "드레스", plan: "플래닝" }[c] || c;
+      S.push([`categoryBanners.${c}.word`, `${n} · 큰 영문 글자`, "t"]);
+      ((b.categoryBanners[c] || {}).gallery || []).forEach((g, i) => S.push([`categoryBanners.${c}.gallery.${i}.label`, `${n} · 사진 ${i + 1} 설명`, "t"])); });
+    S.push(["@상품 · 가격 구역"], ["planTitle", "구역 제목", "t"]);
+    S.push(["@준비 순서 (스크롤 장면)"], ["stepsTitle", "구역 제목", "t"]);
+    (b.weddingSteps || []).forEach((x, i) => S.push([`weddingSteps.${i}.title`, `단계 ${i + 1} · 제목`, "t", i === 0 ? "제목을 비우면 그 단계가 빠집니다." : ""], [`weddingSteps.${i}.desc`, `단계 ${i + 1} · 설명`, "a"]));
+    S.push(["@혼주 · 가족"], ["groupTitle", "제목 (| 뒤는 다음 줄 · 비우면 구역이 숨겨집니다)", "t"], ["groupText", "설명", "a"], ["groupPoints", "체크 항목 (한 줄에 하나)", "lines"]);
+    S.push(["@계약 · 변경 · 취소 규정"], ["policyRules", "규정 (줄마다 「상황 / 처리」)", "pairs"], ["rulesNote", "아래 안내", "a"]);
+    S.push(["@자주 묻는 질문"]);
+    (b.faqs || []).forEach((x, i) => S.push([`faqs.${i}.q`, `질문 ${i + 1}`, "t", i === 0 ? "질문을 비우면 그 항목이 빠집니다." : ""], [`faqs.${i}.a`, `답변 ${i + 1}`, "a"]));
+    S.push(["@그 밖의 문구"], ["visitNote", "상담 예약 위 문구", "a"]);
+    return S;
+  }
+  function fillWdForm() {
+    if (wdForm.dataset.filled) return;
+    const b = wdBase(), set = (id, v) => { const el = document.getElementById(id); if (el && v != null && !el.value) el.value = v; };
+    set("wdName", b.brandKo); set("wdCoord", b.brandCoord); set("wdTitle", b.heroTitle); set("wdDesc", b.heroDesc); set("wdPhone", b.phone); set("wdHours", b.hours); set("wdAddress", b.address);
+    set("wdClear", b.specClear); set("wdOne", b.specOne); set("wdRaw", b.specRaw);
+    set("wdPrep", b.prep); set("wdFacility", b.facility); set("wdDeposit", b.deposit); set("wdNote", b.planNote); set("wdGroups", (b.groupOptions || []).join("\n")); set("wdBiz", b.footerText);
+    [["wdStudio", "studio"], ["wdDress", "dress"], ["wdPlan", "plan"]].forEach(([id, c]) => { const el = document.getElementById(id); if (el && !el.value) { el.value = (b.plans || []).filter(x => x.category === c).map(wdLine).join("\n"); el.rows = Math.max(2, Math.min(6, el.value.split("\n").length + 1)); } });
+    renderTextEditor(document.getElementById("wdTexts"), wdTextSpec(b), b, "wdT");
+    wdForm.dataset.filled = "1";
+  }
+  function openWdBuilder(sector) {
+    showForm("wedding");
+    document.getElementById("modalSectorLabel").textContent = `${sector} 샘플 기반 생성`;
+    document.getElementById("wdError").style.display = "none";
+    try { fillWdForm(); } catch (ex) { console.error(ex); }
+    modal.classList.add("open"); modal.scrollTop = 0;
+    document.getElementById("wdName").focus();
+  }
+
+  wdForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const err = document.getElementById("wdError");
+    const fail = (msg, id) => { err.textContent = msg; err.style.display = "block"; document.getElementById(id).focus(); };
+
+    const name = fbVal("wdName"), title = fbVal("wdTitle"), desc = fbVal("wdDesc"), phone = fbVal("wdPhone"), address = fbVal("wdAddress");
+    if (!name) return fail("업체 이름을 입력해 주세요.", "wdName");
+    if (!title) return fail("대표 문구를 입력해 주세요.", "wdTitle");
+    if (!desc) return fail("업체 소개를 입력해 주세요.", "wdDesc");
+    if (!phone) return fail("전화번호를 입력해 주세요.", "wdPhone");
+    if (!address) return fail("주소를 입력해 주세요.", "wdAddress");
+
+    const plans = [...wdParse(fbVal("wdStudio"), "studio"), ...wdParse(fbVal("wdDress"), "dress"), ...wdParse(fbVal("wdPlan"), "plan")];
+    if (!plans.length) return fail("상품을 한 줄 이상 입력해 주세요. 예: 스튜디오 촬영 / 1,600,000원 / 설명", "wdStudio");
+    if (plans.some(c => !c.price)) return fail("가격이 빠진 상품이 있어요. 「이름 / 가격 / 설명」 순서로 적어 주세요.", "wdStudio");
+
+    const photo = fbVal("wdPhoto");
+    if (photo && !/^https?:\/\//i.test(photo)) return fail("사진 주소는 https:// 로 시작해야 합니다.", "wdPhoto");
+
+    const groups = fbVal("wdGroups").split("\n").map(s => s.trim()).filter(Boolean);
+    const base = wdBase();
+    const config = Object.assign(base, {
+      brandKo: name,
+      brandCoord: fbVal("wdCoord"),
+      isOpenToday: true,
+      heroTitle: title,
+      heroDesc: desc,
+      specClear: fbVal("wdClear"),
+      specOne: fbVal("wdOne"),
+      specRaw: fbVal("wdRaw"),
+      heroImageUrl: photo || base.heroImageUrl,
+      planNote: fbVal("wdNote"),
+      hours: fbVal("wdHours"),
+      prep: fbVal("wdPrep"),
+      facility: fbVal("wdFacility"),
+      deposit: fbVal("wdDeposit"),
+      phone,
+      address,
+      naverPlaceUrl: "https://map.naver.com/p/search/" + encodeURIComponent(address),
+      kakaoMapUrl: "https://map.kakao.com/?q=" + encodeURIComponent(address),
+      footerText: fbVal("wdBiz") || name,
+      groupOptions: groups.length ? groups : ["촬영 · 드레스 패키지", "웨딩 촬영", "드레스", "스몰웨딩"],
+      plans
+    });
+    if (photo) config.heroImages = [photo];
+    applyTextEditor(document.getElementById("wdTexts"), config);
+
+    const json = JSON.stringify(config, null, 2)
+      .replace(/</g, "\\u003c")
+      .replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029")
+      .split("\n").map(l => "  " + l).join("\n").trimStart();
+
+    let html = wdTemplate();
+    const start = html.indexOf("const WEDDING_CONFIG = {");
+    const end = html.indexOf("\n  };", start);
+    if (start < 0 || end < 0) return fail("샘플 양식을 읽지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.", "wdName");
+    html = html.slice(0, start) + "const WEDDING_CONFIG = " + json + ";" + html.slice(end + 5);
     html = html.replace(/<title>[^<]*<\/title>/, "<title>" + esc(name) + "</title>");
 
     downloadHtml(html, name);
@@ -5362,6 +5570,7 @@
   /* 업종 이름으로 물으면 그 업종 샘플을 바로 알려 줍니다 */
   const SECTOR_KEYS = {
     pet: ["반려", "애견", "강아지", "고양이", "펫", "애완", "펫호텔", "유치원"], /* "강아지 미용실"이 헤어 살롱보다 먼저 잡히도록 맨 앞에 둡니다 */
+    wedding: ["웨딩", "결혼", "드레스", "스드메", "본식", "스냅", "예식", "턱시도"],
     realty: ["부동산", "공인중개", "중개사", "중개업", "매물", "전세", "월세", "분양"],
     interior: ["인테리어", "리모델링", "도배", "욕실", "주방", "싱크대", "타일", "집수리"], /* "인테리어 공사"가 건설보다 먼저 잡히도록 */
     insure: ["보험", "설계사", "재무"], fnb: ["식당", "음식", "카페", "요식", "밥집", "맛집", "레스토랑", "술집", "베이커리", "빵집"],
