@@ -1,5 +1,5 @@
 /**
- * 워크밸리 앱 회원 명단 받기 (Google Apps Script) · 4판: 회원가입 / 로그인 / 공개 업장 카드 / 가게 주소(지도)
+ * 워크밸리 앱 회원 명단 받기 (Google Apps Script) · 5판: 회원가입 / 로그인 / 공개 업장 카드 / 가게 주소(지도) / 간편 업장 등록
  *
  * 처음 설치
  *  1. 회원 명단 Google 시트에서 [확장 프로그램 > Apps Script]를 엽니다.
@@ -21,14 +21,22 @@
  *
  * 4판에서 바뀐 점
  *  - 「가게 주소」 칸이 S열에 생깁니다 (선택 입력). 카드 공개를 고른 회원의 주소만 앱 지도에 표시돼요.
+ *
+ * 5판에서 바뀐 점
+ *  - 가입 없이 상호 · 업종 · 지역 · 주소만 넣는 「간편 업장 등록」을 받습니다. T열 「등록 방식」에 '간편 등록'으로 표시돼요.
+ *  - 간편 등록을 바로 지도에 띄울지는 아래 QUICK_STATUS 로 정해요.
+ *      '공개' = 등록 즉시 앱에 표시 (지금 설정)   ·   '대기' = 운영진이 R열을 '공개'로 바꿔야 표시
+ *  - 이상한 등록은 R열의 '공개'를 지우면 5분 안에 앱에서 내려가요.
  */
 
+const QUICK_STATUS = '공개';      // 간편 업장 등록을 '공개'(바로 표시) 또는 '대기'(운영진 확인 후 표시)
+const QUICK_LIMIT = 40;           // 10분 동안 받을 수 있는 간편 등록 최대 건수 (장난 등록 막기)
 const TOKEN = 'workvalley-2026';   // app.html 의 APP.sheetToken 과 같아야 합니다
 const SHEET_NAME = '회원명단';
 const HEADERS = ['가입일시', '회원번호', '이름(호칭)', '업장 이름', '업종', '지역', '한 줄 소개', '드릴 수 있는 것', '찾는 것',
-                 '만14세 이상', '이용약관', '개인정보 수집·이용', '운영정책', '동의 일시', '약관 버전', '최근 수정', '인증 키(암호화)', '카드 공개', '가게 주소'];
-const COL = { joined: 1, id: 2, name: 3, biz: 4, sector: 5, region: 6, intro: 7, offer: 8, want: 9, agreedAt: 14, version: 15, key: 17, share: 18, addr: 19 };
-const CARDS_CACHE = 'cards_v4';
+                 '만14세 이상', '이용약관', '개인정보 수집·이용', '운영정책', '동의 일시', '약관 버전', '최근 수정', '인증 키(암호화)', '카드 공개', '가게 주소', '등록 방식'];
+const COL = { joined: 1, id: 2, name: 3, biz: 4, sector: 5, region: 6, intro: 7, offer: 8, want: 9, agreedAt: 14, version: 15, key: 17, share: 18, addr: 19, kind: 20 };
+const CARDS_CACHE = 'cards_v5';
 const CARDS_MAX = 500;
 const MAX_FAIL = 5;          // 간편 비밀번호 연속 실패 허용 횟수
 const LOCK_SEC = 600;        // 잠금 시간(초)
@@ -55,6 +63,7 @@ function doPost(e) {
       if (at >= 0) { if (!keyOk) return reply_({ ok: false, error: 'auth' }); sheet.deleteRow(at + 2); clearCards_(); }
       return reply_({ ok: true });
     }
+    if (data.action === 'quick') return quick_(data, sheet, rows, at, keyOk, key, stored);
     if (data.action !== 'join' && data.action !== 'update') return reply_({ ok: false, error: 'action' });
     if (at >= 0 && !keyOk) return reply_({ ok: false, error: 'auth' });
 
@@ -62,11 +71,12 @@ function doPost(e) {
     const a = data.agreed || {};
     if (!clean_(p.name) || !clean_(p.biz) || !a.age || !a.terms || !a.privacy) return reply_({ ok: false, error: 'required' });
     if (key && !/^[0-9a-f]{64}$/.test(key)) return reply_({ ok: false, error: 'key' });
+    const nextKey = /^[0-9a-f]{64}$/.test(String(data.newKey || '')) ? String(data.newKey) : '';   // 간편 등록 → 정식 가입으로 바꿀 때 새 인증 키
 
     const now = new Date();
     const row = [at >= 0 ? rows[at][COL.joined - 1] : now, id, clean_(p.name), clean_(p.biz), clean_(p.sector), clean_(p.region), clean_(p.intro),
                  clean_(p.offer), clean_(p.want), yes_(a.age), yes_(a.terms), yes_(a.privacy), yes_(a.policy),
-                 clean_(a.at), clean_(a.version), now, stored || key, p.share === true ? '공개' : '', clean_(p.address)];
+                 clean_(a.at), clean_(a.version), now, nextKey || stored || key, p.share === true ? '공개' : '', clean_(p.address), '회원가입'];
     if (at >= 0) sheet.getRange(at + 2, 1, 1, row.length).setValues([row]);
     else sheet.appendRow(row);
     clearCards_();
@@ -76,6 +86,31 @@ function doPost(e) {
   } finally {
     try { lock.releaseLock(); } catch (e) {}
   }
+}
+
+/* 간편 업장 등록: 이름 · 비밀번호 없이 업장 정보만 받아 바로 공개(또는 대기)합니다.
+   같은 휴대폰에서 고치거나 내릴 수 있도록 앱이 만든 인증 키를 함께 저장해요. */
+function quick_(data, sheet, rows, at, keyOk, key, stored) {
+  const p = data.profile || {}, a = data.agreed || {};
+  if (at >= 0 && !keyOk) return reply_({ ok: false, error: 'auth' });
+  if (at >= 0 && String(rows[at][COL.kind - 1] || '') === '회원가입') return reply_({ ok: false, error: 'member' });
+  if (!clean_(p.biz) || !clean_(p.region) || !a.card || !a.age) return reply_({ ok: false, error: 'required' });
+  if (!/^[0-9a-f]{64}$/.test(key)) return reply_({ ok: false, error: 'key' });
+  if (at < 0) {
+    const cache = CacheService.getScriptCache();
+    const n = Number(cache.get('quick_count') || 0);
+    if (n >= QUICK_LIMIT) return reply_({ ok: false, error: 'busy' });
+    cache.put('quick_count', String(n + 1), 600);
+  }
+  const now = new Date();
+  const status = at >= 0 ? String(rows[at][COL.share - 1] || '') : QUICK_STATUS;   // 운영진이 바꾼 상태(지운 경우 포함)는 그대로 유지
+  const row = [at >= 0 ? rows[at][COL.joined - 1] : now, String(data.id), '', clean_(p.biz), clean_(p.sector), clean_(p.region), clean_(p.intro),
+               clean_(p.offer), clean_(p.want), yes_(a.age), '', '', '', clean_(a.at), '간편등록 ' + clean_(a.version), now, stored || key,
+               status, clean_(p.address), '간편 등록'];
+  if (at >= 0) sheet.getRange(at + 2, 1, 1, row.length).setValues([row]);
+  else sheet.appendRow(row);
+  clearCards_();
+  return reply_({ ok: true, status: status });
 }
 
 /* 로그인: 이름 + 업장 이름으로 찾고, 간편 비밀번호로 확인 */
@@ -108,7 +143,7 @@ function login_(data) {
 function doGet(e) {
   const action = e && e.parameter && e.parameter.action;
   if (action === 'cards') return cards_();
-  return reply_({ ok: true, service: 'workvalley-members', version: 4 });
+  return reply_({ ok: true, service: 'workvalley-members', version: 5 });
 }
 
 /* 카드 공개를 고른 회원의 업장 카드만 내보냅니다. 이름 · 회원번호 · 인증 키는 절대 넣지 않아요. */
@@ -134,7 +169,7 @@ function sheet_() {
   let sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) sh = ss.insertSheet(SHEET_NAME);
   if (sh.getLastRow() === 0) sh.appendRow(HEADERS);
-  if (sh.getRange(1, COL.addr).getValue() !== HEADERS[COL.addr - 1]) sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
+  if (sh.getRange(1, COL.kind).getValue() !== HEADERS[COL.kind - 1]) sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
   sh.setFrozenRows(1);
   sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#E8F3FF');
   return sh;

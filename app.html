@@ -324,6 +324,13 @@
   .chk input { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--gray-300); flex-shrink: 0; margin-top: 1px; display: grid; place-items: center; transition: background .2s ease, border-color .2s ease; }
   .chk input:checked { background: var(--blue); border-color: var(--blue); }
   .field .hint { font-size: .82rem; color: var(--gray-500, #8B95A1); margin-top: 6px; line-height: 1.5; }
+  .quick-cta { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border: none; cursor: pointer; background: linear-gradient(135deg, #3182F6, #1B64DA); color: #fff; border-radius: 20px; padding: 16px 16px; margin: 0 0 12px; font: inherit; box-shadow: 0 10px 24px -14px rgba(27,100,218,.8); }
+  .quick-cta .qc-ic { width: 42px; height: 42px; border-radius: 14px; background: rgba(255,255,255,.18); display: grid; place-items: center; flex-shrink: 0; }
+  .quick-cta .qc-ic svg { width: 24px; height: 24px; }
+  .quick-cta .qc-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .quick-cta b { font-size: 1.02rem; font-weight: 800; letter-spacing: -0.02em; }
+  .quick-cta small { font-size: .84rem; opacity: .88; }
+  .quick-cta .qc-go { background: #fff; color: #1B64DA; font-weight: 800; font-size: .9rem; padding: 8px 13px; border-radius: 11px; flex-shrink: 0; }
   .pview { display: inline-flex; background: var(--gray-100, #F2F4F6); border-radius: 12px; padding: 3px; margin: 0 0 12px; }
   .pview button { border: none; background: none; font: inherit; font-weight: 700; font-size: .92rem; color: var(--gray-600, #6B7684); padding: 8px 18px; border-radius: 10px; transition: background .2s ease, color .2s ease; }
   .pview button.on { background: #fff; color: var(--gray-900, #191F28); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
@@ -625,6 +632,8 @@
     // true: 회원가입 없이도 관심 표시 · 협업 제안 · 단톡방 공유를 모두 할 수 있어요 (홍보 기간용)
     // false: 관심 표시 · 협업 제안은 가입한 회원만 할 수 있어요
     openAccess: true,
+    // true: 가입 없이 상호 · 업종 · 지역 · 주소만 넣는 「간편 업장 등록」을 받아요 (바로 공개할지는 Apps Script 의 QUICK_STATUS)
+    quickRegister: true,
     hideDemoAt: 3,   // 공개 업장 카드를 고른 실제 회원이 이 수 이상이면 예시 대표님을 숨겨요 (0이면 항상 숨김)
     // 예시 대표님 (실제 참여 대표님 정보로 바꿔 넣으세요)
     members: [
@@ -882,7 +891,9 @@
   });
 
   function renderPeople() {
-    $("peopleJoin").innerHTML = softJoin(APP.openAccess ? "내 업장도 「대표님 찾기」에 올리려면 가입해 주세요" : "내 업장도 소개하고 협업을 제안하려면 가입해 주세요");
+    $("peopleJoin").innerHTML = APP.quickRegister && !isMember() && !isQuick()
+      ? `<button type="button" class="quick-cta press" data-quick><span class="qc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><path d="M12 6.5v5M9.5 9h5"/></svg></span><span class="qc-tx"><b>가입 없이 내 업장 올리기</b><small>상호와 지역만 넣으면 지도와 검색에 바로 나와요</small></span><span class="qc-go">올리기</span></button>`
+      : softJoin(APP.openAccess ? "내 업장도 「대표님 찾기」에 올리려면 가입해 주세요" : "내 업장도 소개하고 협업을 제안하려면 가입해 주세요");
     const list = peopleList();
     $("peopleList").innerHTML = list.length ? list.map(personRow).join("") : `<div class="empty"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="25" cy="25" r="14"/><path d="m36 36 10 10"/></svg><p>찾는 대표님이 없어요.<br>다른 말로 찾아보세요.</p></div>`;
     if (pView === "map") { clearTimeout(renderPeople.t); renderPeople.t = setTimeout(drawMap, 250); }
@@ -892,7 +903,7 @@
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-person]"); if (b) openPerson(b.dataset.person); });
 
   function openPerson(id) {
-    if (id === "me") { openProfile(); return; }
+    if (id === "me") { if (isQuick()) openQuick(); else openProfile(); return; }
     const m = memberOf(id); if (!m || id === "me") return;
     const saved = S.saved.includes(id);
     const theirPosts = APP.posts.filter(p => p.from === id);
@@ -1116,14 +1127,84 @@
   function syncMember(action) {
     if (!SHEET) return Promise.resolve("local");
     const P = S.profile || {}, A = S.agreed || {};
-    const payload = { token: APP.sheetToken, action, id: S.memberId, key: S.authKey || "",
+    const upgrade = action === "join" && S.quickKey && S.quickKey !== S.authKey;
+    const payload = { token: APP.sheetToken, action, id: S.memberId, key: upgrade ? S.quickKey : (S.authKey || ""), newKey: upgrade ? S.authKey : "",
       profile: action === "withdraw" ? {} : { name: P.name, biz: P.biz, sector: P.sector, region: P.region, intro: P.intro || "", offer: P.offer || "", want: P.want || "", share: !!P.share, address: P.address || "" },
       agreed: action === "withdraw" ? {} : { age: !!A.age, terms: !!A.terms, privacy: !!A.privacy, policy: !!A.policy, at: A.at, version: A.version } };
     const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 9000));
     const send = fetch(APP.sheetUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
-    return Promise.race([send, timeout]).then(() => { S.pendingSync = null; save(); return "sent"; })
+    return Promise.race([send, timeout]).then(() => { S.pendingSync = null; if (upgrade) delete S.quickKey; save(); return "sent"; })
       .catch((e) => { if (action !== "withdraw") { S.pendingSync = action; save(); } throw e; });
   }
+
+  /* ---------- 간편 업장 등록 (가입 없이) ---------- */
+  const isQuick = () => !isMember() && !!(S.profile && S.profile.quick && S.quickKey);
+  const randKey = () => Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, "0")).join("");
+  function syncQuick(action) {
+    if (!SHEET) return Promise.resolve("local");
+    const P = S.profile || {};
+    const payload = { token: APP.sheetToken, action, id: S.memberId, key: S.quickKey,
+      profile: action === "withdraw" ? {} : { biz: P.biz, sector: P.sector, region: P.region, address: P.address || "", intro: P.intro || "", offer: P.offer || "", want: P.want || "" },
+      agreed: action === "withdraw" ? {} : { age: true, card: true, at: P.quickAt || new Date().toISOString(), version: APP.policyDate } };
+    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 9000));
+    return Promise.race([fetch(APP.sheetUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }), timeout]);
+  }
+  function openQuick() {
+    if (isMember()) { openProfile(); return; }
+    const editing = isQuick(), P = editing ? S.profile : {};
+    let sec = P.sector || "요식업";
+    openSheet(`
+      <h3>${editing ? "내 업장 고치기" : "가입 없이 내 업장 올리기"}</h3>
+      <p class="lead">${editing ? "고친 내용은 몇 분 안에 「대표님 찾기」와 지도에 반영돼요." : "상호와 지역만 넣으면 몇 분 안에 「대표님 찾기」와 지도에 나와요. 이름 · 연락처 · 비밀번호는 받지 않아요."}</p>
+      <div class="field"><label for="qBiz">업장 이름 (상호)</label><input id="qBiz" maxlength="30" placeholder="예: 주식회사 에듀픽" value="${esc(P.biz || "")}" autocomplete="organization" /></div>
+      <div class="field"><label>업종</label><div class="seg" id="qSector">${SECTORS.map(s => `<button type="button" class="${s === sec ? "on" : ""}" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div></div>
+      <div class="field"><label for="qRegion">지역</label><input id="qRegion" maxlength="20" placeholder="예: 경기 고양 (시 · 구 · 동까지)" value="${esc(P.region || "")}" /></div>
+      <div class="field"><label for="qAddr">가게 주소 (선택)</label><input id="qAddr" maxlength="60" placeholder="예: 경기 고양시 일산동구 중앙로 1180" value="${esc(P.address || "")}" autocomplete="street-address" /><p class="hint">넣으면 지도에 정확한 위치가, 비우면 지역 중심이 표시돼요. 집에서 일하시면 비워 두세요.</p></div>
+      <div class="field"><label for="qIntro">한 줄 소개 (선택)</label><input id="qIntro" maxlength="80" placeholder="예: 소상공인 맞춤 교육과 홈페이지 제작을 합니다" value="${esc(P.intro || "")}" /></div>
+      <div class="field"><label for="qOffer">함께 드릴 수 있는 것 (선택)</label><input id="qOffer" maxlength="60" placeholder="예: 직원 교육 · 홍보물 제작" value="${esc(P.offer || "")}" /></div>
+      <div class="field"><label for="qWant">찾는 것 (선택)</label><input id="qWant" maxlength="60" placeholder="예: 지역 행사 공동 홍보" value="${esc(P.want || "")}" /></div>
+      ${editing ? "" : `<div class="consent">
+        <label class="chk"><input type="checkbox" class="qReq" id="qOwn" /><span><em>필수</em>만 ${APP.minAge}세 이상이고, 내가 운영하는 업장이에요</span></label>
+        <label class="chk"><input type="checkbox" class="qReq" id="qPublic" /><span><em>필수</em>위 업장 정보가 앱의 「대표님 찾기」와 지도에 공개되는 데 동의해요 <small style="display:block;color:var(--gray-500,#8B95A1);margin-top:3px">앱 주소를 아는 누구나 볼 수 있어요. 운영진 구글 시트에 보관되고, 「내 업장 내리기」를 누르면 바로 지워져요.</small></span></label>
+      </div>`}
+      <input type="text" id="qWeb" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+      <p class="err" id="qErr"></p>
+      <button type="button" class="btn btn-blue" id="qGo">${editing ? "저장하기" : "내 업장 올리기"}</button>
+      ${editing ? `<button type="button" class="next-sec" id="qDel" style="padding:14px 0 4px"><span>더 이상 보이지 않게 하려면</span><b style="color:#F04452">내 업장 내리기</b></button>` : ""}
+      <button type="button" class="next-sec" data-join style="padding:12px 0 4px"><span>로그인 · 협업 기록까지 쓰려면</span><b>정식 회원가입</b></button>`,
+      () => {
+        $("qSector").addEventListener("click", (e) => { const b = e.target.closest("[data-s]"); if (!b) return; sec = b.dataset.s; [...$("qSector").children].forEach(x => x.classList.toggle("on", x === b)); });
+        setTimeout(() => { if (!P.biz) $("qBiz").focus({ preventScroll: true }); }, 400);
+        if (editing) $("qDel").addEventListener("click", async () => {
+          if (!confirmDel) { confirmDel = true; $("qDel").querySelector("b").textContent = "한 번 더 누르면 내려가요"; return; }
+          try { await syncQuick("withdraw"); } catch (e) {}
+          S.profile = null; delete S.quickKey; S.memberId = null; save(); closeSheet(); renderAll(); setTimeout(() => loadCards(true), 1200);
+          toast("내 업장을 내렸어요. 몇 분 안에 지도에서도 사라져요");
+        });
+        let confirmDel = false;
+        $("qGo").addEventListener("click", async () => {
+          if ($("qWeb").value) return;
+          const v = (id) => $(id).value.trim();
+          const errAt = (msg, id) => { $("qErr").textContent = msg; if (id) $(id).focus(); };
+          if (!v("qBiz")) return errAt("업장 이름을 적어 주세요.", "qBiz");
+          if (!v("qRegion")) return errAt("지역을 적어 주세요.", "qRegion");
+          const leak = findPII([v("qBiz"), v("qRegion"), v("qAddr"), v("qIntro"), v("qOffer"), v("qWant")].join(" "));
+          if (leak) return errAt(`${leak}로 보이는 내용은 넣을 수 없어요. 지우고 다시 시도해 주세요.`);
+          if (!editing && ![...document.querySelectorAll(".qReq")].every(c => c.checked)) return errAt("필수 항목 두 가지에 동의해 주세요.");
+          S.profile = { name: "", biz: v("qBiz"), sector: sec, region: v("qRegion"), address: v("qAddr"), intro: v("qIntro"), offer: v("qOffer"), want: v("qWant"), share: true, quick: true,
+            quickAt: (S.profile && S.profile.quickAt) || new Date().toISOString(), color: (S.profile && S.profile.color) || COLORS[Math.floor(Math.random() * COLORS.length)] };
+          if (!S.memberId) S.memberId = newId();
+          if (!S.quickKey) S.quickKey = randKey();
+          save();
+          $("qGo").disabled = true; $("qGo").textContent = "올리는 중…";
+          let ok = true;
+          try { await syncQuick("quick"); } catch (e) { ok = false; }
+          closeSheet(); renderAll(); setTimeout(() => loadCards(true), 1500);
+          toast(ok ? (editing ? "고친 내용을 저장했어요" : "내 업장을 올렸어요. 몇 분 안에 지도와 검색에 나와요") : "인터넷이 불안정해요. 잠시 후 다시 시도해 주세요");
+        });
+      });
+  }
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-quick]")) openQuick(); });
 
   function isMember() { return !!(S.profile && S.agreed && S.agreed.terms && S.agreed.privacy && S.agreed.age); }
 
@@ -1166,7 +1247,7 @@
     privacy: { title: "개인정보 처리방침", html: () => `
       <p>${fill(APP.operator)}(이하 "운영진")은 「개인정보 보호법」 제30조에 따라 정보주체의 개인정보를 보호하고 관련 고충을 원활하게 처리하기 위해 다음과 같이 개인정보 처리방침을 정해 공개합니다.</p>
       <h4>1. 처리 목적</h4><p>회원 확인과 가입 의사 확인, 업장 카드 표시, 협업 제안 작성·공유 기능 제공에만 사용해요.</p>
-      <h4>2. 처리하는 개인정보 항목</h4><table><tr><th>필수</th><td>이름(호칭), 업장 이름, 업종, 지역${SHEET ? ", 간편 비밀번호(숫자, 일방향 암호화한 값만 저장)" : ""}</td></tr><tr><th>선택</th><td>한 줄 소개, 함께 드릴 수 있는 것, 찾는 것, 가게 주소${SHEET ? ", 업장 카드 공개 여부" : ""}</td></tr><tr><th>자동 생성</th><td>회원 번호(무작위), 약관 동의 일시 · 버전${SHEET ? " (회원 명단에 저장)" : ""}<br>관심 대표님 목록, 작성한 제안 (휴대폰에만 저장)</td></tr></table><p>주민등록번호, 계좌번호, 휴대폰 번호 등은 받지 않으며, 글에 들어가면 저장되지 않도록 막고 있어요.</p>
+      <h4>2. 처리하는 개인정보 항목</h4><table><tr><th>필수</th><td>이름(호칭), 업장 이름, 업종, 지역${SHEET ? ", 간편 비밀번호(숫자, 일방향 암호화한 값만 저장)" : ""}</td></tr><tr><th>선택</th><td>한 줄 소개, 함께 드릴 수 있는 것, 찾는 것, 가게 주소${SHEET ? ", 업장 카드 공개 여부" : ""}</td></tr>${APP.quickRegister ? `<tr><th>간편 업장 등록</th><td>(필수) 업장 이름, 업종, 지역 (선택) 가게 주소, 한 줄 소개, 드릴 수 있는 것, 찾는 것 · 이름과 연락처는 받지 않으며, 등록하면 앱에 공개돼요</td></tr>` : ""}<tr><th>자동 생성</th><td>회원 번호(무작위), 약관 동의 일시 · 버전${SHEET ? " (회원 명단에 저장)" : ""}<br>관심 대표님 목록, 작성한 제안 (휴대폰에만 저장)</td></tr></table><p>주민등록번호, 계좌번호, 휴대폰 번호 등은 받지 않으며, 글에 들어가면 저장되지 않도록 막고 있어요.</p>
       <h4>3. 보유 · 이용 기간</h4><p>회원 탈퇴 시까지 보관하며, 탈퇴하면 ${SHEET ? "운영진 회원 명단의 해당 행과 " : ""}휴대폰에 저장된 정보를 즉시 지워요.</p>
       <h4>4. 제3자 제공</h4><p>운영진은 회원의 개인정보를 제3자에게 제공하지 않아요. 다만 회원이 직접 「단톡방에 공유」를 누르면, 공유한 글은 카카오톡 오픈채팅 참여자에게 공개되고 카카오의 정책에 따라 처리돼요.${SHEET ? " 또 회원이 「업장 카드 공개」를 고르면 업장 이름 · 업종 · 지역 · 가게 주소(입력한 경우) · 한 줄 소개 · 드릴 수 있는 것 · 찾는 것이 앱의 「대표님 찾기」와 지도에 표시되어, 앱 주소를 아는 누구나 볼 수 있어요. 이름(호칭) · 회원 번호 · 간편 비밀번호는 공개하지 않으며, 공개는 언제든 끌 수 있어요." : ""}</p>
       <h4>5. 처리 위탁 · 국외 이전</h4>${SHEET ? `<p>회원 명단 보관을 위해 아래와 같이 개인정보를 국외 클라우드에 저장해요.</p><table><tr><th>이전받는 자</th><td>Google LLC (Google 시트 · Apps Script)</td></tr><tr><th>이전 국가</th><td>미국 등 Google 데이터센터 소재국</td></tr><tr><th>이전 항목</th><td>이름(호칭), 업장 이름, 업종, 지역, 한 줄 소개 등 업장 카드 내용, 회원 번호, 동의 기록</td></tr><tr><th>이전 시기 · 방법</th><td>가입 · 수정 시 인터넷 암호화 통신(HTTPS)으로 전송</td></tr><tr><th>목적 · 기간</th><td>회원 명단 관리 · 회원 탈퇴 시까지</td></tr></table><p>국외 이전을 원하지 않으면 가입하지 않을 수 있으며, 이 경우 가입이 필요한 기능은 이용할 수 없어요. ` : `<p>운영진은 개인정보 처리를 위탁하지 않으며, 입력한 정보를 서버로 보내지 않아요. `}앱 화면 파일은 GitHub Pages(GitHub, Inc., 미국)에서 내려받으며, 이 과정에서 접속 기록(IP 주소 등)이 해당 서비스의 정책에 따라 처리될 수 있어요. 글꼴은 jsDelivr CDN에서 불러와요.${APP.kakaoMapKey ? " 지도 보기를 열면 지도와 위치 찾기를 위해 카카오맵 API(주식회사 카카오)에 접속하며, 이때 공개된 업장의 주소 · 지역 글자와 접속 기록이 카카오의 정책에 따라 처리될 수 있어요." : ""}</p>
@@ -1304,7 +1385,7 @@
             if (pin !== v("jPin2")) return errAt("간편 비밀번호가 서로 달라요. 다시 확인해 주세요.", "jPin2");
           }
           if (!reqs.every(c => c.checked)) return errAt("필수 항목에 모두 동의해 주세요.");
-          S.profile = Object.assign({}, S.profile || {}, { name: v("jName"), biz: v("jBiz"), sector: sec, region: v("jRegion"), address: v("jAddr"), intro: v("jIntro"), share: SHEET && $("jShare") ? $("jShare").checked : false, color: (S.profile && S.profile.color) || COLORS[Math.floor(Math.random() * COLORS.length)] });
+          S.profile = Object.assign({}, S.profile || {}, { name: v("jName"), biz: v("jBiz"), sector: sec, region: v("jRegion"), address: v("jAddr"), intro: v("jIntro"), quick: false, share: SHEET && $("jShare") ? $("jShare").checked : false, color: (S.profile && S.profile.color) || COLORS[Math.floor(Math.random() * COLORS.length)] });
           S.agreed = { age: true, terms: true, privacy: true, policy: true, at: new Date().toISOString(), version: APP.policyDate };
           if (!S.memberId) S.memberId = newId();
           if (SHEET) S.authKey = await makeKey(S.memberId, pin);
@@ -1492,11 +1573,14 @@
     { id: "people", q: "다른 대표님을 찾고 싶어요", keys: ["대표님찾", "찾기", "검색", "사람찾", "업체찾", "명단"],
       a: "「대표님」 탭에서 <b>업장 이름 · 지역 · 업종 · 찾는 것</b>으로 검색할 수 있어요. 업장 카드 공개를 고른 회원만 보여요. 마음에 드는 대표님은 관심 표시해 두고 협업을 제안해 보세요.",
       acts: [{ label: "대표님 찾기", tab: "people", main: true }, { label: "내 업장도 보이게 하려면?", ask: "share" }] },
+    { id: "quick", q: "가입 없이 내 업장을 올릴 수 있어요?", keys: ["가입없이", "가입안", "간편등록", "간편", "올리기", "내업장올", "등록만", "업장등록", "가게등록", "상호등록"],
+      a: "네! 「대표님」 탭 위쪽의 <b>가입 없이 내 업장 올리기</b>를 누르고 상호 · 업종 · 지역만 넣으면 몇 분 안에 「대표님 찾기」와 지도에 나와요. 가게 주소를 넣으면 지도에 정확한 위치로 찍혀요.\n\n이름 · 연락처 · 비밀번호는 받지 않고, 같은 휴대폰에서 언제든 고치거나 「내 업장 내리기」로 지울 수 있어요. 나중에 정식 회원가입을 하면 그대로 이어져요.",
+      acts: [{ label: "내 업장 올리기", tab: "people", click: "[data-quick]", main: true }, { label: "정식 회원가입", ask: "signup" }] },
     { id: "share", q: "내 업장도 검색되게 하고 싶어요", keys: ["공개", "검색되", "노출", "내업장", "내가게", "보이게", "숨기", "비공개", "업장카드", "카드"],
-      a: "「내 정보 › 업장 카드 고치기」에서 <b>다른 회원에게 내 업장 카드 보여 주기</b>를 켜면 몇 분 안에 「대표님 찾기」에 나와요.\n\n보이는 것: 업장 이름 · 업종 · 지역 · 가게 주소(넣은 경우) · 한 줄 소개 · 드릴 수 있는 것 · 찾는 것\n보이지 않는 것: 이름(호칭) · 간편 비밀번호\n\n공개한 카드는 앱 주소를 아는 누구나 볼 수 있어요. 같은 곳에서 끄면 몇 분 안에 사라져요.",
-      acts: [{ label: "업장 카드 고치기", tab: "me", click: "#editProfile", main: true }, { label: "아직 가입 전이에요", ask: "signup" }] },
+      a: "가입하지 않으셨다면 「대표님」 탭의 <b>가입 없이 내 업장 올리기</b>로 바로 올릴 수 있어요. 회원이시면 「내 정보 › 업장 카드 고치기」에서 <b>다른 회원에게 내 업장 카드 보여 주기</b>를 켜면 몇 분 안에 「대표님 찾기」에 나와요.\n\n보이는 것: 업장 이름 · 업종 · 지역 · 가게 주소(넣은 경우) · 한 줄 소개 · 드릴 수 있는 것 · 찾는 것\n보이지 않는 것: 이름(호칭) · 간편 비밀번호\n\n공개한 카드는 앱 주소를 아는 누구나 볼 수 있어요. 같은 곳에서 끄면 몇 분 안에 사라져요.",
+      acts: [{ label: "가입 없이 올리기", tab: "people", click: "[data-quick]", main: true }, { label: "업장 카드 고치기 (회원)", tab: "me", click: "#editProfile" }] },
     { id: "notfound", q: "아는 대표님이 검색이 안 돼요", keys: ["검색이안", "검색안", "안나와", "안보여", "안떠", "못찾", "검색결과"],
-      a: "「대표님 찾기」에는 <b>업장 카드 공개를 켠 회원만</b> 보여요. 가입만 하고 공개를 켜지 않았거나, 방금 켰다면 몇 분 뒤에 나와요.\n\n이름(호칭)은 공개하지 않아서 검색되지 않아요. <b>업장 이름이나 지역</b>으로 찾아 주세요.",
+      a: "「대표님 찾기」에는 <b>간편 등록한 업장과 카드 공개를 켠 회원</b>만 보여요. 가입만 하고 공개를 켜지 않았거나, 방금 켰다면 몇 분 뒤에 나와요.\n\n이름(호칭)은 공개하지 않아서 검색되지 않아요. <b>업장 이름이나 지역</b>으로 찾아 주세요.",
       acts: [{ label: "대표님 찾기", tab: "people", main: true }, { label: "공개 켜는 방법", ask: "share" }] },
     { id: "map", q: "업장 위치를 지도에서 볼 수 있어요?", keys: ["지도", "위치", "길찾기", "어디에있", "가게주소", "주소", "핀"],
       a: "업장 정보를 열면 <b>네이버 지도 · 카카오맵</b> 버튼으로 바로 길을 찾을 수 있어요." + (APP.kakaoMapKey ? " 「대표님」 탭 위쪽의 <b>지도</b>를 누르면 공개한 업장이 핀으로 보여요." : "") + "\n\n「업장 카드 고치기」에서 <b>가게 주소</b>를 넣으면 정확한 위치에, 비우면 지역의 동네 중심에 표시돼요. 집에서 일하시면 주소는 비워 두세요.",
