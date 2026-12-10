@@ -622,6 +622,9 @@
     // 카카오 지도 JavaScript 키 (developers.kakao.com › 내 애플리케이션 › 앱 키 › JavaScript 키)
     // 비워 두면 「지도」 보기는 숨겨지고, 업장 카드의 「네이버 지도 · 카카오맵」 길찾기 버튼만 보여요.
     kakaoMapKey: "",
+    // true: 회원가입 없이도 관심 표시 · 협업 제안 · 단톡방 공유를 모두 할 수 있어요 (홍보 기간용)
+    // false: 관심 표시 · 협업 제안은 가입한 회원만 할 수 있어요
+    openAccess: true,
     hideDemoAt: 3,   // 공개 업장 카드를 고른 실제 회원이 이 수 이상이면 예시 대표님을 숨겨요 (0이면 항상 숨김)
     // 예시 대표님 (실제 참여 대표님 정보로 바꿔 넣으세요)
     members: [
@@ -667,7 +670,7 @@
   let REMOTE = [];
   try { const c = JSON.parse(localStorage.getItem(CARDS_KEY) || "null"); if (c && Array.isArray(c.cards)) REMOTE = c.cards; } catch (e) {}
   const dirMembers = () => [...REMOTE, ...(REMOTE.length >= APP.hideDemoAt ? [] : APP.members)];
-  const memberOf = (id) => REMOTE.find(m => m.id === id) || APP.members.find(m => m.id === id) || (id === "me" && S.profile ? { id: "me", biz: S.profile.biz, owner: S.profile.name, sector: S.profile.sector, region: S.profile.region, address: S.profile.address || "", color: S.profile.color || "#3182F6" } : null);
+  const memberOf = (id) => REMOTE.find(m => m.id === id) || APP.members.find(m => m.id === id) || (id === "me" && S.profile ? { id: "me", biz: S.profile.biz, owner: S.profile.name, sector: S.profile.sector, region: S.profile.region, address: S.profile.address || "", color: S.profile.color || "#3182F6" } : (id === "me" && S.guestBiz ? { id: "me", biz: S.guestBiz, owner: "", sector: "방문 대표님", region: "가입 전", color: "#8B95A1", guest: true } : null));
   const initials = (s) => String(s || "대").replace(/\s/g, "").slice(0, 2);
   const avatar = (m, cls = "") => `<span class="av ${cls}" style="background:${m.color}">${esc(initials(m.biz))}</span>`;
   const allPosts = () => [...S.myPosts.map(p => ({ ...p, mine: true })), ...APP.posts];
@@ -879,7 +882,7 @@
   });
 
   function renderPeople() {
-    $("peopleJoin").innerHTML = softJoin("내 업장도 소개하고 협업을 제안하려면 가입해 주세요");
+    $("peopleJoin").innerHTML = softJoin(APP.openAccess ? "내 업장도 「대표님 찾기」에 올리려면 가입해 주세요" : "내 업장도 소개하고 협업을 제안하려면 가입해 주세요");
     const list = peopleList();
     $("peopleList").innerHTML = list.length ? list.map(personRow).join("") : `<div class="empty"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="25" cy="25" r="14"/><path d="m36 36 10 10"/></svg><p>찾는 대표님이 없어요.<br>다른 말로 찾아보세요.</p></div>`;
     if (pView === "map") { clearTimeout(renderPeople.t); renderPeople.t = setTimeout(drawMap, 250); }
@@ -904,7 +907,7 @@
       <div class="btn-row" style="margin-top:16px"><button type="button" class="btn btn-gray" id="saveP">${saved ? "♥ 관심 대표님" : "♡ 관심 표시"}</button><button type="button" class="btn btn-blue" id="proposeP">협업 제안하기</button></div>`,
       () => {
         $("saveP").addEventListener("click", () => {
-          if (!isMember()) { openJoin("관심 표시는 가입 후 할 수 있어요"); return; }
+          if (!APP.openAccess && !isMember()) { openJoin("관심 표시는 가입 후 할 수 있어요"); return; }
           const i = S.saved.indexOf(id); if (i >= 0) S.saved.splice(i, 1); else S.saved.unshift(id);
           save(); $("saveP").textContent = S.saved.includes(id) ? "♥ 관심 대표님" : "♡ 관심 표시";
           toast(S.saved.includes(id) ? `${m.biz}을(를) 관심 대표님에 담았어요` : "관심 대표님에서 뺐어요");
@@ -927,7 +930,7 @@
     $("typeChips").innerHTML = ["전체", ...TYPES].map(t => `<button type="button" class="${t === ptype ? "on" : ""}" data-ptype="${t}">${t}</button>`).join("");
   }
   function renderBoard() {
-    $("boardJoin").innerHTML = softJoin("제안을 직접 올리려면 가입해 주세요");
+    $("boardJoin").innerHTML = softJoin(APP.openAccess ? "가입하지 않아도 제안을 올릴 수 있어요 · 가입하면 내 업장도 소개돼요" : "제안을 직접 올리려면 가입해 주세요");
     const list = allPosts().filter(p => ptype === "전체" || p.type === ptype);
     $("boardList").innerHTML = list.length ? list.map(postCard).join("") : `<div class="card empty"><p>이 종류의 제안은 아직 없어요.<br>먼저 제안해 보세요.</p></div>`;
   }
@@ -973,13 +976,15 @@
   }
 
   function openCompose(opt = {}) {
-    if (!isMember()) { openJoin("협업 제안은 가입 후 쓸 수 있어요", () => openCompose(opt)); return; }
+    if (!APP.openAccess && !isMember()) { openJoin("협업 제안은 가입 후 쓸 수 있어요", () => openCompose(opt)); return; }
+    const guest = !isMember();
     let type = opt.type || "제휴";
     const pre = opt.to ? `${opt.to.biz} 대표님께` : "";
     openSheet(`
       <h3>협업 제안 쓰기</h3>
       <p class="lead">${opt.to ? `<b>${esc(opt.to.biz)}</b> 대표님께 보내는 제안이에요.` : "어떤 협업을 해 보고 싶은지 적어 주세요."}</p>
       <div class="warn">${WARN_SVG}<span>글에 휴대폰 번호·계좌번호·주민등록번호 같은 개인정보는 쓰지 마세요. 들어 있으면 올라가지 않아요.</span></div>
+      ${guest ? `<div class="field"><label for="cFrom">보내는 분 (업장 이름)</label><input id="cFrom" maxlength="30" placeholder="예: 온기정 솥밥" value="${esc(S.guestBiz || "")}" /><p class="hint">가입하지 않아도 제안을 올릴 수 있어요. 가입하면 내 업장 카드도 「대표님 찾기」에 소개돼요.</p></div>` : ""}
       <div class="field"><label>제안 종류</label><div class="seg" id="cType">${TYPES.map(t => `<button type="button" class="${t === type ? "on" : ""}" data-t="${t}">${t}</button>`).join("")}</div></div>
       <div class="field"><label for="cTitle">제목</label><input id="cTitle" maxlength="60" placeholder="예: 연말 단체 모임 장소를 찾아요" value="${esc(opt.reTitle ? "Re: " + opt.reTitle : pre ? pre + " 제안드려요" : "")}" /></div>
       <div class="field"><label for="cBody">내용</label><textarea id="cBody" maxlength="600" placeholder="무엇을 함께 드릴 수 있고, 무엇을 찾는지 적어 주세요."></textarea></div>
@@ -987,9 +992,15 @@
       <button type="button" class="btn btn-blue" id="cSave">제안 올리기</button>`,
       () => {
         $("cType").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; type = b.dataset.t; [...$("cType").children].forEach(x => x.classList.toggle("on", x === b)); });
-        setTimeout(() => $(opt.to ? "cBody" : "cTitle").focus({ preventScroll: true }), 350);
+        setTimeout(() => $(guest && !S.guestBiz ? "cFrom" : opt.to ? "cBody" : "cTitle").focus({ preventScroll: true }), 350);
         $("cSave").addEventListener("click", () => {
           const title = $("cTitle").value.trim(), body = $("cBody").value.trim();
+          if (guest) {
+            const from = $("cFrom").value.trim();
+            if (!from) { $("cErr").textContent = "보내는 분 업장 이름을 적어 주세요."; $("cFrom").focus(); return; }
+            const leakF = findPII(from); if (leakF) { $("cErr").textContent = `${leakF}로 보이는 내용은 넣을 수 없어요.`; $("cFrom").focus(); return; }
+            S.guestBiz = from;
+          }
           if (!title) { $("cErr").textContent = "제목을 적어 주세요."; $("cTitle").focus(); return; }
           if (body.length < 5) { $("cErr").textContent = "내용을 조금 더 적어 주세요."; $("cBody").focus(); return; }
           const leak = findPII(title + " " + body);
@@ -1069,7 +1080,7 @@
       () => {
         $("loNo").addEventListener("click", closeSheet);
         $("loYes").addEventListener("click", () => {
-          S = { profile: null, agreed: null, saved: [], myPosts: [], going: false, seenBoard: allPostsBase(), shareOk: false };
+          S = { profile: null, agreed: null, saved: [], myPosts: [], going: false, seenBoard: allPostsBase(), shareOk: false }; setTimeout(() => loadCards(true), 300);
           save(); closeSheet(); renderAll(); goTab("home"); toast("로그아웃했어요");
         });
       });
@@ -1082,7 +1093,7 @@
       () => { $("rNo").addEventListener("click", closeSheet); $("rYes").addEventListener("click", async () => {
         $("rYes").disabled = true; $("rYes").textContent = "탈퇴하는 중…";
         if (S.memberId) { try { await syncMember("withdraw"); } catch (e) { $("rErr").textContent = "인터넷 연결을 확인한 뒤 다시 눌러 주세요. 운영진 명단에서 지우지 못했어요."; $("rYes").disabled = false; $("rYes").textContent = "탈퇴하기"; return; } }
-        S = { profile: null, agreed: null, saved: [], myPosts: [], going: false, seenBoard: allPostsBase(), shareOk: false }; try { localStorage.removeItem(KEY); } catch (e) {} save(); closeSheet(); renderAll(); goTab("home"); toast("탈퇴했어요. 가입 정보를 모두 지웠어요"); }); });
+        S = { profile: null, agreed: null, saved: [], myPosts: [], going: false, seenBoard: allPostsBase(), shareOk: false }; setTimeout(() => loadCards(true), 300); try { localStorage.removeItem(KEY); } catch (e) {} save(); closeSheet(); renderAll(); goTab("home"); toast("탈퇴했어요. 가입 정보를 모두 지웠어요"); }); });
   });
   const allPostsBase = () => APP.posts.length;
 
@@ -1230,6 +1241,7 @@
           S.pendingSync = null;
           save(); closeSheet(); renderAll(); onScroll();
           toast(`${S.profile.name}님, 다시 만나 반가워요`);
+          loadCards(true);
           if (then) setTimeout(then, 450);
         });
       });
@@ -1301,7 +1313,7 @@
           $("jGo").disabled = true; $("jGo").textContent = "가입하는 중…";
           let ok = true;
           try { await syncMember("join"); } catch (e) { ok = false; }
-          closeSheet(); renderAll(); onScroll();
+          closeSheet(); renderAll(); onScroll(); setTimeout(() => loadCards(true), 1500);
           toast(ok ? `${S.profile.name}님, 가입을 환영해요` : "가입했어요. 인터넷이 불안정해 운영진 명단에는 다음에 다시 보낼게요");
           if (then) setTimeout(then, 450);
         });
@@ -1314,7 +1326,7 @@
     $("hello").innerHTML = `<small>함께 키우는 비즈니스</small>${isMember() ? `${esc(P.name)}님,<br>오늘도 함께해요` : "대표님, 반가워요"}`;
     $("setupCard").style.display = isMember() ? "none" : "";
     $("setupBtn").querySelector("b").textContent = "회원가입하고 내 업장 카드 만들기";
-    $("setupBtn").querySelector("span > span").textContent = "구경은 자유롭게, 제안 쓰기와 관심 표시는 가입 후에 할 수 있어요";
+    $("setupBtn").querySelector("span > span").textContent = APP.openAccess ? "제안 쓰기 · 관심 표시는 지금 바로, 가입하면 내 업장도 소개돼요" : "구경은 자유롭게, 제안 쓰기와 관심 표시는 가입 후에 할 수 있어요";
     $("homePeople").innerHTML = dirMembers().slice(0, 12).map(m => `<button type="button" class="mini press" data-person="${m.id}">${avatar(m)}<b>${esc(m.biz)}</b><span>${esc(m.sector)} · ${esc(String(m.region || "").split(" ").pop())}</span></button>`).join("");
     const recent = allPosts().slice(0, 3);
     $("homePosts").innerHTML = recent.map(p => { const m = p.mine ? memberOf("me") : memberOf(p.from); return `<button type="button" class="row-item" data-post="${p.id}">${m ? avatar(m) : ""}<span class="tx"><b>${esc(p.title)}</b><span class="meta"><span class="chip ${TYPE_CHIP[p.type] || ""}">${esc(p.type)}</span>${p.mine ? '<span class="chip blue">내 제안</span>' : p.demo ? '<span class="demo">예시</span>' : ""}<span class="chip">${ago(p.date)}</span></span></span><span class="end">${CHEV}</span></button>`; }).join("");
@@ -1475,7 +1487,7 @@
       a: "아래 탭에서 이렇게 쓰시면 돼요.\n\n<b>대표님</b> 업종 · 지역으로 다른 대표님 찾기\n<b>세미나</b> 다음 세미나 일정과 참석 신청\n<b>협업</b> 협업 제안 글 쓰고 답하기\n<b>내 정보</b> 가입 · 내 업장 소개 · 저장한 대표님",
       acts: [{ label: "대표님 찾기", tab: "people" }, { label: "협업 제안 쓰기", ask: "propose" }, { label: "홈 화면에 앱 추가", ask: "install" }] },
     { id: "signup", q: "가입하고 싶어요", keys: ["가입", "회원", "로그인", "계정", "등록"],
-      a: "「내 정보」 탭에서 <b>회원가입</b>을 누르고 업장 정보를 적어 주시면 돼요. 가입하면 다른 대표님께 내 업장이 소개되고 협업 제안을 주고받을 수 있어요.",
+      a: "「내 정보」 탭에서 <b>회원가입</b>을 누르고 업장 정보를 적어 주시면 돼요. 가입하면 내 업장 카드가 「대표님 찾기」와 지도에 소개되고, 다른 휴대폰에서도 로그인할 수 있어요. 관심 표시와 협업 제안은 가입하지 않아도 바로 할 수 있어요.",
       acts: [{ label: "회원가입 하러 가기", click: "#signupBtn", tab: "me", main: true }, { label: "단톡방도 들어갈래요", ask: "join" }] },
     { id: "people", q: "다른 대표님을 찾고 싶어요", keys: ["대표님찾", "찾기", "검색", "사람찾", "업체찾", "명단"],
       a: "「대표님」 탭에서 <b>업장 이름 · 지역 · 업종 · 찾는 것</b>으로 검색할 수 있어요. 업장 카드 공개를 고른 회원만 보여요. 마음에 드는 대표님은 관심 표시해 두고 협업을 제안해 보세요.",
