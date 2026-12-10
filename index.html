@@ -491,6 +491,130 @@
     .news-item { padding: 20px; gap: 12px; }
     .news-dday { min-width: 54px; font-size: .85rem; padding: 6px 8px; }
   }
+  /* ---------- 1분 가게 셀프 진단 ---------- */
+  #check { padding: clamp(90px, 12vw, 150px) 0; background: var(--soft-bg); }
+  .dg-card { margin: 56px auto 0; max-width: 880px; background: #fff; border-radius: 32px; padding: clamp(28px, 5vw, 52px); display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; box-shadow: 0 30px 80px -40px rgba(0, 29, 58, .25); }
+  .dg-card h3 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 750; letter-spacing: -0.04em; line-height: 1.35; }
+  .dg-card p { color: var(--ink-soft); margin-top: 14px; line-height: 1.7; }
+  .dg-areas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .dg-areas span { padding: 8px 13px; border-radius: 999px; background: var(--paper); font-size: .9rem; font-weight: 650; color: var(--ink-2); }
+  .dg-start-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 28px; }
+  .dg-last { font-size: .93rem; color: var(--ink-mute); }
+  .dg-last button { border: none; background: none; font: inherit; color: var(--cobalt); font-weight: 700; cursor: pointer; padding: 4px; }
+  .dg-mini { position: relative; aspect-ratio: 1; max-width: 300px; width: 100%; justify-self: center; }
+  .dg-mini svg { width: 100%; height: 100%; overflow: visible; }
+  .dg-mini .dg-poly { transform-origin: 150px 150px; animation: dgBreathe 5s var(--ease) infinite; }
+  @keyframes dgBreathe { 0%, 100% { transform: scale(.72); } 50% { transform: scale(1); } }
+
+  .dg-modal { position: fixed; inset: 0; z-index: 120; display: none; align-items: flex-start; justify-content: center; padding: 24px; overflow-y: auto; background: rgba(0, 12, 30, .55); backdrop-filter: blur(6px); overscroll-behavior: contain; }
+  .dg-modal.open { display: flex; }
+  .dg-box { position: relative; margin: auto 0; width: 100%; max-width: 620px; background: #fff; border-radius: 30px; overflow: hidden; animation: pop .5s var(--ease); flex-shrink: 0; }
+  .dg-box.wide { max-width: 860px; }
+  .dg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 28px; border-bottom: 1px solid var(--line); }
+  .dg-head b { font-size: 1.05rem; letter-spacing: -0.03em; }
+  .dg-x { width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--paper); cursor: pointer; display: grid; place-items: center; flex-shrink: 0; }
+  .dg-x svg { width: 18px; height: 18px; }
+  .dg-body { padding: 30px 32px 32px; }
+  .dg-bar { height: 8px; border-radius: 99px; background: var(--paper); overflow: hidden; }
+  .dg-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #64A8FF, var(--cobalt) 60%, #1B64DA); transition: width .7s var(--ease); }
+  .dg-intro h2, .dg-q h2 { font-size: clamp(1.35rem, 3.2vw, 1.75rem); font-weight: 750; letter-spacing: -0.04em; line-height: 1.38; }
+  .dg-intro > p { color: var(--ink-soft); margin-top: 10px; }
+  .dg-fields { display: grid; gap: 16px; margin-top: 26px; }
+  .dg-fields label { display: block; font-size: .92rem; font-weight: 700; color: var(--ink-2); margin-bottom: 8px; }
+  .dg-fields label em { color: #F04452; font-style: normal; margin-left: 2px; }
+  .dg-fields select { width: 100%; appearance: none; padding: 15px 44px 15px 16px; border-radius: 14px; border: 1.5px solid transparent; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%234E5968' stroke-width='2'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center / 18px; font: 600 1rem var(--font); color: var(--ink); cursor: pointer; transition: border-color .2s ease, background-color .2s ease; }
+  .dg-fields select:focus { outline: none; border-color: var(--cobalt); background-color: #fff; }
+  .dg-fields select.dg-empty { color: var(--ink-mute); }
+  .dg-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .dg-err { color: #F04452; font-size: .9rem; font-weight: 600; min-height: 1.4em; margin-top: 14px; }
+  .dg-q { margin-top: 28px; }
+  .dg-q .dg-num { display: inline-block; font-size: .9rem; font-weight: 800; color: var(--cobalt); background: var(--mist); padding: 5px 11px; border-radius: 999px; margin-bottom: 14px; font-variant-numeric: tabular-nums; }
+  .dg-q .dg-area { font-size: .9rem; color: var(--ink-mute); font-weight: 650; margin-left: 6px; }
+  .dg-opts { display: grid; gap: 10px; margin-top: 24px; }
+  .dg-opt { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 17px 18px; border-radius: 16px; border: 1.5px solid transparent; background: var(--paper); font: 600 1rem/1.5 var(--font); color: var(--ink-2); cursor: pointer; transition: background .2s ease, border-color .2s ease, transform .25s var(--ease); opacity: 0; transform: translateY(14px); animation: dgIn .5s var(--ease) forwards; animation-delay: calc(var(--i) * 55ms); }
+  .dg-opt:hover { background: #E9EDF2; }
+  .dg-opt:active { transform: scale(.985); }
+  .dg-opt .dot { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #C5CCD4; background: #fff; display: grid; place-items: center; transition: border-color .2s ease, background .2s ease; }
+  .dg-opt .dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #fff; transform: scale(0); transition: transform .3s var(--ease); }
+  .dg-opt[aria-checked="true"] { background: var(--mist); border-color: var(--cobalt); color: var(--ink); }
+  .dg-opt[aria-checked="true"] .dot { border-color: var(--cobalt); background: var(--cobalt); }
+  .dg-opt[aria-checked="true"] .dot::after { transform: scale(1); }
+  @keyframes dgIn { to { opacity: 1; transform: none; } }
+  .dg-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 26px; }
+  .dg-nav button { border: none; background: none; font: 700 1rem var(--font); color: var(--ink-2); cursor: pointer; padding: 10px 6px; display: inline-flex; align-items: center; gap: 6px; }
+  .dg-nav button:disabled { color: #C5CCD4; cursor: default; }
+  .dg-nav .dg-count { font-weight: 700; color: var(--ink-mute); font-variant-numeric: tabular-nums; }
+  .dg-nav .dg-count b { color: var(--ink); }
+  .dg-slide { animation: dgSlide .5s var(--ease); }
+  .dg-slide.back { animation-name: dgSlideBack; }
+  @keyframes dgSlide { from { opacity: 0; transform: translateX(36px); } to { opacity: 1; transform: none; } }
+  @keyframes dgSlideBack { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: none; } }
+
+  .dg-res-top { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; }
+  .dg-meta { font-size: .92rem; color: var(--ink-mute); font-weight: 600; }
+  .dg-score { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; }
+  .dg-score b { font-size: clamp(3.6rem, 9vw, 5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .dg-score span { font-size: 1.3rem; font-weight: 700; }
+  .dg-score small { font-size: 1.1rem; color: var(--ink-mute); font-weight: 600; margin-left: 4px; }
+  .dg-stage-badge { display: inline-block; margin-left: 10px; padding: 6px 12px; border-radius: 10px; font-size: .92rem; font-weight: 800; align-self: center; }
+  .dg-headline { font-size: clamp(1.15rem, 2.4vw, 1.4rem); font-weight: 750; letter-spacing: -0.035em; margin-top: 16px; line-height: 1.45; }
+  .dg-stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 20px; max-width: 420px; }
+  .dg-stages div { text-align: center; font-size: .85rem; font-weight: 700; color: var(--ink-mute); }
+  .dg-stages div::before { content: ""; display: block; height: 6px; border-radius: 99px; background: var(--paper); margin-bottom: 8px; transition: background .6s ease; }
+  .dg-stages div.on { color: var(--c); }
+  .dg-stages div.on::before { background: var(--c); }
+  .dg-radar { width: 250px; }
+  .dg-radar svg { width: 100%; overflow: visible; }
+  .dg-radar .dg-poly { transform-origin: 150px 150px; transform: scale(0); transition: transform 1.2s var(--ease) .2s; }
+  .dg-radar.in .dg-poly { transform: scale(1); }
+  .dg-radar text { font: 700 13px var(--font); fill: var(--ink-soft); }
+  .dg-sec-t { font-size: 1.15rem; font-weight: 750; letter-spacing: -0.03em; margin: 38px 0 14px; display: flex; align-items: center; gap: 8px; }
+  .dg-sec-t span { font-size: .82rem; font-weight: 800; padding: 4px 9px; border-radius: 8px; background: #E5F8EE; color: #0E8A4F; }
+  .dg-areas-res { display: grid; gap: 10px; }
+  .dg-ar { background: var(--soft-bg); border-radius: 18px; padding: 18px 20px; border: 1px solid var(--line); }
+  .dg-ar-h { display: flex; align-items: center; gap: 12px; }
+  .dg-ar-h b { font-size: 1rem; letter-spacing: -0.02em; min-width: 6.5em; }
+  .dg-ar-h .track { flex: 1; height: 8px; border-radius: 99px; background: #E5E8EB; overflow: hidden; }
+  .dg-ar-h .track i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--c); transition: width 1s var(--ease); }
+  .dg-ar-h .pt { min-width: 3.4em; text-align: right; font-weight: 800; color: var(--c); font-variant-numeric: tabular-nums; }
+  .dg-ar .ans { font-size: .92rem; color: var(--ink-mute); margin-top: 10px; }
+  .dg-ar .dx { font-size: .97rem; color: var(--ink-2); margin-top: 6px; line-height: 1.65; }
+  .dg-recs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .dg-rec { border-radius: 22px; padding: 24px; border: 1px solid var(--line); border-top: 4px solid var(--cobalt); background: #fff; display: flex; flex-direction: column; }
+  .dg-rec.r2 { border-top-color: #92BFFF; }
+  .dg-rec .rk { display: flex; align-items: center; gap: 8px; font-size: .88rem; color: var(--ink-mute); font-weight: 650; }
+  .dg-rec .rk b { padding: 4px 10px; border-radius: 8px; background: var(--cobalt); color: #fff; font-size: .85rem; }
+  .dg-rec.r2 .rk b { background: #92BFFF; }
+  .dg-rec h4 { font-size: 1.2rem; font-weight: 750; letter-spacing: -0.035em; margin-top: 14px; }
+  .dg-rec p { color: var(--ink-soft); font-size: .96rem; margin-top: 8px; line-height: 1.65; }
+  .dg-rec ul { margin: 14px 0 0; padding: 14px 16px 14px 32px; background: var(--soft-bg); border-radius: 14px; font-size: .93rem; color: var(--ink-2); line-height: 1.7; }
+  .dg-rec .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 18px; }
+  .dg-rec .acts .btn { padding: 12px 16px; font-size: .95rem; border-radius: 12px; }
+  .dg-note { margin-top: 26px; font-size: .88rem; color: var(--ink-mute); line-height: 1.65; background: var(--soft-bg); border-radius: 14px; padding: 14px 16px; }
+  .dg-end { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 26px; }
+  .dg-toast { position: fixed; left: 50%; bottom: 32px; transform: translate(-50%, 20px); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 12px; font-weight: 650; font-size: .95rem; opacity: 0; transition: opacity .3s ease, transform .3s var(--ease); z-index: 130; pointer-events: none; }
+  .dg-toast.on { opacity: 1; transform: translate(-50%, 0); }
+  @media (max-width: 760px) {
+    .dg-card { grid-template-columns: 1fr; gap: 24px; }
+    .dg-mini { max-width: 220px; order: -1; }
+    .dg-res-top { grid-template-columns: 1fr; }
+    .dg-radar { width: 240px; margin: 0 auto; }
+    .dg-recs { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .dg-modal { padding: 0; }
+    .dg-box, .dg-box.wide { border-radius: 0; min-height: 100%; max-width: none; }
+    .dg-head { position: sticky; top: 0; background: #fff; z-index: 2; padding: 16px 20px; }
+    .dg-body { padding: 24px 20px 32px; }
+    .dg-two { grid-template-columns: 1fr; }
+    .dg-ar-h b { min-width: 5.5em; font-size: .95rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dg-mini .dg-poly { animation: none; transform: none; }
+    .dg-opt { animation: none; opacity: 1; transform: none; }
+    .dg-slide, .dg-slide.back { animation: none; }
+    .dg-radar .dg-poly, .dg-ar-h .track i, .dg-bar i { transition: none; }
+  }
 </style>
 </head>
 <body>
@@ -500,6 +624,7 @@
       <a href="#" class="brand"><span class="brand-mark" aria-hidden="true"></span><span>워크밸리</span></a>
       <div class="nav-links">
         <a href="#vision">운영 방향</a>
+        <a href="#check">가게 진단</a>
         <a href="#samples" class="nav-sample">업종별 샘플</a>
         <a href="#news" class="nav-news" hidden>소식</a>
         <a href="#seminar">정기 세미나</a>
@@ -698,6 +823,31 @@
       </div>
     </section>
 
+    <!-- 5-1. 1분 가게 셀프 진단 -->
+    <section id="check" aria-labelledby="checkTitle">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <p class="eyebrow">1분 가게 셀프 진단</p>
+          <h2 class="sec-title" id="checkTitle">우리 가게, 지금 어디쯤일까요?</h2>
+          <p class="sec-desc">다섯 가지 질문에 답하면 지금 가게 운영이 어느 단계인지, 무엇부터 해 보면 좋을지 바로 알려 드려요.</p>
+        </div>
+        <div class="dg-card rv">
+          <div>
+            <h3>손님이 찾아오는 길부터<br>단골, 돈 관리까지 한 번에</h3>
+            <p>정답은 없어요. 지금 하고 있는 그대로 고르시면 돼요. 답은 이 기기에만 저장되고 어디에도 보내지 않아요.</p>
+            <div class="dg-areas" aria-label="진단 영역"><span>온라인 노출</span><span>가게 소개</span><span>단골 관리</span><span>돈 관리</span><span>정보 · 네트워크</span></div>
+            <div class="dg-start-row">
+              <button type="button" class="btn btn-blue" id="dgStart">1분 진단 시작하기</button>
+              <span class="dg-last" id="dgLast" hidden></span>
+            </div>
+          </div>
+          <div class="dg-mini" aria-hidden="true">
+            <svg viewBox="0 0 300 300"><g id="dgMiniGrid"></g><polygon class="dg-poly" id="dgMiniPoly" fill="rgba(49,130,246,.18)" stroke="#3182F6" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 6. 업종별 홈페이지 샘플 -->
     <section id="samples" class="samples">
       <div class="wrap">
@@ -845,11 +995,19 @@
       </div>
     </section>
   </main>
+  <!-- 1분 가게 셀프 진단 창 -->
+  <div class="dg-modal" id="dgModal" role="dialog" aria-modal="true" aria-labelledby="dgHeadTitle">
+    <div class="dg-box" id="dgBox">
+      <div class="dg-head"><b id="dgHeadTitle">1분 가게 셀프 진단</b><button type="button" class="dg-x" id="dgClose" aria-label="진단 닫기"><svg viewBox="0 0 20 20" fill="none" stroke="#333D4B" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div>
+      <div class="dg-body" id="dgBody"></div>
+    </div>
+  </div>
+  <div class="dg-toast" id="dgToast" role="status" aria-live="polite"></div>
 
   <footer>
     <div class="foot">
       <b>워크밸리 비즈니스 커뮤니티</b>
-      <nav aria-label="하단 메뉴"><a href="#vision">운영 방향</a><a href="#samples">업종별 샘플</a><a href="#seminar">정기 세미나</a><a href="#records">활동 기록</a><a href="https://open.kakao.com/o/gvjaS4Ri" target="_blank" rel="noopener noreferrer">오픈채팅</a></nav>
+      <nav aria-label="하단 메뉴"><a href="#vision">운영 방향</a><a href="#check">가게 진단</a><a href="#samples">업종별 샘플</a><a href="#seminar">정기 세미나</a><a href="#records">활동 기록</a><a href="https://open.kakao.com/o/gvjaS4Ri" target="_blank" rel="noopener noreferrer">오픈채팅</a></nav>
       <span>업종별 홈페이지 샘플은 참여 대표님 누구나 무상으로 활용하실 수 있습니다.</span>
       <span>© 2026–2027 Workvalley. All rights reserved.</span>
     </div>
@@ -6152,6 +6310,9 @@
     { id: "news", q: "소상공인 지원사업 소식 있어요?", keys: ["지원사업", "지원금", "공고", "정책", "소식", "뉴스", "보조금", "정부지원"],
       a: "인덱스의 <b>오늘의 소상공인 소식</b>에 평일 아침마다 정부·지자체 지원사업 공고와 정책 소식을 모아 올려요. 마감이 가까운 공고는 빨간색으로 표시돼요.",
       acts: [{ label: "소식 보러 가기", go: "#news" }] },
+    { id: "check", q: "우리 가게 진단해 볼 수 있어요?", keys: ["진단", "셀프", "자가", "점검", "체크", "테스트", "점수", "우리가게 상태", "부족한"],
+      a: "<b>1분 가게 셀프 진단</b>에서 다섯 가지 질문에 답하면 온라인 노출 · 가게 소개 · 단골 관리 · 돈 관리 · 정보 네트워크 점수와 먼저 해 볼 일을 알려 드려요. 답은 이 기기에만 저장돼요.",
+      acts: [{ label: "진단하러 가기", go: "#check" }] },
     { id: "video", q: "소개 영상 보여줘", keys: ["영상", "동영상", "소개영상", "비디오", "유튜브", "1분"],
       a: "워크밸리가 무엇을 하는지 <b>1분 안쪽의 짧은 영상</b>으로 정리해 두었어요. 소리를 켜고 보시면 더 잘 들어와요.",
       acts: [{ label: "영상 보러 가기", go: "#intro" }, { label: "업종 샘플 보기", go: "#samples" }] },
@@ -6449,5 +6610,266 @@
     .catch(() => show(NEWS_FALLBACK));
 })();
 </script>
+<script>
+/* ==========================================================================
+   1분 가게 셀프 진단: 답은 이 기기(localStorage)에만 저장하고 어디에도 보내지 않습니다.
+   점수는 답한 보기로만 계산하는 참고용이며, 다른 가게와 비교한 숫자는 보여 주지 않습니다.
+   ========================================================================== */
+(() => {
+  const SCORES = [5, 25, 50, 75, 100];
+  const Q = [
+    { area: "온라인 노출", short: "온라인 노출", q: "손님이 지도 앱에서 우리 가게를 찾을 수 있나요?", opts: [
+      ["네이버 · 카카오 지도에 아직 등록하지 않았어요", "지도 앱에서 가게 이름을 검색해도 나오지 않아 처음 오는 손님을 놓치고 있을 수 있어요."],
+      ["등록은 했지만 정보와 사진은 처음 그대로예요", "가게는 나오지만 오래된 영업시간이나 사진 때문에 손님이 헛걸음하거나 다른 곳을 고를 수 있어요."],
+      ["영업시간 · 메뉴 · 사진을 최신으로 맞춰 두었어요", "기본 정보가 잘 정리되어 있어요. 이제 리뷰와 소식으로 손님과 이야기를 나눌 차례예요."],
+      ["리뷰에 답글을 달고 소식 · 쿠폰도 올려요", "지도에서 손님과 꾸준히 이야기를 나누고 있어요. 어떤 경로로 오는지 살펴보면 더 효과적이에요."],
+      ["손님이 어디서 보고 오는지까지 확인해요", "찾아오는 경로까지 알고 있어 잘 되는 채널에 힘을 모을 수 있어요."]] },
+    { area: "가게 소개", short: "가게 소개", q: "우리 가게를 소개하는 채널이 있나요?", opts: [
+      ["따로 없어요 (전화 · 입소문만)", "가게를 보여 줄 곳이 없어 손님이 메뉴나 가격을 미리 알기 어려워요."],
+      ["개인 SNS 계정에 가끔 올려요", "소식은 올리지만 개인 계정이라 손님이 가게 정보를 한눈에 찾기 어려워요."],
+      ["가게 SNS나 블로그를 꾸준히 운영해요", "꾸준한 채널이 있어요. 메뉴 · 가격 · 위치를 한 장에 모은 소개 페이지가 있으면 문의가 줄어요."],
+      ["메뉴 · 가격 · 위치가 다 나온 홈페이지가 있어요", "손님이 필요한 정보를 한곳에서 볼 수 있어요. 예약이나 문의까지 바로 받으면 더 좋아요."],
+      ["홈페이지에서 예약 · 문의 · 주문까지 받아요", "소개부터 예약까지 한 번에 이어져요. 지금처럼 정보를 최신으로만 유지해 주세요."]] },
+    { area: "단골 관리", short: "단골 관리", q: "단골 손님은 어떻게 챙기나요?", opts: [
+      ["얼굴만 기억하고 따로 관리하지 않아요", "단골이 늘어도 기억에만 의지하고 있어 다시 오게 할 방법이 없어요."],
+      ["연락처는 있지만 거의 연락하지 않아요", "연락처는 모였지만 쓰이지 않고 있어요. 한 달에 한 번 소식만 보내도 달라져요."],
+      ["스탬프 · 쿠폰으로 다시 오게 해요", "다시 올 이유를 만들어 두었어요. 누가 자주 오는지 정리하면 더 잘 챙길 수 있어요."],
+      ["단골 명단을 정리해 소식 · 혜택을 보내요", "단골을 꾸준히 챙기고 있어요. 재방문 기록을 보고 손님별로 맞추면 한 단계 더 나아가요."],
+      ["손님별 방문 · 구매 기록을 보고 맞춰 챙겨요", "손님마다 맞춘 관리를 하고 있어요. 단골이 다른 손님을 소개하도록 이어 보세요."]] },
+    { area: "돈 관리", short: "돈 관리", q: "매출과 비용은 어떻게 챙기나요?", opts: [
+      ["통장 잔고로 대충 확인해요", "얼마가 남는지 정확히 모르면 가격을 정하거나 비용을 줄이기 어려워요."],
+      ["영수증 · 카드 내역을 모아만 둬요", "자료는 모이고 있어요. 한 달에 한 번 표로 정리만 해도 새는 돈이 보여요."],
+      ["매달 매출 · 비용을 장부나 엑셀에 적어요", "매달 숫자를 보고 있어요. 메뉴(상품)별로 남는 돈을 따져 보면 가격 정하기가 쉬워져요."],
+      ["메뉴(상품)별로 남는 돈을 계산해 가격을 정해요", "숫자를 보고 가격을 정하고 있어요. 다음 달 목표까지 세우면 더 탄탄해져요."],
+      ["매달 숫자를 보고 다음 달 목표와 할 일을 정해요", "숫자로 계획하고 점검하는 단계예요. 지원사업 자금도 계획에 넣어 보세요."]] },
+    { area: "정보 · 네트워크", short: "정보 · 네트워크", q: "지원사업 정보와 다른 사장님과의 교류는 어떤가요?", opts: [
+      ["지원사업이 있는지 잘 몰라요", "받을 수 있는 지원을 모르고 지나칠 수 있어요. 공고만 꾸준히 봐도 기회가 보여요."],
+      ["들은 적은 있지만 신청해 본 적은 없어요", "관심은 있어요. 마감일과 자격 조건만 챙기면 첫 신청이 어렵지 않아요."],
+      ["가끔 찾아보고 신청해 본 적이 있어요", "직접 신청해 본 경험이 있어요. 다른 사장님과 정보를 나누면 놓치는 공고가 줄어요."],
+      ["공고를 꾸준히 챙기고 다른 사장님과 정보를 나눠요", "정보를 꾸준히 모으고 나누고 있어요. 다른 가게와 함께하는 협업도 해 볼 만해요."],
+      ["지원사업을 계획적으로 쓰고 다른 가게와 협업도 해요", "정보와 사람을 잘 활용하고 있어요. 이 경험을 다른 사장님과 나눠 주시면 큰 힘이 돼요."]] }
+  ];
+  const STAGES = [
+    { name: "기초", min: 0, c: "#F04452", bg: "#FFEEEE", head: "하나씩 시작하면 금방 달라질 수 있어요" },
+    { name: "성장", min: 35, c: "#FE9800", bg: "#FFF3E0", head: "기본은 갖췄어요, 빈 곳만 채우면 돼요" },
+    { name: "도약", min: 60, c: "#3182F6", bg: "#E8F3FF", head: "잘하고 있어요, 한 단계 더 나아갈 시점이에요" },
+    { name: "안정", min: 80, c: "#0E8A4F", bg: "#E5F8EE", head: "탄탄하게 운영하고 있어요" }
+  ];
+  const colorOf = (s) => s >= 75 ? "#0E8A4F" : s >= 50 ? "#3182F6" : s >= 25 ? "#FE9800" : "#F04452";
+  const KEY = "wv_check_v1";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tpls = (typeof TEMPLATES !== "undefined" ? TEMPLATES : []);
+  const modal = $("dgModal"), box = $("dgBox"), body = $("dgBody");
+  if (!modal) return;
+
+  let st = { info: {}, ans: [], step: 0 };
+  let lastFocus = null;
+
+  /* ---------- 오각형 그리기 ---------- */
+  const pt = (i, r) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; return [150 + r * Math.cos(a), 150 + r * Math.sin(a)]; };
+  const poly = (vals) => vals.map((v, i) => pt(i, 110 * Math.max(v, 4) / 100).map(n => n.toFixed(1)).join(",")).join(" ");
+  const grid = () => [20, 40, 60, 80, 100].map(p => `<polygon points="${poly([p, p, p, p, p])}" fill="none" stroke="#E5E8EB" stroke-width="1"/>`).join("") +
+    [0, 1, 2, 3, 4].map(i => { const [x, y] = pt(i, 110); return `<line x1="150" y1="150" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#E5E8EB"/>`; }).join("");
+  $("dgMiniGrid").innerHTML = grid();
+  $("dgMiniPoly").setAttribute("points", poly([70, 45, 85, 55, 75]));
+
+  /* ---------- 열기 · 닫기 ---------- */
+  function open() {
+    lastFocus = document.activeElement;
+    modal.classList.add("open"); document.body.style.overflow = "hidden"; modal.scrollTop = 0;
+  }
+  function close() {
+    modal.classList.remove("open"); document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  $("dgClose").addEventListener("click", close);
+  modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) close(); });
+
+  /* ---------- 0단계: 가게 정보 ---------- */
+  const sel = (id, label, opts, val) => `<div><label for="${id}">${label}<em aria-hidden="true">*</em></label><select id="${id}" class="${val ? "" : "dg-empty"}"><option value="">선택해 주세요</option>${opts.map(o => `<option${o === val ? " selected" : ""}>${esc(o)}</option>`).join("")}</select></div>`;
+  function renderInfo() {
+    box.classList.remove("wide"); $("dgHeadTitle").textContent = "1분 가게 셀프 진단";
+    const sectors = [...new Set(tpls.map(t => t.sector))].concat("그 밖의 업종");
+    const i = st.info;
+    body.innerHTML = `<div class="dg-intro dg-slide">
+      <h2>더 맞는 추천을 위해<br>가게에 대해 먼저 알려 주세요</h2>
+      <p>네 가지만 고르면 바로 질문으로 넘어가요.</p>
+      <div class="dg-fields">
+        ${sel("dgSector", "업종", sectors, i.sector)}
+        <div class="dg-two">${sel("dgYears", "운영 기간", ["1년 미만", "1년 ~ 3년", "3년 ~ 10년", "10년 이상"], i.years)}
+        ${sel("dgPeople", "함께 일하는 사람", ["혼자 운영해요", "2 ~ 4명", "5명 이상"], i.people)}</div>
+        ${sel("dgChannel", "주로 판매하는 곳", ["매장에서", "온라인에서", "매장과 온라인 모두", "손님을 찾아가서 (출장 · 방문)"], i.channel)}
+      </div>
+      <p class="dg-err" id="dgErr" role="alert"></p>
+      <button type="button" class="btn btn-blue" id="dgGo" style="width:100%;margin-top:6px;">질문 시작하기</button>
+    </div>`;
+    body.querySelectorAll("select").forEach(s => s.addEventListener("change", () => { s.classList.toggle("dg-empty", !s.value); $("dgErr").textContent = ""; }));
+    $("dgGo").addEventListener("click", () => {
+      const v = { sector: $("dgSector").value, years: $("dgYears").value, people: $("dgPeople").value, channel: $("dgChannel").value };
+      const miss = [["dgSector", "업종"], ["dgYears", "운영 기간"], ["dgPeople", "함께 일하는 사람"], ["dgChannel", "주로 판매하는 곳"]].find(([id]) => !$(id).value);
+      if (miss) { $("dgErr").textContent = `${miss[1]}을 골라 주세요.`; $(miss[0]).focus(); return; }
+      st.info = v; st.step = 1; renderQ(1, false);
+    });
+    $("dgSector").focus({ preventScroll: true });
+  }
+
+  /* ---------- 1~5단계: 질문 ---------- */
+  function renderQ(n, back) {
+    const q = Q[n - 1], cur = st.ans[n - 1];
+    body.innerHTML = `<div class="dg-bar" aria-hidden="true"><i id="dgBarFill" style="width:${((n - 1) / Q.length) * 100}%"></i></div>
+      <div class="dg-q dg-slide${back ? " back" : ""}">
+        <span class="dg-num">0${n}</span><span class="dg-area">${esc(q.area)}</span>
+        <h2 id="dgQTitle">${esc(q.q)}</h2>
+        <div class="dg-opts" role="radiogroup" aria-labelledby="dgQTitle">
+          ${q.opts.map((o, i) => `<button type="button" class="dg-opt" role="radio" aria-checked="${cur === i}" data-i="${i}" style="--i:${i}"><span class="dot" aria-hidden="true"></span>${esc(o[0])}</button>`).join("")}
+        </div>
+      </div>
+      <div class="dg-nav">
+        <button type="button" id="dgPrev"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 10H4m5-5-5 5 5 5"/></svg>이전</button>
+        <span class="dg-count"><b>${n}</b> / ${Q.length}</span>
+        <button type="button" id="dgNext"${cur == null ? " disabled" : ""}>${n === Q.length ? "결과 보기" : "다음"}<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></button>
+      </div>`;
+    requestAnimationFrame(() => { const f = $("dgBarFill"); if (f) f.style.width = ((n - (cur == null ? 1 : 0)) / Q.length) * 100 + "%"; });
+    const go = () => { if (n < Q.length) renderQ(n + 1, false); else showResult(true); };
+    body.querySelectorAll(".dg-opt").forEach(b => b.addEventListener("click", () => {
+      st.ans[n - 1] = +b.dataset.i;
+      body.querySelectorAll(".dg-opt").forEach(x => x.setAttribute("aria-checked", x === b ? "true" : "false"));
+      $("dgNext").disabled = false; $("dgBarFill").style.width = (n / Q.length) * 100 + "%";
+      clearTimeout(renderQ.t); renderQ.t = setTimeout(go, reduce ? 150 : 420);
+    }));
+    body.querySelector(".dg-opts").addEventListener("keydown", (e) => {
+      const opts = [...body.querySelectorAll(".dg-opt")], i = opts.indexOf(document.activeElement);
+      if (i < 0) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); opts[(i + 1) % opts.length].focus(); }
+      if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); opts[(i + opts.length - 1) % opts.length].focus(); }
+    });
+    $("dgPrev").addEventListener("click", () => { clearTimeout(renderQ.t); if (n === 1) renderInfo(); else renderQ(n - 1, true); });
+    $("dgNext").addEventListener("click", () => { clearTimeout(renderQ.t); go(); });
+    const focusEl = body.querySelector('.dg-opt[aria-checked="true"]') || body.querySelector(".dg-opt");
+    if (focusEl) focusEl.focus({ preventScroll: true });
+    modal.scrollTop = 0;
+  }
+
+  /* ---------- 결과 ---------- */
+  function sampleIndex(sector) { return tpls.findIndex(t => t.sector === sector); }
+  function recFor(k, info) {
+    const si = sampleIndex(info.sector);
+    const R = {
+      0: { t: "지도 앱에 가게 정보 채우기", sub: "처음 오는 손님이 가장 먼저 보는 곳이에요",
+           tips: ["네이버 스마트플레이스에 가게 등록 · 정보 확인", "카카오맵 앱에서 우리 가게 정보 수정 요청", "대표 사진 5장 · 영업시간 · 휴무일 최신으로"],
+           acts: [{ label: "네이버 스마트플레이스", href: "https://smartplace.naver.com/" }] },
+      1: { t: "우리 가게 소개 페이지 만들기", sub: "메뉴 · 가격 · 위치를 한 장에 모아요",
+           tips: ["워크밸리 업종별 샘플로 무료 제작", "가게 이름 · 연락처 · 가격만 넣으면 완성", "지도 앱과 SNS 소개란에 주소 연결"],
+           acts: si >= 0 ? [{ label: `${tpls[si].sector.split(" · ")[0]} 샘플로 만들기`, build: si }, { label: "업종별 샘플 보기", go: "#samples" }] : [{ label: "업종별 샘플 보기", go: "#samples" }] },
+      2: { t: "단골 명단부터 만들기", sub: "다시 오는 손님이 가게를 지켜 줘요",
+           tips: ["자주 오는 손님 10명 이름 · 연락처 정리 (동의 받기)", "한 달에 한 번 새 메뉴 · 혜택 소식 보내기", "스탬프 10개 채우면 작은 선물"],
+           acts: [{ label: "다른 사장님 노하우 묻기", href: "https://open.kakao.com/o/gvjaS4Ri" }] },
+      3: { t: "한 달 장부 한 장 써 보기", sub: "남는 돈이 보여야 가격을 정할 수 있어요",
+           tips: ["매달 말 매출 · 재료비 · 임대료 · 인건비 한 줄씩", "많이 팔리는 메뉴(상품) 3개의 남는 돈 계산", "경영 교육 · 컨설팅 지원사업 찾아보기"],
+           acts: [{ label: "지원사업 소식 보기", go: "#news" }] },
+      4: { t: "지원사업 소식 꾸준히 받기", sub: "몰라서 놓치는 지원이 가장 아까워요",
+           tips: ["평일 아침 워크밸리 소식판에서 새 공고 확인", "마감일 · 지원 자격 먼저 보기", "정기 세미나에서 다른 사장님과 정보 나누기"],
+           acts: [{ label: "소식판 보기", go: "#news" }, { label: "정기 세미나", go: "#seminar" }] }
+    };
+    return R[k];
+  }
+  function stageOf(s) { return [...STAGES].reverse().find(x => s >= x.min); }
+  function save(res) { try { localStorage.setItem(KEY, JSON.stringify(res)); } catch (e) {} }
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
+
+  function showResult(fresh) {
+    if (fresh) save({ info: st.info, ans: st.ans, at: Date.now() });
+    const scores = st.ans.map(i => SCORES[i]);
+    const total = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+    const stg = stageOf(total);
+    const order = scores.map((s, i) => [s, i]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const recs = order.slice(0, 2).map(([, i]) => i);
+    const allHigh = order[0][0] >= 75;
+    box.classList.add("wide"); $("dgHeadTitle").textContent = "우리 가게 진단 결과";
+    const labels = Q.map(q => q.short);
+    const lab = labels.map((l, i) => { const [x, y] = pt(i, 136); const anchor = Math.abs(x - 150) < 5 ? "middle" : x > 150 ? "start" : "end"; return `<text x="${x.toFixed(1)}" y="${(y + (i === 0 ? -4 : i > 1 && i < 4 ? 14 : 4)).toFixed(1)}" text-anchor="${anchor}">${esc(l)}</text>`; }).join("");
+    body.innerHTML = `<div class="dg-res">
+      <div class="dg-res-top">
+        <div>
+          <p class="dg-meta">${esc(st.info.sector || "")} · ${esc(st.info.years || "")} · ${esc(st.info.people || "")}</p>
+          <div class="dg-score"><b id="dgTotal">0</b><span>점</span><small>/ 100</small><em class="dg-stage-badge" style="background:${stg.bg};color:${stg.c};font-style:normal">${stg.name} 단계</em></div>
+          <p class="dg-headline">${esc(stg.head)}</p>
+          <div class="dg-stages">${STAGES.map(s => `<div class="${s === stg ? "on" : ""}" style="--c:${s.c}">${s.name}</div>`).join("")}</div>
+        </div>
+        <div class="dg-radar" id="dgRadar"><svg viewBox="-20 -10 340 320" role="img" aria-label="영역별 점수 ${labels.map((l, i) => l + " " + scores[i] + "점").join(", ")}">${grid()}<polygon class="dg-poly" points="${poly(scores)}" fill="${stg.c}22" stroke="${stg.c}" stroke-width="2.5" stroke-linejoin="round"/>${lab}</svg></div>
+      </div>
+
+      <h3 class="dg-sec-t">영역별 진단 결과 <span>진단 완료</span></h3>
+      <div class="dg-areas-res">${Q.map((q, i) => { const a = st.ans[i], c = colorOf(scores[i]); return `<div class="dg-ar" style="--c:${c}">
+        <div class="dg-ar-h"><b>${esc(q.area)}</b><span class="track"><i data-w="${scores[i]}"></i></span><span class="pt">${scores[i]}점</span></div>
+        <p class="ans">내 답: ${esc(q.opts[a][0])}</p><p class="dx">${esc(q.opts[a][1])}</p></div>`; }).join("")}</div>
+
+      <h3 class="dg-sec-t">${allHigh ? "더 단단하게 다지려면" : "이것부터 해 보세요"}</h3>
+      <div class="dg-recs">${recs.map((k, n) => { const r = recFor(k, st.info); return `<div class="dg-rec${n ? " r2" : ""}">
+        <div class="rk"><b>${n + 1}순위</b>${n ? "이어서 해 보기" : "가장 먼저 해 보기"}</div>
+        <h4>${esc(r.t)}</h4><p>${esc(r.sub)}</p>
+        <ul>${r.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+        <div class="acts">${r.acts.map((a, j) => a.href ? `<a class="btn ${j ? "btn-gray" : "btn-blue"}" href="${esc(a.href)}" target="_blank" rel="noopener noreferrer">${esc(a.label)}</a>` : `<button type="button" class="btn ${j ? "btn-gray" : "btn-blue"}" ${a.build != null ? `data-build="${a.build}"` : `data-go="${esc(a.go)}"`}>${esc(a.label)}</button>`).join("")}</div>
+      </div>`; }).join("")}</div>
+
+      <p class="dg-note">점수는 고르신 답으로만 계산한 참고용이에요. 다른 가게와 비교한 순위가 아니고, 답은 이 기기에만 저장돼요.</p>
+      <div class="dg-end">
+        <button type="button" class="btn btn-gray" id="dgCopy">결과 복사하기</button>
+        <button type="button" class="btn btn-gray" id="dgAgain">다시 진단하기</button>
+      </div>
+    </div>`;
+    modal.scrollTop = 0;
+    // 숫자 올라가기 · 막대 · 오각형
+    const el = $("dgTotal");
+    if (reduce) el.textContent = total;
+    else { const t0 = performance.now(); const tick = (t) => { const p = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(total * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      $("dgRadar").classList.add("in");
+      body.querySelectorAll(".track i").forEach((b, i) => setTimeout(() => { b.style.width = b.dataset.w + "%"; }, reduce ? 0 : 150 + i * 90));
+    }));
+    body.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { close(); const t = document.querySelector(b.dataset.go); if (t) setTimeout(() => t.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }), 50); }));
+    body.querySelectorAll("[data-build]").forEach(b => b.addEventListener("click", () => {
+      close(); const i = +b.dataset.build, allTab = document.querySelector('.tab[data-group="all"]');
+      if (allTab && !allTab.classList.contains("active")) allTab.click();
+      setTimeout(() => { const btn = document.querySelector(`.tpl-build[data-index="${i}"]`); if (btn) btn.click(); }, 80);
+    }));
+    $("dgAgain").addEventListener("click", () => { st = { info: st.info, ans: [], step: 0 }; renderInfo(); });
+    $("dgCopy").addEventListener("click", () => {
+      const txt = `[워크밸리 1분 가게 셀프 진단]\n${st.info.sector} · ${st.info.years}\n종합 ${total}점 (${stg.name} 단계)\n` +
+        Q.map((q, i) => `- ${q.area}: ${scores[i]}점`).join("\n") +
+        `\n먼저 해 볼 일: ${recs.map(k => recFor(k, st.info).t).join(", ")}\n${location.origin}${location.pathname}#check`;
+      const done = () => toast("결과를 복사했어요");
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => fallbackCopy(txt, done));
+      else fallbackCopy(txt, done);
+    });
+    renderLast();
+  }
+  function fallbackCopy(txt, done) { const t = document.createElement("textarea"); t.value = txt; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (e) {} t.remove(); }
+  function toast(m) { const t = $("dgToast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 1800); }
+
+  /* ---------- 지난 결과 ---------- */
+  function renderLast() {
+    const r = load(), box2 = $("dgLast");
+    if (!r || !Array.isArray(r.ans) || r.ans.length !== Q.length) { box2.hidden = true; return; }
+    const total = Math.round(r.ans.reduce((a, i) => a + SCORES[i], 0) / Q.length);
+    const d = new Date(r.at || Date.now());
+    box2.innerHTML = `${d.getMonth() + 1}월 ${d.getDate()}일 진단 ${total}점 · <button type="button" id="dgSeeLast">결과 다시 보기</button>`;
+    box2.hidden = false;
+    $("dgSeeLast").addEventListener("click", () => { st = { info: r.info || {}, ans: r.ans.slice(), step: 6 }; open(); showResult(false); });
+  }
+
+  function start() { st = { info: st.info || {}, ans: [], step: 0 }; open(); renderInfo(); }
+  $("dgStart").addEventListener("click", start);
+  document.querySelectorAll("[data-dg-open]").forEach(b => b.addEventListener("click", (e) => { e.preventDefault(); start(); }));
+  renderLast();
+  window.wvOpenCheck = start;
+  const fromHash = () => { if (location.hash !== "#check-start") return; history.replaceState(null, "", location.pathname + location.search + "#check"); setTimeout(() => { const s = $("check"); if (s) s.scrollIntoView(); start(); }, 400); };
+  fromHash(); addEventListener("hashchange", fromHash);
+})();
+</script>
+
 </body>
 </html>
