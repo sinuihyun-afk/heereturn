@@ -820,7 +820,7 @@
     return kind === "naver" ? "https://map.naver.com/p/search/" + q : "https://map.kakao.com/link/search/" + q;
   }
   let pView = "list", kakaoReady = null, pMap = null, pClusterer = null, pMarkers = [], focusId = null;
-  const GEO_KEY = "wv_geo_v1";
+  const GEO_KEY = "wv_geo_v2";
   let GEO = {}; try { GEO = JSON.parse(localStorage.getItem(GEO_KEY) || "{}") || {}; } catch (e) {}
   if (APP.kakaoMapKey) $("pView").hidden = false;
   function loadKakao() {
@@ -836,16 +836,51 @@
     }).catch((e) => { kakaoReady = null; throw e; });
     return kakaoReady;
   }
-  function geocode(k, q) {
-    if (GEO[q]) return Promise.resolve(GEO[q]);
+  /* 카카오 위치 찾기가 실패해도 핀이 찍히도록 쓰는 대략 좌표 (시 · 도 · 주요 시) */
+  const AREA_LL = {
+    "고양": [37.658, 126.832], "파주": [37.760, 126.780], "김포": [37.615, 126.716], "부천": [37.503, 126.766], "수원": [37.263, 127.029],
+    "성남": [37.420, 127.127], "용인": [37.241, 127.178], "화성": [37.199, 126.831], "안산": [37.322, 126.831], "안양": [37.394, 126.957],
+    "남양주": [37.636, 127.216], "의정부": [37.738, 127.034], "평택": [36.992, 127.113], "시흥": [37.380, 126.803], "광명": [37.478, 126.865],
+    "하남": [37.539, 127.215], "이천": [37.272, 127.435], "양평": [37.492, 127.488], "가평": [37.831, 127.510], "포천": [37.895, 127.200],
+    "춘천": [37.881, 127.730], "원주": [37.342, 127.920], "강릉": [37.752, 128.876], "속초": [38.207, 128.592], "동해": [37.525, 129.114], "평창": [37.371, 128.390],
+    "청주": [36.642, 127.489], "충주": [36.991, 127.926], "천안": [36.815, 127.114], "아산": [36.790, 127.002], "공주": [36.447, 127.119], "서산": [36.785, 126.450], "당진": [36.890, 126.646],
+    "전주": [35.824, 127.148], "군산": [35.968, 126.737], "익산": [35.948, 126.958], "목포": [34.812, 126.392], "여수": [34.760, 127.662], "순천": [34.951, 127.488],
+    "포항": [36.019, 129.343], "경주": [35.856, 129.225], "구미": [36.120, 128.344], "안동": [36.568, 128.730], "창원": [35.228, 128.681], "김해": [35.229, 128.889],
+    "진주": [35.180, 128.108], "통영": [34.854, 128.433], "거제": [34.880, 128.621], "양산": [35.335, 129.037], "서귀포": [33.254, 126.560],
+    "서울": [37.566, 126.978], "부산": [35.180, 129.075], "대구": [35.871, 128.601], "인천": [37.456, 126.705], "광주": [35.160, 126.851], "대전": [36.351, 127.385],
+    "울산": [35.539, 129.311], "세종": [36.480, 127.289], "제주": [33.499, 126.531], "경기": [37.275, 127.009], "강원": [37.885, 127.730],
+    "충북": [36.636, 127.491], "충남": [36.659, 126.673], "전북": [35.820, 127.109], "전남": [34.816, 126.463], "경북": [36.576, 128.506], "경남": [35.238, 128.692]
+  };
+  function areaLL(q) {
+    const t = String(q || "").replace(/(특별시|광역시|특별자치시|특별자치도|시|군|구|도)(?=\s|$)/g, " ");
+    const words = t.split(/\s+/).filter(Boolean);
+    for (const w of words.slice().reverse()) for (const k of Object.keys(AREA_LL)) if (k.length > 2 ? w.startsWith(k) : w === k || w.startsWith(k)) { if (k.length > 2 || words.length === 1 || !["경기", "강원", "충북", "충남", "전북", "전남", "경북", "경남"].includes(k)) return AREA_LL[k]; }
+    for (const w of words) if (AREA_LL[w.slice(0, 2)]) return AREA_LL[w.slice(0, 2)];
+    return null;
+  }
+  function kakaoFind(k, q) {
     return new Promise((res) => {
-      const done = (ll) => { if (ll) { GEO[q] = ll; try { localStorage.setItem(GEO_KEY, JSON.stringify(GEO)); } catch (e) {} } res(ll); };
-      const S2 = k.maps.services;
-      new S2.Geocoder().addressSearch(q, (r, st) => {
-        if (st === S2.Status.OK && r[0]) return done([+r[0].y, +r[0].x]);
-        new S2.Places().keywordSearch(q, (r2, st2) => done(st2 === S2.Status.OK && r2[0] ? [+r2[0].y, +r2[0].x] : null));
-      });
+      if (!q) return res(null);
+      let S2; try { S2 = k.maps.services; } catch (e) { return res(null); }
+      if (!S2) return res(null);
+      const to = setTimeout(() => res(null), 5000);
+      try {
+        new S2.Geocoder().addressSearch(q, (r, st) => {
+          if (st === S2.Status.OK && r && r[0]) { clearTimeout(to); return res([+r[0].y, +r[0].x]); }
+          try { new S2.Places().keywordSearch(q, (r2, st2) => { clearTimeout(to); res(st2 === S2.Status.OK && r2 && r2[0] ? [+r2[0].y, +r2[0].x] : null); }); } catch (e) { clearTimeout(to); res(null); }
+        });
+      } catch (e) { clearTimeout(to); res(null); }
     });
+  }
+  async function geocode(k, m) {
+    const key = (m.address || "") + "|" + (m.region || "");
+    if (GEO[key]) return GEO[key];
+    let ll = null, exact = false;
+    if (m.address) { ll = await kakaoFind(k, m.address); exact = !!ll; }
+    if (!ll && m.region) ll = await kakaoFind(k, m.region);
+    if (!ll) ll = areaLL(m.address) || areaLL(m.region);
+    if (ll) { GEO[key] = ll; try { localStorage.setItem(GEO_KEY, JSON.stringify(GEO)); } catch (e) {} }
+    return ll;
   }
   function mapMsg(t) { $("peopleMap").innerHTML = `<div class="pmap-msg">${t}</div>`; pMap = null; pClusterer = null; }
   async function drawMap() {
@@ -861,10 +896,11 @@
     }
     pMap.relayout();
     if (pClusterer) pClusterer.clear(); pMarkers.forEach(mk => mk.setMap(null)); pMarkers = [];
-    const pts = [];
+    const pts = [], missed = [];
     for (const m of list) {
-      const q = mapQuery(m); if (!q.trim()) continue;
-      const ll = await geocode(k, m.address ? m.address : (m.region || q));
+      if (!(m.address || m.region)) { missed.push(m.biz); continue; }
+      const ll = await geocode(k, m);
+      if (!ll) missed.push(m.biz);
       if (!ll || pView !== "map") continue;
       const pos = new k.maps.LatLng(ll[0], ll[1]);
       const mk = new k.maps.Marker({ position: pos, title: m.biz, clickable: true });
@@ -876,7 +912,8 @@
     const f = focusId && pts.find(([, m]) => m.id === focusId);
     if (f) { pMap.setLevel(4); pMap.setCenter(f[0]); focusId = null; }
     else if (pts.length) { const b = new k.maps.LatLngBounds(); pts.forEach(([p]) => b.extend(p)); if (pts.length === 1) { pMap.setLevel(6); pMap.setCenter(pts[0][0]); } else pMap.setBounds(b); }
-    $("pMapNote").textContent = pts.length ? `지도에 ${pts.length}곳 · 주소를 넣은 업장은 정확한 위치에, 넣지 않은 업장은 동네 중심에 표시돼요. 핀을 누르면 업장 정보가 열려요.` : "아직 지도에 표시할 업장이 없어요. 업장 카드 공개를 켠 회원이 생기면 여기에 나와요.";
+    const miss = missed.length ? ` · 위치를 찾지 못한 업장: ${missed.slice(0, 3).join(", ")}${missed.length > 3 ? ` 외 ${missed.length - 3}곳` : ""} (지역을 "경기 고양"처럼 시 · 도부터 적어 주세요)` : "";
+    $("pMapNote").textContent = pts.length ? `지도에 ${pts.length}곳 · 주소를 넣은 업장은 정확한 위치에, 넣지 않은 업장은 동네 중심에 표시돼요. 핀을 누르면 업장 정보가 열려요.${miss}` : (list.length ? `업장 위치를 찾지 못했어요.${miss}` : "아직 지도에 표시할 업장이 없어요. 가입 없이 내 업장 올리기로 첫 업장이 되어 보세요.");
   }
   function setView(v) {
     pView = v;
