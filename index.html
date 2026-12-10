@@ -1439,6 +1439,65 @@
         <button type="submit" class="btn btn-ink" style="width:100%;">우리 회사 홈페이지 파일(.html) 내려받기</button>
       </form>
 
+      <form id="reForm" hidden novalidate>
+        <fieldset class="fb-group">
+          <legend>1. 사무소 기본 정보</legend>
+          <div class="fb-row">
+            <div class="field"><label for="reName">사무소 이름</label><input type="text" id="reName" placeholder="예: 정자역 바른공인중개사사무소" /></div>
+            <div class="field"><label for="reCoord">영문 한 줄 표기 (선택)</label><input type="text" id="reCoord" placeholder="예: SALE · RENT · OFFICE" /></div>
+          </div>
+          <div class="field"><label for="reTitle">대표 문구</label><input type="text" id="reTitle" placeholder="예: 서류부터 같이 봐 드리는 동네 공인중개사" />
+            <p class="hint">손님이 맨 처음 보는 큰 제목입니다.</p></div>
+          <div class="field"><label for="reDesc">사무소 소개</label><textarea id="reDesc" rows="3" placeholder="주로 어떤 매물을 다루고, 거래할 때 무엇을 가장 신경 쓰는지 두세 문장으로 적어 주세요."></textarea></div>
+          <div class="fb-row">
+            <div class="field"><label for="rePhone">전화번호</label><input type="tel" id="rePhone" placeholder="031-123-4567" /></div>
+            <div class="field"><label for="reHours">상담 시간</label><input type="text" id="reHours" placeholder="예: 평일 09:30 - 19:30 · 토요일 10:00 - 18:00" /></div>
+          </div>
+          <div class="field"><label for="reAddress">사무소 주소</label><input type="text" id="reAddress" placeholder="예: 경기도 성남시 분당구 정자일로 210 1층" /></div>
+        </fieldset>
+
+        <fieldset class="fb-group">
+          <legend>2. 안심 포인트 3가지 (선택)</legend>
+          <div class="fb-row">
+            <div class="field"><label for="reVerify">권리 확인</label><input type="text" id="reVerify" placeholder="예: 등기부 · 건축물대장 먼저 확인" /></div>
+            <div class="field"><label for="reVisit">동행 브리핑</label><input type="text" id="reVisit" placeholder="예: 희망 조건 맞춤 동행 브리핑" /></div>
+          </div>
+          <div class="field"><label for="reAfter">입주까지 책임</label><input type="text" id="reAfter" placeholder="예: 잔금 · 전입신고 · 확정일자까지" /></div>
+        </fieldset>
+
+        <fieldset class="fb-group">
+          <legend>3. 추천 매물</legend>
+          <p class="hint" style="margin:-4px 0 12px;">줄마다 「매물 제목 / 가격 / 설명」 순서로 적고 사이에 / 를 넣어 주세요. 월세는 「보증금 1,000 · 월세 85」처럼 / 없이 적어 주세요. 다루지 않는 분야는 칸을 비워 두세요.<br>
+            더 넣고 싶으면 뒤에 이어 적으세요. <b>면적 84㎡ (25평)</b>, <b>층 12층 (총 20층) · 남향</b>, <b>구조 방 3 · 욕실 2</b>, <b>가격안내 관리비 · 입주일</b>, <b>표시 가장 많이 찾는</b>.</p>
+          <div class="field"><label for="reApt">아파트 · 매매 · 전세</label>
+            <textarea id="reApt" rows="2" placeholder="정자역 도보 6분 · 25평 아파트 매매 / 매매 9억 8,000만 원 / 올수리 남향 세대"></textarea></div>
+          <div class="field"><label for="reRent">빌라 · 원룸 · 오피스텔 · 전월세</label>
+            <textarea id="reRent" rows="2" placeholder="역 앞 오피스텔 원룸 월세 / 보증금 1,000 · 월세 85 / 풀옵션"></textarea></div>
+          <div class="field"><label for="reShop">상가 · 사무실</label>
+            <textarea id="reShop" rows="2" placeholder="대로변 1층 상가 임대 / 보증금 5,000 · 월세 280 / 무권리"></textarea></div>
+        </fieldset>
+
+        <details class="fb-more">
+          <summary>더 넣고 싶다면 (모두 선택 사항)</summary>
+          <div class="field"><label for="rePrep">준비물</label><input type="text" id="rePrep" placeholder="예: 예산 · 대출 계획, 희망 입주일" /></div>
+          <div class="field"><label for="reFacility">사무소 시설</label><input type="text" id="reFacility" placeholder="예: 상담실 2곳, 사무실 앞 주차 1대" /></div>
+          <div class="field"><label for="reReg">등록 정보 한 줄</label><input type="text" id="reReg" placeholder="예: 중개사무소 등록번호 00000-0000-00000 · 공제증서 가입" /></div>
+          <div class="field"><label for="reNote">매물 공통 안내 한 줄</label><input type="text" id="reNote" placeholder="예: 모든 가격은 부가세 포함입니다." /></div>
+          <div class="field"><label for="reGroups">상담 신청서 거래 종류 (한 줄에 하나)</label><textarea id="reGroups" rows="3" placeholder="아파트 · 빌라 매매&#10;전세 · 월세 구하기&#10;상가 · 사무실&#10;집 내놓기"></textarea>
+            <p class="hint">비워 두면 기본 목록이 들어갑니다.</p></div>
+          <div class="field"><label for="rePhoto">대표 사진 주소</label><input type="url" id="rePhoto" placeholder="https:// 로 시작하는 사진 주소 (비워 두면 예시 사진)" /></div>
+          <div class="field"><label for="reBiz">하단 사업자 정보</label><input type="text" id="reBiz" placeholder="예: 사무소명 | 대표 공인중개사 홍길동 | 중개사무소 등록번호 | 사업자등록번호 | 사업자등록번호 000-00-00000" /></div>
+        </details>
+        <details class="fb-more" id="reTextsBox">
+          <summary>숫자 · 매물 종류 · 거래 순서 · 집 내놓기 · 중개보수 · 질문 고치기</summary>
+          <p class="hint" style="margin:-4px 0 14px;">샘플 내용이 미리 들어 있어요. 제목 칸을 비우면 그 카드가 빠지고, 한 구역을 통째로 비우면 그 구역이 숨겨집니다. 사진은 아래 「사진 바꾸기」에서 바꿔 주세요.</p>
+          <div id="reTexts"></div>
+        </details>
+
+        <div class="fb-error" id="reError" role="alert"></div>
+        <button type="submit" class="btn btn-ink" style="width:100%;">우리 사무소 홈페이지 파일(.html) 내려받기</button>
+      </form>
+
       <form id="stForm" hidden novalidate>
         <fieldset class="fb-group">
           <legend>1. 숙소 기본 정보</legend>
@@ -1967,6 +2026,9 @@
     { group: "local", sector: "인테리어 · 리모델링", title: "아파트 리모델링 · 욕실 · 주방 · 상가 인테리어",
       desc: "넓어지는 첫 화면 사진, 옆으로 흐르는 집 · 주방 욕실 · 상가 장면, 공사 기간과 포함 공정이 보이는 시공 상품표, 실측부터 1년 A/S까지 진행 순서와 대금 · 하자 규정, 견적 상담 신청서를 담았습니다.",
       colors: ["#FFFFFF", "#7C5B3C", "#2B2520"], file: "Interior.html", kind: "interior" },
+    { group: "local", sector: "부동산 · 공인중개사", title: "공인중개사무소 · 아파트 · 전월세 · 상가 중개",
+      desc: "넓어지는 첫 화면 사진, 옆으로 흐르는 아파트 · 전월세 · 상가 장면, 면적 · 층 · 구조가 보이는 매물 카드와 자세히 보기 창, 서류 확인부터 입주까지 거래 순서와 중개보수 요율표, 찾는 조건 상담 신청서를 담았습니다.",
+      colors: ["#FFFFFF", "#1F5FAD", "#13263F"], file: "RealEstate.html", kind: "realty" },
     { group: "lifestyle", sector: "교육 · 공부방 · 학원", title: "공부방 · 보습학원 · 영어 · 독서 교습소",
       desc: "학년·과목·수준으로 고르는 수업 찾기, 수업별 시간·수강료 카드, 무료 체험·레벨 진단 상담 신청을 담았습니다.",
       colors: ["#FFF5E8", "#F2661B", "#7A3CE6"], file: "Education.html", kind: "edu" },
@@ -2024,6 +2086,7 @@
     "Fitness.html": U("photo-1717500252709-05a73fc4f1da"),             /* 리포머 기구가 놓인 필라테스 스튜디오 */
     "Pet.html": U("photo-1719464454959-9cf304ef4774"),                 /* 가위 컷을 받는 흰 강아지 */
     "Interior.html": U("photo-1618221195710-dd6b41faaea6"),            /* 밝은 톤으로 고친 거실 */
+    "RealEstate.html": U("photo-1612637968894-660373e23b03"),          /* 나무가 있는 아파트 단지 */
     "Education.html": U("flagged/photo-1551887373-6edba6dacbb1"),      /* 책 읽는 아이 */
     "Apparel.html": U("photo-1441984904996-e0b6ba687e04"),             /* 옷이 걸린 편집숍 */
     "Manufacturing.html": U("photo-1787039467622-ddec5c24320c"),       /* CNC 가공 공장 */
@@ -2115,6 +2178,7 @@
     else if (t.kind === "fitness") openFtBuilder(t.sector);
     else if (t.kind === "pet") openPeBuilder(t.sector);
     else if (t.kind === "interior") openIrBuilder(t.sector);
+    else if (t.kind === "realty") openReBuilder(t.sector);
     else if (t.kind === "agri") openAgBuilder(t.sector);
     else if (t.kind === "edu") openEdBuilder(t.sector);
     else if (t.kind === "wine") openWnBuilder(t.sector);
@@ -2152,6 +2216,7 @@
   const ftForm = document.getElementById("ftForm");
   const peForm = document.getElementById("peForm");
   const irForm = document.getElementById("irForm");
+  const reForm = document.getElementById("reForm");
   const stForm = document.getElementById("stForm");
   const fcForm = document.getElementById("fcForm");
   const mfForm = document.getElementById("mfForm");
@@ -2162,6 +2227,15 @@
   const wnForm = document.getElementById("wnForm");
   const isForm = document.getElementById("isForm");
   function showForm(kind) {
+    reForm.hidden = kind !== "realty";
+    if (kind === "realty") {
+      modal.querySelectorAll("form").forEach(f => { if (f !== reForm) f.hidden = true; });
+      document.getElementById("modalBox").classList.add("wide");
+      document.getElementById("modalTitle").textContent = "우리 사무소 홈페이지 만들기";
+      document.getElementById("modalIntro").textContent = "샘플과 똑같은 디자인에 우리 사무소 정보가 들어간 홈페이지 파일(.html)이 바로 내려받아집니다. 선택이라고 적힌 칸은 비워도 됩니다.";
+      document.getElementById("modalNote").textContent = "내려받은 파일을 더블클릭하면 바로 열립니다. 메모장이나 VS Code로 열어 파일 아래쪽 REALTY_CONFIG 부분에서 매물(listings)과 중개보수표를 언제든 고칠 수 있어요. 매물 광고에는 사무소명 · 등록번호 · 대표자 등 법에서 정한 표시 항목을 꼭 넣어 주세요.";
+      return;
+    }
     irForm.hidden = kind !== "interior";
     if (kind === "interior") {
       modal.querySelectorAll("form").forEach(f => { if (f !== irForm) f.hidden = true; });
@@ -2689,7 +2763,7 @@
      ========================================================================== */
   const PHOTO_TPL = { fbForm: () => fnbTemplate(), mkForm: () => mkTemplate(), csForm: () => csTemplate(), ctForm: () => ctTemplate(),
     arForm: () => arTemplate(), lsForm: () => lsTemplate(), stForm: () => stTemplate(), fcForm: () => fcTemplate(), mfForm: () => mfTemplate(),
-    apForm: () => apTemplate(), hsForm: () => hsTemplate(), agForm: () => agTemplate(), edForm: () => edTemplate(), wnForm: () => wnTemplate(), isForm: () => isTemplate(), btForm: () => btTemplate(), ftForm: () => ftTemplate(), peForm: () => peTemplate(), irForm: () => irTemplate() };
+    apForm: () => apTemplate(), hsForm: () => hsTemplate(), agForm: () => agTemplate(), edForm: () => edTemplate(), wnForm: () => wnTemplate(), isForm: () => isTemplate(), btForm: () => btTemplate(), ftForm: () => ftTemplate(), peForm: () => peTemplate(), irForm: () => irTemplate(), reForm: () => reTemplate() };
   const PHOTO_ID_RE = /photo-\d+-[0-9a-f]+/g;
   const activeForm = () => modal.querySelector("form:not([hidden])");
 
@@ -3793,6 +3867,140 @@
     const end = html.indexOf("\n  };", start);
     if (start < 0 || end < 0) return fail("샘플 양식을 읽지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.", "irName");
     html = html.slice(0, start) + "const INTERIOR_CONFIG = " + json + ";" + html.slice(end + 5);
+    html = html.replace(/<title>[^<]*<\/title>/, "<title>" + esc(name) + "</title>");
+
+    downloadHtml(html, name);
+    closeModal();
+  });
+
+
+  /* ==========================================================================
+     부동산(아파트 · 전월세 · 상가): 실제 샘플(RealEstate.html)을 그대로 쓰고
+     REALTY_CONFIG 설정값만 입력한 내용으로 바꿔서 내려받게 합니다.
+     ========================================================================== */
+  const reTemplate = () => window.wvTplSrc("RealEstate.html");
+  const RE_PHOTOS = {
+    apt: "https://images.unsplash.com/photo-1612419299101-6c294dc2901d?auto=format&fit=crop&w=900&q=80",
+    rent: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80",
+    shop: "https://images.unsplash.com/photo-1641159930908-e9eb9ccdc002?auto=format&fit=crop&w=900&q=80"
+  };
+  function reBase() {
+    const t = reTemplate(), a = t.indexOf("const REALTY_CONFIG = {"), z = t.indexOf("\n  };", a);
+    return new Function(t.slice(a, z + 5).replace("const REALTY_CONFIG =", "return"))();
+  }
+  const RE_KEYS = { "면적": "duration", "층": "recommend", "구조": "includes", "가격안내": "priceSub", "표시": "badge" };
+  function reParse(text, category) {
+    const base = (() => { try { return reBase().listings || []; } catch (e) { return []; } })();
+    return text.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
+      const [title, price = "", ...rest] = line.split(/\s\/\s|(?<=\S)\/(?=\S)/).map(s => s.trim());
+      /* 샘플에 있던 매물이면 사진 · 시간 · 포함 내용을 이어받습니다 */
+      const old = base.find(c => c.title === title && c.category === category) || {};
+      const c = { category, badge: old.badge || "", title, duration: old.duration || "", desc: "", recommend: old.recommend || "", includes: old.includes || "",
+        price: /^[0-9,]+$/.test(price) ? Number(price.replace(/,/g, "")).toLocaleString("ko-KR") + "원" : price, priceSub: old.priceSub || "", imageUrl: old.imageUrl || RE_PHOTOS[category] };
+      const notes = [];
+      rest.forEach(seg => { const m = seg.match(/^(면적|층|구조|가격안내|표시)\s*[:：]?\s*(.*)$/); if (m) c[RE_KEYS[m[1]]] = m[2]; else if (seg) notes.push(seg); });
+      c.desc = notes.join(" / ") || (old.title ? old.desc : "");
+      return c;
+    }).filter(c => c.title);
+  }
+  function reLine(c) {
+    return [c.title, c.price, c.desc, c.duration ? "면적 " + c.duration : "", c.recommend ? "층 " + c.recommend : "", c.includes ? "구조 " + c.includes : "",
+      c.priceSub ? "가격안내 " + c.priceSub : "", c.badge ? "표시 " + c.badge : ""].filter(Boolean).join(" / ");
+  }
+  function reTextSpec(b) {
+    const S = [["@첫 화면"], ["statusMessage", "제목 위 오늘 안내", "t", "비우면 숨겨집니다."], ["heroCaptionLeft", "사진 위 큰 글씨", "t"], ["heroCaptionRight", "사진 위 작은 글씨", "t"], ["marqueeWords", "흐르는 큰 글자 (한 줄에 하나)", "lines"]];
+    S.push(["@숫자로 보는 사무소"]);
+    (b.stats || []).forEach((x, i) => S.push([`stats.${i}.0`, `숫자 ${i + 1}`, "t", i === 0 ? "숫자를 비우면 그 칸이 빠집니다." : ""], [`stats.${i}.1`, `숫자 ${i + 1} · 단위`, "t"], [`stats.${i}.2`, `숫자 ${i + 1} · 설명`, "t"]));
+    S.push(["@매물 종류 (가로로 흐르는 장면)"], ["fieldsTitle", "구역 제목", "t"]);
+    Object.keys(b.categoryBanners || {}).forEach(c => { const n = { apt: "아파트", rent: "전월세", shop: "상가" }[c] || c;
+      S.push([`categoryBanners.${c}.word`, `${n} · 큰 영문 글자`, "t"]);
+      ((b.categoryBanners[c] || {}).gallery || []).forEach((g, i) => S.push([`categoryBanners.${c}.gallery.${i}.label`, `${n} · 사진 ${i + 1} 설명`, "t"])); });
+    S.push(["@추천 매물 구역"], ["listingTitle", "구역 제목", "t"]);
+    S.push(["@거래 순서 (스크롤 장면)"], ["stepsTitle", "구역 제목", "t"]);
+    (b.dealSteps || []).forEach((x, i) => S.push([`dealSteps.${i}.title`, `단계 ${i + 1} · 제목`, "t", i === 0 ? "제목을 비우면 그 단계가 빠집니다." : ""], [`dealSteps.${i}.desc`, `단계 ${i + 1} · 설명`, "a"]));
+    S.push(["@집 내놓기"], ["groupTitle", "제목 (| 뒤는 다음 줄 · 비우면 구역이 숨겨집니다)", "t"], ["groupText", "설명", "a"], ["groupPoints", "체크 항목 (한 줄에 하나)", "lines"]);
+    S.push(["@중개보수"], ["feeRules", "요율 (줄마다 「거래 / 상한요율」)", "pairs"], ["rulesNote", "아래 안내", "a"]);
+    S.push(["@자주 묻는 질문"]);
+    (b.faqs || []).forEach((x, i) => S.push([`faqs.${i}.q`, `질문 ${i + 1}`, "t", i === 0 ? "질문을 비우면 그 항목이 빠집니다." : ""], [`faqs.${i}.a`, `답변 ${i + 1}`, "a"]));
+    S.push(["@그 밖의 문구"], ["visitNote", "사무소 안내 위 문구", "a"]);
+    return S;
+  }
+  function fillReForm() {
+    if (reForm.dataset.filled) return;
+    const b = reBase(), set = (id, v) => { const el = document.getElementById(id); if (el && v != null && !el.value) el.value = v; };
+    set("reName", b.brandKo); set("reCoord", b.brandCoord); set("reTitle", b.heroTitle); set("reDesc", b.heroDesc); set("rePhone", b.phone); set("reHours", b.hours); set("reAddress", b.address);
+    set("reVerify", b.specVerify); set("reVisit", b.specVisit); set("reAfter", b.specAfter);
+    set("rePrep", b.prep); set("reFacility", b.facility); set("reReg", b.registration); set("reNote", b.listingNote); set("reGroups", (b.groupOptions || []).join("\n")); set("reBiz", b.footerText);
+    [["reApt", "apt"], ["reRent", "rent"], ["reShop", "shop"]].forEach(([id, c]) => { const el = document.getElementById(id); if (el && !el.value) { el.value = (b.listings || []).filter(x => x.category === c).map(reLine).join("\n"); el.rows = Math.max(2, Math.min(6, el.value.split("\n").length + 1)); } });
+    renderTextEditor(document.getElementById("reTexts"), reTextSpec(b), b, "reT");
+    reForm.dataset.filled = "1";
+  }
+  function openReBuilder(sector) {
+    showForm("realty");
+    document.getElementById("modalSectorLabel").textContent = `${sector} 샘플 기반 생성`;
+    document.getElementById("reError").style.display = "none";
+    try { fillReForm(); } catch (ex) { console.error(ex); }
+    modal.classList.add("open"); modal.scrollTop = 0;
+    document.getElementById("reName").focus();
+  }
+
+  reForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const err = document.getElementById("reError");
+    const fail = (msg, id) => { err.textContent = msg; err.style.display = "block"; document.getElementById(id).focus(); };
+
+    const name = fbVal("reName"), title = fbVal("reTitle"), desc = fbVal("reDesc"), phone = fbVal("rePhone"), address = fbVal("reAddress");
+    if (!name) return fail("사무소 이름을 입력해 주세요.", "reName");
+    if (!title) return fail("대표 문구를 입력해 주세요.", "reTitle");
+    if (!desc) return fail("사무소 소개를 입력해 주세요.", "reDesc");
+    if (!phone) return fail("전화번호를 입력해 주세요.", "rePhone");
+    if (!address) return fail("주소를 입력해 주세요.", "reAddress");
+
+    const listings = [...reParse(fbVal("reApt"), "apt"), ...reParse(fbVal("reRent"), "rent"), ...reParse(fbVal("reShop"), "shop")];
+    if (!listings.length) return fail("매물을 한 줄 이상 입력해 주세요. 예: 25평 아파트 매매 / 매매 9억 8,000만 원 / 설명", "reApt");
+    if (listings.some(c => !c.price)) return fail("가격이 빠진 매물이 있어요. 「이름 / 가격 / 설명」 순서로 적어 주세요.", "reApt");
+
+    const photo = fbVal("rePhoto");
+    if (photo && !/^https?:\/\//i.test(photo)) return fail("사진 주소는 https:// 로 시작해야 합니다.", "rePhoto");
+
+    const groups = fbVal("reGroups").split("\n").map(s => s.trim()).filter(Boolean);
+    const base = reBase();
+    const config = Object.assign(base, {
+      brandKo: name,
+      brandCoord: fbVal("reCoord"),
+      isOpenToday: true,
+      heroTitle: title,
+      heroDesc: desc,
+      specVerify: fbVal("reVerify"),
+      specVisit: fbVal("reVisit"),
+      specAfter: fbVal("reAfter"),
+      heroImageUrl: photo || base.heroImageUrl,
+      listingNote: fbVal("reNote"),
+      hours: fbVal("reHours"),
+      prep: fbVal("rePrep"),
+      facility: fbVal("reFacility"),
+      registration: fbVal("reReg"),
+      phone,
+      address,
+      naverPlaceUrl: "https://map.naver.com/p/search/" + encodeURIComponent(address),
+      kakaoMapUrl: "https://map.kakao.com/?q=" + encodeURIComponent(address),
+      footerText: fbVal("reBiz") || name,
+      groupOptions: groups.length ? groups : ["매매", "전세 · 월세", "상가 · 사무실", "집 내놓기"],
+      listings
+    });
+    if (photo) config.heroImages = [photo];
+    applyTextEditor(document.getElementById("reTexts"), config);
+
+    const json = JSON.stringify(config, null, 2)
+      .replace(/</g, "\\u003c")
+      .replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029")
+      .split("\n").map(l => "  " + l).join("\n").trimStart();
+
+    let html = reTemplate();
+    const start = html.indexOf("const REALTY_CONFIG = {");
+    const end = html.indexOf("\n  };", start);
+    if (start < 0 || end < 0) return fail("샘플 양식을 읽지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.", "reName");
+    html = html.slice(0, start) + "const REALTY_CONFIG = " + json + ";" + html.slice(end + 5);
     html = html.replace(/<title>[^<]*<\/title>/, "<title>" + esc(name) + "</title>");
 
     downloadHtml(html, name);
@@ -5154,6 +5362,7 @@
   /* 업종 이름으로 물으면 그 업종 샘플을 바로 알려 줍니다 */
   const SECTOR_KEYS = {
     pet: ["반려", "애견", "강아지", "고양이", "펫", "애완", "펫호텔", "유치원"], /* "강아지 미용실"이 헤어 살롱보다 먼저 잡히도록 맨 앞에 둡니다 */
+    realty: ["부동산", "공인중개", "중개사", "중개업", "매물", "전세", "월세", "분양"],
     interior: ["인테리어", "리모델링", "도배", "욕실", "주방", "싱크대", "타일", "집수리"], /* "인테리어 공사"가 건설보다 먼저 잡히도록 */
     insure: ["보험", "설계사", "재무"], fnb: ["식당", "음식", "카페", "요식", "밥집", "맛집", "레스토랑", "술집", "베이커리", "빵집"],
     wine: ["와인", "주류", "보틀"], agri: ["농업", "농가", "농산물", "과일", "산지", "직거래", "농장"],
