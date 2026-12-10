@@ -65,7 +65,7 @@
   @media (min-width: 560px) { body { padding: 24px 0; } .app { height: calc(100% - 48px); max-height: 920px; border-radius: 36px; box-shadow: 0 40px 80px -40px rgba(0, 27, 55, 0.45); } }
 
   /* 상단 막대 */
-  .top { position: absolute; z-index: 20; left: 0; right: 0; top: 0; padding: calc(var(--top) + 6px) 12px 6px 20px; height: calc(var(--top) + 56px); display: flex; align-items: center; gap: 8px; background: rgba(242,244,246,0.86); backdrop-filter: blur(16px) saturate(1.6); -webkit-backdrop-filter: blur(16px) saturate(1.6); transition: background .3s ease, box-shadow .3s ease; }
+  .top { position: absolute; z-index: 20; left: 0; right: 0; top: 0; padding: calc(var(--top) + 6px) 12px 6px 20px; height: calc(var(--top) + 56px); display: flex; align-items: center; gap: 8px; background: rgba(242,244,246,0.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: background .3s ease, box-shadow .3s ease; }
   .top.white { background: rgba(255,255,255,0.9); }
   .top.line { box-shadow: 0 1px 0 var(--line); }
   .top-title { font-size: 1.08rem; font-weight: 700; opacity: 0; transform: translateY(6px); transition: opacity .25s ease, transform .3s var(--ease); }
@@ -251,12 +251,12 @@
   .menu-list .ic svg { width: 20px; height: 20px; }
 
   /* ---------- 아래 탭 ---------- */
-  .tabbar { position: absolute; z-index: 30; left: 0; right: 0; bottom: 0; padding: 8px 8px calc(var(--bot) + 8px); display: grid; grid-template-columns: repeat(5, 1fr); background: rgba(255,255,255,0.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 -1px 0 var(--line); }
+  .tabbar { position: absolute; z-index: 30; left: 0; right: 0; bottom: 0; padding: 8px 8px calc(var(--bot) + 8px); display: grid; grid-template-columns: repeat(5, 1fr); background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 -1px 0 var(--line); }
   .tab { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; border: none; background: none; padding: 6px 0; font-size: 0.74rem; font-weight: 600; color: var(--gray-400); transition: color .2s ease; }
   .tab svg { width: 26px; height: 26px; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
   .tab.on { color: var(--ink); }
   .tab-ind { position: absolute; top: 4px; height: calc(100% - 8px - var(--bot)); border-radius: 14px; background: var(--gray-100); z-index: -1; transition: transform .45s var(--ease), width .45s var(--ease); pointer-events: none; }
-  .tab-prog { position: absolute; left: 0; top: 0; height: 2px; background: var(--blue); width: calc(var(--vp, 0) * 100%); border-radius: 0 2px 2px 0; transition: width .1s linear; }
+  .tab-prog { position: absolute; left: 0; top: 0; height: 2px; width: 100%; background: var(--blue); transform: scaleX(0); transform-origin: left center; will-change: transform; pointer-events: none; }
   .tab.on svg { transform: translateY(-2px) scale(1.06); }
   .tab .badge { position: absolute; top: 2px; left: 50%; margin-left: 6px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--red); color: #fff; font-size: 0.66rem; font-weight: 800; display: none; place-items: center; }
   .tab .badge.show { display: grid; }
@@ -331,6 +331,11 @@
   .quick-cta b { font-size: 1.02rem; font-weight: 800; letter-spacing: -0.02em; }
   .quick-cta small { font-size: .84rem; opacity: .88; }
   .quick-cta .qc-go { background: #fff; color: #1B64DA; font-weight: 800; font-size: .9rem; padding: 8px 13px; border-radius: 11px; flex-shrink: 0; }
+  .more-row { display: block; width: 100%; border: none; background: none; padding: 16px 12px; font: inherit; font-weight: 700; font-size: .93rem; color: var(--blue); border-top: 1px solid var(--line); }
+  .more-row small { color: var(--gray-500); font-weight: 600; }
+  .pmap-lock { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 14px; background: transparent; border: none; cursor: pointer; }
+  .pmap-lock span { background: rgba(25,31,40,.78); color: #fff; font-size: .85rem; font-weight: 700; padding: 9px 14px; border-radius: 999px; }
+  .pmap-unlock { position: absolute; right: 12px; top: 12px; z-index: 5; border: none; background: #fff; color: var(--gray-800, #333D4B); font: inherit; font-size: .84rem; font-weight: 700; padding: 8px 12px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
   .pview { display: inline-flex; background: var(--gray-100, #F2F4F6); border-radius: 12px; padding: 3px; margin: 0 0 12px; }
   .pview button { border: none; background: none; font: inherit; font-weight: 700; font-size: .92rem; color: var(--gray-600, #6B7684); padding: 8px 18px; border-radius: 10px; transition: background .2s ease, color .2s ease; }
   .pview button.on { background: #fff; color: var(--gray-900, #191F28); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
@@ -493,7 +498,7 @@
       <div class="chips" id="sectorChips"></div>
       <div class="pview" id="pView" role="tablist" aria-label="보기 방식" hidden><button type="button" role="tab" data-v="list" class="on" aria-selected="true">목록</button><button type="button" role="tab" data-v="map" aria-selected="false">지도</button></div>
       <div id="peopleJoin"></div><div class="list-card" id="peopleList"></div>
-      <div id="pMapWrap" hidden><div class="pmap" id="peopleMap" aria-label="업장 지도"></div><p class="map-note" id="pMapNote"></p></div>
+      <div id="pMapWrap" hidden><div class="pmap-box" id="pMapBox" style="position:relative"><div class="pmap" id="peopleMap" aria-label="업장 지도"></div></div><p class="map-note" id="pMapNote"></p></div>
     </section>
 
     <!-- 세미나 -->
@@ -708,7 +713,9 @@
     $("topLogo").style.display = t === "home" ? "" : "none";
     $("fab").classList.toggle("show", t === "board");
     if (t === "board") { S.seenBoard = allPosts().length; save(); updateBadge(); }
-    if (location.hash !== "#" + t) history.replaceState(null, "", "#" + t);
+    /* 주소(#탭) 바꾸기는 스크롤이 멈춘 뒤 한 번만 (사파리는 짧은 시간에 너무 자주 바꾸면 오류를 내요) */
+    clearTimeout(setCurrent.t);
+    setCurrent.t = setTimeout(() => { try { if (location.hash !== "#" + curTab) history.replaceState(null, "", "#" + curTab); } catch (e) {} }, 400);
   }
   /* 탭을 누르면 그 구역으로 부드럽게 미끄러져 이동 (mode: "smooth" · "instant" · true=이동 안 함) */
   function goTab(t, mode) {
@@ -718,7 +725,8 @@
     const top = t === "home" ? 0 : scr.offsetTop - $("top").offsetHeight + 4;
     $("view").scrollTo({ top, behavior: mode === "instant" || reduce ? "auto" : "smooth" });
     setCurrent(t);
-    lockSpy = Date.now() + 700;
+    /* 미끄러지는 동안에는 지나가는 구역으로 탭이 바뀌지 않게, 스크롤이 멈출 때까지 고정 */
+    lockSpy = Date.now() + 3000; settleSpy = true;
   }
   tabs.forEach(b => b.addEventListener("click", () => goTab(b.dataset.tab)));
   document.addEventListener("click", (e) => {
@@ -740,34 +748,49 @@
   if ("IntersectionObserver" in window) { const ro = new IntersectionObserver((es) => { if (es[0].isIntersecting) { $("route").classList.add("in"); ro.disconnect(); } }, { root: $("view"), threshold: 0.4 }); ro.observe($("route")); } else $("route").classList.add("in");
   $("searchBtn").addEventListener("click", () => { goTab("people"); setTimeout(() => $("peopleSearch").focus({ preventScroll: true }), 650); });
 
-  /* 큰 제목이 지나가면 위 막대에 작은 제목 */
-  let lockSpy = 0, ticking = false;
+  /* 큰 제목이 지나가면 위 막대에 작은 제목
+     스크롤 중에는 scrollTop 하나만 읽고, 각 구역 위치는 미리 재 둔 값을 씁니다 (레이아웃 재계산 방지) */
+  let lockSpy = 0, ticking = false, LAY = null, prevTitle = null, prevLine = null, prevVp = -1;
+  function measure() {
+    const view = $("view");
+    LAY = { topH: $("top").offsetHeight, ch: view.clientHeight, sh: view.scrollHeight,
+      tops: screens.map(s => s.offsetTop),
+      bts: screens.map(s => { const bt = s.querySelector(".big-title"); return bt ? { el: bt, top: s.offsetTop + bt.offsetTop, id: s.dataset.screen, v: -1 } : null; }) };
+  }
   function onScroll() {
     ticking = false;
-    const view = $("view"), y = view.scrollTop, topH = $("top").offsetHeight;
+    if (!LAY) measure();
+    const y = $("view").scrollTop, L = LAY;
     /* 지금 화면 위쪽 1/3 지점에 걸친 구역이 현재 탭 */
     if (Date.now() > lockSpy) {
-      const line = y + topH + view.clientHeight * 0.3;
+      const line = y + L.topH + L.ch * 0.3;
       let cur = screens[0].dataset.screen;
-      screens.forEach(s => { if (s.offsetTop <= line) cur = s.dataset.screen; });
-      if (y + view.clientHeight >= view.scrollHeight - 4) cur = screens[screens.length - 1].dataset.screen;
+      for (let i = 0; i < screens.length; i++) if (L.tops[i] <= line) cur = screens[i].dataset.screen;
+      if (y + L.ch >= L.sh - 4) cur = screens[screens.length - 1].dataset.screen;
       setCurrent(cur);
     }
-    /* 큰 제목이 위 막대 밑으로 들어가며 작아지고, 그 이름이 위 막대에 나타남 */
+    /* 큰 제목이 위 막대 밑으로 들어가며 작아지고, 그 이름이 위 막대에 나타남 (값이 바뀔 때만 씀) */
     let showTitle = false;
-    screens.forEach(s => {
-      const bt = s.querySelector(".big-title"); if (!bt) return;
-      const rt = s.offsetTop + bt.offsetTop - y;          /* 화면 위에서 제목까지 거리 */
-      const p = Math.min(1, Math.max(0, (topH + 12 - rt) / 70));
-      bt.style.setProperty("--bt", p.toFixed(3));
-      if (s.dataset.screen === curTab && p >= 0.95 && curTab !== "home") showTitle = true;
-    });
-    $("top").classList.toggle("show-title", showTitle);
-    $("top").classList.toggle("line", y > 4);
-    $("tabProg").style.setProperty("--vp", (y / Math.max(1, view.scrollHeight - view.clientHeight)).toFixed(4));
+    for (const t of L.bts) {
+      if (!t) continue;
+      const p = Math.round(Math.min(1, Math.max(0, (L.topH + 12 - (t.top - y)) / 70)) * 100) / 100;
+      if (p !== t.v) { t.v = p; t.el.style.setProperty("--bt", p); }
+      if (t.id === curTab && p >= 0.95 && curTab !== "home") showTitle = true;
+    }
+    if (showTitle !== prevTitle) { prevTitle = showTitle; $("top").classList.toggle("show-title", showTitle); }
+    const line = y > 4;
+    if (line !== prevLine) { prevLine = line; $("top").classList.toggle("line", line); }
+    const vp = Math.round((y / Math.max(1, L.sh - L.ch)) * 400) / 400;
+    if (vp !== prevVp) { prevVp = vp; $("tabProg").style.transform = `scaleX(${vp})`; }
   }
-  $("view").addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  addEventListener("resize", () => { $("tabInd").dataset.ready = ""; setCurrent(curTab); onScroll(); });
+  const remeasure = () => { LAY = null; if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
+  if ("ResizeObserver" in window) { const ro = new ResizeObserver(remeasure); screens.forEach(sc => ro.observe(sc)); ro.observe($("view")); }
+  let settleSpy = false, settleT = 0;
+  $("view").addEventListener("scroll", () => {
+    if (settleSpy) { clearTimeout(settleT); settleT = setTimeout(() => { settleSpy = false; lockSpy = 0; onScroll(); }, 180); }
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  addEventListener("resize", () => { $("tabInd").dataset.ready = ""; setCurrent(curTab); LAY = null; onScroll(); });
 
   /* ---------- 아래에서 올라오는 창 ---------- */
   let lastFocus = null;
@@ -882,6 +905,19 @@
     if (ll) { GEO[key] = ll; try { localStorage.setItem(GEO_KEY, JSON.stringify(GEO)); } catch (e) {} }
     return ll;
   }
+  /* 화면을 스크롤하다 지도에 손가락(마우스 휠)이 닿아도 스크롤이 끊기지 않게, 지도는 한 번 눌러야 움직여요 */
+  function lockMap(lock) {
+    const box = $("pMapBox"); if (!box) return;
+    box.querySelectorAll(".pmap-lock, .pmap-unlock").forEach(x => x.remove());
+    if (pMap) { try { pMap.setDraggable(!lock); pMap.setZoomable(!lock); } catch (e) {} }
+    if (lock) {
+      box.insertAdjacentHTML("beforeend", `<button type="button" class="pmap-lock" aria-label="지도 움직이기"><span>눌러서 지도 움직이기</span></button>`);
+      box.querySelector(".pmap-lock").addEventListener("click", () => lockMap(false));
+    } else {
+      box.insertAdjacentHTML("beforeend", `<button type="button" class="pmap-unlock">지도 고정</button>`);
+      box.querySelector(".pmap-unlock").addEventListener("click", () => lockMap(true));
+    }
+  }
   function mapMsg(t) { $("peopleMap").innerHTML = `<div class="pmap-msg">${t}</div>`; pMap = null; pClusterer = null; }
   async function drawMap() {
     const list = peopleList().filter(m => !m.demo);
@@ -893,6 +929,7 @@
       $("peopleMap").innerHTML = "";
       pMap = new k.maps.Map($("peopleMap"), { center: new k.maps.LatLng(36.3, 127.8), level: 13 });
       pClusterer = k.maps.MarkerClusterer ? new k.maps.MarkerClusterer({ map: pMap, averageCenter: true, minLevel: 9 }) : null;
+      lockMap(true);
     }
     pMap.relayout();
     if (pClusterer) pClusterer.clear(); pMarkers.forEach(mk => mk.setMap(null)); pMarkers = [];
@@ -910,7 +947,7 @@
     }
     if (pClusterer) pClusterer.addMarkers(pMarkers); else pMarkers.forEach(mk => mk.setMap(pMap));
     const f = focusId && pts.find(([, m]) => m.id === focusId);
-    if (f) { pMap.setLevel(4); pMap.setCenter(f[0]); focusId = null; }
+    if (f) { pMap.setLevel(4); pMap.setCenter(f[0]); focusId = null; lockMap(false); }
     else if (pts.length) { const b = new k.maps.LatLngBounds(); pts.forEach(([p]) => b.extend(p)); if (pts.length === 1) { pMap.setLevel(6); pMap.setCenter(pts[0][0]); } else pMap.setBounds(b); }
     const miss = missed.length ? ` · 위치를 찾지 못한 업장: ${missed.slice(0, 3).join(", ")}${missed.length > 3 ? ` 외 ${missed.length - 3}곳` : ""} (지역을 "경기 고양"처럼 시 · 도부터 적어 주세요)` : "";
     $("pMapNote").textContent = pts.length ? `지도에 ${pts.length}곳 · 주소를 넣은 업장은 정확한 위치에, 넣지 않은 업장은 동네 중심에 표시돼요. 핀을 누르면 업장 정보가 열려요.${miss}` : (list.length ? `업장 위치를 찾지 못했어요.${miss}` : "아직 지도에 표시할 업장이 없어요. 가입 없이 내 업장 올리기로 첫 업장이 되어 보세요.");
@@ -919,6 +956,7 @@
     pView = v;
     $("pView").querySelectorAll("button").forEach(b => { b.classList.toggle("on", b.dataset.v === v); b.setAttribute("aria-selected", b.dataset.v === v ? "true" : "false"); });
     $("peopleList").hidden = v === "map"; $("pMapWrap").hidden = v !== "map";
+    if (v !== "map" && pMap) lockMap(true);
     if (v === "map") drawMap();
   }
   $("pView").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b) setView(b.dataset.v); });
@@ -932,11 +970,35 @@
       ? `<button type="button" class="quick-cta press" data-quick><span class="qc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><path d="M12 6.5v5M9.5 9h5"/></svg></span><span class="qc-tx"><b>가입 없이 내 업장 올리기</b><small>상호와 지역만 넣으면 지도와 검색에 바로 나와요</small></span><span class="qc-go">올리기</span></button>`
       : softJoin(APP.openAccess ? "내 업장도 「대표님 찾기」에 올리려면 가입해 주세요" : "내 업장도 소개하고 협업을 제안하려면 가입해 주세요");
     const list = peopleList();
-    $("peopleList").innerHTML = list.length ? list.map(personRow).join("") : `<div class="empty"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="25" cy="25" r="14"/><path d="m36 36 10 10"/></svg><p>찾는 대표님이 없어요.<br>다른 말로 찾아보세요.</p></div>`;
+    peopleAll = list;
+    $("peopleList").innerHTML = list.length ? list.slice(0, peopleShown).map(personRow).join("") + moreRow(list.length) : `<div class="empty"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="25" cy="25" r="14"/><path d="m36 36 10 10"/></svg><p>찾는 대표님이 없어요.<br>다른 말로 찾아보세요.</p></div>`;
+    watchMore();
     if (pView === "map") { clearTimeout(renderPeople.t); renderPeople.t = setTimeout(drawMap, 250); }
   }
-  $("sectorChips").addEventListener("click", (e) => { const b = e.target.closest("[data-sector]"); if (!b) return; sector = b.dataset.sector; renderSectorChips(); renderPeople(); });
-  $("peopleSearch").addEventListener("input", (e) => { query = e.target.value.trim(); renderPeople(); });
+  /* 업장이 많아져도 부드럽게: 처음 40곳만 그리고, 목록 끝에 다가가면 40곳씩 이어서 붙임 */
+  const PEOPLE_PAGE = 40;
+  let peopleShown = PEOPLE_PAGE, peopleAll = [], moreIO = null;
+  function moreRow(total) {
+    const left = total - peopleShown;
+    return left > 0 ? `<button type="button" class="more-row" id="peopleMore">업장 ${Math.min(left, PEOPLE_PAGE)}곳 더 보기 <small>(남은 ${left}곳)</small></button>` : "";
+  }
+  function showMorePeople() {
+    const btn = $("peopleMore"); if (!btn) return;
+    const from = peopleShown; peopleShown += PEOPLE_PAGE;
+    btn.insertAdjacentHTML("beforebegin", peopleAll.slice(from, peopleShown).map(personRow).join(""));
+    const left = peopleAll.length - peopleShown;
+    if (left > 0) btn.innerHTML = `업장 ${Math.min(left, PEOPLE_PAGE)}곳 더 보기 <small>(남은 ${left}곳)</small>`; else btn.remove();
+    watchMore();
+  }
+  function watchMore() {
+    if (!("IntersectionObserver" in window)) return;
+    if (!moreIO) moreIO = new IntersectionObserver((es) => { if (es.some(en => en.isIntersecting)) showMorePeople(); }, { root: $("view"), rootMargin: "0px 0px 900px 0px" });
+    moreIO.disconnect(); const btn = $("peopleMore"); if (btn) moreIO.observe(btn);
+  }
+  document.addEventListener("click", (e) => { if (e.target.closest("#peopleMore")) showMorePeople(); });
+  let searchT = 0;
+  $("sectorChips").addEventListener("click", (e) => { const b = e.target.closest("[data-sector]"); if (!b) return; sector = b.dataset.sector; peopleShown = PEOPLE_PAGE; renderSectorChips(); renderPeople(); });
+  $("peopleSearch").addEventListener("input", (e) => { clearTimeout(searchT); searchT = setTimeout(() => { query = e.target.value.trim(); peopleShown = PEOPLE_PAGE; renderPeople(); }, 120); });
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-person]"); if (b) openPerson(b.dataset.person); });
 
   function openPerson(id) {
