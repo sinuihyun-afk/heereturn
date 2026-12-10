@@ -1,5 +1,5 @@
 /**
- * 워크밸리 앱 회원 명단 받기 (Google Apps Script) · 2판: 회원가입 / 로그인 분리
+ * 워크밸리 앱 회원 명단 받기 (Google Apps Script) · 3판: 회원가입 / 로그인 / 공개 업장 카드
  *
  * 처음 설치
  *  1. 회원 명단 Google 시트에서 [확장 프로그램 > Apps Script]를 엽니다.
@@ -12,13 +12,21 @@
  *  ※ "새 배포"를 누르면 주소가 바뀌니 꼭 "배포 관리"에서 새 버전으로 올려 주세요.
  *
  * 이 시트는 회원 개인정보가 담기므로 링크 공유를 켜지 말고, Google 계정에 2단계 인증을 써 주세요.
+ *
+ * 3판에서 바뀐 점
+ *  - 「카드 공개」 칸이 R열에 생깁니다. 회원이 앱에서 공개를 고른 경우에만 '공개'가 적혀요.
+ *  - 앱이 …/exec?action=cards 로 공개를 고른 회원의 업장 카드만 받아 갑니다.
+ *    (업장 이름 · 업종 · 지역 · 소개 · 드릴 수 있는 것 · 찾는 것만. 이름 · 회원번호 · 비밀번호는 내보내지 않아요)
+ *  - 운영진이 시트에서 '공개' 글자를 지우면 그 카드는 5분 안에 앱에서 사라져요.
  */
 
 const TOKEN = 'workvalley-2026';   // app.html 의 APP.sheetToken 과 같아야 합니다
 const SHEET_NAME = '회원명단';
 const HEADERS = ['가입일시', '회원번호', '이름(호칭)', '업장 이름', '업종', '지역', '한 줄 소개', '드릴 수 있는 것', '찾는 것',
-                 '만14세 이상', '이용약관', '개인정보 수집·이용', '운영정책', '동의 일시', '약관 버전', '최근 수정', '인증 키(암호화)'];
-const COL = { joined: 1, id: 2, name: 3, biz: 4, sector: 5, region: 6, intro: 7, offer: 8, want: 9, agreedAt: 14, version: 15, key: 17 };
+                 '만14세 이상', '이용약관', '개인정보 수집·이용', '운영정책', '동의 일시', '약관 버전', '최근 수정', '인증 키(암호화)', '카드 공개'];
+const COL = { joined: 1, id: 2, name: 3, biz: 4, sector: 5, region: 6, intro: 7, offer: 8, want: 9, agreedAt: 14, version: 15, key: 17, share: 18 };
+const CARDS_CACHE = 'cards_v3';
+const CARDS_MAX = 500;
 const MAX_FAIL = 5;          // 간편 비밀번호 연속 실패 허용 횟수
 const LOCK_SEC = 600;        // 잠금 시간(초)
 
@@ -41,7 +49,7 @@ function doPost(e) {
     const keyOk = !stored || stored === key;                  // 인증 키가 있는 회원은 키가 맞아야 함
 
     if (data.action === 'withdraw') {                          // 탈퇴: 해당 회원 행을 바로 삭제
-      if (at >= 0) { if (!keyOk) return reply_({ ok: false, error: 'auth' }); sheet.deleteRow(at + 2); }
+      if (at >= 0) { if (!keyOk) return reply_({ ok: false, error: 'auth' }); sheet.deleteRow(at + 2); clearCards_(); }
       return reply_({ ok: true });
     }
     if (data.action !== 'join' && data.action !== 'update') return reply_({ ok: false, error: 'action' });
@@ -55,9 +63,10 @@ function doPost(e) {
     const now = new Date();
     const row = [at >= 0 ? rows[at][COL.joined - 1] : now, id, clean_(p.name), clean_(p.biz), clean_(p.sector), clean_(p.region), clean_(p.intro),
                  clean_(p.offer), clean_(p.want), yes_(a.age), yes_(a.terms), yes_(a.privacy), yes_(a.policy),
-                 clean_(a.at), clean_(a.version), now, stored || key];
+                 clean_(a.at), clean_(a.version), now, stored || key, p.share === true ? '공개' : ''];
     if (at >= 0) sheet.getRange(at + 2, 1, 1, row.length).setValues([row]);
     else sheet.appendRow(row);
+    clearCards_();
     return reply_({ ok: true });
   } catch (err) {
     return reply_({ ok: false, error: 'server' });
@@ -89,20 +98,40 @@ function login_(data) {
   cache.remove(failKey);
   const g = (c) => String(hit[c - 1] == null ? '' : hit[c - 1]).replace(/^'/, '');
   return reply_({ ok: true, id: g(COL.id), agreedAt: g(COL.agreedAt), version: g(COL.version),
-    profile: { name: g(COL.name), biz: g(COL.biz), sector: g(COL.sector), region: g(COL.region), intro: g(COL.intro), offer: g(COL.offer), want: g(COL.want) } });
+    profile: { name: g(COL.name), biz: g(COL.biz), sector: g(COL.sector), region: g(COL.region), intro: g(COL.intro), offer: g(COL.offer), want: g(COL.want), share: g(COL.share) === '공개' } });
 }
 
-/* 주소가 잘 배포됐는지 브라우저로 확인할 때 */
-function doGet() {
-  return reply_({ ok: true, service: 'workvalley-members', version: 2 });
+/* 주소 확인 + 공개 업장 카드 내려주기 (…/exec?action=cards) */
+function doGet(e) {
+  const action = e && e.parameter && e.parameter.action;
+  if (action === 'cards') return cards_();
+  return reply_({ ok: true, service: 'workvalley-members', version: 3 });
 }
+
+/* 카드 공개를 고른 회원의 업장 카드만 내보냅니다. 이름 · 회원번호 · 인증 키는 절대 넣지 않아요. */
+function cards_() {
+  const cache = CacheService.getScriptCache();
+  const hit = cache.get(CARDS_CACHE);
+  if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+  const g = (r, c) => String(r[c - 1] == null ? '' : r[c - 1]).replace(/^'/, '');
+  const cards = values_(sheet_())
+    .filter(r => g(r, COL.share) === '공개' && g(r, COL.biz))
+    .sort((a, b) => new Date(b[COL.joined - 1]) - new Date(a[COL.joined - 1]))
+    .slice(0, CARDS_MAX)
+    .map(r => ({ pid: sha256_('card:' + g(r, COL.id)).slice(0, 16), biz: g(r, COL.biz), sector: g(r, COL.sector), region: g(r, COL.region),
+                 intro: g(r, COL.intro), offer: g(r, COL.offer), want: g(r, COL.want) }));
+  const out = JSON.stringify({ ok: true, at: new Date().toISOString(), cards: cards });
+  try { cache.put(CARDS_CACHE, out, 300); } catch (err) {}
+  return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
+}
+function clearCards_() { try { CacheService.getScriptCache().remove(CARDS_CACHE); } catch (e) {} }
 
 function sheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) sh = ss.insertSheet(SHEET_NAME);
   if (sh.getLastRow() === 0) sh.appendRow(HEADERS);
-  if (sh.getRange(1, COL.key).getValue() !== HEADERS[COL.key - 1]) sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
+  if (sh.getRange(1, COL.share).getValue() !== HEADERS[COL.share - 1]) sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
   sh.setFrozenRows(1);
   sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#E8F3FF');
   return sh;

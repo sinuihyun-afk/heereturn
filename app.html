@@ -323,6 +323,11 @@
   .chk + .chk, .consent details { border-top: 1px solid var(--line); }
   .chk input { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--gray-300); flex-shrink: 0; margin-top: 1px; display: grid; place-items: center; transition: background .2s ease, border-color .2s ease; }
   .chk input:checked { background: var(--blue); border-color: var(--blue); }
+  .share-opt { margin: 14px 0 4px; padding: 4px 14px; border-radius: 14px; background: var(--gray-50, #F9FAFB); border: 1px solid var(--line); }
+  .share-opt .chk span { display: flex; flex-direction: column; gap: 4px; }
+  .share-opt .chk b { font-weight: 700; color: var(--gray-900, #191F28); }
+  .share-opt .chk small { font-size: .84rem; color: var(--gray-600, #6B7684); line-height: 1.55; }
+  .share-opt em.opt { font-style: normal; font-size: .75rem; font-weight: 800; color: var(--gray-600, #6B7684); background: var(--gray-100, #F2F4F6); border-radius: 6px; padding: 2px 6px; align-self: flex-start; }
   .chk input:checked::after { content: ""; width: 9px; height: 5px; border: solid #fff; border-width: 0 0 2.4px 2.4px; transform: rotate(-45deg) translate(1px, -1px); }
   .chk.all { font-weight: 800; font-size: 1.02rem; }
   .chk em { font-style: normal; font-weight: 700; color: var(--blue-deep); margin-right: 4px; }
@@ -593,13 +598,14 @@
     operator: "워크밸리 비즈니스 커뮤니티",
     privacyOfficer: "워크밸리 운영진 (방장)",
     privacyContact: "카카오톡 오픈채팅 운영진 1:1 문의",
-    policyDate: "2026년 12월 8일",
+    policyDate: "2026년 12월 10일",
     minAge: 14,
     // 회원 명단을 받을 구글 시트 주소 (Apps Script 웹 앱 URL · 안내서대로 만든 뒤 붙여 넣으세요)
     // 비워 두면 가입 정보가 운영진에게 전송되지 않고 휴대폰에만 남아요.
     sheetUrl: "https://script.google.com/macros/s/AKfycbw7OTqrgjvoXMp6aPgWgkfYUBjvgnIL7yBWsypaBJN8SuaBzvVfryWGb4Ch4SVDZmTT/exec",
     sheetToken: "workvalley-2026",   // 구글 스크립트의 TOKEN 과 똑같이 맞춰 주세요
     seminarAt: "2027-01-14T18:30:00+09:00",
+    hideDemoAt: 3,   // 공개 업장 카드를 고른 실제 회원이 이 수 이상이면 예시 대표님을 숨겨요 (0이면 항상 숨김)
     // 예시 대표님 (실제 참여 대표님 정보로 바꿔 넣으세요)
     members: [
       { id: "m1", biz: "온기정 솥밥", owner: "김대표", sector: "요식업", region: "서울 사당", intro: "주문 받고 솥에 짓는 밥집입니다. 20명까지 단체 모임이 가능해요.", offer: "단체 모임 장소 · 도시락 케이터링", want: "가게 리모델링 상담 · 지역 농산물", color: "#F04452", demo: true },
@@ -639,7 +645,12 @@
   try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
-  const memberOf = (id) => APP.members.find(m => m.id === id) || (id === "me" && S.profile ? { id: "me", biz: S.profile.biz, owner: S.profile.name, sector: S.profile.sector, region: S.profile.region, color: S.profile.color || "#3182F6" } : null);
+  /* 공개 업장 카드: 회원 명단 시트에서 「카드 공개」를 고른 회원만 받아 와요 (이름 · 회원번호는 오지 않아요) */
+  const CARDS_KEY = "wv_cards_v1";
+  let REMOTE = [];
+  try { const c = JSON.parse(localStorage.getItem(CARDS_KEY) || "null"); if (c && Array.isArray(c.cards)) REMOTE = c.cards; } catch (e) {}
+  const dirMembers = () => [...REMOTE, ...(REMOTE.length >= APP.hideDemoAt ? [] : APP.members)];
+  const memberOf = (id) => REMOTE.find(m => m.id === id) || APP.members.find(m => m.id === id) || (id === "me" && S.profile ? { id: "me", biz: S.profile.biz, owner: S.profile.name, sector: S.profile.sector, region: S.profile.region, color: S.profile.color || "#3182F6" } : null);
   const initials = (s) => String(s || "대").replace(/\s/g, "").slice(0, 2);
   const avatar = (m, cls = "") => `<span class="av ${cls}" style="background:${m.color}">${esc(initials(m.biz))}</span>`;
   const allPosts = () => [...S.myPosts.map(p => ({ ...p, mine: true })), ...APP.posts];
@@ -763,14 +774,14 @@
   /* ---------- 대표님 ---------- */
   let sector = "전체", query = "";
   function peopleList() {
-    const list = [...(S.profile ? [{ ...memberOf("me"), intro: S.profile.intro, offer: S.profile.offer, want: S.profile.want, me: true }] : []), ...APP.members];
+    const list = [...(S.profile ? [{ ...memberOf("me"), intro: S.profile.intro, offer: S.profile.offer, want: S.profile.want, me: true }] : []), ...dirMembers()];
     return list.filter(m => (sector === "전체" || m.sector === sector) && (!query || [m.biz, m.owner, m.sector, m.region, m.intro, m.offer, m.want].join(" ").toLowerCase().includes(query.toLowerCase())));
   }
   function personRow(m) {
     return `<button type="button" class="row-item" data-person="${esc(m.id)}">${avatar(m)}<span class="tx"><b>${esc(m.biz)}</b><span class="sub">${esc(m.intro || "")}</span><span class="meta"><span class="chip">${esc(m.sector)}</span><span class="chip">${esc(m.region)}</span>${m.me ? '<span class="chip blue">나</span>' : m.demo ? '<span class="demo">예시</span>' : ""}${S.saved.includes(m.id) ? '<span class="chip red">관심</span>' : ""}</span></span><span class="end">${CHEV}</span></button>`;
   }
   function renderSectorChips() {
-    const used = ["전체", ...new Set([...(S.profile ? [S.profile.sector] : []), ...APP.members.map(m => m.sector)])];
+    const used = ["전체", ...new Set([...(S.profile ? [S.profile.sector] : []), ...dirMembers().map(m => m.sector)])];
     $("sectorChips").innerHTML = used.map(s => `<button type="button" class="${s === sector ? "on" : ""}" data-sector="${esc(s)}">${esc(s)}</button>`).join("");
   }
   function renderPeople() {
@@ -784,7 +795,7 @@
 
   function openPerson(id) {
     if (id === "me") { openProfile(); return; }
-    const m = APP.members.find(x => x.id === id); if (!m) return;
+    const m = memberOf(id); if (!m || id === "me") return;
     const saved = S.saved.includes(id);
     const theirPosts = APP.posts.filter(p => p.from === id);
     openSheet(`
@@ -913,6 +924,7 @@
       <div class="field"><label for="pIntro">한 줄 소개</label><input id="pIntro" maxlength="80" placeholder="예: 주문 받고 솥에 짓는 밥집입니다" value="${esc(P.intro || "")}" /></div>
       <div class="field"><label for="pOffer">함께 드릴 수 있는 것 (선택)</label><input id="pOffer" maxlength="60" placeholder="예: 단체 모임 장소" value="${esc(P.offer || "")}" /></div>
       <div class="field"><label for="pWant">찾는 것 (선택)</label><input id="pWant" maxlength="60" placeholder="예: 지역 농산물 납품처" value="${esc(P.want || "")}" /></div>
+      ${SHEET ? `<div class="share-opt"><label class="chk"><input type="checkbox" id="pShare"${P.share ? " checked" : ""} /><span><em class="opt">선택</em><b>다른 회원에게 내 업장 카드 보여 주기</b><small>이름(호칭)은 빼고 업장 이름 · 업종 · 지역 · 소개 · 드릴 수 있는 것 · 찾는 것만 「대표님 찾기」에 보여요. 앱 주소를 아는 누구나 볼 수 있어요. 끄면 몇 분 안에 사라져요.</small></span></label></div>` : ""}
       <p class="err" id="pErr"></p>
       <button type="button" class="btn btn-blue" id="pSave">저장하기</button>`,
       () => {
@@ -925,9 +937,9 @@
           const leak = findPII([v("pName"), v("pBiz"), v("pRegion"), v("pIntro"), v("pOffer"), v("pWant")].join(" "));
           if (leak) { $("pErr").textContent = `${leak}로 보이는 내용은 업장 카드에 넣을 수 없어요.`; return; }
           const first = !S.profile;
-          S.profile = { name: v("pName"), biz: v("pBiz"), sector: sec, region: v("pRegion"), intro: v("pIntro"), offer: v("pOffer"), want: v("pWant"), color: (S.profile && S.profile.color) || COLORS[Math.floor(Math.random() * COLORS.length)] };
+          S.profile = { name: v("pName"), biz: v("pBiz"), sector: sec, region: v("pRegion"), intro: v("pIntro"), offer: v("pOffer"), want: v("pWant"), share: SHEET && $("pShare") ? $("pShare").checked : !!(S.profile && S.profile.share), color: (S.profile && S.profile.color) || COLORS[Math.floor(Math.random() * COLORS.length)] };
           save(); closeSheet(); renderAll();
-          syncMember("update").catch(() => {});
+          syncMember("update").then(() => setTimeout(() => loadCards(true), 1500)).catch(() => {});
           toast(first ? "업장 카드를 만들었어요" : "업장 카드를 고쳤어요");
         });
       });
@@ -996,7 +1008,7 @@
     if (!SHEET) return Promise.resolve("local");
     const P = S.profile || {}, A = S.agreed || {};
     const payload = { token: APP.sheetToken, action, id: S.memberId, key: S.authKey || "",
-      profile: action === "withdraw" ? {} : { name: P.name, biz: P.biz, sector: P.sector, region: P.region, intro: P.intro || "", offer: P.offer || "", want: P.want || "" },
+      profile: action === "withdraw" ? {} : { name: P.name, biz: P.biz, sector: P.sector, region: P.region, intro: P.intro || "", offer: P.offer || "", want: P.want || "", share: !!P.share },
       agreed: action === "withdraw" ? {} : { age: !!A.age, terms: !!A.terms, privacy: !!A.privacy, policy: !!A.policy, at: A.at, version: A.version } };
     const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 9000));
     const send = fetch(APP.sheetUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
@@ -1045,9 +1057,9 @@
     privacy: { title: "개인정보 처리방침", html: () => `
       <p>${fill(APP.operator)}(이하 "운영진")은 「개인정보 보호법」 제30조에 따라 정보주체의 개인정보를 보호하고 관련 고충을 원활하게 처리하기 위해 다음과 같이 개인정보 처리방침을 정해 공개합니다.</p>
       <h4>1. 처리 목적</h4><p>회원 확인과 가입 의사 확인, 업장 카드 표시, 협업 제안 작성·공유 기능 제공에만 사용해요.</p>
-      <h4>2. 처리하는 개인정보 항목</h4><table><tr><th>필수</th><td>이름(호칭), 업장 이름, 업종, 지역${SHEET ? ", 간편 비밀번호(숫자, 일방향 암호화한 값만 저장)" : ""}</td></tr><tr><th>선택</th><td>한 줄 소개, 함께 드릴 수 있는 것, 찾는 것</td></tr><tr><th>자동 생성</th><td>회원 번호(무작위), 약관 동의 일시 · 버전${SHEET ? " (회원 명단에 저장)" : ""}<br>관심 대표님 목록, 작성한 제안 (휴대폰에만 저장)</td></tr></table><p>주민등록번호, 계좌번호, 휴대폰 번호 등은 받지 않으며, 글에 들어가면 저장되지 않도록 막고 있어요.</p>
+      <h4>2. 처리하는 개인정보 항목</h4><table><tr><th>필수</th><td>이름(호칭), 업장 이름, 업종, 지역${SHEET ? ", 간편 비밀번호(숫자, 일방향 암호화한 값만 저장)" : ""}</td></tr><tr><th>선택</th><td>한 줄 소개, 함께 드릴 수 있는 것, 찾는 것${SHEET ? ", 업장 카드 공개 여부" : ""}</td></tr><tr><th>자동 생성</th><td>회원 번호(무작위), 약관 동의 일시 · 버전${SHEET ? " (회원 명단에 저장)" : ""}<br>관심 대표님 목록, 작성한 제안 (휴대폰에만 저장)</td></tr></table><p>주민등록번호, 계좌번호, 휴대폰 번호 등은 받지 않으며, 글에 들어가면 저장되지 않도록 막고 있어요.</p>
       <h4>3. 보유 · 이용 기간</h4><p>회원 탈퇴 시까지 보관하며, 탈퇴하면 ${SHEET ? "운영진 회원 명단의 해당 행과 " : ""}휴대폰에 저장된 정보를 즉시 지워요.</p>
-      <h4>4. 제3자 제공</h4><p>운영진은 회원의 개인정보를 제3자에게 제공하지 않아요. 다만 회원이 직접 「단톡방에 공유」를 누르면, 공유한 글은 카카오톡 오픈채팅 참여자에게 공개되고 카카오의 정책에 따라 처리돼요.</p>
+      <h4>4. 제3자 제공</h4><p>운영진은 회원의 개인정보를 제3자에게 제공하지 않아요. 다만 회원이 직접 「단톡방에 공유」를 누르면, 공유한 글은 카카오톡 오픈채팅 참여자에게 공개되고 카카오의 정책에 따라 처리돼요.${SHEET ? " 또 회원이 「업장 카드 공개」를 고르면 업장 이름 · 업종 · 지역 · 한 줄 소개 · 드릴 수 있는 것 · 찾는 것이 앱의 「대표님 찾기」에 표시되어, 앱 주소를 아는 누구나 볼 수 있어요. 이름(호칭) · 회원 번호 · 간편 비밀번호는 공개하지 않으며, 공개는 언제든 끌 수 있어요." : ""}</p>
       <h4>5. 처리 위탁 · 국외 이전</h4>${SHEET ? `<p>회원 명단 보관을 위해 아래와 같이 개인정보를 국외 클라우드에 저장해요.</p><table><tr><th>이전받는 자</th><td>Google LLC (Google 시트 · Apps Script)</td></tr><tr><th>이전 국가</th><td>미국 등 Google 데이터센터 소재국</td></tr><tr><th>이전 항목</th><td>이름(호칭), 업장 이름, 업종, 지역, 한 줄 소개 등 업장 카드 내용, 회원 번호, 동의 기록</td></tr><tr><th>이전 시기 · 방법</th><td>가입 · 수정 시 인터넷 암호화 통신(HTTPS)으로 전송</td></tr><tr><th>목적 · 기간</th><td>회원 명단 관리 · 회원 탈퇴 시까지</td></tr></table><p>국외 이전을 원하지 않으면 가입하지 않을 수 있으며, 이 경우 가입이 필요한 기능은 이용할 수 없어요. ` : `<p>운영진은 개인정보 처리를 위탁하지 않으며, 입력한 정보를 서버로 보내지 않아요. `}앱 화면 파일은 GitHub Pages(GitHub, Inc., 미국)에서 내려받으며, 이 과정에서 접속 기록(IP 주소 등)이 해당 서비스의 정책에 따라 처리될 수 있어요. 글꼴은 jsDelivr CDN에서 불러와요.</p>
       <h4>6. 파기 절차 · 방법</h4><p>탈퇴하면 ${SHEET ? "회원 명단에서 해당 행을 삭제하고, " : ""}휴대폰에 저장된 정보를 즉시 삭제해요. ${SHEET ? "운영진이 명단을 내려받아 따로 보관하지 않아요." : ""}</p>
       <h4>7. 정보주체의 권리</h4><p>회원은 언제든 앱에서 직접 개인정보를 열람·정정(업장 카드 고치기)·삭제(회원 탈퇴)할 수 있고, 처리 정지를 요구할 수 있어요.</p>
@@ -1058,7 +1070,7 @@
       <h4>12. 시행일</h4><p>이 방침은 ${fill(APP.policyDate)}부터 적용돼요. 내용이 바뀌면 앱 공지로 알려요.</p>` },
     consent: { title: "개인정보 수집 · 이용 동의", html: () => `
       <table><tr><th>수집 항목</th><td>(필수) 이름(호칭), 업장 이름, 업종, 지역${SHEET ? ", 간편 비밀번호(암호화 저장)" : ""}<br>(선택) 한 줄 소개, 드릴 수 있는 것, 찾는 것</td></tr><tr><th>이용 목적</th><td>회원 확인, 업장 카드 표시, 협업 제안 기능 제공</td></tr><tr><th>보유 기간</th><td>회원 탈퇴 시 즉시 파기</td></tr><tr><th>저장 위치</th><td>${SHEET ? "워크밸리 운영진의 Google 시트 (Google LLC, 국외 저장) 및 이 휴대폰" : "이 휴대폰(브라우저)에만 저장"} · 제3자 제공 없음</td></tr></table>
-      <p>동의를 거부할 수 있으나, 거부하면 가입과 대표님 찾기 · 협업 제안 기능을 이용할 수 없어요.</p>` },
+      ${SHEET ? "<p>업장 카드 공개는 따로 고르는 선택 사항이에요. 고르지 않아도 가입과 모든 기능을 이용할 수 있고, 고르면 업장 이름 · 업종 · 지역 · 소개 · 드릴 수 있는 것 · 찾는 것이 다른 이용자에게 보여요.</p>" : ""}<p>동의를 거부할 수 있으나, 거부하면 가입과 대표님 찾기 · 협업 제안 기능을 이용할 수 없어요.</p>` },
     policy: { title: "커뮤니티 운영정책", html: () => `
       <h4>이런 글은 삭제하고 이용을 제한해요</h4><ul><li>다단계 · 불법 방문판매, 회원 모집 수당, 하위 회원 모집 권유</li><li>원금 · 수익 보장 투자, 코인 · 리딩방, 대출 알선</li><li>선입금 · 예약금을 먼저 요구하는 거래</li><li>다른 사람의 이름 · 연락처 · 사진 등 개인정보 게시</li><li>같은 광고 반복, 욕설 · 비방 · 허위 사실, 불법 상품 판매</li></ul>
       <h4>이렇게 해 주세요</h4><ul><li>연락처는 글에 쓰지 말고 오픈채팅 1:1 대화로 나눠요.</li><li>계약 · 거래 조건은 문서로 남기고 당사자끼리 직접 확인해요.</li><li>의심되는 글이나 대화는 캡처해서 운영진에게 알려 주세요.</li></ul>
@@ -1115,7 +1127,7 @@
           const p = res.profile || {};
           S.memberId = res.id;
           S.authKey = await makeKey(res.id, v("lPin"));
-          S.profile = { name: p.name, biz: p.biz, sector: p.sector || "기타", region: p.region || "", intro: p.intro || "", offer: p.offer || "", want: p.want || "", color: (S.profile && S.profile.color) || COLORS[Math.floor(Math.random() * COLORS.length)] };
+          S.profile = { name: p.name, biz: p.biz, sector: p.sector || "기타", region: p.region || "", intro: p.intro || "", offer: p.offer || "", want: p.want || "", share: !!p.share, color: (S.profile && S.profile.color) || COLORS[Math.floor(Math.random() * COLORS.length)] };
           S.agreed = { age: true, terms: true, privacy: true, policy: true, at: res.agreedAt || new Date().toISOString(), version: res.version || APP.policyDate };
           S.pendingSync = null;
           save(); closeSheet(); renderAll(); onScroll();
@@ -1151,6 +1163,7 @@
         <label class="chk"><input type="checkbox" id="jPolicy" class="jReq" /><span><em>필수</em>운영정책을 지킬게요 (다단계 · 투자 권유 · 개인정보 게시 금지)</span></label>
         <details><summary>운영정책</summary><div class="doc">${DOCS.policy.html()}</div></details>
       </div>
+      ${SHEET ? `<div class="share-opt"><label class="chk"><input type="checkbox" id="jShare"${P.share ? " checked" : ""} /><span><em class="opt">선택</em><b>내 업장 카드를 다른 회원에게 보여 줄게요</b><small>업장 이름 · 업종 · 지역 · 한 줄 소개 · 드릴 수 있는 것 · 찾는 것이 「대표님 찾기」에 보여요. 이름(호칭)과 비밀번호는 보이지 않아요. 앱 주소를 아는 누구나 볼 수 있고, 언제든 「업장 카드 고치기」에서 끌 수 있어요.</small></span></label></div>` : ""}
       <input type="text" id="jWeb" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
       <p class="err" id="jErr"></p>
       <button type="button" class="btn btn-blue" id="jGo" disabled>동의하고 가입하기</button>
@@ -1180,7 +1193,7 @@
             if (pin !== v("jPin2")) return errAt("간편 비밀번호가 서로 달라요. 다시 확인해 주세요.", "jPin2");
           }
           if (!reqs.every(c => c.checked)) return errAt("필수 항목에 모두 동의해 주세요.");
-          S.profile = Object.assign({}, S.profile || {}, { name: v("jName"), biz: v("jBiz"), sector: sec, region: v("jRegion"), intro: v("jIntro"), color: (S.profile && S.profile.color) || COLORS[Math.floor(Math.random() * COLORS.length)] });
+          S.profile = Object.assign({}, S.profile || {}, { name: v("jName"), biz: v("jBiz"), sector: sec, region: v("jRegion"), intro: v("jIntro"), share: SHEET && $("jShare") ? $("jShare").checked : false, color: (S.profile && S.profile.color) || COLORS[Math.floor(Math.random() * COLORS.length)] });
           S.agreed = { age: true, terms: true, privacy: true, policy: true, at: new Date().toISOString(), version: APP.policyDate };
           if (!S.memberId) S.memberId = newId();
           if (SHEET) S.authKey = await makeKey(S.memberId, pin);
@@ -1203,7 +1216,7 @@
     $("setupCard").style.display = isMember() ? "none" : "";
     $("setupBtn").querySelector("b").textContent = "회원가입하고 내 업장 카드 만들기";
     $("setupBtn").querySelector("span > span").textContent = "구경은 자유롭게, 제안 쓰기와 관심 표시는 가입 후에 할 수 있어요";
-    $("homePeople").innerHTML = APP.members.map(m => `<button type="button" class="mini press" data-person="${m.id}">${avatar(m)}<b>${esc(m.biz)}</b><span>${esc(m.sector)} · ${esc(m.region.split(" ").pop())}</span></button>`).join("");
+    $("homePeople").innerHTML = dirMembers().slice(0, 12).map(m => `<button type="button" class="mini press" data-person="${m.id}">${avatar(m)}<b>${esc(m.biz)}</b><span>${esc(m.sector)} · ${esc(String(m.region || "").split(" ").pop())}</span></button>`).join("");
     const recent = allPosts().slice(0, 3);
     $("homePosts").innerHTML = recent.map(p => { const m = p.mine ? memberOf("me") : memberOf(p.from); return `<button type="button" class="row-item" data-post="${p.id}">${m ? avatar(m) : ""}<span class="tx"><b>${esc(p.title)}</b><span class="meta"><span class="chip ${TYPE_CHIP[p.type] || ""}">${esc(p.type)}</span>${p.mine ? '<span class="chip blue">내 제안</span>' : p.demo ? '<span class="demo">예시</span>' : ""}<span class="chip">${ago(p.date)}</span></span></span><span class="end">${CHEV}</span></button>`; }).join("");
   }
@@ -1231,16 +1244,38 @@
     $("authBtns").style.display = isMember() ? "none" : "";
     $("cntSaved").textContent = S.saved.length;
     $("cntPosts").textContent = S.myPosts.length;
-    const saved = S.saved.map(id => APP.members.find(m => m.id === id)).filter(Boolean);
+    const saved = S.saved.map(id => memberOf(id)).filter(m => m && m.id !== "me");
     $("savedList").innerHTML = saved.length ? saved.map(personRow).join("") : `<p class="empty" style="padding:16px 0">대표님 정보에서 「관심 표시」를 누르면 여기에 모여요.</p>`;
   }
   function renderAll() { renderHome(); renderSectorChips(); renderPeople(); renderTypeChips(); renderBoard(); renderMe(); renderGoing(); updateBadge(); }
+
+  async function cardId(memberId) {
+    try { const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("card:" + memberId)); return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, "0")).join("").slice(0, 16); } catch (e) { return ""; }
+  }
+  let cardsAt = 0;
+  async function loadCards(force) {
+    if (!SHEET || (!force && Date.now() - cardsAt < 60000)) return;
+    cardsAt = Date.now();
+    try {
+      const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 10000));
+      const res = await Promise.race([fetch(APP.sheetUrl + "?action=cards&v=" + Math.floor(Date.now() / 60000)).then(r => r.json()), timeout]);
+      if (!res || !res.ok || !Array.isArray(res.cards)) return;
+      const mine = S.memberId ? await cardId(S.memberId) : "";
+      const t = (v, n) => String(v == null ? "" : v).slice(0, n);
+      REMOTE = res.cards.filter(c => c && /^[0-9a-f]{16}$/.test(c.pid) && c.pid !== mine && c.biz).map(c => ({
+        id: "c_" + c.pid, biz: t(c.biz, 30), owner: "", sector: t(c.sector, 20) || "기타", region: t(c.region, 20), intro: t(c.intro, 80), offer: t(c.offer, 60), want: t(c.want, 60),
+        color: COLORS[parseInt(c.pid.slice(0, 2), 16) % COLORS.length], real: true }));
+      try { localStorage.setItem(CARDS_KEY, JSON.stringify({ at: Date.now(), cards: REMOTE })); } catch (e) {}
+      renderHome(); renderSectorChips(); renderPeople(); renderMe();
+    } catch (e) {}
+  }
 
   /* ---------- 시작 ---------- */
   if (!S.seenBoard) { S.seenBoard = APP.posts.length - 2; }
   updateDday(); setInterval(updateDday, 30000);
   if (SHEET && isMember() && (S.pendingSync || !S.memberId)) { if (!S.memberId) { S.memberId = newId(); save(); } syncMember(S.pendingSync || "join").catch(() => {}); }
-  renderAll();
+  renderAll(); loadCards(true);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) loadCards(false); });
   { const start = (location.hash || "#home").slice(1); setCurrent("home"); if (start !== "home") requestAnimationFrame(() => goTab(start, "instant")); onScroll(); }
   setTimeout(() => $("splash").classList.add("hide"), reduce ? 0 : 1300);
 </script>
