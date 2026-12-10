@@ -546,7 +546,7 @@
         <div id="savedList"></div>
       </div>
       <div class="card menu-list">
-        <a class="row-item" href="index.html#samples"><span class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="#4E5968" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 8h14"/></svg></span><span class="tx"><b>업종별 홈페이지 만들기</b><span class="sub">16개 업종 샘플을 무상으로</span></span><span class="end"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 4 5 5-5 5"/></svg></span></a>
+        <a class="row-item" href="index.html#samples"><span class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="#4E5968" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 8h14"/></svg></span><span class="tx"><b>업종별 홈페이지 만들기</b><span class="sub">17개 업종 샘플을 무상으로</span></span><span class="end"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 4 5 5-5 5"/></svg></span></a>
         <a class="row-item" href="https://open.kakao.com/o/gvjaS4Ri" target="_blank" rel="noopener noreferrer"><span class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="#4E5968" stroke-width="1.8" stroke-linejoin="round"><path d="M10 3C6 3 3 5.5 3 8.5c0 2 1.2 3.6 3 4.5L5.5 16l3-2h1.5c4 0 7-2.5 7-5.5S14 3 10 3z"/></svg></span><span class="tx"><b>워크밸리 단톡방</b><span class="sub">카카오톡 오픈채팅</span></span><span class="end"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 4 5 5-5 5"/></svg></span></a>
         <button type="button" class="row-item" id="installBtn"><span class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="#4E5968" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="10" height="16" rx="2"/><path d="M10 6v6M7.5 9.5 10 12l2.5-2.5"/></svg></span><span class="tx"><b>홈 화면에 앱 추가하기</b><span class="sub">앱처럼 바로 열 수 있어요</span></span><span class="end"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 4 5 5-5 5"/></svg></span></button>
         <a class="row-item" href="index.html"><span class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="#4E5968" stroke-width="1.8" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2 2 3 4.5 3 7s-1 5-3 7c-2-2-3-4.5-3-7s1-5 3-7z"/></svg></span><span class="tx"><b>워크밸리 홈페이지</b><span class="sub">운영 방향 · 활동 기록</span></span><span class="end"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 4 5 5-5 5"/></svg></span></a>
@@ -1350,7 +1350,7 @@
       acts: [{ label: "협업 탭 보기", tab: "board", main: true }] },
     { id: "seminar", q: "다음 세미나는 언제예요?", keys: ["세미나", "행사", "일정", "언제", "참석", "신청", "초대"], dynamic: "seminar" },
     { id: "build", q: "홈페이지는 어떻게 만들어요?", keys: ["홈페이지", "만들", "샘플", "템플릿", "다운", "제작", "사이트"],
-      a: "워크밸리 홈페이지에서 <b>업종별 샘플 16개</b>를 무료로 쓰실 수 있어요.\n\n내 업종 샘플에서 「내 정보로 만들기」를 누르고 가게 이름 · 연락처만 고치면 내 홈페이지 파일(.html)로 바로 받을 수 있어요.",
+      a: "워크밸리 홈페이지에서 <b>업종별 샘플 17개</b>를 무료로 쓰실 수 있어요.\n\n내 업종 샘플에서 「내 정보로 만들기」를 누르고 가게 이름 · 연락처만 고치면 내 홈페이지 파일(.html)로 바로 받을 수 있어요.",
       acts: [{ label: "내 업종 고르기", ask: "samples", main: true }, { label: "샘플 전체 보기", href: SITE + "#samples", self: true }] },
     { id: "samples", q: "어떤 업종 샘플이 있어요?", keys: ["업종", "종류", "어떤홈페이지"], dynamic: "samples" },
     { id: "free", q: "무료예요?", keys: ["무료", "비용", "돈", "가격", "유료", "얼마", "공짜", "결제"],
@@ -1373,7 +1373,7 @@
   const SECTORS = [
     ["insure", "보험 · 재무설계", ["보험", "설계사", "재무"]], ["fnb", "요식업 · F&B", ["식당", "음식", "카페", "요식", "밥집", "맛집", "레스토랑", "술집", "빵집"]],
     ["wine", "주류 · 와인 보틀숍", ["와인", "주류", "보틀"]], ["agri", "농수산 · 산지직송", ["농업", "농가", "농산물", "과일", "산지", "직거래", "농장", "수산"]],
-    ["salon", "뷰티 · 헤어 · 에스테틱", ["미용실", "헤어", "살롱", "펌", "염색"]], ["beauty", "뷰티 · 네일 · 피부관리", ["네일", "속눈썹", "피부관리", "에스테틱", "왁싱", "뷰티", "피부"]], ["edu", "교육 · 공부방 · 학원", ["학원", "교육", "과외", "공부방"]],
+    ["salon", "뷰티 · 헤어 · 에스테틱", ["미용실", "헤어", "살롱", "펌", "염색"]], ["beauty", "뷰티 · 네일 · 피부관리", ["네일", "속눈썹", "피부관리", "에스테틱", "왁싱", "뷰티", "피부"]], ["fitness", "운동 · 필라테스 · 요가", ["필라테스", "헬스", "요가", "pt", "피티", "운동", "체육관"]], ["edu", "교육 · 공부방 · 학원", ["학원", "교육", "과외", "공부방"]],
     ["apparel", "패션 · 쇼룸", ["옷", "패션", "의류", "쇼룸", "편집숍"]], ["mfg", "제조 · 정밀가공", ["제조", "공장", "부품", "가공", "공방"]],
     ["facility", "설비 · 엔지니어링", ["설비", "냉난방", "배관", "보일러", "에어컨"]], ["stay", "숙박 · 스테이", ["숙박", "펜션", "민박", "스테이", "호텔", "게스트하우스", "한옥"]],
     ["leisure", "레저 · 아웃도어", ["레저", "캠핑", "카약", "체험", "글램핑", "서핑", "아웃도어"]], ["arch", "건축 · 공간설계", ["건축", "건축사", "설계사무소"]],

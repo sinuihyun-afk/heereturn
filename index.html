@@ -1262,6 +1262,65 @@
         <button type="submit" class="btn btn-ink" style="width:100%;">우리 숍 홈페이지 파일(.html) 내려받기</button>
       </form>
 
+      <form id="ftForm" hidden novalidate>
+        <fieldset class="fb-group">
+          <legend>1. 센터 기본 정보</legend>
+          <div class="fb-row">
+            <div class="field"><label for="ftName">센터 이름</label><input type="text" id="ftName" placeholder="예: 바른숨 필라테스 &amp; 짐" /></div>
+            <div class="field"><label for="ftCoord">영문 한 줄 표기 (선택)</label><input type="text" id="ftCoord" placeholder="예: PILATES · GYM · YOGA" /></div>
+          </div>
+          <div class="field"><label for="ftTitle">대표 문구</label><input type="text" id="ftTitle" placeholder="예: 운동이 처음이어도 괜찮아요, 내 몸에 맞춰 시작하는 운동 센터" />
+            <p class="hint">손님이 맨 처음 보는 큰 제목입니다.</p></div>
+          <div class="field"><label for="ftDesc">센터 소개</label><textarea id="ftDesc" rows="3" placeholder="어떤 운동을 가르치고, 무엇을 가장 신경 쓰는지 두세 문장으로 적어 주세요."></textarea></div>
+          <div class="fb-row">
+            <div class="field"><label for="ftPhone">센터 전화번호</label><input type="tel" id="ftPhone" placeholder="031-123-4567" /></div>
+            <div class="field"><label for="ftHours">운영시간</label><input type="text" id="ftHours" placeholder="예: 평일 06:00 - 23:00 · 일요일 휴무" /></div>
+          </div>
+          <div class="field"><label for="ftAddress">센터 주소</label><input type="text" id="ftAddress" placeholder="예: 경기도 성남시 분당구 정자일로 95 2층" /></div>
+        </fieldset>
+
+        <fieldset class="fb-group">
+          <legend>2. 안심 포인트 3가지 (선택)</legend>
+          <div class="fb-row">
+            <div class="field"><label for="ftTrainer">전문 강사</label><input type="text" id="ftTrainer" placeholder="예: 자격증 보유 강사 · 인원 소수 정원" /></div>
+            <div class="field"><label for="ftTrial">무료 체험</label><input type="text" id="ftTrial" placeholder="예: 첫 체험 수업 1회 · 체형 상담" /></div>
+          </div>
+          <div class="field"><label for="ftFlex">유연한 회원권</label><input type="text" id="ftFlex" placeholder="예: 회원권 일시 정지 · 양도 가능" /></div>
+        </fieldset>
+
+        <fieldset class="fb-group">
+          <legend>3. 수업과 회원권 가격</legend>
+          <p class="hint" style="margin:-4px 0 12px;">줄마다 「수업 이름 / 가격 / 설명」 순서로 적고 사이에 / 를 넣어 주세요. 운영하지 않는 운동은 칸을 비워 두세요.<br>
+            더 넣고 싶으면 뒤에 이어 적으세요. <b>시간 50 MIN</b>, <b>추천 자세 교정</b>, <b>포함 체형 분석</b>, <b>가격안내 유효기간 3개월</b>, <b>표시 가장 많이 찾는</b>.</p>
+          <div class="field"><label for="ftPilates">필라테스 · 기구</label>
+            <textarea id="ftPilates" rows="2" placeholder="1:1 기구 필라테스 10회 / 700,000원 / 리포머로 코어와 자세 교정"></textarea></div>
+          <div class="field"><label for="ftGym">헬스 · PT</label>
+            <textarea id="ftGym" rows="2" placeholder="1:1 PT 10회 / 650,000원 / 목표에 맞춘 웨이트 코칭"></textarea></div>
+          <div class="field"><label for="ftYoga">요가 · 명상</label>
+            <textarea id="ftYoga" rows="2" placeholder="그룹 요가 월 8회 / 150,000원 / 초급 · 중급 반 운영"></textarea></div>
+        </fieldset>
+
+        <details class="fb-more">
+          <summary>더 넣고 싶다면 (모두 선택 사항)</summary>
+          <div class="field"><label for="ftPrep">준비물</label><input type="text" id="ftPrep" placeholder="예: 편한 운동복, 실내 운동화" /></div>
+          <div class="field"><label for="ftFacility">편의시설</label><input type="text" id="ftFacility" placeholder="예: 샤워실 · 탈의실, 사물함, 주차 2시간" /></div>
+          <div class="field"><label for="ftMembership">회원권 안내 한 줄</label><input type="text" id="ftMembership" placeholder="예: 첫 상담 · 체험 무료 · 일시 정지 가능" /></div>
+          <div class="field"><label for="ftNote">수업 · 가격 공통 안내 한 줄</label><input type="text" id="ftNote" placeholder="예: 모든 가격은 부가세 포함입니다." /></div>
+          <div class="field"><label for="ftGroups">상담 신청서 관심 운동 (한 줄에 하나)</label><textarea id="ftGroups" rows="3" placeholder="필라테스&#10;헬스 · PT&#10;요가"></textarea>
+            <p class="hint">비워 두면 기본 목록이 들어갑니다.</p></div>
+          <div class="field"><label for="ftPhoto">대표 사진 주소</label><input type="url" id="ftPhoto" placeholder="https:// 로 시작하는 사진 주소 (비워 두면 예시 사진)" /></div>
+          <div class="field"><label for="ftBiz">하단 사업자 정보</label><input type="text" id="ftBiz" placeholder="예: 센터 이름 | 대표 홍길동 | 사업자등록번호 000-00-00000" /></div>
+        </details>
+        <details class="fb-more" id="ftTextsBox">
+          <summary>숫자 · 운동 종류 · 처음 오시면 · 단체 수업 · 환불 규정 · 질문 고치기</summary>
+          <p class="hint" style="margin:-4px 0 14px;">샘플 내용이 미리 들어 있어요. 제목 칸을 비우면 그 카드가 빠지고, 한 구역을 통째로 비우면 그 구역이 숨겨집니다. 사진은 아래 「사진 바꾸기」에서 바꿔 주세요.</p>
+          <div id="ftTexts"></div>
+        </details>
+
+        <div class="fb-error" id="ftError" role="alert"></div>
+        <button type="submit" class="btn btn-ink" style="width:100%;">우리 센터 홈페이지 파일(.html) 내려받기</button>
+      </form>
+
       <form id="stForm" hidden novalidate>
         <fieldset class="fb-group">
           <legend>1. 숙소 기본 정보</legend>
@@ -1781,6 +1840,9 @@
     { group: "lifestyle", sector: "뷰티 · 네일 · 피부관리", title: "네일숍 · 속눈썹 · 피부관리실",
       desc: "넓어지는 첫 화면 사진, 옆으로 흐르는 시술 종류 장면, 소요시간 · 추천 대상이 보이는 가격표와 자세히 보기 창, 위생 · 진행 순서와 예약 · 리페어 규정, 시술 예약 신청서를 담았습니다.",
       colors: ["#FFFFFF", "#B4536A", "#2E1F27"], file: "Beauty.html", kind: "beauty" },
+    { group: "lifestyle", sector: "운동 · 필라테스 · 요가", title: "필라테스 · 헬스 · PT · 요가 센터",
+      desc: "넓어지는 첫 화면 사진, 옆으로 흐르는 운동 종류 장면, 수업 시간 · 추천 대상이 보이는 수업 · 회원권 가격표, 처음 오시면 4단계 장면과 회원권 환불 규정, 무료 체험 신청서를 담았습니다.",
+      colors: ["#FFFFFF", "#4338CA", "#15172E"], file: "Fitness.html", kind: "fitness" },
     { group: "lifestyle", sector: "교육 · 공부방 · 학원", title: "공부방 · 보습학원 · 영어 · 독서 교습소",
       desc: "학년·과목·수준으로 고르는 수업 찾기, 수업별 시간·수강료 카드, 무료 체험·레벨 진단 상담 신청을 담았습니다.",
       colors: ["#FFF5E8", "#F2661B", "#7A3CE6"], file: "Education.html", kind: "edu" },
@@ -1835,6 +1897,7 @@
     "Agriculture.html": U("photo-1783272547854-e271d7fdb691"),         /* 채소·과일 직거래 장터 */
     "Hair salon.html": U("photo-1781450090585-1a511b7066d9"),          /* 아치형 거울의 헤어살롱 */
     "Beauty.html": U("photo-1772322586702-73125782bd99"),              /* 블루 옴브레 젤 네일 */
+    "Fitness.html": U("photo-1717500252709-05a73fc4f1da"),             /* 리포머 기구가 놓인 필라테스 스튜디오 */
     "Education.html": U("flagged/photo-1551887373-6edba6dacbb1"),      /* 책 읽는 아이 */
     "Apparel.html": U("photo-1441984904996-e0b6ba687e04"),             /* 옷이 걸린 편집숍 */
     "Manufacturing.html": U("photo-1787039467622-ddec5c24320c"),       /* CNC 가공 공장 */
@@ -1923,6 +1986,7 @@
     else if (t.kind === "apparel") openApBuilder(t.sector);
     else if (t.kind === "salon") openHsBuilder(t.sector);
     else if (t.kind === "beauty") openBtBuilder(t.sector);
+    else if (t.kind === "fitness") openFtBuilder(t.sector);
     else if (t.kind === "agri") openAgBuilder(t.sector);
     else if (t.kind === "edu") openEdBuilder(t.sector);
     else if (t.kind === "wine") openWnBuilder(t.sector);
@@ -1957,6 +2021,7 @@
   const arForm = document.getElementById("arForm");
   const lsForm = document.getElementById("lsForm");
   const btForm = document.getElementById("btForm");
+  const ftForm = document.getElementById("ftForm");
   const stForm = document.getElementById("stForm");
   const fcForm = document.getElementById("fcForm");
   const mfForm = document.getElementById("mfForm");
@@ -1967,6 +2032,15 @@
   const wnForm = document.getElementById("wnForm");
   const isForm = document.getElementById("isForm");
   function showForm(kind) {
+    ftForm.hidden = kind !== "fitness";
+    if (kind === "fitness") {
+      modal.querySelectorAll("form").forEach(f => { if (f !== ftForm) f.hidden = true; });
+      document.getElementById("modalBox").classList.add("wide");
+      document.getElementById("modalTitle").textContent = "우리 센터 홈페이지 만들기";
+      document.getElementById("modalIntro").textContent = "샘플과 똑같은 디자인에 우리 센터 정보가 들어간 홈페이지 파일(.html)이 바로 내려받아집니다. 선택이라고 적힌 칸은 비워도 됩니다.";
+      document.getElementById("modalNote").textContent = "내려받은 파일을 더블클릭하면 바로 열립니다. 메모장이나 VS Code로 열어 파일 아래쪽 FITNESS_CONFIG 부분에서 글자, 가격, 수업을 언제든 고칠 수 있어요.";
+      return;
+    }
     btForm.hidden = kind !== "beauty";
     if (kind === "beauty") {
       modal.querySelectorAll("form").forEach(f => { if (f !== btForm) f.hidden = true; });
@@ -2467,7 +2541,7 @@
      ========================================================================== */
   const PHOTO_TPL = { fbForm: () => fnbTemplate(), mkForm: () => mkTemplate(), csForm: () => csTemplate(), ctForm: () => ctTemplate(),
     arForm: () => arTemplate(), lsForm: () => lsTemplate(), stForm: () => stTemplate(), fcForm: () => fcTemplate(), mfForm: () => mfTemplate(),
-    apForm: () => apTemplate(), hsForm: () => hsTemplate(), agForm: () => agTemplate(), edForm: () => edTemplate(), wnForm: () => wnTemplate(), isForm: () => isTemplate(), btForm: () => btTemplate() };
+    apForm: () => apTemplate(), hsForm: () => hsTemplate(), agForm: () => agTemplate(), edForm: () => edTemplate(), wnForm: () => wnTemplate(), isForm: () => isTemplate(), btForm: () => btTemplate(), ftForm: () => ftTemplate() };
   const PHOTO_ID_RE = /photo-\d+-[0-9a-f]+/g;
   const activeForm = () => modal.querySelector("form:not([hidden])");
 
@@ -3169,6 +3243,140 @@
     const end = html.indexOf("\n  };", start);
     if (start < 0 || end < 0) return fail("샘플 양식을 읽지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.", "btName");
     html = html.slice(0, start) + "const BEAUTY_CONFIG = " + json + ";" + html.slice(end + 5);
+    html = html.replace(/<title>[^<]*<\/title>/, "<title>" + esc(name) + "</title>");
+
+    downloadHtml(html, name);
+    closeModal();
+  });
+
+
+  /* ==========================================================================
+     운동(필라테스 · 헬스 · 요가): 실제 샘플(Fitness.html)을 그대로 쓰고
+     FITNESS_CONFIG 설정값만 입력한 내용으로 바꿔서 내려받게 합니다.
+     ========================================================================== */
+  const ftTemplate = () => window.wvTplSrc("Fitness.html");
+  const FT_PHOTOS = {
+    pilates: "https://images.unsplash.com/photo-1747240549807-fc3962949818?auto=format&fit=crop&w=900&q=80",
+    gym: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=900&q=80",
+    yoga: "https://images.unsplash.com/photo-1787647089633-37e49ee2e054?auto=format&fit=crop&w=900&q=80"
+  };
+  function ftBase() {
+    const t = ftTemplate(), a = t.indexOf("const FITNESS_CONFIG = {"), z = t.indexOf("\n  };", a);
+    return new Function(t.slice(a, z + 5).replace("const FITNESS_CONFIG =", "return"))();
+  }
+  const FT_KEYS = { "시간": "duration", "추천": "recommend", "포함": "includes", "가격안내": "priceSub", "표시": "badge" };
+  function ftParse(text, category) {
+    const base = (() => { try { return ftBase().classes || []; } catch (e) { return []; } })();
+    return text.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
+      const [title, price = "", ...rest] = line.split(/\s\/\s|(?<=\S)\/(?=\S)/).map(s => s.trim());
+      /* 샘플에 있던 수업이면 사진 · 시간 · 포함 내용을 이어받습니다 */
+      const old = base.find(c => c.title === title && c.category === category) || {};
+      const c = { category, badge: old.badge || "", title, duration: old.duration || "", desc: "", recommend: old.recommend || "", includes: old.includes || "",
+        price: /^[0-9,]+$/.test(price) ? Number(price.replace(/,/g, "")).toLocaleString("ko-KR") + "원" : price, priceSub: old.priceSub || "", imageUrl: old.imageUrl || FT_PHOTOS[category] };
+      const notes = [];
+      rest.forEach(seg => { const m = seg.match(/^(시간|추천|포함|가격안내|표시)\s*[:：]?\s*(.*)$/); if (m) c[FT_KEYS[m[1]]] = m[2]; else if (seg) notes.push(seg); });
+      c.desc = notes.join(" / ") || (old.title ? old.desc : "");
+      return c;
+    }).filter(c => c.title);
+  }
+  function ftLine(c) {
+    return [c.title, c.price, c.desc, c.duration ? "시간 " + c.duration : "", c.recommend ? "추천 " + c.recommend : "", c.includes ? "포함 " + c.includes : "",
+      c.priceSub ? "가격안내 " + c.priceSub : "", c.badge ? "표시 " + c.badge : ""].filter(Boolean).join(" / ");
+  }
+  function ftTextSpec(b) {
+    const S = [["@첫 화면"], ["statusMessage", "제목 위 오늘 안내", "t", "비우면 숨겨집니다."], ["heroCaptionLeft", "사진 위 큰 글씨", "t"], ["heroCaptionRight", "사진 위 작은 글씨", "t"], ["marqueeWords", "흐르는 큰 글자 (한 줄에 하나)", "lines"]];
+    S.push(["@숫자로 보는 센터"]);
+    (b.stats || []).forEach((x, i) => S.push([`stats.${i}.0`, `숫자 ${i + 1}`, "t", i === 0 ? "숫자를 비우면 그 칸이 빠집니다." : ""], [`stats.${i}.1`, `숫자 ${i + 1} · 단위`, "t"], [`stats.${i}.2`, `숫자 ${i + 1} · 설명`, "t"]));
+    S.push(["@운동 종류 (가로로 흐르는 장면)"], ["fieldsTitle", "구역 제목", "t"]);
+    Object.keys(b.categoryBanners || {}).forEach(c => { const n = { pilates: "필라테스", gym: "헬스", yoga: "요가" }[c] || c;
+      S.push([`categoryBanners.${c}.word`, `${n} · 큰 영문 글자`, "t"]);
+      ((b.categoryBanners[c] || {}).gallery || []).forEach((g, i) => S.push([`categoryBanners.${c}.gallery.${i}.label`, `${n} · 사진 ${i + 1} 설명`, "t"])); });
+    S.push(["@수업 · 가격 구역"], ["classTitle", "구역 제목", "t"]);
+    S.push(["@처음 오시면 (스크롤 장면)"], ["stepsTitle", "구역 제목", "t"]);
+    (b.startSteps || []).forEach((x, i) => S.push([`startSteps.${i}.title`, `단계 ${i + 1} · 제목`, "t", i === 0 ? "제목을 비우면 그 단계가 빠집니다." : ""], [`startSteps.${i}.desc`, `단계 ${i + 1} · 설명`, "a"]));
+    S.push(["@단체 수업"], ["groupTitle", "제목 (| 뒤는 다음 줄 · 비우면 구역이 숨겨집니다)", "t"], ["groupText", "설명", "a"], ["groupPoints", "체크 항목 (한 줄에 하나)", "lines"]);
+    S.push(["@회원권 · 환불 규정"], ["policyRules", "규정 (줄마다 「상황 / 처리」)", "pairs"], ["rulesNote", "아래 안내", "a"]);
+    S.push(["@자주 묻는 질문"]);
+    (b.faqs || []).forEach((x, i) => S.push([`faqs.${i}.q`, `질문 ${i + 1}`, "t", i === 0 ? "질문을 비우면 그 항목이 빠집니다." : ""], [`faqs.${i}.a`, `답변 ${i + 1}`, "a"]));
+    S.push(["@그 밖의 문구"], ["visitNote", "오시는 길 위 안내", "a"]);
+    return S;
+  }
+  function fillFtForm() {
+    if (ftForm.dataset.filled) return;
+    const b = ftBase(), set = (id, v) => { const el = document.getElementById(id); if (el && v != null && !el.value) el.value = v; };
+    set("ftName", b.brandKo); set("ftCoord", b.brandCoord); set("ftTitle", b.heroTitle); set("ftDesc", b.heroDesc); set("ftPhone", b.phone); set("ftHours", b.hours); set("ftAddress", b.address);
+    set("ftTrainer", b.specTrainer); set("ftTrial", b.specTrial); set("ftFlex", b.specFlex);
+    set("ftPrep", b.prep); set("ftFacility", b.facility); set("ftMembership", b.membership); set("ftNote", b.classNote); set("ftGroups", (b.groupOptions || []).join("\n")); set("ftBiz", b.footerText);
+    [["ftPilates", "pilates"], ["ftGym", "gym"], ["ftYoga", "yoga"]].forEach(([id, c]) => { const el = document.getElementById(id); if (el && !el.value) { el.value = (b.classes || []).filter(x => x.category === c).map(ftLine).join("\n"); el.rows = Math.max(2, Math.min(6, el.value.split("\n").length + 1)); } });
+    renderTextEditor(document.getElementById("ftTexts"), ftTextSpec(b), b, "ftT");
+    ftForm.dataset.filled = "1";
+  }
+  function openFtBuilder(sector) {
+    showForm("fitness");
+    document.getElementById("modalSectorLabel").textContent = `${sector} 샘플 기반 생성`;
+    document.getElementById("ftError").style.display = "none";
+    try { fillFtForm(); } catch (ex) { console.error(ex); }
+    modal.classList.add("open"); modal.scrollTop = 0;
+    document.getElementById("ftName").focus();
+  }
+
+  ftForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const err = document.getElementById("ftError");
+    const fail = (msg, id) => { err.textContent = msg; err.style.display = "block"; document.getElementById(id).focus(); };
+
+    const name = fbVal("ftName"), title = fbVal("ftTitle"), desc = fbVal("ftDesc"), phone = fbVal("ftPhone"), address = fbVal("ftAddress");
+    if (!name) return fail("센터 이름을 입력해 주세요.", "ftName");
+    if (!title) return fail("대표 문구를 입력해 주세요.", "ftTitle");
+    if (!desc) return fail("센터 소개를 입력해 주세요.", "ftDesc");
+    if (!phone) return fail("센터 전화번호를 입력해 주세요.", "ftPhone");
+    if (!address) return fail("센터 주소를 입력해 주세요.", "ftAddress");
+
+    const classes = [...ftParse(fbVal("ftPilates"), "pilates"), ...ftParse(fbVal("ftGym"), "gym"), ...ftParse(fbVal("ftYoga"), "yoga")];
+    if (!classes.length) return fail("수업을 한 줄 이상 입력해 주세요. 예: 1:1 기구 필라테스 10회 / 700,000원 / 설명", "ftPilates");
+    if (classes.some(c => !c.price)) return fail("가격이 빠진 수업이 있어요. 「이름 / 가격 / 설명」 순서로 적어 주세요.", "ftPilates");
+
+    const photo = fbVal("ftPhoto");
+    if (photo && !/^https?:\/\//i.test(photo)) return fail("사진 주소는 https:// 로 시작해야 합니다.", "ftPhoto");
+
+    const groups = fbVal("ftGroups").split("\n").map(s => s.trim()).filter(Boolean);
+    const base = ftBase();
+    const config = Object.assign(base, {
+      brandKo: name,
+      brandCoord: fbVal("ftCoord"),
+      isOpenToday: true,
+      heroTitle: title,
+      heroDesc: desc,
+      specTrainer: fbVal("ftTrainer"),
+      specTrial: fbVal("ftTrial"),
+      specFlex: fbVal("ftFlex"),
+      heroImageUrl: photo || base.heroImageUrl,
+      classNote: fbVal("ftNote"),
+      hours: fbVal("ftHours"),
+      prep: fbVal("ftPrep"),
+      facility: fbVal("ftFacility"),
+      membership: fbVal("ftMembership"),
+      phone,
+      address,
+      naverPlaceUrl: "https://map.naver.com/p/search/" + encodeURIComponent(address),
+      kakaoMapUrl: "https://map.kakao.com/?q=" + encodeURIComponent(address),
+      footerText: fbVal("ftBiz") || name,
+      groupOptions: groups.length ? groups : ["필라테스", "헬스 · PT", "요가"],
+      classes
+    });
+    if (photo) config.heroImages = [photo];
+    applyTextEditor(document.getElementById("ftTexts"), config);
+
+    const json = JSON.stringify(config, null, 2)
+      .replace(/</g, "\\u003c")
+      .replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029")
+      .split("\n").map(l => "  " + l).join("\n").trimStart();
+
+    let html = ftTemplate();
+    const start = html.indexOf("const FITNESS_CONFIG = {");
+    const end = html.indexOf("\n  };", start);
+    if (start < 0 || end < 0) return fail("샘플 양식을 읽지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.", "ftName");
+    html = html.slice(0, start) + "const FITNESS_CONFIG = " + json + ";" + html.slice(end + 5);
     html = html.replace(/<title>[^<]*<\/title>/, "<title>" + esc(name) + "</title>");
 
     downloadHtml(html, name);
@@ -4531,7 +4739,7 @@
   const SECTOR_KEYS = {
     insure: ["보험", "설계사", "재무"], fnb: ["식당", "음식", "카페", "요식", "밥집", "맛집", "레스토랑", "술집", "베이커리", "빵집"],
     wine: ["와인", "주류", "보틀"], agri: ["농업", "농가", "농산물", "과일", "산지", "직거래", "농장"],
-    salon: ["미용실", "헤어", "살롱", "펌", "염색"], beauty: ["네일", "속눈썹", "피부관리", "에스테틱", "왁싱", "뷰티", "피부"], edu: ["학원", "교육", "과외", "공부방"],
+    salon: ["미용실", "헤어", "살롱", "펌", "염색"], beauty: ["네일", "속눈썹", "피부관리", "에스테틱", "왁싱", "뷰티", "피부"], fitness: ["필라테스", "헬스", "요가", "pt", "피티", "운동", "체육관", "짐"], edu: ["학원", "교육", "과외", "공부방"],
     apparel: ["옷", "패션", "의류", "쇼룸", "편집숍"], mfg: ["제조", "공장", "부품", "가공"],
     facility: ["설비", "냉난방", "배관", "보일러", "에어컨"], stay: ["숙박", "펜션", "민박", "스테이", "호텔", "게스트하우스", "독채"],
     leisure: ["레저", "캠핑", "카약", "체험", "글램핑", "서핑", "아웃도어"], arch: ["건축", "건축사", "설계사무소"],
